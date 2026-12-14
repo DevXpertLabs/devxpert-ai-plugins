@@ -1,3 +1,10 @@
+# This repo lives in wp-content/plugins and tracks only the Zoctech AI/MCP plugins.
+/*
+!/.gitignore
+!/README.md
+!/zoctech-mcp-manager/
+!/zoctech-abilities-manager/
+
 node_modules/
 .DS_Store
 *.log
