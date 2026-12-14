@@ -120,7 +120,7 @@ jobs:
 
       - name: Keep the ZIP as a build artifact
         if: steps.decide.outputs.run == 'true'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.plugin }}-${{ steps.package.outputs.version }}
           path: dist/${{ matrix.plugin }}-${{ steps.package.outputs.version }}.zip
