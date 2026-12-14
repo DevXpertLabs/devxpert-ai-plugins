@@ -55,6 +55,12 @@ final class Category_Registrar {
 	 * @return void
 	 */
 	public function register(): void {
+		// Zoctech MCP Manager registers the same category; whichever plugin
+		// runs first owns it, so a second registration is skipped.
+		if ( ! function_exists( 'wp_register_ability_category' ) || wp_has_ability_category( Base_Toolset_Ability::CATEGORY ) ) {
+			return;
+		}
+
 		wp_register_ability_category(
 			Base_Toolset_Ability::CATEGORY,
 			array(

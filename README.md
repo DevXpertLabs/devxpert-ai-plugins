@@ -18,6 +18,29 @@ Two WordPress plugins that connect AI assistants (Claude, ChatGPT, Gemini, Grok,
 
 Requires WordPress 6.9+ and PHP 8.1+.
 
+## Releases (production ZIPs)
+
+Each plugin has its own **release branch** holding only its production files (no specs, tests, docs, source or `node_modules`):
+
+| Plugin | Release branch | ZIP |
+|---|---|---|
+| Zoctech MCP Manager | `release/zoctech-mcp-manager` | GitHub Releases → `zoctech-mcp-manager-v<version>` |
+| Zoctech Abilities Manager | `release/zoctech-abilities-manager` | GitHub Releases → `zoctech-abilities-manager-v<version>` |
+
+How it works: every push to `main` that changes a plugin runs **Actions → Release plugins**, which packages that plugin, updates its release branch, and attaches `<plugin>-<version>.zip` to a GitHub Release. To ship a new version, bump `Version:` in the plugin's main PHP file (and its `*_VERSION` constant) and push. Without a version bump the ZIP on the current release is refreshed. You can also run the workflow by hand from the Actions tab.
+
+Use the ZIP from **Releases**, not GitHub's "Download ZIP" button on a branch: that one names the folder after the repo and branch, and WordPress would install it under the wrong folder name.
+
+Build a ZIP locally:
+
+```bash
+.github/scripts/build-release.sh zoctech-mcp-manager            # package committed vendor/ and build/
+.github/scripts/build-release.sh zoctech-mcp-manager --build    # rebuild Composer + JS first
+# → dist/zoctech-mcp-manager-<version>.zip
+```
+
+Files left out of a package are listed in each plugin's `.distignore`.
+
 ## Adding a password to "Activate Pro"
 
 See `zoctech-mcp-manager/admin/Partials/ProActivation.php`:

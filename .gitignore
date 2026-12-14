@@ -2,9 +2,11 @@
 /*
 !/.gitignore
 !/README.md
+!/.github/
 !/zoctech-mcp-manager/
 !/zoctech-abilities-manager/
 
 node_modules/
 .DS_Store
 *.log
+/dist/

@@ -42,7 +42,7 @@ final class Remedies {
 	 * exclusions are being asked for rather than treating the list as "please
 	 * turn off your firewall".
 	 */
-	public const DOC_URL = 'docs/hosting-firewall-and-cache.md';
+	public const DOC_URL = 'assets/docs/hosting-firewall-and-cache.md';
 
 	/**
 	 * The paths an AI host touches, as a block for a hosting ticket.

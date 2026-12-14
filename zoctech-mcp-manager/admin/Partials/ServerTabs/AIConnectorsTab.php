@@ -768,7 +768,7 @@ final class AIConnectorsTab extends AbstractServerTab {
 	 * @return void
 	 */
 	private function render_empty_state(): void {
-		$docs_url = plugins_url( 'docs/extending-connector-profiles.md', ZOCTECH_MCP_MANAGER_PLUGIN_FILE );
+		$docs_url = plugins_url( 'assets/docs/extending-connector-profiles.md', ZOCTECH_MCP_MANAGER_PLUGIN_FILE );
 
 		?>
 		<style>

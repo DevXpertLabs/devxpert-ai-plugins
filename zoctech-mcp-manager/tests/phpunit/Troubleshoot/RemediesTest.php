@@ -83,7 +83,7 @@ final class RemediesTest extends WP_UnitTestCase {
 	}
 
 	public function test_the_doc_url_points_at_a_file_that_exists(): void {
-		self::assertStringEndsWith( 'docs/hosting-firewall-and-cache.md', Remedies::DOC_URL );
-		self::assertFileExists( dirname( __DIR__, 3 ) . '/docs/hosting-firewall-and-cache.md' );
+		self::assertStringEndsWith( 'assets/docs/hosting-firewall-and-cache.md', Remedies::DOC_URL );
+		self::assertFileExists( dirname( __DIR__, 3 ) . '/assets/docs/hosting-firewall-and-cache.md' );
 	}
 }

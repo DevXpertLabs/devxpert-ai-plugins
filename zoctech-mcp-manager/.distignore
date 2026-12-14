@@ -72,3 +72,12 @@ eslint.config.js
 phpcs.xml.dist
 phpstan.neon.dist
 phpunit.xml.dist
+
+# Zoctech additions
+/bin
+/ai-policy.yml
+.aiignore
+.claudeignore
+/pro/src
+phpstan-baseline.neon
+phpstan-bootstrap.php

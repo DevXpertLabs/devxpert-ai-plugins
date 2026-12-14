@@ -1,0 +1,126 @@
+name: Release plugins
+
+# For each plugin that changed on main:
+#   1. package it for production (.github/scripts/build-release.sh),
+#   2. update its release branch (release/<plugin>) with exactly those files,
+#   3. publish a GitHub Release "<plugin>-v<version>" with the installable ZIP.
+# Bump the "Version:" header in the plugin's main file to get a new release;
+# pushes without a version bump refresh the ZIP on the existing release.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'zoctech-mcp-manager/**'
+      - 'zoctech-abilities-manager/**'
+      - '.github/scripts/build-release.sh'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: 'Plugin to release'
+        type: choice
+        default: all
+        options: [all, zoctech-mcp-manager, zoctech-abilities-manager]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [zoctech-mcp-manager, zoctech-abilities-manager]
+    env:
+      PLUGIN: ${{ matrix.plugin }}
+      BRANCH: release/${{ matrix.plugin }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether this plugin needs a release
+        id: decide
+        run: |
+          run=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            want="${{ github.event.inputs.plugin }}"
+            { [ "$want" = all ] || [ "$want" = "$PLUGIN" ]; } && run=true
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then
+              run=true
+            elif git diff --name-only "$before" "$GITHUB_SHA" | grep -qE "^($PLUGIN/|\.github/)"; then
+              run=true
+            fi
+            # First run: the release branch does not exist yet.
+            git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null || run=true
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Release $PLUGIN: $run"
+
+      - name: Package
+        if: steps.decide.outputs.run == 'true'
+        id: package
+        run: |
+          .github/scripts/build-release.sh "$PLUGIN" --out dist | tee build.log
+          echo "version=$(tail -1 build.log | sed 's/^version=//')" >> "$GITHUB_OUTPUT"
+
+      - name: Update release branch
+        if: steps.decide.outputs.run == 'true'
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch -q origin "$BRANCH"
+            git worktree add -q -B "$BRANCH" rel "origin/$BRANCH"
+          else
+            git worktree add -q --detach rel
+            ( cd rel && git checkout -q --orphan "$BRANCH" && git rm -rfq . )
+          fi
+          rsync -a --delete --exclude='.git' "dist/$PLUGIN/" rel/
+          cd rel
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Release branch already up to date."
+          else
+            git commit -qm "Release $PLUGIN $VERSION (from ${GITHUB_SHA::7})"
+            git push -q origin "$BRANCH"
+          fi
+
+      - name: Publish GitHub Release
+        if: steps.decide.outputs.run == 'true'
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          TAG="$PLUGIN-v$VERSION"
+          ZIP="dist/$PLUGIN-$VERSION.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+            echo "Updated the ZIP on existing release $TAG."
+          else
+            gh release create "$TAG" "$ZIP" \
+              --target "$BRANCH" \
+              --title "$PLUGIN $VERSION" \
+              --notes "Production build of **$PLUGIN** $VERSION from \`${GITHUB_SHA::7}\`.
+
+          Install: WordPress → Plugins → Add New → Upload Plugin → choose \`$PLUGIN-$VERSION.zip\`.
+
+          The same files are on the \`$BRANCH\` branch."
+          fi
+
+      - name: Keep the ZIP as a build artifact
+        if: steps.decide.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.plugin }}-${{ steps.package.outputs.version }}
+          path: dist/${{ matrix.plugin }}-${{ steps.package.outputs.version }}.zip

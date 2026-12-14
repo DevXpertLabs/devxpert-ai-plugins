@@ -72,3 +72,8 @@ eslint.config.js
 phpcs.xml.dist
 phpstan.neon.dist
 phpunit.xml.dist
+
+# Zoctech additions
+/bin
+.aiignore
+.claudeignore
