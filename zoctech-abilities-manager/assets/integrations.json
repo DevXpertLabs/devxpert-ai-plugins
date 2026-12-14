@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "note": "Bundled integration catalogue. Keys are toolset group slugs.",
+  "integrations": [
+    {
+      "slug": "updraftplus",
+      "name": "UpdraftPlus",
+      "description": "Start, track, restore and remove backups; check public exposure.",
+      "category": "Backup and Migration",
+      "product": "free",
+      "wporg_slug": "updraftplus",
+      "url": "",
+      "abilities": 8
+    },
+    {
+      "slug": "all-in-one-wp-migration",
+      "name": "All-in-One WP Migration",
+      "description": "List, export, restore and remove migration archives.",
+      "category": "Backup and Migration",
+      "product": "free",
+      "wporg_slug": "all-in-one-wp-migration",
+      "url": "",
+      "abilities": 9
+    },
+    {
+      "slug": "buddyboss",
+      "name": "BuddyBoss",
+      "description": "Members, groups, activity, forums, messages and moderation.",
+      "category": "Community",
+      "product": "pro",
+      "wporg_slug": "",
+      "url": "",
+      "abilities": 60
+    },
+    {
+      "slug": "acf",
+      "name": "Advanced Custom Fields",
+      "description": "Field values, repeater and flexible content rows, ACF blocks.",
+      "category": "Custom Fields",
+      "product": "free",
+      "wporg_slug": "advanced-custom-fields",
+      "url": "",
+      "abilities": 16
+    },
+    {
+      "slug": "jetengine",
+      "name": "JetEngine",
+      "description": "Read and update options page fields.",
+      "category": "Custom Fields",
+      "product": "pro",
+      "wporg_slug": "",
+      "url": "",
+      "abilities": 3
+    },
+    {
+      "slug": "wpcode",
+      "name": "WPCode",
+      "description": "Snippets, header and footer scripts, library installs.",
+      "category": "Developer Tools",
+      "product": "free",
+      "wporg_slug": "insert-headers-and-footers",
+      "url": "",
+      "abilities": 24
+    },
+    {
+      "slug": "geodirectory",
+      "name": "GeoDirectory",
+      "description": "Listings, locations, fields, pricing and layout.",
+      "category": "Directory",
+      "product": "pro",
+      "wporg_slug": "geodirectory",
+      "url": "",
+      "abilities": 25
+    },
+    {
+      "slug": "woocommerce",
+      "name": "WooCommerce",
+      "description": "Products, prices, stock, orders, customers and coupons.",
+      "category": "eCommerce",
+      "product": "free",
+      "wporg_slug": "woocommerce",
+      "url": "",
+      "abilities": 34
+    },
+    {
+      "slug": "classic-editor",
+      "name": "Classic Editor",
+      "description": "Which editor each post type uses.",
+      "category": "Editor",
+      "product": "free",
+      "wporg_slug": "classic-editor",
+      "url": "",
+      "abilities": 4
+    },
+    {
+      "slug": "wp-mail-smtp",
+      "name": "WP Mail SMTP",
+      "description": "Check email sending and send a test message.",
+      "category": "Email Delivery",
+      "product": "free",
+      "wporg_slug": "wp-mail-smtp",
+      "url": "",
+      "abilities": 4
+    },
+    {
+      "slug": "mailerpress",
+      "name": "MailerPress",
+      "description": "Campaigns, contacts, lists, tags, templates and workflows.",
+      "category": "Email Marketing",
+      "product": "pro",
+      "wporg_slug": "mailerpress",
+      "url": "",
+      "abilities": 89
+    },
+    {
+      "slug": "mailerpress-pro",
+      "name": "MailerPress Pro",
+      "description": "Segments, custom fields, webhooks and email templates.",
+      "category": "Email Marketing",
+      "product": "pro",
+      "wporg_slug": "",
+      "url": "",
+      "abilities": 28
+    },
+    {
+      "slug": "events-calendar",
+      "name": "The Events Calendar",
+      "description": "Events, venues and organizers.",
+      "category": "Events",
+      "product": "free",
+      "wporg_slug": "the-events-calendar",
+      "url": "",
+      "abilities": 18
+    },
+    {
+      "slug": "event-tickets",
+      "name": "Event Tickets",
+      "description": "Tickets, capacity, attendees, check-ins and orders.",
+      "category": "Events",
+      "product": "free",
+      "wporg_slug": "event-tickets",
+      "url": "",
+      "abilities": 16
+    },
+    {
+      "slug": "contact-form-7",
+      "name": "Contact Form 7",
+      "description": "Forms, fields, mail and messages.",
+      "category": "Forms",
+      "product": "free",
+      "wporg_slug": "contact-form-7",
+      "url": "",
+      "abilities": 25
+    },
+    {
+      "slug": "wpforms",
+      "name": "WPForms",
+      "description": "Forms, entries and notifications.",
+      "category": "Forms",
+      "product": "free",
+      "wporg_slug": "wpforms-lite",
+      "url": "",
+      "abilities": 0
+    },
+    {
+      "slug": "learndash",
+      "name": "LearnDash",
+      "description": "Courses, lessons, quizzes, enrollment, groups and reporting.",
+      "category": "LMS",
+      "product": "pro",
+      "wporg_slug": "",
+      "url": "",
+      "abilities": 74
+    },
+    {
+      "slug": "loco-translate",
+      "name": "Loco Translate",
+      "description": "Translation files and strings.",
+      "category": "Multilingual",
+      "product": "free",
+      "wporg_slug": "loco-translate",
+      "url": "",
+      "abilities": 14
+    },
+    {
+      "slug": "polylang",
+      "name": "Polylang",
+      "description": "Post languages and translation links.",
+      "category": "Multilingual",
+      "product": "pro",
+      "wporg_slug": "polylang",
+      "url": "",
+      "abilities": 3
+    },
+    {
+      "slug": "wpml",
+      "name": "WPML",
+      "description": "Post languages and translation links.",
+      "category": "Multilingual",
+      "product": "pro",
+      "wporg_slug": "",
+      "url": "",
+      "abilities": 3
+    },
+    {
+      "slug": "elementor",
+      "name": "Elementor",
+      "description": "Pages, templates, kits, theme builder conditions and design audits.",
+      "category": "Page Builders",
+      "product": "free",
+      "wporg_slug": "elementor",
+      "url": "",
+      "abilities": 89
+    },
+    {
+      "slug": "litespeed-cache",
+      "name": "LiteSpeed Cache",
+      "description": "Cache purges, page optimisation, media, crawler and database.",
+      "category": "Performance",
+      "product": "free",
+      "wporg_slug": "litespeed-cache",
+      "url": "",
+      "abilities": 61
+    },
+    {
+      "slug": "cookieyes",
+      "name": "CookieYes",
+      "description": "Banner, cookies, consent categories and Consent Mode.",
+      "category": "Privacy and Compliance",
+      "product": "free",
+      "wporg_slug": "cookie-law-info",
+      "url": "",
+      "abilities": 22
+    },
+    {
+      "slug": "akismet",
+      "name": "Akismet",
+      "description": "Spam checks, queue review and key status.",
+      "category": "Privacy and Compliance",
+      "product": "free",
+      "wporg_slug": "akismet",
+      "url": "",
+      "abilities": 0
+    },
+    {
+      "slug": "rank-math",
+      "name": "Rank Math SEO",
+      "description": "SEO meta, redirections, sitemaps, schema and indexing.",
+      "category": "SEO",
+      "product": "free",
+      "wporg_slug": "seo-by-rank-math",
+      "url": "",
+      "abilities": 61
+    },
+    {
+      "slug": "yoast-seo",
+      "name": "Yoast SEO",
+      "description": "Site-wide settings, term SEO, sitemaps and content reports.",
+      "category": "SEO",
+      "product": "free",
+      "wporg_slug": "wordpress-seo",
+      "url": "",
+      "abilities": 64
+    },
+    {
+      "slug": "site-kit",
+      "name": "Site Kit by Google",
+      "description": "Connected services and module status.",
+      "category": "Analytics",
+      "product": "free",
+      "wporg_slug": "google-site-kit",
+      "url": "",
+      "abilities": 14
+    },
+    {
+      "slug": "jetpack",
+      "name": "Jetpack",
+      "description": "Stats, forms, backups and connection status.",
+      "category": "Analytics",
+      "product": "free",
+      "wporg_slug": "jetpack",
+      "url": "",
+      "abilities": 0
+    }
+  ]
+}
