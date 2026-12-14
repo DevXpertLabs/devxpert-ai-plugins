@@ -1,0 +1,2 @@
+> vendor/bin/phpstan analyse --level=8
+Note: Using configuration file /Users/raftaar1191/local-sites/wordpress-7-0/app/public/wp-content/plugins/zoctech-abilities-manager/phpstan.neon.dist.
