@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech-pro/mcp-embed",
+	"version": "0.11.0",
+	"title": "MCP Connection Guide",
+	"category": "widgets",
+	"icon": "admin-links",
+	"description": "Publish an MCP server's connection methods on the front end, so people can connect an AI client without wp-admin access.",
+	"keywords": [ "mcp", "zoctech", "connect", "embed" ],
+	"textdomain": "zoctech-pro",
+	"attributes": {
+		"server": {
+			"type": "string",
+			"default": ""
+		},
+		"category": {
+			"type": "string",
+			"default": "client"
+		},
+		"slug": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js"
+}
