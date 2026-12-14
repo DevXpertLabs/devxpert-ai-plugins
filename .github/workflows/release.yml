@@ -42,7 +42,7 @@ jobs:
       BRANCH: release/${{ matrix.plugin }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -120,7 +120,7 @@ jobs:
 
       - name: Keep the ZIP as a build artifact
         if: steps.decide.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: ${{ matrix.plugin }}-${{ steps.package.outputs.version }}
           path: dist/${{ matrix.plugin }}-${{ steps.package.outputs.version }}.zip
