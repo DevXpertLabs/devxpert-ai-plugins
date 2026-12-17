@@ -4,7 +4,7 @@
 #
 #   .github/scripts/build-release.sh <plugin-slug> [--build] [--out <dir>]
 #
-#   <plugin-slug>  zoctech-mcp-manager or zoctech-abilities-manager
+#   <plugin-slug>  devxpert-mcp or devxpert-abilities-manager
 #   --build        rebuild first: composer install --no-dev, npm ci + npm run build
 #                  (without it, the committed vendor/ and build/ are packaged as-is)
 #   --out <dir>    where to write the result (default: ./dist)

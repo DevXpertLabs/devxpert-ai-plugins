@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PHPUnit configuration for the devxpert-abilities-manager plugin.
+
+  Scope: unit tests only — these run against a minimal WP stub bootstrap
+  (tests/bootstrap.php) that provides sanitize_text_field, WP_Error, and
+  WP_UnitTestCase without requiring a full WordPress installation.
+
+  Integration tests (AbilitiesQueryTest, AbilitiesReadControllerTest,
+  AbilitiesWriteControllerTest, AbilitiesExposureControllerTest,
+  AbilitiesProcessorTest) require a full WP environment (wp-env + WP_TESTS_DIR)
+  and are excluded here. Run them locally with a full WP install.
+-->
+<phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.0/phpunit.xsd"
+	bootstrap="tests/bootstrap.php"
+	colors="true"
+	cacheDirectory=".phpunit.cache"
+>
+	<testsuites>
+		<testsuite name="abilities-unit">
+			<file>tests/phpunit/abilities/AbilitiesValidationTest.php</file>
+			<file>tests/phpunit/abilities/AbilityOverrideInjectVariantATest.php</file>
+			<file>tests/phpunit/abilities/SettingsMenuTest.php</file>
+			<file>tests/phpunit/abilities/AbilitiesPassAsToolRemovalTest.php</file>
+			<file>tests/phpunit/abilities/debugging/OverridesStoreTest.php</file>
+			<file>tests/phpunit/abilities/debugging/DependencyResolverTest.php</file>
+			<file>tests/phpunit/abilities/Test_Feature_093_Hardening_Enforcement.php</file>
+			<file>tests/phpunit/abilities/Test_Feature_094_Audit_Log_And_Backups.php</file>
+			<file>tests/phpunit/abilities/Test_File_Manager_Tab_Integration.php</file>
+			<file>tests/phpunit/abilities/Test_Return_Content_Default_False.php</file>
+			<file>tests/phpunit/abilities/Test_Block_Writers_Return_Content_Default_False.php</file>
+			<file>tests/phpunit/abilities/Test_Block_Db_Helpers_Include_Content_Flag.php</file>
+			<file>tests/phpunit/abilities/Test_Outline_Post_Blocks.php</file>
+			<file>tests/phpunit/abilities/Test_Outline_Post_Blocks_Behavioural.php</file>
+			<file>tests/phpunit/abilities/Test_Ability_Suggestions_Framework.php</file>
+			<file>tests/phpunit/abilities/Test_Ability_Suggestions_Kill_Switch.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Post_Blocks_Scoping.php</file>
+			<file>tests/phpunit/abilities/Test_Block_Writers_Return_Content_Flag.php</file>
+		</testsuite>
+		<testsuite name="library-unit">
+			<file>tests/phpunit/abilities/Toolset/Test_Toolset_Dispatch.php</file>
+			<file>tests/phpunit/abilities/Toolset/Test_Toolset_Permissions.php</file>
+			<file>tests/phpunit/abilities/Toolset/Test_Toolset_Empty_Registration.php</file>
+			<file>tests/phpunit/abilities/Toolset/Test_Toolset_Guide.php</file>
+			<file>tests/phpunit/abilities/Test_Category_Registrar_Wiring.php</file>
+			<file>tests/phpunit/Utilities/Test_Ability_Group.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Ability_Group_Map.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Category_Slug_Migration.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Ability_Definition.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Ability_Library_Registry.php</file>
+			<file>tests/phpunit/Utilities/Test_Abilities_Formatter_Tab_Group.php</file>
+			<file>tests/phpunit/Modules/Abilities/Test_Library_Gate_Migration_Rules.php</file>
+			<file>tests/phpunit/Modules/Abilities/Test_Library_Gate_Migration_No_Request_Input.php</file>
+			<file>tests/phpunit/Modules/Library/Integrations/Test_Integration_Ability_Base.php</file>
+			<file>tests/phpunit/Admin/Test_Integrations_Settings_Capability.php</file>
+			<file>tests/phpunit/Admin/Test_Integrations_Redirect.php</file>
+			<file>tests/phpunit/Utilities/Test_Key_Sanitizer.php</file>
+			<file>tests/phpunit/Utilities/Test_Ability_Group_Tagger.php</file>
+			<file>tests/phpunit/abilities/Toolset/Test_Toolset_Group_Coverage.php</file>
+			<file>tests/phpunit/abilities/Toolset/Test_Toolset_Switched_Off.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Library_Processor_No_Gate.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Integration_Directory.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Integration_Switch.php</file>
+			<file>tests/phpunit/Modules/Library/Test_Integration_Directory_Row.php</file>
+		</testsuite>
+		<testsuite name="includes-unit">
+			<file>tests/phpunit/Includes/Test_Boot_Resilience.php</file>
+			<file>tests/phpunit/Utilities/Test_Rebrand_Migration.php</file>
+		</testsuite>
+		<testsuite name="absorbed-unit">
+			<file>tests/phpunit/abilities/Absorbed/Test_Feature_046_Contracts.php</file>
+			<file>tests/phpunit/abilities/Absorbed/Test_Feature_046_Payload_Shape.php</file>
+			<file>tests/phpunit/abilities/Absorbed/Test_Feature_046_Permission_Gates.php</file>
+		</testsuite>
+		<testsuite name="feature-041-unit">
+			<file>tests/phpunit/abilities/Test_Feature_041_Backup_Abilities.php</file>
+		</testsuite>
+		<testsuite name="feature-042-unit">
+			<file>tests/phpunit/abilities/Test_Feature_042_Core_Update.php</file>
+		</testsuite>
+		<testsuite name="feature-043-unit">
+			<file>tests/phpunit/abilities/Test_Feature_043_Core_Rollback.php</file>
+		</testsuite>
+		<testsuite name="feature-057-unit">
+			<file>tests/phpunit/abilities/Test_Feature_057_Core_Reinstall.php</file>
+		</testsuite>
+		<testsuite name="feature-059-unit">
+			<file>tests/phpunit/abilities/Test_Feature_059_Recovery_Mode.php</file>
+		</testsuite>
+<testsuite name="feature-062-unit">
+			<file>tests/phpunit/abilities/Test_Add_Role_Capability.php</file>
+			<file>tests/phpunit/abilities/Test_Remove_Role_Capability.php</file>
+			<file>tests/phpunit/abilities/Test_Create_Role.php</file>
+			<file>tests/phpunit/abilities/Test_Delete_Role.php</file>
+			<file>tests/phpunit/abilities/Test_Reset_Role.php</file>
+			<file>tests/phpunit/abilities/Test_Add_User_Capability.php</file>
+			<file>tests/phpunit/abilities/Test_Remove_User_Capability.php</file>
+			<file>tests/phpunit/abilities/Test_Search_Replace.php</file>
+		</testsuite>
+		<testsuite name="feature-063-unit">
+			<file>tests/phpunit/abilities/Test_Get_Wp_Version.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Db_Prefix.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Wp_Config_Constant.php</file>
+			<file>tests/phpunit/abilities/Test_List_Theme_Mods.php</file>
+			<file>tests/phpunit/abilities/Test_List_Rewrite_Rules.php</file>
+			<file>tests/phpunit/abilities/Test_List_Image_Sizes.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Comment_Count.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Maintenance_Mode_Status.php</file>
+			<file>tests/phpunit/abilities/Test_Set_Site_Maintenance_Mode.php</file>
+			<file>tests/phpunit/abilities/Test_Unset_Site_Maintenance_Mode.php</file>
+			<file>tests/phpunit/abilities/Test_Test_Wp_Cron.php</file>
+			<file>tests/phpunit/abilities/Test_List_Widgets.php</file>
+			<file>tests/phpunit/abilities/Test_List_Sidebars.php</file>
+		</testsuite>
+		<testsuite name="feature-064-unit">
+			<file>tests/phpunit/abilities/Test_Get_Transient.php</file>
+			<file>tests/phpunit/abilities/Test_List_Transients.php</file>
+			<file>tests/phpunit/abilities/Test_Delete_Transient.php</file>
+			<file>tests/phpunit/abilities/Test_Delete_Expired_Transients.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Nested_Option_Value.php</file>
+			<file>tests/phpunit/abilities/Test_Patch_Option_Value.php</file>
+			<file>tests/phpunit/abilities/Test_Add_Post_Meta.php</file>
+			<file>tests/phpunit/abilities/Test_Search_Wp_Plugin_Directory.php</file>
+			<file>tests/phpunit/abilities/Test_Uninstall_Plugin.php</file>
+			<file>tests/phpunit/abilities/Test_Verify_Plugin_Checksums.php</file>
+			<file>tests/phpunit/abilities/Test_Verify_Core_Checksums.php</file>
+			<file>tests/phpunit/abilities/Test_Feature_064_Bootstrap_Wiring.php</file>
+			<file>tests/phpunit/abilities/Test_Block_Tree.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Post_Blocks.php</file>
+			<file>tests/phpunit/abilities/Test_Add_Block.php</file>
+			<file>tests/phpunit/abilities/Test_Remove_Block.php</file>
+			<file>tests/phpunit/abilities/Test_Update_Post_Block_Nested.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Category_Registrar.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Document_Repository.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Widget_Controls.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Template_Query.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Guidance_Catalog.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Design_Audit_Runner.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Widget_Controls.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Data.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Element.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Find_Elements.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Element.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Container.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Widget.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Merge_Element_Settings.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Delete_Element.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Remove_Element.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Move_Element.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Duplicate_Element.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Reorder_Elements.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Create_Page.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Page_Settings.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Data.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Patch_Data.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Clone_Data.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Heading.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Text_Editor.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Image.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Button.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Add_Post_Tabs.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Clear_Cache.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Replace_Urls.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Maintenance_Mode.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Maintenance_Mode.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Theme_Builder_Conditions.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Theme_Builder_Conditions.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Official_Widget_Catalog.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Official_Pattern_Guidance.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Theme_Context.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Style_Guide.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Evaluate_Render_Context.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_List_Templates.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Create_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Delete_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Restore_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Duplicate_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Empty_Trash.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Export_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Import_Template.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Find_Template_For_Pattern.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_List_Kits.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Kit_Settings.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Kit_Settings.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Set_Active_Kit.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_List_Global_Widgets.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_List_Experiments.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Experiment.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_List_Custom_Code.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Custom_Code.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Create_Custom_Code.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Update_Custom_Code.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Delete_Custom_Code.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_List_Form_Submissions.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Get_Form_Submission.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Delete_Form_Submission.php</file>
+			<file>tests/phpunit/abilities/Test_Elementor_Design_Audits.php</file>
+			<file>tests/phpunit/abilities/Test_Move_Block.php</file>
+			<file>tests/phpunit/abilities/Test_Duplicate_Block.php</file>
+			<file>tests/phpunit/abilities/Test_Insert_Pattern.php</file>
+			<file>tests/phpunit/abilities/Test_Global_Styles_User_Record_Integrity.php</file>
+		</testsuite>
+		<!--
+			Feature 069 — Rank Math ability suite. Files must be listed explicitly:
+			a test file that is not listed here silently does not run.
+		-->
+		<testsuite name="feature-069-unit">
+			<file>tests/phpunit/abilities/Test_Rank_Math_Category_Registrar.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Base_Ability.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Bootstrap_Wiring.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Status_Repository.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Settings_Registry.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Get_Status.php</file>
+			<file>tests/phpunit/abilities/Test_LiteSpeed_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Acf_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Acf_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Acf_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Yoast_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Yoast_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Yoast_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Post_Builder_Detector.php</file>
+			<file>tests/phpunit/abilities/Test_Content_Writers_Warn_About_Builders.php</file>
+			<file>tests/phpunit/abilities/Test_Classic_Editor_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Classic_Editor_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Classic_Editor_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Widget_Management.php</file>
+			<file>tests/phpunit/abilities/Test_Events_Calendar_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Events_Calendar_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Events_Calendar_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Event_Tickets_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Event_Tickets_Guard.php</file>
+			<file>tests/phpunit/abilities/Test_Event_Tickets_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_WPCode_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_WPForms_Integration.php</file>
+			<file>tests/phpunit/abilities/Test_Consent_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_Email_Delivery_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_Protected_Post_Types.php</file>
+			<file>tests/phpunit/abilities/Test_Store_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_Feature_128_Caller_Ergonomics.php</file>
+			<file>tests/phpunit/abilities/Test_Backup_Suites.php</file>
+			<file>tests/phpunit/abilities/Test_Loco_Translate_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_Redirection_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_Ai_Image_Generation_Suite.php</file>
+			<file>tests/phpunit/abilities/Test_Integration_Row_Accuracy.php</file>
+			<file>tests/phpunit/abilities/Test_Ability_Collision_Recorder.php</file>
+			<file>tests/phpunit/Modules/Abilities/Test_Ability_Permission_Floor.php</file>
+			<file>tests/phpunit/abilities/Test_LiteSpeed_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_LiteSpeed_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Contact_Form_7_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Contact_Form_7_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Contact_Form_7_Tag_Composition.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Architecture.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Settings_Writer.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Settings_Abilities.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Redirections_Repository.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Maintenance_Tools.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Rank_Math_Score_Provenance.php</file>
+		</testsuite>
+		<!-- Feature 120 — Site Kit by Google suite. -->
+		<testsuite name="feature-120-unit">
+			<file>tests/phpunit/abilities/Test_Site_Kit_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Site_Kit_Guard.php</file>
+		</testsuite>
+		<testsuite name="feature-065-unit">
+			<file>tests/phpunit/abilities/Test_Feature_065_Safety_And_Payload.php</file>
+		</testsuite>
+		<!--
+			Feature 070 — block-editor site-context reads. Files must be listed
+			explicitly: a test file that is not listed here silently does not run.
+		-->
+		<testsuite name="feature-070-unit">
+			<file>tests/phpunit/abilities/Test_Get_Style_Guide.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Style_Book.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Site_Editor_Summary.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Site_Editor_References.php</file>
+			<file>tests/phpunit/abilities/Test_List_Block_Categories.php</file>
+			<file>tests/phpunit/abilities/Test_Get_Site_Editor_Context.php</file>
+		</testsuite>
+		<!-- Feature 071 — reusable-block writes + wp_navigation entities. -->
+		<testsuite name="feature-071-unit">
+			<file>tests/phpunit/abilities/Test_Feature_071_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 072 — usage lookups + advanced block-tree mutation. -->
+		<testsuite name="feature-072-unit">
+			<file>tests/phpunit/abilities/Test_Feature_072_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 073 — locking + block bindings. -->
+		<testsuite name="feature-073-unit">
+			<file>tests/phpunit/abilities/Test_Feature_073_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 074 — parse + serialize primitives + content-quality analysis. -->
+		<testsuite name="feature-074-unit">
+			<file>tests/phpunit/abilities/Test_Feature_074_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 075 — generation, recipes & authoring guidance. -->
+		<testsuite name="feature-075-unit">
+			<file>tests/phpunit/abilities/Test_Feature_075_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 086 — database health audits + safe writes. -->
+		<testsuite name="feature-086-unit">
+			<file>tests/phpunit/abilities/Test_Feature_086_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 087 — core-table engine audit + InnoDB conversion. -->
+		<testsuite name="feature-087-unit">
+			<file>tests/phpunit/abilities/Test_Feature_087_Suite_Contract.php</file>
+		</testsuite>
+		<!-- Feature 088 — ability-level suggested-plugins framework. -->
+		<testsuite name="feature-088-unit">
+			<file>tests/phpunit/abilities/Test_Feature_088_Suggested_Plugins_Framework.php</file>
+		</testsuite>
+		<!-- Feature 089 — file abilities consolidation. -->
+		<testsuite name="feature-089-unit">
+			<file>tests/phpunit/abilities/Test_Feature_089_File_Consolidation.php</file>
+		</testsuite>
+		<!-- Feature 090 — file-manager additions. -->
+		<testsuite name="feature-090-unit">
+			<file>tests/phpunit/abilities/Test_Feature_090_File_Manager_Additions.php</file>
+		</testsuite>
+		<!-- Feature 091 — WP_Filesystem migration. -->
+		<testsuite name="feature-091-unit">
+			<file>tests/phpunit/abilities/Test_Feature_091_Wp_Filesystem_Migration.php</file>
+		</testsuite>
+		<!-- Feature 092 — file-manager allowlists + redactor. -->
+		<testsuite name="feature-092-unit">
+			<file>tests/phpunit/abilities/Test_Feature_092_Allowlists_And_Redactor.php</file>
+		</testsuite>
+		<testsuite name="feature-099-unit">
+			<file>tests/phpunit/Utilities/Test_Tab_Group_Label.php</file>
+			<file>tests/phpunit/Utilities/Test_Mcp_Transport_Detector.php</file>
+			<file>tests/phpunit/Rest/Test_Quick_Connect_Controller.php</file>
+			<file>tests/phpunit/Admin/QuickConnect/Test_Quick_Connect_Page.php</file>
+			<file>tests/phpunit/Admin/QuickConnect/Test_Activation_Redirect.php</file>
+			<file>tests/phpunit/Admin/QuickConnect/Test_Admin_Bar_Entry.php</file>
+			<file>tests/phpunit/Admin/QuickConnect/Test_Quick_Connect_Submenu_Order.php</file>
+			<file>tests/phpunit/Rest/Test_Quick_Connect_Tab_Groups.php</file>
+		</testsuite>
+		<testsuite name="feature-122-unit">
+			<file>tests/phpunit/abilities/Integrations/Test_Elementor_Opt_In.php</file>
+			<file>tests/phpunit/abilities/Mcp/Test_Host_Mcp_Server.php</file>
+			<file>tests/phpunit/abilities/Mcp/Test_Site_Toolset.php</file>
+		</testsuite>
+		<testsuite name="issue-268-unit">
+			<file>tests/phpunit/abilities/AdminMenu/Test_List_Admin_Menu_Pages.php</file>
+		</testsuite>
+		<testsuite name="issue-275-unit">
+			<file>tests/phpunit/abilities/Test_Database_Row_Formats.php</file>
+		</testsuite>
+		<testsuite name="issue-275-column-safety-unit">
+			<file>tests/phpunit/abilities/Database/Test_Database_Column_Name_Safety.php</file>
+		</testsuite>
+		<testsuite name="issue-274-unit">
+			<file>tests/phpunit/abilities/Content/Test_Post_Meta_Policy.php</file>
+			<file>tests/phpunit/abilities/Content/Test_Update_Post_Meta_Parity.php</file>
+		</testsuite>
+		<testsuite name="feature-134-unit">
+			<file>tests/phpunit/abilities/Database/Test_Db_Policy_Guard.php</file>
+			<file>tests/phpunit/abilities/Database/Test_Db_Policy_Enforcer.php</file>
+			<file>tests/phpunit/abilities/Database/Test_Db_Sql_Tables.php</file>
+			<file>tests/phpunit/abilities/Database/Test_Db_Read_Only_Sql.php</file>
+		</testsuite>
+		<testsuite name="aioseo-integration-unit">
+			<file>tests/phpunit/abilities/Integrations/Test_All_In_One_Seo_Integration.php</file>
+		</testsuite>
+		<testsuite name="feature-132-unit">
+			<file>tests/phpunit/abilities/Aioseo/Test_Aioseo_Suite_Contract.php</file>
+			<file>tests/phpunit/abilities/Aioseo/Test_Aioseo_Settings_Registry.php</file>
+			<file>tests/phpunit/abilities/Aioseo/Test_Aioseo_Settings_Writer.php</file>
+			<file>tests/phpunit/abilities/Aioseo/Test_Aioseo_Post_Seo_Repository.php</file>
+			<file>tests/phpunit/abilities/Aioseo/Test_Aioseo_Hostile_Input.php</file>
+		</testsuite>
+		<testsuite name="feature-135-unit">
+			<file>tests/phpunit/Utilities/Test_Fs_Roots.php</file>
+		</testsuite>
+		<testsuite name="issue-296-unit">
+			<file>tests/phpunit/abilities/Test_Plugin_Lifecycle_Context_Resolution.php</file>
+		</testsuite>
+		<testsuite name="release-markers-unit">
+			<file>tests/phpunit/Includes/Test_Version_Markers_Agree.php</file>
+			<file>tests/phpunit/Includes/Test_Phpunit_Config_Integrity.php</file>
+		</testsuite>
+		<testsuite name="issue-302-unit">
+			<file>tests/phpunit/abilities/debugging/Test_Url_Profiler_Asset_Counts.php</file>
+		</testsuite>
+		<testsuite name="checksums-endpoint-unit">
+			<file>tests/phpunit/abilities/Test_Verify_Plugin_Checksums_Endpoint.php</file>
+			<file>tests/phpunit/Utilities/Test_Checksum_Results.php</file>
+		</testsuite>
+		<testsuite name="feature-136-unit">
+			<file>tests/phpunit/abilities/Test_Version_Targeting_Suggestions.php</file>
+		</testsuite>
+		<testsuite name="feature-136-rollback-unit">
+			<file>tests/phpunit/Utilities/Test_Asset_Versions.php</file>
+			<file>tests/phpunit/abilities/Test_Version_Abilities_Contract.php</file>
+			<file>tests/phpunit/abilities/Test_Core_Pin_Contract.php</file>
+		</testsuite>
+		<testsuite name="dispatchers-listed-unit">
+			<file>tests/phpunit/abilities/Test_Dispatchers_Listed_But_Protected.php</file>
+		</testsuite>
+		<testsuite name="reinstall-unit">
+			<file>tests/phpunit/Utilities/Test_Asset_Installer.php</file>
+			<file>tests/phpunit/abilities/Test_Reinstall_Contract.php</file>
+		</testsuite>
+		<testsuite name="feature-136-writes-unit">
+			<file>tests/phpunit/abilities/Test_Rollback_Writes_Contract.php</file>
+		</testsuite>
+		<testsuite name="core-rollback-safety-unit">
+			<file>tests/phpunit/Utilities/Test_Core_Php_Compat.php</file>
+		</testsuite>
+		<testsuite name="core-pin-applicability-unit">
+			<file>tests/phpunit/abilities/Test_Core_Pin_Applicability.php</file>
+		</testsuite>
+		<testsuite name="site-health-admin-includes-unit">
+			<file>tests/phpunit/abilities/Test_Site_Health_Admin_Includes.php</file>
+		</testsuite>
+	</testsuites>
+	<source>
+		<include>
+			<directory suffix=".php">includes/</directory>
+		</include>
+	</source>
+</phpunit>

@@ -1,0 +1,67 @@
+{
+    "name": "wpboilerplate/devxpert-mcp",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "description": "Composer to autoload the condition checking for which this add-on is made",
+    "homepage": "https://github.com/WPBoilerplate/",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/WPBoilerplate/wpb-access-control"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "automattic/jetpack-autoloader": "^6.0",
+        "wpboilerplate/wpb-access-control": "^3.2.0",
+        "berlindb/core": "^3.0.0",
+        "wordpress/mcp-adapter": "^0.7.0"
+    },
+    "keywords": [
+        "wordpress",
+        "plugin"
+    ],
+    "support": {
+        "issues": "https://github.com/wpboilerplate/devxpert-mcp/issues"
+    },
+    "authors": [
+        {
+            "name": "WPBoilerplate"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Devxpert_MCP\\Includes\\": "includes/",
+            "Devxpert_MCP\\Admin\\": "admin/",
+            "Devxpert_MCP\\Public\\": "public/",
+            "Devxpert_Main_Menu\\": "lib/main-menu/src/",
+            "Devxpert_Pro\\Includes\\": "pro/includes/",
+            "Devxpert_Pro\\Admin\\": "pro/admin/"
+        },
+        "exclude-from-classmap": [
+            "/tests/"
+        ]
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "*",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "phpunit/phpunit": "^9.6",
+        "phpcompatibility/php-compatibility": "^10.0@alpha",
+        "phpstan/phpstan": "2.2.x-dev",
+        "yoast/phpunit-polyfills": "^4.0",
+        "szepeviktor/phpstan-wordpress": "^2.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "automattic/jetpack-autoloader": true
+        }
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpstan": "phpstan analyse --memory-limit=4G --no-progress",
+        "test": "phpunit --colors=never"
+    }
+}

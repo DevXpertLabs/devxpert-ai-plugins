@@ -1,0 +1,251 @@
+/**
+ * F069 — Step 4: Devxpert Abilities Manager plugin gate.
+ *
+ * Renders only when `state.plugins.abilitiesManager !== 'active'` — App.jsx
+ * auto-skips this step when the plugin is already active. Two branches:
+ *
+ *   - 'missing'  → footer "Install & Continue" primary. Click → POST
+ *                  /quick-connect/install-plugin with slug
+ *                  `devxpert-abilities-manager`; the backend uses
+ *                  Plugin_Upgrader to fetch from WP.org, extract, and
+ *                  activate. On success we refetch /state — the plugin
+ *                  becomes 'active' and App.jsx's skipAbilitiesGate flips
+ *                  to true, so the auto-skip effect walks the user past
+ *                  this step to Step 5 (or further if it's also skipped).
+ *
+ *   - 'inactive' → footer "Activate & Continue" primary. Same endpoint —
+ *                  backend detects the plugin is already installed and
+ *                  only runs activate_plugin(). Same code path so the
+ *                  user never leaves the wizard.
+ *
+ * Advance guard: TRUE — the user can Continue without installing/activating.
+ * Skipping means Step 5 renders its "manager inactive/missing" variant
+ * (the 3 WP core abilities + the promo card), which is a valid state.
+ *
+ * Visual pattern matches Step 8 (Pro pitch) — same "gate" grammar so both
+ * external-action screens feel consistent: centered layout, headline stat
+ * in the highlighted card, primary CTA in the wizard footer, info notice
+ * below the gate card.
+ *
+ * @package Devxpert_MCP
+ */
+
+import { useState, useCallback, useMemo, createInterpolateElement } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import apiFetch from '@wordpress/api-fetch';
+import Notice from '../components/Notice.jsx';
+import useWizardState from '../hooks/useWizardState.js';
+import useAdvanceGuard, { useFooterAction } from '../hooks/useAdvanceGuard.js';
+
+const ABILITIES_MANAGER_SLUG = 'devxpert-abilities-manager';
+const WP_ORG_URL = 'https://wordpress.org/plugins/devxpert-abilities-manager/';
+
+// Ability categories shipped by devxpert-abilities-manager. Rendered as a
+// compact 2-column grid inside the gate card so the operator can see the
+// breadth of what installing unlocks. Keep sorted alphabetically so scanning
+// is predictable; the array order is the render order.
+const ABILITY_CATEGORIES = [
+	'Blocks',
+	'Cache',
+	'Comments',
+	'Content Search',
+	'Core',
+	'Cron',
+	'Database',
+	'File Manager',
+	'Media',
+	'Plugins',
+	'Rank Math',
+	'Settings',
+	'Site Health',
+	'Themes',
+	'Users',
+	'Widgets',
+];
+
+const Step4_AbilitiesManager = () => {
+	const { state, refetch } = useWizardState();
+	const [ working, setWorking ] = useState( false );
+	const [ error, setError ] = useState( null );
+
+	const managerState = state.plugins.abilitiesManager; // 'missing' | 'inactive' | 'active'
+	const isMissing = managerState === 'missing';
+
+	// F090 (T038) — this step is normally skippable: the add-on is a
+	// recommendation, not a requirement. But when the server chosen or created in
+	// THIS run has a type whose requirement is unmet, step 6 will refuse to
+	// enable it. Letting the operator past here would strand them five steps in
+	// with no way forward — the worst possible place to discover a requirement.
+	//
+	// So the guard is conditional on the server in play, not on the add-on
+	// alone. A server whose type works (mcp-adapter) leaves this step skippable
+	// exactly as before.
+	const currentServer = useMemo(
+		() =>
+			state.servers.find( ( s ) => s.id === state.wizardState.server_id ) ||
+			null,
+		[ state.servers, state.wizardState.server_id ],
+	);
+	const serverNeedsAddon =
+		currentServer !== null && currentServer.type_available === false;
+
+	// Re-evaluated on every render: installing the add-on inside this step
+	// refetches state, which flips type_available and releases the guard without
+	// the operator navigating away.
+	useAdvanceGuard( ! serverNeedsAddon );
+
+	const handleInstallOrActivateAndContinue = useCallback( async () => {
+		setWorking( true );
+		setError( null );
+		try {
+			const bootstrap = window.devxpertMcpQuickConnect || {};
+			const restRoot =
+				bootstrap.restUrl ||
+				'/wp-json/devxpert-mcp/v1/quick-connect';
+			await apiFetch( {
+				url: `${ restRoot }/install-plugin`,
+				method: 'POST',
+				data: { slug: ABILITIES_MANAGER_SLUG },
+			} );
+			// After refetch, state.plugins.abilitiesManager flips to 'active'.
+			// App.jsx's skipAbilitiesGate predicate becomes true and the
+			// auto-skip effect forwards past this step. No manual
+			// router.advance() here to avoid the double-jump race Step 5
+			// hit before we consolidated on the auto-skip pattern.
+			await refetch();
+		} catch ( err ) {
+			setError(
+				( err && err.message ) ||
+					__(
+						'Something went wrong. Try again or install the plugin manually.',
+						'devxpert-mcp'
+					)
+			);
+		} finally {
+			setWorking( false );
+		}
+	}, [ refetch ] );
+
+	const footerActionLabel = working
+		? isMissing
+			? __( 'Installing…', 'devxpert-mcp' )
+			: __( 'Activating…', 'devxpert-mcp' )
+		: isMissing
+		? __( 'Install & Continue', 'devxpert-mcp' )
+		: __( 'Activate & Continue', 'devxpert-mcp' );
+
+	const footerAction = useMemo(
+		() => ( {
+			label: footerActionLabel,
+			onClick: handleInstallOrActivateAndContinue,
+			isLoading: working,
+			disabled: working,
+		} ),
+		[ footerActionLabel, handleInstallOrActivateAndContinue, working ]
+	);
+	useFooterAction( footerAction );
+
+	// Two-tone brand element interpolated into the heading string via
+	// createInterpolateElement — the `<brand/>` placeholder in the __()
+	// source keeps the string translator-friendly (they can move the mark
+	// around or drop it entirely for languages that don't need a Roman
+	// wordmark, and it still renders as one piece rather than three
+	// concatenated substrings).
+	const brandInline = (
+		<span className="qs__brand-mark qs__brand-mark--inline">
+			<span className="qs__brand-mark__across">Across</span>
+			<span className="qs__brand-mark__ai">AI</span>
+		</span>
+	);
+	const heading = createInterpolateElement(
+		isMissing
+			? __(
+					'Install <brand/> Abilities Manager',
+					'devxpert-mcp'
+			  )
+			: __(
+					'Activate <brand/> Abilities Manager',
+					'devxpert-mcp'
+			  ),
+		{ brand: brandInline }
+	);
+
+	// The full-screen loading overlay is rendered by <StepLayout> whenever
+	// footerAction.isLoading is true (see StepLayout's `busy` computation) —
+	// this step just needs to set `working` and the shared overlay takes
+	// over. Consistent look with every other saving action in the wizard.
+	return (
+		<div>
+			{ error && (
+				<div style={ { marginBottom: 20 } }>
+					<Notice status="error">{ error }</Notice>
+				</div>
+			) }
+
+			{ /* F090 (T038) — say WHY Continue is blocked. A disabled button with
+			     no explanation is the silent failure this feature exists to
+			     remove; the operator gets both remedies here, exactly as the
+			     Overview and Tools tabs offer them. */ }
+			{ serverNeedsAddon && (
+				<div style={ { marginBottom: 20 } }>
+					<Notice status="warning">
+						{ __(
+							'This server\'s type requires the Devxpert Abilities Manager, so it cannot be enabled later in this setup without it. Install it below, or go back and choose a different server type.',
+							'devxpert-mcp',
+						) }
+					</Notice>
+				</div>
+			) }
+
+			<div className="qs__gate-card">
+				{ /* Icon SVG from wp_localize_script's `logoUrl`
+				     (assets/quick-connect/devxpert-logo.png). The Devxpert
+				     wordmark is interpolated inline into the heading below,
+				     so the standalone wordmark that used to sit here is
+				     no longer needed. */ }
+				{ ( window.devxpertMcpQuickConnect || {} ).logoUrl && (
+					<img
+						className="qs__gate-card__logo"
+						src={ window.devxpertMcpQuickConnect.logoUrl }
+						alt=""
+						aria-hidden="true"
+					/>
+				) }
+				<h2 className="qs__step-title">{ heading }</h2>
+
+				<div className="qs__gate-categories">
+					<p className="qs__gate-categories-label">
+						{ __( 'Includes 350+ abilities for:', 'devxpert-mcp' ) }
+					</p>
+					<ul className="qs__gate-bullets qs__gate-bullets--grid">
+						{ ABILITY_CATEGORIES.map( ( name ) => (
+							<li key={ name }>{ name }</li>
+						) ) }
+					</ul>
+				</div>
+
+				<div className="qs__gate-actions">
+					<a
+						className="qs-btn qs-btn--secondary"
+						href={ WP_ORG_URL }
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{ __( 'View on WordPress.org ↗', 'devxpert-mcp' ) }
+					</a>
+				</div>
+			</div>
+
+			<div style={ { marginTop: 24 } }>
+				<Notice status="info">
+					{ __(
+						'You can Continue without installing — the wizard will fall back to the 3 abilities WordPress ships with. Or install the plugin now to unlock the full 350+ set. You can broaden per-ability access in the next step.',
+						'devxpert-mcp'
+					) }
+				</Notice>
+			</div>
+		</div>
+	);
+};
+
+export default Step4_AbilitiesManager;

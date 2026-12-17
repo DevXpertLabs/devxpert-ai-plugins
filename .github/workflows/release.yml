@@ -11,8 +11,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'zoctech-mcp-manager/**'
-      - 'zoctech-abilities-manager/**'
+      - 'devxpert-mcp/**'
+      - 'devxpert-abilities-manager/**'
       - '.github/scripts/build-release.sh'
       - '.github/workflows/release.yml'
   workflow_dispatch:
@@ -21,7 +21,7 @@ on:
         description: 'Plugin to release'
         type: choice
         default: all
-        options: [all, zoctech-mcp-manager, zoctech-abilities-manager]
+        options: [all, devxpert-mcp, devxpert-abilities-manager]
 
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [zoctech-mcp-manager, zoctech-abilities-manager]
+        plugin: [devxpert-mcp, devxpert-abilities-manager]
     env:
       PLUGIN: ${{ matrix.plugin }}
       BRANCH: release/${{ matrix.plugin }}

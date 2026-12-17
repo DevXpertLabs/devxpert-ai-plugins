@@ -1,10 +1,10 @@
-# This repo lives in wp-content/plugins and tracks only the Zoctech AI/MCP plugins.
+# This repo lives in wp-content/plugins and tracks only the Devxpert AI/MCP plugins.
 /*
 !/.gitignore
 !/README.md
 !/.github/
-!/zoctech-mcp-manager/
-!/zoctech-abilities-manager/
+!/devxpert-mcp/
+!/devxpert-abilities-manager/
 
 node_modules/
 .DS_Store

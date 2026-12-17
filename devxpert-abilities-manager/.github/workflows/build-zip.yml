@@ -1,0 +1,62 @@
+name: Build release zip
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build release zip
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          composer install --no-dev --prefer-dist --no-progress --optimize-autoloader
+          npm ci
+
+      - name: Build plugin
+        run: npm run build
+
+      - name: Verify build outputs
+        run: |
+          test -f vendor/autoload_packages.php || { echo "::error::vendor/autoload_packages.php missing"; exit 1; }
+          test -f build/js/abilities.js || { echo "::error::build/js/abilities.js missing"; exit 1; }
+
+      - name: Guard against tests/ leaking into the shipped autoloader
+        # The Jetpack Autoloader merges the root package's autoload-dev into
+        # jetpack_autoload_classmap.php even under --no-dev (its
+        # AutoloadGenerator::parseAutoloadsType merges getDevAutoload()
+        # unconditionally). tests/ is excluded from the zip, so any classmap
+        # entry pointing into tests/ is a dangling require that can fatal
+        # customer sites when a test class name collides with a real plugin's
+        # (devxpert-pro 0.9.8 shipped a MeprUser stub entry that fataled every
+        # MemberPress site — see devxpert-pro PR #74 / this repo's issue #171).
+        # composer.json has no autoload-dev today; this step keeps a future
+        # one from silently reintroducing the leak.
+        run: |
+          LEAKS="$(grep -rl "tests/" vendor/composer/*.php || true)"
+          if [ -n "$LEAKS" ]; then
+            echo "::error::Generated autoloader references tests/ paths, which are excluded from the release zip and would break on customer sites:" >&2
+            grep -rn "tests/" vendor/composer/*.php >&2 || true
+            exit 1
+          fi
+          echo "Autoloader clean: no tests/ references."
+
+      - name: Create release zip
+        run: |
+          zip -r devxpert-abilities-manager.zip . \
+            -x "*.git*" "node_modules/*" ".github/*" \
+            "tests/*" "*.md" "*.json" "*.lock" "composer.json" \
+            "package.json" "wp.env.json" ".env*"
+          mkdir -p releases
+          mv devxpert-abilities-manager.zip releases/
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: devxpert-abilities-manager
+          path: releases/devxpert-abilities-manager.zip

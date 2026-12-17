@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         beStrictAboutOutputDuringTests="true"
+         beStrictAboutTestsThatDoNotTestAnything="true"
+         failOnRisky="true"
+         failOnWarning="true"
+         cacheResultFile=".phpunit.cache/test-results">
+
+    <testsuites>
+        <!--
+            MCPClients: pure service classes — tests MUST run without WP
+            bootstrap (SC-003). This suite is the canonical proof of
+            FR-008 architectural purity.
+        -->
+        <testsuite name="mcpclients">
+            <directory>tests/phpunit/MCPClients</directory>
+        </testsuite>
+
+        <!-- Toolset dispatch + permissions. WP-free like mcpclients: these came
+             across from the Devxpert Abilities Manager with the code they test,
+             and run against the in-memory Abilities-API stubs in
+             tests/bootstrap.php rather than a WordPress install. -->
+        <!--
+            Activity log (F096): WP-free contract tests for the shared
+            constants holder. Runs against tests/bootstrap.php — the class
+            exposes only const values, so it needs no WordPress and no DB.
+        -->
+        <!--
+            Activity log, DB-backed (F096): schema contract + recorder
+            round-trip. Needs WordPress and a real database, so it runs with
+            the tests/bootstrap-wp.php bootstrap like the other WP suites.
+            Separate from the WP-free "activity-log" suite below because each
+            overrides the bootstrap.
+        -->
+        <!--
+            Clients (Feature 104): the identity resolver is pure — it reads
+            only ConnectionContext's constants and does no I/O — so it runs
+            against tests/bootstrap.php with no WordPress. The key it
+            produces is written to a DURABLE table, so a merge or a split is
+            permanent; that is why it is tested on its own before anything
+            depends on it.
+        -->
+        <testsuite name="clients">
+            <directory>tests/phpunit/Clients</directory>
+        </testsuite>
+
+        <!--
+            Clients, DB-backed (Feature 104): the upsert's semantics are
+            MySQL's, not PHP's — it collides on a UNIQUE index, increments in
+            place, and refuses to blank a field a later sighting did not
+            carry. None of that is observable from the declarations, so this
+            needs a real database and runs under tests/bootstrap-wp.php.
+        -->
+        <!--
+            Export, DB-backed (Feature 105): an export reads six storage
+            layers — a row, three columns, two tables and two meta keys — and
+            each test asks what came OUT, not what a pure function returned.
+            Carries the merge-blocker: a fully configured server must export
+            no credential and no site-bound value.
+        -->
+        <testsuite name="export-db">
+            <directory>tests/phpunit/ExportDb</directory>
+        </testsuite>
+
+        <testsuite name="clients-db">
+            <directory>tests/phpunit/ClientsDb</directory>
+        </testsuite>
+
+        <testsuite name="activity-log-db">
+            <directory>tests/phpunit/ActivityLogDb</directory>
+        </testsuite>
+
+        <testsuite name="activity-log">
+            <directory>tests/phpunit/ActivityLog</directory>
+        </testsuite>
+
+        <testsuite name="toolset">
+            <directory>tests/phpunit/AbilitiesToolset</directory>
+        </testsuite>
+
+        <!--
+            Rename gate (F080): pure-PHP canary + reflection contract that
+            locks in the "Quick Setup → Quick Connect via Devxpert" rename.
+            RenameCanaryTest asserts zero code-file mentions of the retired
+            "quick-setup" / "QuickSetup" identifiers. QuickConnectContractTest
+            asserts the new FQNs exist, the old FQNs do NOT (no back-compat
+            shim was authorised), and the load-bearing private constants
+            (ROUTE_PREFIX, SCRATCHPAD_KEY_PREFIX, NODE_ID, REDIRECT_TRANSIENT)
+            hold the renamed values. No WP bootstrap required.
+        -->
+        <testsuite name="rename-gate">
+            <directory>tests/phpunit/RenameGate</directory>
+        </testsuite>
+
+        <!--
+            CLI REST (Phase 6): tests need WP for transients, nonces,
+            wp_set_current_user, register_rest_route, WP_Application_Passwords.
+            Reuses Phase 5.0 bootstrap-wp.php (no new harness work). Covers
+            includes/REST/ + public/Partials/ + includes/Database/CliAuthLog/Recorder.
+        -->
+        <testsuite name="cli-rest">
+            <directory>tests/phpunit/RestCli</directory>
+            <directory>tests/phpunit/FrontendAuth</directory>
+        </testsuite>
+
+        <!--
+            Admin (Feature 012 + Feature 013): tests need WP for register_setting,
+            $wp_registered_settings, WP_UnitTestCase. Run with
+            the bootstrap tests/bootstrap-wp.php. Recursively covers subdirectories
+            including tests/phpunit/Admin/ServerTabs/ added by Feature 013.
+            Extended by Feature 015 to also cover tests/phpunit/Includes/AccessControl/.
+        -->
+        <testsuite name="admin">
+            <directory>tests/phpunit/Admin</directory>
+            <directory>tests/phpunit/Includes/AccessControl</directory>
+        </testsuite>
+
+        <!--
+            Renderers (Feature 013): tests for public/Renderers/ layer + REST
+            controller. Need WP for get_option, current_user_can,
+            wp_create_nonce, WP_Application_Passwords. Run with
+            the bootstrap tests/bootstrap-wp.php.
+
+            The F038 `user-servers` suite that used to sit below this one, and
+            the UserServers exclude that kept the two from double-running, both
+            went with the [devxpert_mcp_servers] shortcode to devxpert-pro.
+        -->
+        <testsuite name="renderers">
+            <directory>tests/phpunit/Public/Renderers</directory>
+        </testsuite>
+
+
+        <!--
+            Abilities (Feature 017/F026/F030): tests for the WP Abilities API
+            integration layer under includes/Abilities/. Covers CallbackReplacer,
+            CurrentServerHolder, Discover/Execute/GetAbilityInfo, and
+            PermissionOverrideProcessor (F030). Requires WP for
+            wp_get_ability, wp_register_ability_args filter dispatch,
+            rest_pre_dispatch — use tests/bootstrap-wp.php.
+        -->
+        <testsuite name="abilities">
+            <directory>tests/phpunit/Abilities</directory>
+        </testsuite>
+
+        <!--
+            Database (Feature 011/F017/F025/F029/F030): tests for BerlinDB
+            Schema/Table/Row/Query subclasses + upgrade callbacks + phantom-
+            version guard. Requires WP for $wpdb, INFORMATION_SCHEMA reads,
+            get_option / update_option — use tests/bootstrap-wp.php.
+        -->
+        <!-- F095 — ported from devxpert-pro. Pure suites: each ships its own
+             bootstrap stubbing the WP functions it needs, so they run without
+             a WordPress install (CI overrides the bootstrap per suite). -->
+        <testsuite name="oauth-discovery">
+            <directory>tests/phpunit/OAuthDiscovery</directory>
+            <exclude>tests/phpunit/OAuthDiscovery/bootstrap.php</exclude>
+            <exclude>tests/phpunit/OAuthDiscovery/ServerFixtureTrait.php</exclude>
+        </testsuite>
+        <testsuite name="oauth-unit">
+            <directory>tests/phpunit/OAuthUnit</directory>
+        </testsuite>
+        <testsuite name="database">
+            <directory>tests/phpunit/Database</directory>
+        </testsuite>
+
+        <!--
+            MCP (Feature 017/F020/F025/F026): tests for the MCP boundary layer
+            under includes/MCP/ — enforcement gates on mcp_adapter_pre_tool_call
+            (F015 access control, F017 ability exposure, F020 tool curation).
+            Requires WP for filter dispatch — use tests/bootstrap-wp.php.
+        -->
+        <testsuite name="mcp">
+            <directory>tests/phpunit/MCP</directory>
+        </testsuite>
+
+        <!--
+            Discovery (Feature 035): tests for public/Discovery/ layer —
+            ConnectionMethodRegistry singleton exposing NPM + MCP clients +
+            AI connectors as unified DTOs. Requires WP because the class
+            delegates transitively into ConnectorProfileRegistry
+            (_doing_it_wrong + abilities-API touch) and NpmClientBlock
+            (home_url, get_option) — use tests/bootstrap-wp.php per A18
+            (stubbing these would exceed the ~10-symbol ceiling).
+        -->
+        <testsuite name="discovery">
+            <directory>tests/phpunit/Public/Discovery</directory>
+        </testsuite>
+
+        <!--
+            Feature 037's `embeds` suite stood here. The transport subsystem it
+            covered moved to devxpert-pro, which tests it under
+            `composer test:mcp-embeds` there. The other two paths this comment
+            named — admin/Partials/ServerTabs/EmbedsTab.php and
+            public/Renderers/EmbedBlock/EmbedBlockRenderer.php — had already
+            gone in F182 (#199), which handed the embed surface over.
+        -->
+
+        <!--
+            Troubleshoot (F101): the connection troubleshooter's check runner,
+            its result shape, and the two checks whose verdicts are decided
+            from WordPress state rather than an HTTP probe. Needs WP for
+            options, filters and home_url() — run with tests/bootstrap-wp.php.
+            The probe-driven checks are covered by the manual verification in
+            docs/planings-tasks/101-connection-troubleshooter.md: faking a
+            stale cache or a UA block needs a real edge layer, not a stub.
+        -->
+        <testsuite name="troubleshoot">
+            <directory>tests/phpunit/Troubleshoot</directory>
+        </testsuite>
+
+        <!--
+            Everything that has no thematic suite of its own. These four
+            directories held 7 test files that NO suite referenced, so they had
+            never executed in CI even before the WP 4.7.35 harness bug — the
+            `remaining` suite plus the orphan-test guard in phpunit.yml exist so
+            that cannot happen again. Needs WP (REST controllers, uninstall
+            routine, utility helpers that call WP functions).
+        -->
+        <testsuite name="remaining">
+            <directory>tests/phpunit/REST</directory>
+            <directory>tests/phpunit/Utilities</directory>
+            <directory>tests/phpunit/Includes/Utilities</directory>
+            <directory>tests/phpunit/Uninstall</directory>
+            <directory>tests/phpunit/ConnectorProfiles</directory>
+        </testsuite>
+    </testsuites>
+
+    <!-- PHPUnit 9.x spells this <coverage>; <source> is 10+ only and fails
+         schema validation here. See the PHPUnit 9.6 pin note in
+         .github/workflows/phpunit.yml. -->
+    <coverage>
+        <include>
+            <directory>includes</directory>
+        </include>
+        <exclude>
+            <directory>includes/Database</directory><!-- WP-dependent; not in 004 scope -->
+        </exclude>
+    </coverage>
+</phpunit>
