@@ -84,67 +84,25 @@ const Completion = () => {
 	};
 
 	return (
-		<div style={ { textAlign: 'center', padding: '20px 0' } }>
-			<div
-				style={ {
-					width: 60,
-					height: 60,
-					borderRadius: '50%',
-					background: '#edfaef',
-					border: '2px solid #4ab866',
-					display: 'inline-flex',
-					alignItems: 'center',
-					justifyContent: 'center',
-					marginBottom: 20,
-					color: '#4ab866',
-				} }
-				aria-hidden="true"
-			>
+		<div className="qs-done">
+			<div className="qs-done__mark" aria-hidden="true">
 				<CheckIcon size={ 32 } />
 			</div>
 
-			<h2 className="qs__step-title" style={ { textAlign: 'center' } }>
+			<h2 className="qs__step-title">
 				{ __( "You're all set!", 'devxpert-mcp' ) }
 			</h2>
 
-			<div
-				style={ {
-					border: '1px solid #ddd',
-					borderRadius: 2,
-					margin: '24px auto',
-					maxWidth: 480,
-					textAlign: 'left',
-				} }
-			>
+			<dl className="qs-done__summary">
 				{ summaryRows.map( ( row ) => (
-					<div
-						key={ row.label }
-						style={ {
-							display: 'grid',
-							gridTemplateColumns: '20px 140px 1fr',
-							gap: 12,
-							alignItems: 'center',
-							padding: '12px 16px',
-							borderBottom: '1px solid #f0f0f0',
-						} }
-					>
-						<span
-							style={ { color: '#4ab866', fontSize: 13, fontWeight: 700 } }
-							aria-hidden="true"
-						>
-							✓
-						</span>
-						<span style={ { fontSize: 12.5, color: '#757575' } }>
-							{ row.label }
-						</span>
-						<span style={ { fontSize: 13, fontWeight: 600 } }>
-							{ row.value }
-						</span>
+					<div key={ row.label } className="qs-done__row">
+						<dt>{ row.label }</dt>
+						<dd>{ row.value }</dd>
 					</div>
 				) ) }
-			</div>
+			</dl>
 
-			<div style={ { display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' } }>
+			<div className="qs-done__actions">
 				<button
 					type="button"
 					className="qs-btn"
@@ -169,7 +127,7 @@ const Completion = () => {
 				</button>
 			</div>
 
-			<p style={ { fontSize: 12, color: '#757575', marginTop: 24 } }>
+			<p className="qs-done__note">
 				{ __(
 					'You can re-run this wizard anytime from the top admin bar.',
 					'devxpert-mcp'

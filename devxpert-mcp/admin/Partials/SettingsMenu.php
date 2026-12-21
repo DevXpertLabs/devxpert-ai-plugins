@@ -467,7 +467,7 @@ class SettingsMenu {
 	public function render_uninstall_field(): void {
 		$checked = (bool) get_option( 'devxpert_mcp_uninstall_delete_data', 0 );
 		printf(
-			'<label><input type="checkbox" id="devxpert_mcp_uninstall_delete_data" name="devxpert_mcp_uninstall_delete_data" value="1" %s /> %s</label><p class="description"><span style="color: #d63638;">%s</span></p>',
+			'<label><input type="checkbox" id="devxpert_mcp_uninstall_delete_data" name="devxpert_mcp_uninstall_delete_data" value="1" %s /> %s</label><p class="description"><span class="devxpert-danger-text">%s</span></p>',
 			checked( $checked, true, false ),
 			esc_html__( 'Delete all data on uninstall', 'devxpert-mcp' ),
 			esc_html__( '⚠ Warning: When checked, uninstalling this plugin will permanently delete all custom database tables and plugin options. This cannot be undone.', 'devxpert-mcp' )
@@ -526,7 +526,7 @@ class SettingsMenu {
 		printf(
 			'<p><label>%1$s <input type="number" min="0" name="%2$s" value="%3$d" class="small-text" /></label></p>'
 			. '<p><label>%4$s <input type="number" min="0" name="%5$s" value="%6$d" class="small-text" /></label></p>'
-			. '<p><label>%7$s <input type="number" min="0" name="%8$s" value="%9$d" class="small-text" /></label></p>'
+			. '<p><label>%7$s <input type="number" min="0" name="%8$s" value="%9$d" /></label></p>'
 			. '<p class="description">%10$s</p>',
 			esc_html__( 'Requests, in days', 'devxpert-mcp' ),
 			esc_attr( ActivityLogConstants::OPTION_RETENTION_REQUEST_DAYS ),

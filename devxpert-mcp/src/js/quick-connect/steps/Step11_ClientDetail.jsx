@@ -262,19 +262,9 @@ const Step11_ClientDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
-			<div style={ { marginBottom: 12 } }>
-				<span
-					style={ {
-						fontSize: 11,
-						fontWeight: 600,
-						letterSpacing: '0.06em',
-						textTransform: 'uppercase',
-						color: '#757575',
-					} }
-				>
-					{ __( 'Choose your client', 'devxpert-mcp' ) }
-				</span>
-			</div>
+			<span className="qs-group-label">
+				{ __( 'Choose your client', 'devxpert-mcp' ) }
+			</span>
 
 			<div
 				role="tablist"

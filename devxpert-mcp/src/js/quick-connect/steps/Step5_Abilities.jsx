@@ -97,19 +97,19 @@ const Step5_Abilities = () => {
 					{ __( 'What should AI be able to do?', 'devxpert-mcp' ) }
 				</h2>
 
-				<div style={ { display: 'flex', alignItems: 'flex-end', gap: 16, justifyContent: 'center', margin: '20px 0' } }>
-					<span style={ { fontSize: 60, fontWeight: 700, lineHeight: 0.9 } }>
+				<div className="qs-stat">
+					<span className="qs-stat__value">
 						{ enabledForServer !== null
 							? `${ enabledForServer } / ${ total }`
 							: total }
 					</span>
-					<div style={ { paddingBottom: 8 } }>
-						<div style={ { fontSize: 15, fontWeight: 600 } }>
+					<div>
+						<div className="qs-stat__label">
 							{ enabledForServer !== null
 								? __( 'enabled for this server', 'devxpert-mcp' )
 								: __( 'abilities available', 'devxpert-mcp' ) }
 						</div>
-						<div style={ { fontSize: 13, color: '#757575' } }>
+						<div className="qs-stat__note">
 							{ __(
 								'WordPress ships with only 3 by default.',
 								'devxpert-mcp'
@@ -118,18 +118,10 @@ const Step5_Abilities = () => {
 					</div>
 				</div>
 
-				<ul style={ { listStyle: 'none', padding: 0, marginBottom: 24, border: '1px solid #ddd', borderRadius: 2 } }>
+				<ul className="qs-slug-list">
 					{ CORE_ABILITIES.map( ( slug ) => (
-						<li
-							key={ slug }
-							style={ {
-								padding: '11px 14px',
-								borderBottom: '1px solid #f0f0f0',
-								fontFamily: 'monospace',
-								fontSize: 12,
-							} }
-						>
-							• { slug }
+						<li key={ slug }>
+							{ slug }
 						</li>
 					) ) }
 				</ul>
@@ -153,19 +145,19 @@ const Step5_Abilities = () => {
 				{ __( 'What should AI be able to do?', 'devxpert-mcp' ) }
 			</h2>
 
-			<div style={ { display: 'flex', alignItems: 'flex-end', gap: 16, justifyContent: 'center', margin: '20px 0' } }>
-				<span style={ { fontSize: 60, fontWeight: 700, lineHeight: 0.9 } }>
+			<div className="qs-stat">
+				<span className="qs-stat__value">
 					{ enabledForServer !== null
 						? `${ enabledForServer } / ${ total }`
 						: total }
 				</span>
-				<div style={ { paddingBottom: 8 } }>
-					<div style={ { fontSize: 15, fontWeight: 600 } }>
+				<div>
+					<div className="qs-stat__label">
 						{ enabledForServer !== null
 							? __( 'enabled for this server', 'devxpert-mcp' )
 							: __( 'abilities available', 'devxpert-mcp' ) }
 					</div>
-					<div style={ { fontSize: 13, color: '#757575' } }>
+					<div className="qs-stat__note">
 						{ __( 'From Devxpert Abilities Manager.', 'devxpert-mcp' ) }
 					</div>
 				</div>
@@ -174,13 +166,13 @@ const Step5_Abilities = () => {
 			{ allEnabled && (
 				<Notice status="success">
 					{ __(
-						'All abilities enabled for this server ✓',
+						'All abilities are enabled for this server.',
 						'devxpert-mcp'
 					) }
 				</Notice>
 			) }
 
-			<div style={ { display: 'flex', justifyContent: 'center', marginBottom: 20 } }>
+			<div className="qs-done__actions">
 				<a
 					className="qs-btn qs-btn--secondary"
 					href={ buildAbilitiesTabUrl() }

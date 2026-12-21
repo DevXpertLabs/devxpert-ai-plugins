@@ -3577,3 +3577,22 @@ Before introducing randomness into rendered output, ask what asserts on that out
 repository the answer includes a security test that compares bytes.
 
 **Related**: B75 (a tested method with no caller — "looks covered, isn't").
+
+### 2026-12-21 — B81 / B-SIBLING-PLUGIN-STYLESHEET-WINS-ON-OUR-SCREEN — Shared class names lose to whichever plugin loads last [Feature-102]
+
+**Status**
+Active
+
+**Why this is durable**
+Source, build and unit tests were all correct while the wizard still rendered in the old blue.
+
+**Finding**
+Devxpert Abilities Manager enqueues its own `quick-connect.css` on this plugin's wizard. It uses the same
+`.qs-*` class names and loads later, so equal-specificity rules there won.
+
+**Pattern to apply**
+Keep `.devxpert-mcp-quick-connect-wrap` on every `.qs-*` rule in `src/scss/quick-connect.scss`.
+
+**Prevention**
+Check styles in a browser with the sibling plugins active. Disabling the sibling stylesheet and comparing
+computed styles shows any leak.

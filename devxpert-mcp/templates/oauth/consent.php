@@ -35,6 +35,7 @@ nocache_headers();
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<title><?php echo esc_html( $branding['heading'] ); ?></title>
+	<?php // Standalone page: it loads no stylesheet, so these repeat src/scss/_tokens.scss. ?>
 	<style>
 		body {
 			font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -50,7 +51,6 @@ nocache_headers();
 			border: 1px solid #dcdcde;
 			border-radius: 4px;
 			padding: 32px;
-			box-shadow: 0 1px 3px rgba( 0, 0, 0, .04 );
 		}
 		.devxpert-mcp-consent__icon {
 			display: block;
@@ -100,15 +100,27 @@ nocache_headers();
 			flex: 1;
 			padding: 10px;
 			font-size: 14px;
-			border: 1px solid #2271b1;
-			background: #2271b1;
+			border: 1px solid #5e17eb;
+			background: #5e17eb;
 			color: #fff;
 			border-radius: 3px;
 			cursor: pointer;
 		}
 		.devxpert-mcp-consent__button--deny {
 			background: #fff;
-			color: #2271b1;
+			color: #5e17eb;
+		}
+		.devxpert-mcp-consent__button:hover {
+			border-color: #4a10bf;
+			background: #4a10bf;
+		}
+		.devxpert-mcp-consent__button--deny:hover {
+			background: #f4effe;
+			color: #4a10bf;
+		}
+		.devxpert-mcp-consent__button:focus-visible {
+			outline: 2px solid #5e17eb;
+			outline-offset: 2px;
 		}
 	</style>
 </head>

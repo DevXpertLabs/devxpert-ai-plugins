@@ -1,8 +1,11 @@
+@import 'tokens';
+@import 'permission-override';
+@import 'connectors-empty';
+@import 'import-export';
+
 // Backend styles — compiled into build/css/backend.css by @wordpress/scripts.
 //
-// Ported verbatim from the reference plugin's assets/admin.css so the visual
-// output matches. Uses the WP admin colour palette (colours degrade cleanly
-// across every admin colour scheme: default, fresh, blue, midnight, etc.).
+// Neutrals follow wp-admin; the accent is the brand token. See DESIGN.md.
 
 // -------------------------------------------------------------------------
 // Tab navigation — flex the icon alongside the label.
@@ -17,9 +20,9 @@
 // Tab content area
 // -------------------------------------------------------------------------
 .tab-content {
-	background: #fff;
+	background: devxpert-token('panel');
 	padding: 20px;
-	border: 1px solid #c3c4c7;
+	border: 1px solid devxpert-token('border-strong');
 	border-top: none;
 	margin-bottom: 20px;
 }
@@ -55,8 +58,8 @@
 	font-family: Consolas, 'Courier New', monospace;
 	font-size: 12px;
 	line-height: 1.6;
-	background: #f6f7f7;
-	border: 1px solid #c3c4c7;
+	background: devxpert-token('surface');
+	border: 1px solid devxpert-token('border-strong');
 	padding: 10px;
 	resize: vertical;
 	box-sizing: border-box;
@@ -86,82 +89,39 @@
 }
 
 // -------------------------------------------------------------------------
-// Status badges (list table + overview tab)
+// Badges (list table + overview tab).
+// Two treatments only: a neutral label, and a status that carries colour. The
+// source of a server is a fact, not a state, so all four sources look alike
+// and the word does the work. Inactive is neutral too: it is not an error.
 // -------------------------------------------------------------------------
-.devxpert-status-badge {
+.devxpert-status-badge,
+.devxpert-source-badge,
+.devxpert-recommended-badge {
 	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
+	padding: 1px 8px;
+	border: 1px solid devxpert-token('border');
+	border-radius: devxpert-token('radius-s');
+	background: devxpert-token('surface');
+	color: devxpert-token('muted');
 	font-size: 12px;
-	font-weight: 600;
-	line-height: 1.8;
+	font-weight: 500;
+	line-height: 1.7;
 	vertical-align: middle;
 }
 
 .devxpert-status-active {
-	background: #edfaef;
-	color: #00a32a;
-	border: 1px solid #b8e6bf;
-}
-
-.devxpert-status-inactive {
-	background: #fcf0f1;
-	color: #d63638;
-	border: 1px solid #f7b8b9;
-}
-
-// -------------------------------------------------------------------------
-// Source badges (list table + overview tab)
-// -------------------------------------------------------------------------
-.devxpert-source-badge {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
-	font-size: 12px;
+	border-color: devxpert-token('success-border');
+	background: devxpert-token('success-bg');
+	color: devxpert-token('success-text');
 	font-weight: 600;
-	line-height: 1.8;
-	vertical-align: middle;
 }
 
-.devxpert-source-plugin {
-	background: #f0f6fc;
-	color: #2271b1;
-	border: 1px solid #b8d5f2;
-}
-
-.devxpert-source-database {
-	background: #f5f0fa;
-	color: #7e5c9e;
-	border: 1px solid #d5c0ea;
-}
-
-// "Recommended" pill on the plugin-managed Devxpert server, shown in the
-// servers list Name column and on that server's Overview tab.
+// The one place amber appears, so it still means something when it does.
 .devxpert-recommended-badge {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
-	font-size: 11px;
+	border-color: devxpert-token('highlight');
+	background: devxpert-token('highlight');
+	color: devxpert-token('highlight-ink');
 	font-weight: 600;
-	line-height: 1.8;
-	vertical-align: middle;
-	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	background: #edfaef;
-	color: #008a20;
-	border: 1px solid #b8e6c0;
-}
-
-.devxpert-source-theme {
-	background: #fef8f0;
-	color: #996800;
-	border: 1px solid #f2d675;
-}
-
-.devxpert-source-core {
-	background: #f0faf4;
-	color: #007a3d;
-	border: 1px solid #b0e0c5;
 }
 
 // -------------------------------------------------------------------------
@@ -170,14 +130,14 @@
 .devxpert-back-link {
 	font-size: 13px;
 	font-weight: 400;
-	color: #2271b1;
+	color: devxpert-token('brand');
 	text-decoration: none;
 	margin-right: 8px;
 	vertical-align: middle;
 }
 
 .devxpert-back-link:hover {
-	color: #135e96;
+	color: devxpert-token('brand-strong');
 	text-decoration: underline;
 }
 
@@ -185,13 +145,13 @@
 // Danger Zone tab link — red tint in the tab nav
 // -------------------------------------------------------------------------
 .devxpert-tab-danger {
-	color: #d63638 !important;
+	color: devxpert-token('danger-text') !important;
 }
 
 .devxpert-tab-danger:hover,
 .devxpert-tab-danger-active {
-	color: #d63638 !important;
-	border-bottom-color: #d63638 !important;
+	color: devxpert-token('danger-text') !important;
+	border-bottom-color: devxpert-token('danger-text') !important;
 }
 
 // -------------------------------------------------------------------------
@@ -200,14 +160,14 @@
 .devxpert-danger-zone {
 	margin-top: 32px;
 	padding: 16px 20px;
-	border: 1px solid #d63638;
+	border: 1px solid devxpert-token('danger-text');
 	border-radius: 4px;
-	background: #fff8f8;
+	background: devxpert-token('danger-bg');
 }
 
 .devxpert-danger-zone h3 {
 	margin: 0 0 8px;
-	color: #d63638;
+	color: devxpert-token('danger-text');
 	font-size: 14px;
 }
 
@@ -216,15 +176,33 @@
 }
 
 .devxpert-btn-delete {
-	color: #d63638 !important;
-	border-color: #d63638 !important;
-	background: #fff !important;
+	color: devxpert-token('danger-text') !important;
+	border-color: devxpert-token('danger-text') !important;
+	background: devxpert-token('panel') !important;
 }
 
 .devxpert-btn-delete:hover {
 	color: #fff !important;
-	background: #d63638 !important;
-	border-color: #d63638 !important;
+	background: devxpert-token('danger-text') !important;
+	border-color: devxpert-token('danger-text') !important;
+}
+
+.wrap .button-primary.devxpert-btn-danger {
+	border-color: devxpert-token('danger-text');
+	background: devxpert-token('danger-text');
+	color: #fff;
+
+	&:hover,
+	&:focus {
+		border-color: devxpert-token('danger-strong');
+		background: devxpert-token('danger-strong');
+		color: #fff;
+	}
+}
+
+.devxpert-danger-title,
+.devxpert-danger-text {
+	color: devxpert-token('danger-text');
 }
 
 // -------------------------------------------------------------------------
@@ -242,10 +220,9 @@
 
 // -------------------------------------------------------------------------
 // Server list — Actions column.
-// Two-row layout: primary buttons (Edit, Enable/Disable) on top; per-tab
-// quicklinks below as pill-badges with a dashicon prefix. Pills are lighter
-// than full buttons but more scannable than plain text links — the icon
-// gives an at-a-glance signal for each tab.
+// Two rows: Edit and Enable/Disable as buttons, then plain links into each
+// tab. The links are quiet on purpose. With every shortcut boxed, a row had
+// seven controls of equal weight and none of them read as the main one.
 // -------------------------------------------------------------------------
 .devxpert-actions-cell {
 	display: flex;
@@ -257,61 +234,151 @@
 .devxpert-actions-primary {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px;
+	gap: 6px;
 	align-items: center;
 }
 
 .devxpert-actions-quicklinks {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px;
+	gap: 4px 14px;
 	align-items: center;
 }
 
 .devxpert-actions-quicklinks .devxpert-quicklink {
-	align-items: center;
-	background: #f6f7f7;
-	border: 1px solid #dcdcde;
-	border-radius: 12px;
-	color: #50575e;
 	display: inline-flex;
-	font-size: 12px;
-	font-weight: 500;
+	align-items: center;
 	gap: 4px;
+	min-height: 24px;
+	border-radius: devxpert-token('radius-s');
+	color: devxpert-token('muted');
+	font-size: 12px;
 	line-height: 1.5;
-	padding: 2px 10px 2px 8px;
 	text-decoration: none;
-	transition:
-		background 0.12s ease,
-		border-color 0.12s ease,
-		color 0.12s ease;
 }
 
 .devxpert-actions-quicklinks .devxpert-quicklink:hover,
 .devxpert-actions-quicklinks .devxpert-quicklink:focus {
-	background: #f0f6fc;
-	border-color: #2271b1;
-	color: #2271b1;
-	text-decoration: none;
-	outline: none;
+	color: devxpert-token('brand');
+	text-decoration: underline;
 }
 
 .devxpert-actions-quicklinks .devxpert-quicklink:focus-visible {
-	box-shadow: 0 0 0 2px #a7c9e8;
+	box-shadow: none;
+
+	@include devxpert-focus-ring;
 }
 
 .devxpert-actions-quicklinks .devxpert-quicklink .dashicons {
-	color: #787c82;
-	font-size: 14px;
-	height: 14px;
-	line-height: 14px;
 	width: 14px;
-	transition: color 0.12s ease;
+	height: 14px;
+	color: inherit;
+	font-size: 14px;
+	line-height: 14px;
 }
 
-.devxpert-actions-quicklinks .devxpert-quicklink:hover .dashicons,
-.devxpert-actions-quicklinks .devxpert-quicklink:focus .dashicons {
-	color: #2271b1;
+// The list page's one filled button, beside the outlined "Add New".
+.wrap .page-title-action.devxpert-title-primary {
+	border-color: devxpert-token('brand');
+	background: devxpert-token('brand');
+	color: #fff;
+
+	&:hover,
+	&:focus {
+		border-color: devxpert-token('brand-strong');
+		background: devxpert-token('brand-strong');
+		color: #fff;
+	}
+}
+
+// -------------------------------------------------------------------------
+// Overview tab: status and address first, routing details behind a summary.
+// -------------------------------------------------------------------------
+.devxpert-overview {
+	max-width: 760px;
+	margin: 20px 0 28px;
+	border: 1px solid devxpert-token('border');
+	border-radius: devxpert-token('radius-m');
+	background: devxpert-token('panel');
+}
+
+.devxpert-overview__row {
+	padding: 16px 20px;
+	border-bottom: 1px solid devxpert-token('hairline');
+}
+
+.devxpert-overview__status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.devxpert-overview__name {
+	margin: 0 auto 0 0;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.devxpert-overview__desc {
+	margin: 0;
+	color: devxpert-token('muted');
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.devxpert-overview__label {
+	display: block;
+	margin: 0 0 6px;
+	font-weight: 600;
+}
+
+.devxpert-overview__url {
+	display: flex;
+	gap: 8px;
+
+	input {
+		flex: 1;
+		min-width: 0;
+		background: devxpert-token('surface');
+		font-family: Consolas, Menlo, monospace;
+		font-size: 13px;
+	}
+}
+
+.devxpert-overview__details {
+	padding: 14px 20px;
+
+	> summary {
+		font-weight: 600;
+		cursor: pointer;
+
+		&:focus-visible {
+			@include devxpert-focus-ring;
+		}
+	}
+
+	.form-table {
+		margin-top: 8px;
+
+		th,
+		td {
+			padding: 8px 10px 8px 0;
+		}
+
+		code {
+			overflow-wrap: anywhere;
+		}
+	}
+}
+
+@media (max-width: 480px) {
+	.devxpert-overview__url {
+		flex-direction: column;
+	}
 }
 
 // -------------------------------------------------------------------------
@@ -319,9 +386,9 @@
 // -------------------------------------------------------------------------
 .devxpert-ac-options-row fieldset {
 	padding: 8px 12px;
-	border: 1px solid #dcdcde;
+	border: 1px solid devxpert-token('border');
 	border-radius: 3px;
-	background: #fafafa;
+	background: devxpert-token('surface');
 }
 
 // -------------------------------------------------------------------------
@@ -385,7 +452,7 @@
 .devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active:hover,
 .devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active:focus {
 	font-weight: 600;
-	color: #1d2327;
+	color: devxpert-token('ink');
 }
 
 // Single owner of the gap between the method row and whatever the method
@@ -407,7 +474,7 @@
 	align-items: flex-end;
 	padding: 0;
 	margin: 0 0 24px;
-	border-bottom: 1px solid #c3c4c7;
+	border-bottom: 1px solid devxpert-token('border-strong');
 }
 
 // One step smaller again: 12px/4px-9px.
@@ -419,31 +486,35 @@
 	bottom: -1px;
 	margin: 0 4px -1px 0;
 	padding: 4px 9px;
-	border: 1px solid #c3c4c7;
-	border-bottom: 1px solid #c3c4c7;
-	background: #dcdcde;
+	border: 1px solid devxpert-token('border-strong');
+	border-bottom: 1px solid devxpert-token('border-strong');
+	background: devxpert-token('border');
 	font-size: 12px;
 	font-weight: 400;
 	line-height: 1.5;
-	color: #50575e;
+	color: devxpert-token('muted');
 	text-decoration: none;
 	transition: background 0.1s, color 0.1s;
 }
 
 .devxpert-client-tab:hover,
 .devxpert-client-tab:focus {
-	background: #fff;
-	color: #1d2327;
+	background: devxpert-token('panel');
+	color: devxpert-token('ink');
 	text-decoration: none;
 	box-shadow: none;
+}
+
+.devxpert-client-tab:focus-visible {
+	@include devxpert-focus-ring(-2px);
 }
 
 .devxpert-client-tab-active,
 .devxpert-client-tab-active:hover,
 .devxpert-client-tab-active:focus {
-	background: #f0f0f1;
-	border-bottom-color: #f0f0f1;
-	color: #1d2327;
+	background: devxpert-token('hairline');
+	border-bottom-color: devxpert-token('hairline');
+	color: devxpert-token('ink');
 	font-weight: 600;
 }
 
@@ -466,16 +537,16 @@
 	.devxpert-mcp-meta-label {
 		font-weight: 600;
 		min-width: 160px;
-		color: #1d2327;
+		color: devxpert-token('ink');
 	}
 
 	.devxpert-mcp-meta-value {
-		background: #f6f7f7;
-		border: 1px solid #dcdcde;
+		background: devxpert-token('surface');
+		border: 1px solid devxpert-token('border');
 		padding: 3px 8px;
 		border-radius: 3px;
 		font-family: Consolas, 'Courier New', monospace;
-		color: #1d2327;
+		color: devxpert-token('ink');
 	}
 }
 
@@ -512,7 +583,7 @@
 	margin: 0 0 10px;
 	font-size: 15px;
 	font-weight: 600;
-	color: #1e1e1e; // resolved from wizard's $qs-text
+	color: devxpert-token('ink'); // resolved from wizard's $qs-text
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -520,13 +591,11 @@
 }
 
 .qs-step-heading__num {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: #3858e9; // resolved from wizard's $qs-primary
+	font-size: 12px;
+	font-weight: 600;
+	color: devxpert-token('brand'); // resolved from wizard's $qs-primary
 	padding: 3px 8px;
-	background: #eef1ff; // light tint of $qs-primary
+	background: devxpert-token('brand-tint'); // light tint of $qs-primary
 	border-radius: 3px;
 	flex: 0 0 auto;
 	line-height: 1.4;
@@ -560,7 +629,7 @@
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.5;
-	color: #1e1e1e;
+	color: devxpert-token('ink');
 	white-space: nowrap;
 }
 
@@ -572,11 +641,11 @@
 		display: inline-block;
 		max-width: 100%;
 		padding: 2px 8px;
-		background: #f6f7f7;
+		background: devxpert-token('surface');
 		border-radius: 3px;
 		font-size: 12px;
 		line-height: 1.5;
-		color: #1e1e1e;
+		color: devxpert-token('ink');
 		// Paths are long and must stay readable and selectable; wrap rather
 		// than truncate, since a half-shown path is worse than a wrapped one.
 		overflow-wrap: anywhere;
@@ -591,17 +660,16 @@
 // only the chosen one renders; previously the prompt and the manual steps
 // stacked, so they read as one long sequence.
 //
-// Colours are WordPress admin's own (#3858e9 accent, #646970 muted, #dcdcde /
-// #c3c4c7 borders, 2px radii) so the panel sits inside wp-admin rather than on
-// top of it.
+// Neutrals are WordPress admin's own, so the panel sits inside wp-admin rather
+// than on top of it. The accent is the brand token (see DESIGN.md).
 // ============================================================================
 
-$acmcp-accent: #3858e9;
-$acmcp-ink: #1e1e1e;
-$acmcp-muted: #646970;
-$acmcp-rule: #dcdcde;
-$acmcp-rule-strong: #c3c4c7;
-$acmcp-surface: #f6f7f7;
+$acmcp-accent: devxpert-token('brand');
+$acmcp-ink: devxpert-token('ink');
+$acmcp-muted: devxpert-token('subtle');
+$acmcp-rule: devxpert-token('border');
+$acmcp-rule-strong: devxpert-token('border-strong');
+$acmcp-surface: devxpert-token('surface');
 
 .devxpert-mcp-route-picker {
 	display: grid;
@@ -614,7 +682,7 @@ $acmcp-surface: #f6f7f7;
 	gap: 12px;
 	align-items: flex-start;
 	padding: 16px 18px;
-	background: #fff;
+	background: devxpert-token('panel');
 	border: 1px solid $acmcp-rule-strong;
 	border-radius: 2px;
 	text-decoration: none;
@@ -624,6 +692,10 @@ $acmcp-surface: #f6f7f7;
 	&:focus {
 		border-color: $acmcp-accent;
 		color: $acmcp-ink;
+	}
+
+	&:focus-visible {
+		@include devxpert-focus-ring;
 	}
 
 	&.is-selected {
@@ -639,7 +711,7 @@ $acmcp-surface: #f6f7f7;
 		width: 18px;
 		height: 18px;
 		margin-top: 1px;
-		border: 1.5px solid #949494;
+		border: 1.5px solid devxpert-token('control');
 		border-radius: 50%;
 		display: flex;
 		align-items: center;
@@ -676,11 +748,10 @@ $acmcp-surface: #f6f7f7;
 
 	&__badge {
 		padding: 2px 8px;
-		border: 1px solid #a7e3b4;
-		border-radius: 10px;
-		background: #edfaef;
-		color: #00450c;
-		font-size: 11px;
+		border-radius: 2px;
+		background: devxpert-token('highlight');
+		color: devxpert-token('highlight-ink');
+		font-size: 12px;
 		font-weight: 600;
 	}
 
@@ -694,7 +765,7 @@ $acmcp-surface: #f6f7f7;
 	&__meta {
 		font-size: 12px;
 		font-weight: 500;
-		color: #3c434a;
+		color: devxpert-token('ink-soft');
 	}
 }
 
@@ -704,7 +775,7 @@ $acmcp-surface: #f6f7f7;
 	gap: 14px;
 	padding: 20px 22px;
 	margin-top: 4px;
-	background: #fff;
+	background: devxpert-token('panel');
 	border: 1px solid $acmcp-rule;
 	border-radius: 2px;
 
@@ -856,8 +927,8 @@ $acmcp-surface: #f6f7f7;
 	}
 
 	&--warn {
-		background: #fcf9e8;
-		border-left: 4px solid #f0b849;
+		background: devxpert-token('warning-bg');
+		border-left: 4px solid devxpert-token('warning-border');
 	}
 }
 
@@ -894,14 +965,14 @@ $acmcp-surface: #f6f7f7;
 
 	a { color: $acmcp-accent; }
 
-	a:hover { color: #1d35b4; }
+	a:hover { color: devxpert-token('brand-strong'); }
 }
 
 .aa-card {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
-	background: #fff;
+	background: devxpert-token('panel');
 	border: 1px solid $acmcp-rule;
 
 	&__head {
@@ -909,7 +980,7 @@ $acmcp-surface: #f6f7f7;
 		flex-direction: column;
 		gap: 6px;
 		padding: 20px 24px 18px;
-		border-bottom: 1px solid #f0f0f1;
+		border-bottom: 1px solid devxpert-token('hairline');
 
 		&--split {
 			flex-direction: row;
@@ -963,7 +1034,7 @@ $acmcp-surface: #f6f7f7;
 
 	&__empty {
 		padding: 22px 24px;
-		border-top: 1px solid #f0f0f1;
+		border-top: 1px solid devxpert-token('hairline');
 		font-size: 13px;
 		color: $acmcp-muted;
 	}
@@ -973,18 +1044,16 @@ $acmcp-surface: #f6f7f7;
 		align-items: center;
 		gap: 10px;
 		padding: 14px 24px;
-		border-top: 1px solid #f0f0f1;
+		border-top: 1px solid devxpert-token('hairline');
 		background: $acmcp-surface;
 		font-size: 12.5px;
-		color: #50575e;
+		color: devxpert-token('muted');
 	}
 }
 
 .aa-label {
 	font-size: 11px;
 	font-weight: 600;
-	letter-spacing: 1px;
-	text-transform: uppercase;
 	color: $acmcp-muted;
 }
 
@@ -1039,7 +1108,7 @@ $acmcp-surface: #f6f7f7;
 		border-left: 1px solid $acmcp-rule-strong;
 		border-radius: 0;
 		appearance: none;
-		background: #fff;
+		background: devxpert-token('panel');
 		font: inherit;
 		font-size: 13px;
 		font-weight: 500;
@@ -1049,7 +1118,7 @@ $acmcp-surface: #f6f7f7;
 		white-space: nowrap;
 		cursor: pointer;
 
-		&:hover { background: #f0f4ff; }
+		&:hover { background: devxpert-token('brand-tint'); }
 
 		&:focus-visible {
 			outline: 2px solid $acmcp-accent;
@@ -1060,11 +1129,11 @@ $acmcp-surface: #f6f7f7;
 			background: $acmcp-accent;
 			color: #fff;
 
-			&:hover { background: #1d35b4; color: #fff; }
+			&:hover { background: devxpert-token('brand-strong'); color: #fff; }
 		}
 
 		&--ghost {
-			color: #50575e;
+			color: devxpert-token('muted');
 
 			&:hover { background: $acmcp-surface; color: $acmcp-ink; }
 		}
@@ -1087,9 +1156,9 @@ $acmcp-surface: #f6f7f7;
 		background: currentcolor;
 	}
 
-	&--on { background: #edfaef; color: #008a20; }
+	&--on { background: devxpert-token('success-bg'); color: devxpert-token('success-text'); }
 
-	&--off { background: #f0f0f1; color: $acmcp-muted; }
+	&--off { background: devxpert-token('hairline'); color: $acmcp-muted; }
 }
 
 // A link that looks like a switch. See render_toggle() for why it is not an
@@ -1114,7 +1183,7 @@ $acmcp-surface: #f6f7f7;
 		width: 16px;
 		height: 16px;
 		border-radius: 50%;
-		background: #fff;
+		background: devxpert-token('panel');
 		transition: left 0.15s;
 	}
 
@@ -1125,7 +1194,7 @@ $acmcp-surface: #f6f7f7;
 	}
 
 	&--off {
-		background: #8c8f94;
+		background: devxpert-token('control');
 	}
 
 	&:focus-visible {
@@ -1137,7 +1206,7 @@ $acmcp-surface: #f6f7f7;
 .aa-hostlist {
 	display: flex;
 	flex-direction: column;
-	border-top: 1px solid #f0f0f1;
+	border-top: 1px solid devxpert-token('hairline');
 }
 
 .aa-host {
@@ -1145,7 +1214,7 @@ $acmcp-surface: #f6f7f7;
 	align-items: center;
 	gap: 14px;
 	padding: 14px 24px;
-	border-bottom: 1px solid #f0f0f1;
+	border-bottom: 1px solid devxpert-token('hairline');
 
 	&:hover { background: $acmcp-surface; }
 
@@ -1157,8 +1226,8 @@ $acmcp-surface: #f6f7f7;
 		width: 34px;
 		height: 34px;
 		border-radius: 2px;
-		background: #f0f0f1;
-		color: #50575e;
+		background: devxpert-token('hairline');
+		color: devxpert-token('muted');
 	}
 
 	&__main {
@@ -1198,12 +1267,12 @@ $acmcp-surface: #f6f7f7;
 		// paint the one destructive control on this screen in the accent blue.
 		&,
 		&:hover {
-			color: #d63638;
+			color: devxpert-token('danger-text');
 		}
 
 		&:hover {
-			border-color: #d63638;
-			background: #fcf0f1;
+			border-color: devxpert-token('danger-text');
+			background: devxpert-token('danger-bg');
 		}
 	}
 }
@@ -1280,7 +1349,7 @@ $acmcp-surface: #f6f7f7;
 
 	&--on { background: $acmcp-accent; }
 
-	&--off { background: #a7aaad; }
+	&--off { background: devxpert-token('control'); }
 }
 
 // How to pair: two methods, chosen with real radios so the switch works with
@@ -1301,7 +1370,7 @@ $acmcp-surface: #f6f7f7;
 	padding: 14px 16px;
 	border: 1px solid $acmcp-rule-strong;
 	border-radius: 2px;
-	background: #fff;
+	background: devxpert-token('panel');
 	cursor: pointer;
 
 	&:has(.aa-method__input:checked) {
@@ -1331,7 +1400,7 @@ $acmcp-surface: #f6f7f7;
 		width: 18px;
 		height: 18px;
 		margin-top: 1px;
-		border: 1.5px solid #949494;
+		border: 1.5px solid devxpert-token('control');
 		border-radius: 50%;
 	}
 
@@ -1372,11 +1441,10 @@ $acmcp-surface: #f6f7f7;
 
 	&__badge {
 		padding: 2px 8px;
-		border: 1px solid #a7e3b4;
-		border-radius: 10px;
-		background: #edfaef;
-		color: #00450c;
-		font-size: 11px;
+		border-radius: 2px;
+		background: devxpert-token('highlight');
+		color: devxpert-token('highlight-ink');
+		font-size: 12px;
 		font-weight: 600;
 	}
 
@@ -1392,7 +1460,7 @@ $acmcp-surface: #f6f7f7;
 	&__meta {
 		font-size: 12px;
 		font-weight: 500;
-		color: #3c434a;
+		color: devxpert-token('ink-soft');
 	}
 }
 
@@ -1434,9 +1502,9 @@ $acmcp-surface: #f6f7f7;
 .aa-warn {
 	display: flex;
 	padding: 11px 14px;
-	border-left: 4px solid #f0b849;
+	border-left: 4px solid devxpert-token('warning-border');
 	border-radius: 2px;
-	background: #fcf9e8;
+	background: devxpert-token('warning-bg');
 	font-size: 13px;
 	line-height: 1.6;
 	text-wrap: pretty;
@@ -1488,7 +1556,11 @@ $acmcp-surface: #f6f7f7;
 
 	&:hover,
 	&:focus {
-		background: #1d35b4;
+		background: devxpert-token('brand-strong');
 		color: #fff;
+	}
+
+	&:focus-visible {
+		@include devxpert-focus-ring;
 	}
 }

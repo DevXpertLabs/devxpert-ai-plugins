@@ -1,3 +1,4 @@
+@import 'tokens';
 @import 'connector-setup-panel';
 
 // F069 — MCP Quick Connect via Devxpert wizard styles.
@@ -7,29 +8,31 @@
 // gated on `?quick-connect=1` in admin/Main.php per SC-007, so this stylesheet
 // only ships to the wizard URL.
 //
-// Design tokens come from the Claude Design source of truth
-// (docs/quick-connect-design-brief.md) — colors match the mockup byte-for-byte.
+// Keep the wrapper on every `.qs-*` rule: Devxpert Abilities Manager has its
+// own wizard with the same class names, its stylesheet can load on this page
+// after ours, and unscoped rules would lose to it.
+//
+// Colours come from the shared tokens (`_tokens.scss`, reasons in DESIGN.md).
+// The $qs- names below are local aliases.
 
 // ─────────────────────────────────────────────────────────────────────────
 // Design tokens
 // ─────────────────────────────────────────────────────────────────────────
 
-$qs-primary:        #3858e9;
-$qs-primary-hover:  #2f4dc7;
-$qs-brand-purple:   #4f46e5;
-$qs-success:        #4ab866;
-$qs-warning:        #f0b849;
-$qs-danger:         #cc1818;
-$qs-text:           #1e1e1e;
-$qs-text-muted:     #757575;
-$qs-border:         #ddd;
-$qs-border-strong:  #949494;
-$qs-bg-blue-tint:   #f0f4ff;
-$qs-bg-purple-tint: #f5f3ff;
-$qs-bg-warning:     #fcf9e8;
-$qs-bg-success:     #edfaef;
-$qs-bg-code:        #f6f7f7;
-$qs-bg-code-dark:   #23282d;
+$qs-primary:        devxpert-token('brand');
+$qs-primary-hover:  devxpert-token('brand-strong');
+$qs-success:        devxpert-token('success-text');
+$qs-warning:        devxpert-token('warning-border');
+$qs-danger:         devxpert-token('danger-text');
+$qs-text:           devxpert-token('ink');
+$qs-text-muted:     devxpert-token('subtle');
+$qs-border:         devxpert-token('border');
+$qs-border-strong:  devxpert-token('control');
+$qs-bg-tint:   devxpert-token('brand-tint');
+$qs-bg-warning:     devxpert-token('warning-bg');
+$qs-bg-success:     devxpert-token('success-bg');
+$qs-bg-code:        devxpert-token('surface');
+$qs-bg-code-dark:   devxpert-token('code-dark');
 $qs-radius:         2px;
 $qs-space:          8px;
 $qs-font-mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -44,7 +47,7 @@ $qs-font-body:      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helv
 // ─────────────────────────────────────────────────────────────────────────
 
 body.devxpert-mcp-quick-connect-fullpage {
-	background: #ffffff;
+	background: devxpert-token('panel');
 
 	// Kill the admin bar entirely (visual + reserved-space margin).
 	#wpadminbar { display: none !important; }
@@ -90,7 +93,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 .devxpert-mcp-quick-connect-wrap {
 	font-family: $qs-font-body;
 	color: $qs-text;
-	background: #ffffff;
+	background: devxpert-token('panel');
 	min-height: 100vh;
 	margin: 0;
 	padding: 0;
@@ -106,9 +109,9 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Shell — header + progress bar + content pane + footer
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs__progress {
-	height: 3px;
-	background: rgba(56, 88, 233, 0.15);
+.devxpert-mcp-quick-connect-wrap .qs__progress {
+	height: 4px;
+	background: devxpert-token('brand-tint-border');
 	display: block;
 	width: 100%;
 	position: sticky;
@@ -116,14 +119,14 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	z-index: 10;
 }
 
-.qs__progress-fill {
+.devxpert-mcp-quick-connect-wrap .qs__progress-fill {
 	display: block;
-	height: 3px;
+	height: 4px;
 	background: $qs-primary;
 	transition: width 0.25s ease;
 }
 
-.qs__header {
+.devxpert-mcp-quick-connect-wrap .qs__header {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -135,7 +138,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs__header-logo {
+.devxpert-mcp-quick-connect-wrap .qs__header-logo {
 	height: 28px;
 	width: auto;
 	flex: none;
@@ -145,14 +148,14 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs__header-title {
+.devxpert-mcp-quick-connect-wrap .qs__header-title {
 	flex: 1;
 	font-size: 13px;
 	font-weight: 600;
 	color: $qs-text-muted;
 }
 
-.qs__header-exit {
+.devxpert-mcp-quick-connect-wrap .qs__header-exit {
 	color: $qs-primary;
 	font-size: 13px;
 	font-weight: 500;
@@ -169,7 +172,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Completion screen, unlike Exit which hides on 'done'). Outline style so
 // it reads as an actionable promotion without competing visually with the
 // step content underneath.
-.qs__header-consult {
+.devxpert-mcp-quick-connect-wrap .qs__header-consult {
 	display: inline-flex;
 	align-items: center;
 	padding: 4px 10px;
@@ -184,16 +187,14 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 
 	&:hover, &:focus-visible {
 		background: $qs-primary;
-		color: #ffffff;
+		color: #fff;
 		text-decoration: none;
 	}
 }
 
-.qs__step-counter {
+.devxpert-mcp-quick-connect-wrap .qs__step-counter {
 	font-size: 11px;
 	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: $qs-text-muted;
 	text-align: center;
 	margin: 0 auto 12px;
@@ -201,7 +202,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	padding: 0 24px;
 }
 
-.qs__content {
+.devxpert-mcp-quick-connect-wrap .qs__content {
 	flex: 1;
 	padding: 32px 24px 40px;
 	max-width: 720px;
@@ -213,7 +214,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs__step-title {
+.devxpert-mcp-quick-connect-wrap .qs__step-title {
 	font-size: 28px;
 	font-weight: 600;
 	margin: 0 0 10px;
@@ -226,7 +227,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs__step-subtitle {
+.devxpert-mcp-quick-connect-wrap .qs__step-subtitle {
 	font-size: 14px;
 	color: $qs-text-muted;
 	margin: 0 auto 32px;
@@ -235,7 +236,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	max-width: 520px;
 }
 
-.qs__footer {
+.devxpert-mcp-quick-connect-wrap .qs__footer {
 	display: flex;
 	gap: 12px;
 	padding: 24px 0 40px;
@@ -257,7 +258,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 }
 
 // ARIA live region for step-change announcements (per FR-010a)
-.qs__sr-only {
+.devxpert-mcp-quick-connect-wrap .qs__sr-only {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -273,15 +274,16 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Buttons
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs-btn {
+.devxpert-mcp-quick-connect-wrap .qs-btn {
 	height: 44px;
 	padding: 0 22px;
 	border: 1px solid $qs-primary;
 	border-radius: 4px;
 	background: $qs-primary;
-	color: #ffffff;
+	color: #fff;
 	font-size: 14px;
 	font-weight: 500;
+	line-height: 1;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
@@ -295,25 +297,29 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 		border-color: $qs-primary-hover;
 	}
 
+	&:focus-visible {
+		@include devxpert-focus-ring;
+	}
+
 	&[aria-disabled='true'] {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
 }
 
-.qs-btn--secondary {
-	background: #ffffff;
+.devxpert-mcp-quick-connect-wrap .qs-btn--secondary {
+	background: devxpert-token('panel');
 	color: $qs-primary;
 
 	&:hover:not([aria-disabled='true']),
 	&:focus-visible:not([aria-disabled='true']) {
-		background: $qs-bg-blue-tint;
+		background: $qs-bg-tint;
 		color: $qs-primary-hover;
 		border-color: $qs-primary-hover;
 	}
 }
 
-.qs-btn--link {
+.devxpert-mcp-quick-connect-wrap .qs-btn--link {
 	height: auto;
 	padding: 0;
 	background: transparent;
@@ -355,7 +361,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Notice (info / warning / success / error)
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs-notice {
+.devxpert-mcp-quick-connect-wrap .qs-notice {
 	// display: block (not flex) so mixed inline content — text nodes AND
 	// inline elements like the <a> from createInterpolateElement — flows as
 	// normal typographic text. Under `display: flex` each child becomes a
@@ -382,24 +388,24 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 		}
 	}
 
-	&--info    { background: $qs-bg-blue-tint;   border-left: 4px solid $qs-primary; }
+	&--info    { background: $qs-bg-tint;   border-left: 4px solid $qs-primary; }
 	&--warning { background: $qs-bg-warning;     border-left: 4px solid $qs-warning; }
 	&--success { background: $qs-bg-success;     border-left: 4px solid $qs-success; }
-	&--error   { background: #fdecec;            border-left: 4px solid $qs-danger; }
+	&--error   { background: devxpert-token('danger-bg');            border-left: 4px solid $qs-danger; }
 }
 
 // ─────────────────────────────────────────────────────────────────────────
 // Radio card (server picker rows + Step 5 method cards)
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs-card {
+.devxpert-mcp-quick-connect-wrap .qs-card {
 	display: flex;
 	align-items: flex-start;
 	gap: 12px;
 	padding: 18px;
 	border: 1px solid $qs-border;
 	border-radius: $qs-radius;
-	background: #ffffff;
+	background: devxpert-token('panel');
 	cursor: pointer;
 	margin-bottom: 10px;
 	transition: border-color 0.15s ease, background 0.15s ease;
@@ -408,9 +414,14 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 		border-color: $qs-primary;
 	}
 
+	&:focus-visible,
+	&:has(input:focus-visible) {
+		@include devxpert-focus-ring;
+	}
+
 	&--selected {
 		border-color: $qs-primary;
-		background: $qs-bg-blue-tint;
+		background: $qs-bg-tint;
 
 		.qs-card__radio {
 			border: 4px solid $qs-primary;
@@ -418,17 +429,17 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs-card__radio {
+.devxpert-mcp-quick-connect-wrap .qs-card__radio {
 	flex: none;
 	width: 16px;
 	height: 16px;
 	border-radius: 50%;
 	border: 1px solid $qs-border-strong;
-	background: #ffffff;
+	background: devxpert-token('panel');
 	margin-top: 2px;
 }
 
-.qs-card__body {
+.devxpert-mcp-quick-connect-wrap .qs-card__body {
 	flex: 1;
 	min-width: 0;
 	display: flex;
@@ -436,13 +447,13 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	gap: 4px;
 }
 
-.qs-card__title {
+.devxpert-mcp-quick-connect-wrap .qs-card__title {
 	font-size: 14px;
 	font-weight: 500;
 	color: $qs-text;
 }
 
-.qs-card__subtitle {
+.devxpert-mcp-quick-connect-wrap .qs-card__subtitle {
 	font-size: 12.5px;
 	color: $qs-text-muted;
 
@@ -454,30 +465,30 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs-card__badge {
+.devxpert-mcp-quick-connect-wrap .qs-card__badge {
 	display: inline-block;
 	padding: 2px 8px;
-	background: $qs-brand-purple;
-	color: #ffffff;
-	font-size: 10.5px;
-	font-weight: 700;
-	letter-spacing: 0.04em;
+	background: devxpert-token('highlight');
+	color: devxpert-token('highlight-ink');
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: normal;
 	border-radius: $qs-radius;
 	margin-left: 8px;
 	vertical-align: middle;
 }
 
-.qs-card__badge--inactive {
-	background: $qs-text-muted;
+.devxpert-mcp-quick-connect-wrap .qs-card__badge--inactive {
+	background: devxpert-token('surface');
+	color: devxpert-token('muted');
 	font-weight: 500;
-	letter-spacing: 0;
 }
 
 // The plugin-managed Devxpert server is surfaced as the recommended pick and
 // pinned to the top of the Step 1 picker.
-.qs-card__badge--recommended {
-	background: #008a20;
-	text-transform: uppercase;
+.devxpert-mcp-quick-connect-wrap .qs-card__badge--recommended {
+	background: devxpert-token('highlight');
+	color: devxpert-token('highlight-ink');
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -487,12 +498,12 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // users recognize a gate step at a glance.
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs__gate-card {
+.devxpert-mcp-quick-connect-wrap .qs__gate-card {
 	max-width: 560px;
 	margin: 0 auto;
 	padding: 32px;
-	background: $qs-bg-purple-tint;
-	border: 1px solid #c4b5fd; // matches Step 3 promo card in <Step5_Abilities> variant A
+	background: $qs-bg-tint;
+	border: 1px solid devxpert-token('brand-tint-border');
 	border-radius: 6px;
 	display: flex;
 	flex-direction: column;
@@ -503,7 +514,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Icon SVG shown above the wordmark inside the gate card. Sourced from
 // wp_localize_script's `logoUrl` (assets/quick-connect/devxpert-logo.png).
 // Aria-hidden because the wordmark below already labels the brand.
-.qs__gate-card__logo {
+.devxpert-mcp-quick-connect-wrap .qs__gate-card__logo {
 	height: 48px;
 	width: auto;
 	max-width: 100%;
@@ -522,7 +533,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // blue. The negative bottom margin tightens the mark against the heading
 // below so icon+wordmark+heading read as one branded lockup; the card's
 // default 24px gap takes over for the sections that follow.
-.qs__brand-mark {
+.devxpert-mcp-quick-connect-wrap .qs__brand-mark {
 	align-self: center;
 	font-size: 32px;
 	font-weight: 800;
@@ -535,19 +546,19 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs__brand-mark__across {
-	color: #1e3a8a; // deep indigo (WP admin's blue-800 territory)
+.devxpert-mcp-quick-connect-wrap .qs__brand-mark__across {
+	color: devxpert-token('ink');
 }
 
-.qs__brand-mark__ai {
-	color: $qs-primary; // bright blue #3858e9 — matches the wizard's link colour
+.devxpert-mcp-quick-connect-wrap .qs__brand-mark__ai {
+	color: $qs-primary;
 }
 
 // Inline modifier — used when the wordmark is interpolated into a larger
 // heading (e.g. "Install Devxpert Abilities Manager"). Inherits the parent
 // heading's font-size / weight so the mark stays visually part of the
 // sentence; only the two-tone colouring carries over.
-.qs__brand-mark--inline {
+.devxpert-mcp-quick-connect-wrap .qs__brand-mark--inline {
 	display: inline;
 	align-self: auto;
 	font-size: inherit;
@@ -562,66 +573,66 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // read as urgent-but-recoverable rather than promotional.
 // Amber shades are hardcoded rather than derived via darken() (deprecated
 // in Dart Sass 2.0; slated for removal in 3.0).
-.qs__gate-card--warning {
+.devxpert-mcp-quick-connect-wrap .qs__gate-card--warning {
 	background: $qs-bg-warning;
-	border-color: #d99b1e; // $qs-warning darkened ~8%
+	border-color: devxpert-token('warning-border');
 }
 
 // Large glyph shown above the label in the gate stat (Step 6 uses ⏻).
 // Complements the 44px number used elsewhere without duplicating the
 // stat-number rules.
-.qs__gate-stat-icon {
+.devxpert-mcp-quick-connect-wrap .qs__gate-stat-icon {
 	font-size: 44px;
 	line-height: 1;
-	color: #a37014; // $qs-warning darkened ~20%
+	color: devxpert-token('warning-text');
 	font-weight: 300;
 }
 
-.qs__gate-stat-label--warning {
-	color: #7a4a00; // deep amber — WCAG AA on the warning background
+.devxpert-mcp-quick-connect-wrap .qs__gate-stat-label--warning {
+	color: devxpert-token('warning-text'); // deep amber — WCAG AA on the warning background
 }
 
 // Body copy inside a gate card. Keeps a slightly smaller size than
 // qs__step-subtitle so the card's internal hierarchy stays visible.
-.qs__gate-copy {
+.devxpert-mcp-quick-connect-wrap .qs__gate-copy {
 	margin: 0;
 	font-size: 14px;
 	line-height: 1.6;
 	color: $qs-text;
 }
 
-.qs__gate-copy--muted {
+.devxpert-mcp-quick-connect-wrap .qs__gate-copy--muted {
 	color: $qs-text-muted;
 	font-size: 13px;
 }
 
-.qs__gate-stat {
+.devxpert-mcp-quick-connect-wrap .qs__gate-stat {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 6px;
 }
 
-.qs__gate-stat-number {
+.devxpert-mcp-quick-connect-wrap .qs__gate-stat-number {
 	font-size: 44px;
 	font-weight: 700;
 	line-height: 1;
-	color: #312e81; // deep indigo — matches the promo card headings elsewhere
+	color: devxpert-token('ink');
 }
 
-.qs__gate-stat-label {
+.devxpert-mcp-quick-connect-wrap .qs__gate-stat-label {
 	font-size: 14px;
-	color: #4c1d95;
+	color: devxpert-token('ink');
 	font-weight: 500;
 }
 
-.qs__gate-bullets {
+.devxpert-mcp-quick-connect-wrap .qs__gate-bullets {
 	list-style: none;
 	padding: 0;
 	margin: 0;
 	display: grid;
 	gap: 8px;
-	color: #312e81;
+	color: devxpert-token('ink');
 	font-size: 13px;
 	line-height: 1.5;
 	text-align: left; // bullets read better left-aligned even in a centered card
@@ -647,7 +658,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // through. Label is fixed-width so keys and paths line up between rows;
 // value renders as a bordered readonly input (WP-native look) to match the
 // tab exactly.
-.qs-meta-row {
+.devxpert-mcp-quick-connect-wrap .qs-meta-row {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -656,20 +667,20 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	padding: 6px 0;
 }
 
-.qs-meta-label {
+.devxpert-mcp-quick-connect-wrap .qs-meta-label {
 	font-weight: 600;
 	color: $qs-text;
 	flex: 0 0 120px;
 }
 
-.qs-meta-input {
+.devxpert-mcp-quick-connect-wrap .qs-meta-input {
 	flex: 1 1 auto;
 	min-width: 0;
 	font-family: SFMono-Regular, Consolas, monospace;
 	font-size: 12px;
 	padding: 6px 10px;
-	background: #f6f7f7;
-	border: 1px solid #dcdcde;
+	background: devxpert-token('surface');
+	border: 1px solid devxpert-token('border');
 	border-radius: 3px;
 	color: $qs-text;
 	cursor: text;
@@ -677,7 +688,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 
 // Full-width variant — used inside .qs-step-body where the input has no
 // sibling label pill next to it (the step-heading already labels it).
-.qs-meta-input--full {
+.devxpert-mcp-quick-connect-wrap .qs-meta-input--full {
 	display: block;
 	width: 100%;
 	box-sizing: border-box;
@@ -687,13 +698,13 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Top-Level Key → Copy walkthrough. Each step gets a small pill-style number
 // badge + a plain-language title above the actual UI element (button, input,
 // or CodeBlock). Reads as a visual how-to instead of a form dump.
-.qs-step {
+.devxpert-mcp-quick-connect-wrap .qs-step {
 	margin-bottom: 20px;
 
 	&:last-of-type { margin-bottom: 0; }
 }
 
-.qs-step-heading {
+.devxpert-mcp-quick-connect-wrap .qs-step-heading {
 	margin: 0 0 10px;
 	font-size: 15px;
 	font-weight: 600;
@@ -704,20 +715,20 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	line-height: 1.4;
 }
 
-.qs-step-heading__num {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+.devxpert-mcp-quick-connect-wrap .qs-step-heading__num {
+	font-size: 12px;
+	font-weight: 600;
 	color: $qs-primary;
 	padding: 3px 8px;
-	background: #eef1ff; // light tint of $qs-primary
+	background: devxpert-token('brand-tint');
 	border-radius: 3px;
 	flex: 0 0 auto;
+	letter-spacing: normal;
 	line-height: 1.4;
+	text-transform: none;
 }
 
-.qs-step-body {
+.devxpert-mcp-quick-connect-wrap .qs-step-body {
 	// Container for whatever the step needs: a button, an input, a CodeBlock.
 	// No forced alignment — the child element controls its own width.
 }
@@ -725,7 +736,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // F073 — Generate section now lives inside a .qs-step-body. Drop the earlier
 // standalone framing (top border, padding-left offset) since the step scaffold
 // provides that structure.
-.qs-generate-section {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section {
 	margin: 0;
 	padding: 0;
 	border: none;
@@ -734,14 +745,14 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	gap: 6px;
 }
 
-.qs-generate-section__btn {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section__btn {
 	// Auto-shrink so the button hugs its label instead of stretching to the
 	// full container width like Step footer buttons do.
 	align-self: flex-start;
 	min-width: auto;
 }
 
-.qs-generate-section__desc {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section__desc {
 	margin: 0;
 	font-size: 12px;
 	color: $qs-text-muted;
@@ -749,44 +760,44 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	max-width: 560px;
 }
 
-.qs-generate-section__reveal {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section__reveal {
 	margin-top: 10px;
 	padding: 12px 14px;
-	background: #f0f6fc;
-	border: 1px solid #c3d9ec;
+	background: devxpert-token('brand-tint');
+	border: 1px solid devxpert-token('brand-tint-border');
 	border-radius: 4px;
 	max-width: 560px;
 }
 
-.qs-generate-section__reveal-row {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section__reveal-row {
 	display: flex;
 	gap: 8px;
 	align-items: center;
 }
 
-.qs-generate-section__reveal-input {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section__reveal-input {
 	flex: 1 1 auto;
 	min-width: 0;
 	font-family: SFMono-Regular, Consolas, monospace;
 	font-size: 13px;
 	padding: 6px 10px;
-	background: #ffffff;
-	border: 1px solid #c3d9ec;
+	background: devxpert-token('panel');
+	border: 1px solid devxpert-token('brand-tint-border');
 	border-radius: 3px;
 	color: $qs-text;
 }
 
-.qs-generate-section__reveal-warning {
+.devxpert-mcp-quick-connect-wrap .qs-generate-section__reveal-warning {
 	margin: 8px 0 0;
 	font-size: 12px;
-	color: #7a4a00;
+	color: devxpert-token('warning-text');
 	line-height: 1.5;
 }
 
 // Modifier: 2-column grid used by Step 4 to render the 16 ability categories
 // compactly inside the gate card. Falls back to a single column below 480px
 // so the checkmarks and labels never wrap mid-word on narrow admin viewports.
-.qs__gate-bullets--grid {
+.devxpert-mcp-quick-connect-wrap .qs__gate-bullets--grid {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	column-gap: 24px;
 
@@ -797,20 +808,18 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 
 // Small labelled block that wraps the category grid so the "Includes abilities
 // for:" caption stays visually tied to the list it introduces.
-.qs__gate-categories {
+.devxpert-mcp-quick-connect-wrap .qs__gate-categories {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 	text-align: left;
 }
 
-.qs__gate-categories-label {
+.devxpert-mcp-quick-connect-wrap .qs__gate-categories-label {
 	margin: 0;
 	font-size: 12px;
 	font-weight: 600;
-	color: #4c1d95;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
+	color: devxpert-token('ink');
 }
 
 // Initial hydrate screen — shown between mount and the first successful
@@ -818,13 +827,13 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // reads as "warming up" rather than "hung". No text (the alt is
 // visually-hidden via .qs__sr-only for screen readers) — brand-forward
 // entry point that matches WooCommerce / Jetpack setup wizard cold starts.
-.qs__initial-loading {
+.devxpert-mcp-quick-connect-wrap .qs__initial-loading {
 	position: fixed;
 	inset: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: #ffffff;
+	background: devxpert-token('panel');
 	z-index: 99999;
 }
 
@@ -834,9 +843,8 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // backdrop so the wizard chrome underneath is dimly visible — signals
 // "we're still on this step, just working". Blocks clicks so nothing
 // underneath fires while async work is in flight.
-.qs__initial-loading--overlay {
+.devxpert-mcp-quick-connect-wrap .qs__initial-loading--overlay {
 	background: rgba(255, 255, 255, 0.92);
-	backdrop-filter: blur(2px);
 	z-index: 999999; // above WP admin bar (99999) — truly full-screen.
 	// Fade in so it doesn't flash for sub-100ms requests.
 	animation: qs__initial-loading-fade-in 150ms ease-out;
@@ -847,7 +855,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	to   { opacity: 1; }
 }
 
-.qs__initial-loading-icon {
+.devxpert-mcp-quick-connect-wrap .qs__initial-loading-icon {
 	width: 96px;
 	height: 96px;
 	max-width: 25vw; // shrink on narrow viewports without needing a media query.
@@ -866,7 +874,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs__gate-actions {
+.devxpert-mcp-quick-connect-wrap .qs__gate-actions {
 	display: flex;
 	gap: 12px;
 	justify-content: center;
@@ -890,17 +898,16 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // treatment mirrors the reference pricing card.
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs__pro-card {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card {
 	max-width: 560px;
 	margin: 0 auto 20px;
 	padding: 40px 32px 32px;
-	background: #faf9ff;
-	border: 1px solid #ede9fe;
-	border-radius: 10px;
-	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+	background: devxpert-token('brand-tint');
+	border: 1px solid devxpert-token('brand-tint-border');
+	border-radius: 4px;
 }
 
-.qs__pro-card__hero {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__hero {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -908,28 +915,28 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	text-align: center;
 }
 
-.qs__pro-card__title {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__title {
 	font-size: 32px;
 	font-weight: 700;
 	line-height: 1.2;
-	color: #0f172a;
+	color: devxpert-token('ink');
 	max-width: 420px;
 }
 
 @media (max-width: 640px) {
-	.qs__pro-card__title { font-size: 26px; }
+	.devxpert-mcp-quick-connect-wrap .qs__pro-card__title { font-size: 26px; }
 }
 
-.qs__pro-card__cta {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__cta {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	min-width: 240px;
 	padding: 14px 32px;
 	background: transparent;
-	color: #0f172a;
-	border: 2px solid #0f172a;
-	border-radius: 8px;
+	color: devxpert-token('ink');
+	border: 2px solid devxpert-token('ink');
+	border-radius: 4px;
 	font-size: 17px;
 	font-weight: 600;
 	line-height: 1.2;
@@ -937,26 +944,26 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	transition: background 0.15s ease, color 0.15s ease;
 
 	&:hover, &:focus-visible {
-		background: #0f172a;
-		color: #ffffff;
+		background: devxpert-token('ink');
+		color: #fff;
 	}
 }
 
-.qs__pro-card__fine {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__fine {
 	margin: 0;
 	font-size: 13px;
-	color: #64748b;
+	color: devxpert-token('subtle');
 	line-height: 1.5;
 	max-width: 380px;
 }
 
-.qs__pro-card__divider {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__divider {
 	border: 0;
-	border-top: 1px solid #ede9fe;
+	border-top: 1px solid devxpert-token('brand-tint-border');
 	margin: 28px 0 24px;
 }
 
-.qs__pro-card__bullets {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__bullets {
 	list-style: none;
 	padding: 0;
 	margin: 0;
@@ -964,7 +971,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	gap: 16px;
 	font-size: 15px;
 	line-height: 1.5;
-	color: #334155;
+	color: devxpert-token('ink-soft');
 
 	li {
 		padding-left: 32px;
@@ -986,11 +993,11 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Video variant — same card container, tighter padding around the 16:9
 // YouTube embed. Applied after the operator clicks "Got it" on the
 // trial-started notice, replacing the pricing panel in place.
-.qs__pro-card--video {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card--video {
 	padding: 16px;
 }
 
-.qs__pro-card__video {
+.devxpert-mcp-quick-connect-wrap .qs__pro-card__video {
 	position: relative;
 	width: 100%;
 	padding-top: 56.25%; // 16:9 aspect ratio
@@ -1012,12 +1019,12 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // Code block (inline + pane variants)
 // ─────────────────────────────────────────────────────────────────────────
 
-.qs-code {
+.devxpert-mcp-quick-connect-wrap .qs-code {
 	position: relative;
 	margin: 8px 0 16px;
 }
 
-.qs-code--inline {
+.devxpert-mcp-quick-connect-wrap .qs-code--inline {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -1038,7 +1045,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs-code--pane {
+.devxpert-mcp-quick-connect-wrap .qs-code--pane {
 	border: 1px solid $qs-text;
 	border-radius: $qs-radius;
 	overflow: hidden;
@@ -1053,10 +1060,10 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 		span {
 			flex: 1;
 			font-family: $qs-font-mono;
-			font-size: 10.5px;
-			letter-spacing: 0.05em;
-			text-transform: uppercase;
-			color: $qs-text-muted;
+			font-size: 11px;
+			letter-spacing: normal;
+			text-transform: none;
+			color: devxpert-token('code-dark-text');
 		}
 	}
 
@@ -1064,7 +1071,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 		margin: 0;
 		padding: 13px 15px;
 		background: $qs-bg-code-dark;
-		color: #f0f0f0;
+		color: devxpert-token('hairline');
 		font-family: $qs-font-mono;
 		font-size: 11.5px;
 		line-height: 1.7;
@@ -1072,26 +1079,36 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-.qs-code__copy-btn {
+.devxpert-mcp-quick-connect-wrap .qs-code__copy-btn {
 	padding: 4px 11px;
 	border: 1px solid rgba(255, 255, 255, 0.28);
 	border-radius: $qs-radius;
 	background: transparent;
-	color: #ffffff;
+	color: #fff;
 	font-size: 11.5px;
 	cursor: pointer;
 
-	.qs-code--inline & {
-		border-color: $qs-primary;
-		color: $qs-primary;
-		background: #ffffff;
-		height: 40px;
-		padding: 0 16px;
-		font-size: 13px;
-	}
-
 	&:hover, &:focus-visible {
 		opacity: 0.85;
+	}
+
+	// White on the dark pane, where violet would not stand out.
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-code--inline .qs-code__copy-btn {
+	height: 40px;
+	padding: 0 16px;
+	border-color: $qs-primary;
+	background: devxpert-token('panel');
+	color: $qs-primary;
+	font-size: 13px;
+
+	&:focus-visible {
+		@include devxpert-focus-ring;
 	}
 }
 
@@ -1106,11 +1123,11 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 		box-shadow: none;
 	}
 
-	.qs__content {
+	.devxpert-mcp-quick-connect-wrap .qs__content {
 		padding: 24px 16px;
 	}
 
-	.qs__header, .qs__footer {
+	.devxpert-mcp-quick-connect-wrap .qs__header, .devxpert-mcp-quick-connect-wrap .qs__footer {
 		padding: 12px 16px;
 	}
 }
@@ -1151,10 +1168,10 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 // design — it was built with the title strip and copy button the design shows.
 // ============================================================================
 
-$acmcp-qc-accent: #3858e9;
-$acmcp-qc-muted: #646970;
-$acmcp-qc-rule: #c3c4c7;
-$acmcp-qc-field: #f0f0f1;
+$acmcp-qc-accent: devxpert-token('brand');
+$acmcp-qc-muted: devxpert-token('subtle');
+$acmcp-qc-rule: devxpert-token('border-strong');
+$acmcp-qc-field: devxpert-token('hairline');
 
 .devxpert-mcp-route-picker {
 	display: grid;
@@ -1167,7 +1184,7 @@ $acmcp-qc-field: #f0f0f1;
 	gap: 12px;
 	align-items: flex-start;
 	padding: 15px 16px;
-	background: #fff;
+	background: devxpert-token('panel');
 	border: 1px solid $acmcp-qc-rule;
 	border-radius: 2px;
 	cursor: pointer;
@@ -1196,7 +1213,7 @@ $acmcp-qc-field: #f0f0f1;
 		width: 18px;
 		height: 18px;
 		margin-top: 1px;
-		border: 1.5px solid #949494;
+		border: 1.5px solid devxpert-token('control');
 		border-radius: 50%;
 		display: flex;
 		align-items: center;
@@ -1233,11 +1250,10 @@ $acmcp-qc-field: #f0f0f1;
 
 	&__badge {
 		padding: 2px 8px;
-		border: 1px solid #a7e3b4;
-		border-radius: 10px;
-		background: #edfaef;
-		color: #00450c;
-		font-size: 11px;
+		border-radius: 2px;
+		background: devxpert-token('highlight');
+		color: devxpert-token('highlight-ink');
+		font-size: 12px;
 		font-weight: 600;
 	}
 
@@ -1251,7 +1267,7 @@ $acmcp-qc-field: #f0f0f1;
 	&__meta {
 		font-size: 12px;
 		font-weight: 500;
-		color: #3c434a;
+		color: devxpert-token('ink-soft');
 	}
 }
 
@@ -1325,7 +1341,7 @@ $acmcp-qc-field: #f0f0f1;
 
 	&__os {
 		font-size: 13px;
-		color: #3c434a;
+		color: devxpert-token('ink-soft');
 	}
 }
 
@@ -1352,7 +1368,215 @@ $acmcp-qc-field: #f0f0f1;
 	}
 
 	&--warn {
-		background: #fcf9e8;
-		border-left: 4px solid #f0b849;
+		background: devxpert-token('warning-bg');
+		border-left: 4px solid devxpert-token('warning-border');
+	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Shared step pieces that used to be inline styles.
+// ─────────────────────────────────────────────────────────────────────────
+
+.devxpert-mcp-quick-connect-wrap .qs-field {
+	margin-bottom: 16px;
+
+	input,
+	textarea {
+		display: block;
+		width: 100%;
+		margin-top: 4px;
+		padding: 8px;
+	}
+
+	&--code input {
+		font-family: $qs-font-mono;
+	}
+
+	&__required {
+		margin-left: 4px;
+		color: $qs-danger;
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-field-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 12px;
+
+	> .qs-field {
+		flex: 1 1 180px;
+	}
+
+	> .qs-field--short {
+		flex: 0 1 120px;
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-error {
+	margin-bottom: 16px;
+	color: $qs-danger;
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-group-label {
+	display: block;
+	margin: 0 0 8px;
+	color: $qs-text;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-hint {
+	margin: 0 0 16px;
+	color: $qs-text-muted;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-panel-title {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-method-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+	gap: 12px;
+
+	.qs-card {
+		margin-bottom: 0;
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-stat {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px 16px;
+	margin: 20px 0;
+
+	&__value {
+		font-size: 40px;
+		font-weight: 600;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__label {
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	&__note {
+		color: $qs-text-muted;
+		font-size: 13px;
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-slug-list {
+	margin: 0 0 24px;
+	padding: 0;
+	border: 1px solid $qs-border;
+	border-radius: $qs-radius;
+	list-style: none;
+
+	li {
+		margin: 0;
+		padding: 11px 14px;
+		font-family: $qs-font-mono;
+		font-size: 12px;
+		overflow-wrap: anywhere;
+
+		+ li {
+			border-top: 1px solid devxpert-token('hairline');
+		}
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-facts {
+	display: grid;
+	gap: 12px;
+	margin: 20px 0;
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 16px;
+	}
+
+	strong {
+		flex: 0 0 120px;
+	}
+
+	code {
+		padding: 3px 8px;
+		border-radius: $qs-radius;
+		background: $qs-bg-code;
+		font-size: 12px;
+		overflow-wrap: anywhere;
+	}
+}
+
+.devxpert-mcp-quick-connect-wrap .qs-done {
+	text-align: center;
+
+	&__mark {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 60px;
+		height: 60px;
+		margin-bottom: 20px;
+		border: 2px solid $qs-success;
+		border-radius: 50%;
+		background: $qs-bg-success;
+		color: $qs-success;
+	}
+
+	&__summary {
+		max-width: 480px;
+		margin: 24px auto;
+		border: 1px solid $qs-border;
+		border-radius: $qs-radius;
+		text-align: left;
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: minmax(90px, 140px) 1fr;
+		gap: 12px;
+		align-items: baseline;
+		margin: 0;
+		padding: 12px 16px;
+
+		+ .qs-done__row {
+			border-top: 1px solid devxpert-token('hairline');
+		}
+
+		dt {
+			color: $qs-text-muted;
+			font-size: 13px;
+		}
+
+		dd {
+			margin: 0;
+			font-size: 13px;
+			font-weight: 600;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+	}
+
+	&__note {
+		margin-top: 24px;
+		color: $qs-text-muted;
+		font-size: 12px;
 	}
 }

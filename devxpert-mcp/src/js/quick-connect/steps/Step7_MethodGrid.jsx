@@ -109,11 +109,7 @@ const Step7_MethodGrid = () => {
 			</p>
 
 			<div
-				style={ {
-					display: 'grid',
-					gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-					gap: 12,
-				} }
+				className="qs-method-grid"
 				role="radiogroup"
 				aria-label={ __(
 					'Connection methods',
@@ -140,7 +136,7 @@ const Step7_MethodGrid = () => {
 									{ m.title }
 									{ isConnectors && (
 										<span className="qs-card__badge">
-											{ __( 'RECOMMENDED', 'devxpert-mcp' ) }
+											{ __( 'Recommended', 'devxpert-mcp' ) }
 										</span>
 									) }
 								</>

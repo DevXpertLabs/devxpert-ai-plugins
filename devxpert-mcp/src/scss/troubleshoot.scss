@@ -1,3 +1,5 @@
+@import 'tokens';
+
 /*
  * Connection troubleshooter — screen styling.
  *
@@ -10,15 +12,15 @@
  * words in the badge.
  */
 
-$ink: #1e1e1e;
-$muted: #646970;
-$line: #dcdcde;
-$hair: #f0f0f1;
-$band: #f6f7f7;
-$ok: #008a20;
-$warn: #bd8600;
-$bad: #d63638;
-$info: #2271b1;
+$ink: devxpert-token('ink');
+$muted: devxpert-token('subtle');
+$line: devxpert-token('border');
+$hair: devxpert-token('hairline');
+$band: devxpert-token('surface');
+$ok: devxpert-token('success-text');
+$warn: devxpert-token('warning-text');
+$bad: devxpert-token('danger-text');
+$info: devxpert-token('brand');
 
 .devxpert-mcp-troubleshoot {
 
@@ -37,7 +39,7 @@ $info: #2271b1;
 		border: 1px solid $line;
 		border-left-width: 4px;
 		border-radius: 3px;
-		background: #fff;
+		background: devxpert-token('panel');
 		font-size: 13.5px;
 		line-height: 1.5;
 		color: $ink;
@@ -61,7 +63,7 @@ $info: #2271b1;
 	&__row {
 		margin: 0 0 10px;
 		padding: 14px 18px;
-		background: #fff;
+		background: devxpert-token('panel');
 		border: 1px solid $line;
 		border-left-width: 4px;
 		border-radius: 3px;
@@ -103,8 +105,6 @@ $info: #2271b1;
 		border-radius: 2px;
 		font-size: 11px;
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.3px;
 
 		&--ok {
 			color: $ok;
@@ -185,7 +185,7 @@ $info: #2271b1;
 		font-size: 12px;
 		line-height: 1.55;
 		color: $ink;
-		background: #fff;
+		background: devxpert-token('panel');
 		resize: vertical;
 	}
 }

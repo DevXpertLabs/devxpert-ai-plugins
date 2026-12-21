@@ -478,6 +478,7 @@ final class Main {
 		// body class the SCSS keys off to hide WP admin chrome, and suppresses
 		// core / plugin admin notices for the wizard render.
 		$this->loader->add_filter( 'admin_body_class', $plugin_admin, 'full_page_body_class' );
+		$this->loader->add_filter( 'admin_body_class', $plugin_admin, 'brand_body_class' );
 		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'suppress_admin_notices_on_quick_connect', 1000 );
 
 		/**

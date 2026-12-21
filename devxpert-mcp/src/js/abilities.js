@@ -538,30 +538,9 @@ const DEFAULT_TOOL_SLUGS = [
 						const value = ( item.type || 'tool' ).toLowerCase();
 						const label =
 							value.charAt( 0 ).toUpperCase() + value.slice( 1 );
-						// Palette per ability kind — inline so DataViews'
-						// cell-level styles can't fight us on specificity.
-						// Matches the 1A mockup palette.
-						const palette = {
-							tool: { bg: '#dbeafe', fg: '#1e40af' },
-							prompt: { bg: '#f3e8ff', fg: '#6b21a8' },
-							resource: { bg: '#dcfce7', fg: '#166534' },
-						};
-						const c = palette[ value ] || palette.tool;
 						return createElement(
 							'span',
-							{
-								style: {
-									display: 'inline-block',
-									padding: '3px 10px',
-									borderRadius: '4px',
-									background: c.bg,
-									color: c.fg,
-									fontSize: '12px',
-									fontWeight: 600,
-									lineHeight: 1.4,
-									letterSpacing: '0.01em',
-								},
-							},
+							{ className: 'devxpert-mcp-abilities-tag' },
 							label,
 						);
 					},
@@ -575,24 +554,7 @@ const DEFAULT_TOOL_SLUGS = [
 						item.category
 							? createElement(
 								'span',
-								{
-									style: {
-										display: 'inline-block',
-										padding: '2px 8px',
-										border: '1px solid #dcdcde',
-										borderRadius: '3px',
-										background: '#f0f0f1',
-										color: '#50575e',
-										fontFamily:
-												'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
-										fontSize: '12px',
-										lineHeight: 1.4,
-										maxWidth: '100%',
-										overflow: 'hidden',
-										textOverflow: 'ellipsis',
-										verticalAlign: 'middle',
-									},
-								},
+								{ className: 'devxpert-mcp-abilities-tag' },
 								item.category,
 							)
 							: null,

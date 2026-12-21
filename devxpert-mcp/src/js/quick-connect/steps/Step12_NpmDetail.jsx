@@ -48,17 +48,7 @@ const Step12_NpmDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
-			<span
-				style={ {
-					display: 'block',
-					fontSize: 11,
-					fontWeight: 600,
-					letterSpacing: '0.06em',
-					textTransform: 'uppercase',
-					color: '#757575',
-					marginBottom: 8,
-				} }
-			>
+			<span className="qs-group-label">
 				{ __( 'Command', 'devxpert-mcp' ) }
 			</span>
 
@@ -74,48 +64,26 @@ const Step12_NpmDetail = () => {
 				);
 			} ) }
 
-			<div
-				style={ {
-					display: 'flex',
-					flexDirection: 'column',
-					gap: 12,
-					marginTop: 20,
-					marginBottom: 20,
-				} }
-			>
-				<div style={ { display: 'flex', alignItems: 'center', gap: 16 } }>
-					<strong style={ { flex: '0 0 120px' } }>
+			<div className="qs-facts">
+				<div className="qs-facts__row">
+					<strong>
 						{ __( 'Site URL', 'devxpert-mcp' ) }
 					</strong>
-					<code
-						style={ {
-							background: '#f0f0f0',
-							padding: '3px 8px',
-							borderRadius: 2,
-							fontSize: 12,
-						} }
-					>
+					<code>
 						{ bootstrap.siteUrl }
 					</code>
 				</div>
-				<div style={ { display: 'flex', alignItems: 'center', gap: 16 } }>
-					<strong style={ { flex: '0 0 120px' } }>
+				<div className="qs-facts__row">
+					<strong>
 						{ __( 'Server', 'devxpert-mcp' ) }
 					</strong>
-					<code
-						style={ {
-							background: '#f0f0f0',
-							padding: '3px 8px',
-							borderRadius: 2,
-							fontSize: 12,
-						} }
-					>
+					<code>
 						{ server.slug }
 					</code>
 				</div>
 			</div>
 
-			<p style={ { fontSize: 12, color: '#757575', lineHeight: 1.5 } }>
+			<p className="qs-hint">
 				{ __(
 					'The CLI prompts for an Application Password on first run and stores it in your OS keychain.',
 					'devxpert-mcp'

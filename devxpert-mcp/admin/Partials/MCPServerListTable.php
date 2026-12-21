@@ -284,7 +284,7 @@ class MCPServerListTable extends \WP_List_Table {
 		);
 
 		$edit_html = sprintf(
-			'<a href="%s" class="button button-small button-primary devxpert-btn-edit">%s</a>',
+			'<a href="%s" class="button button-small devxpert-btn-edit">%s</a>',
 			esc_url( $edit_url ),
 			esc_html__( 'Edit', 'devxpert-mcp' )
 		);

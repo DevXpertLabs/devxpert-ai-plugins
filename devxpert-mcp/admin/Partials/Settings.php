@@ -893,12 +893,12 @@ class Settings {
 
 		echo '<div class="wrap">';
 		printf(
-			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action">%s</a> <a href="%s" class="page-title-action">%s</a><hr class="wp-header-end" />',
+			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action devxpert-title-primary">%s</a> <a href="%s" class="page-title-action">%s</a><hr class="wp-header-end" />',
 			esc_html__( 'MCP Servers', 'devxpert-mcp' ),
-			esc_url( $create_url ), // SEC-S2: defense in depth — esc_url is idempotent.
-			esc_html__( 'Add New', 'devxpert-mcp' ),
 			esc_url( $quick_connect_url ),
-			esc_html__( 'Connect via Devxpert', 'devxpert-mcp' )
+			esc_html__( 'Connect via Devxpert', 'devxpert-mcp' ),
+			esc_url( $create_url ), // SEC-S2: defense in depth — esc_url is idempotent.
+			esc_html__( 'Add New', 'devxpert-mcp' )
 		);
 
 		echo '<form method="post">';
@@ -1090,7 +1090,7 @@ class Settings {
 
 		echo '<div class="wrap">';
 		printf(
-			'<h1>%s — %s</h1>',
+			'<h1>%s: %s</h1>',
 			esc_html__( 'Edit MCP Server', 'devxpert-mcp' ),
 			esc_html( $row->server_name )
 		);

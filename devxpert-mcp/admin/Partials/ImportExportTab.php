@@ -760,15 +760,12 @@ final class ImportExportTab {
 	}
 
 	/**
-	 * Print this tab's stylesheet, once.
+	 * Hide the vendor's stray submit button, once.
 	 *
-	 * A `<style>` block rather than an enqueued file because this plugin's
-	 * admin CSS ships through `build/css/backend.css`, and adding to it would
-	 * pull a webpack build and the committed-bundle staleness gate into a
-	 * feature that otherwise has no JavaScript and no bundle. The trade is a
-	 * few hundred bytes inline on one screen; revisit if this grows.
+	 * The tab's look lives in `src/scss/_import-export.scss`. This one rule
+	 * stays inline because its selector matches every settings tab, so it must
+	 * be printed only while this tab is on screen.
 	 *
-	 * It also carries the one rule that is a workaround rather than styling:
 	 * `TabbedPageRenderer::render()` calls `submit_button()` unconditionally
 	 * and offers no filter, so a tab with nothing to save still gets one. It
 	 * would post to `options.php` with an empty whitelist, report "Settings
@@ -787,42 +784,7 @@ final class ImportExportTab {
 
 		$printed = true;
 
-		echo '<style>
-.devxpert-ie{max-width:900px}
-.devxpert-ie .wrap-form-save,.wrap form > p.submit:last-of-type{display:none}
-.devxpert-ie-card{background:#fff;border:1px solid #dcdcde;margin:0 0 24px}
-.devxpert-ie-card__head{padding:20px 24px 16px;border-bottom:1px solid #f0f0f1}
-.devxpert-ie-card__head h2{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.3}
-.devxpert-ie-card__head p{margin:0;font-size:13px;line-height:1.55;color:#646970;text-wrap:pretty}
-.devxpert-ie-card__foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 24px}
-.devxpert-ie-card__body{padding:20px 24px 22px}
-.devxpert-ie-server{padding:16px 24px;border-bottom:1px solid #f0f0f1}
-.devxpert-ie-server:last-child{border-bottom:0}
-.devxpert-ie-server:hover{background:#f6f7f7}
-.devxpert-ie-server__name{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0}
-.devxpert-ie-server__name strong{font-size:14px;font-weight:600}
-.devxpert-ie-slug{font-family:Menlo,Consolas,monospace;font-size:11.5px;color:#646970;background:#f0f0f1;border-radius:2px;padding:2px 6px}
-.devxpert-ie-meta{margin:6px 0 0 24px;font-size:12.5px;color:#646970;font-variant-numeric:tabular-nums}
-.devxpert-ie-pill{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;border:1px solid}
-.devxpert-ie-pill--all{background:#edfaef;border-color:#a7e3b4;color:#00450c}
-.devxpert-ie-pill--per{background:#f0f4ff;border-color:#bcc8f5;color:#1d35b4}
-.devxpert-ie-pill--plugin{background:#f6f7f7;border-color:#dcdcde;color:#646970}
-.devxpert-ie-blocks{margin:12px 0 0 24px;padding:12px 14px;background:#f6f7f7;border-radius:2px}
-.devxpert-ie-blocks__label{display:block;margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#646970}
-.devxpert-ie-blocks__grid{display:flex;flex-wrap:wrap;gap:8px 20px}
-.devxpert-ie-blocks__grid label{font-size:13px;display:inline-flex;align-items:center;gap:6px;margin:0}
-.devxpert-ie-note{margin:8px 0 0 24px;padding:9px 12px;background:#fcf9e8;border-left:3px solid #f0b849;border-radius:2px;font-size:12.5px;line-height:1.55;color:#3c434a}
-.devxpert-ie-callout{display:flex;padding:11px 14px;background:#edfaef;border-left:4px solid #008a20;border-radius:2px;font-size:13px;line-height:1.6;margin:0 0 16px}
-.devxpert-ie-field{margin:0 0 14px}
-.devxpert-ie-field input[type=file]{display:block}
-.devxpert-ie-snap{display:flex;align-items:center;gap:16px;padding:13px 24px;border-bottom:1px solid #f0f0f1}
-.devxpert-ie-snap:last-child{border-bottom:0}
-.devxpert-ie-snap:hover{background:#f6f7f7}
-.devxpert-ie-snap__when{flex:1;min-width:0}
-.devxpert-ie-snap__when strong{display:block;font-size:13.5px}
-.devxpert-ie-snap__when span{font-size:12.5px;color:#646970}
-.devxpert-ie-empty{padding:20px 24px;font-size:13px;color:#646970}
-</style>';
+		echo '<style>.devxpert-ie .wrap-form-save,.wrap form > p.submit:last-of-type{display:none}</style>';
 	}
 
 	/**

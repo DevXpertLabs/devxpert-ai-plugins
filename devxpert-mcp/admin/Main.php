@@ -8,6 +8,11 @@
 
 namespace Devxpert_MCP\Admin;
 
+use Devxpert_MCP\Admin\Partials\ActivityLogPage;
+use Devxpert_MCP\Admin\Partials\ClientsPage;
+use Devxpert_MCP\Admin\Partials\ImportExportTab;
+use Devxpert_MCP\Admin\Partials\SettingsMenu;
+use Devxpert_MCP\Admin\Partials\TroubleshootPage;
 use Devxpert_MCP\Includes\Abilities\ToolAbilities;
 use Devxpert_MCP\Includes\Utilities\AdminPageSlugs;
 use Devxpert_MCP\Includes\Utilities\LocalEnvironment;
@@ -76,6 +81,79 @@ class Main {
 	}
 
 	/**
+	 * Whether the current request renders one of this plugin's own screens.
+	 *
+	 * Wider than is_plugin_admin_screen() in one direction and narrower in the
+	 * other. It includes the Clients, Logs and Troubleshoot pages, which load
+	 * no backend.css. On the Settings page, which every Devxpert plugin shares,
+	 * it matches only the two tabs this plugin owns, so a sibling's tab is
+	 * never recoloured.
+	 *
+	 * @since 0.5.0
+	 * @return bool
+	 */
+	private function is_branded_screen(): bool {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$tab  = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		if ( 'devxpert-settings' === $page ) {
+			return in_array( $tab, array( SettingsMenu::TAB_SLUG, ImportExportTab::TAB_SLUG ), true );
+		}
+
+		return in_array(
+			$page,
+			array(
+				AdminPageSlugs::PARENT,
+				ClientsPage::PAGE_SLUG,
+				ActivityLogPage::PAGE_SLUG,
+				TroubleshootPage::PAGE_SLUG,
+			),
+			true
+		);
+	}
+
+	/**
+	 * Add the class that scopes the brand tokens to this plugin's screens.
+	 *
+	 * On <body> rather than on the page wrapper because modals and popovers
+	 * from @wordpress/components render outside the wrapper.
+	 *
+	 * @since 0.5.0
+	 * @param string $classes Space-separated body class string.
+	 * @return string Amended class string.
+	 */
+	public function brand_body_class( $classes ): string {
+		if ( ! $this->is_branded_screen() ) {
+			return (string) $classes;
+		}
+		return trim( $classes . ' devxpert-mcp-admin' );
+	}
+
+	/**
+	 * Enqueue the token and brand layer on this plugin's screens.
+	 *
+	 * @since 0.5.0
+	 * @return void
+	 */
+	private function maybe_enqueue_admin_theme(): void {
+		if ( ! $this->is_branded_screen() ) {
+			return;
+		}
+		$asset = $this->read_asset_manifest( 'build/css/admin-theme.asset.php' );
+		if ( null === $asset ) {
+			return;
+		}
+		wp_enqueue_style(
+			$this->plugin_name . '-admin-theme',
+			esc_url( \DEVXPERT_MCP_PLUGIN_URL . 'build/css/admin-theme.css' ),
+			$asset['dependencies'],
+			$asset['version']
+		);
+	}
+
+	/**
 	 * Lazy-load an asset manifest. Returns null when the file is missing
 	 * so callers can silently skip enqueue (FR-019).
 	 *
@@ -100,6 +178,8 @@ class Main {
 	 * Wired on `admin_enqueue_scripts` by Includes\Main::define_admin_hooks().
 	 */
 	public function enqueue_styles(): void {
+		$this->maybe_enqueue_admin_theme();
+
 		if ( ! $this->is_plugin_admin_screen() ) {
 			return;
 		}

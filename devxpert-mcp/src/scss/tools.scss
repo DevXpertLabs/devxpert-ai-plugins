@@ -74,3 +74,171 @@
 		}
 	}
 }
+
+// Two panes: what can be added, and what this server serves.
+.devxpert-mcp-tools-panes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 20px;
+	align-items: start;
+	margin-top: 22px;
+}
+
+.devxpert-mcp-tools-pane {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid $acmcp-border;
+	border-radius: 4px;
+	background: $acmcp-inner-bg;
+
+	&__head {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		padding: 13px 16px;
+		border-bottom: 1px solid $acmcp-border;
+		background: devxpert-token('surface');
+	}
+
+	&__title {
+		margin: 0;
+		color: $acmcp-text-primary;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__count {
+		color: $acmcp-text-tertiary;
+		font-size: 13px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__search {
+		padding: 12px 14px;
+		border-bottom: 1px solid devxpert-token('border');
+	}
+
+	&__list {
+		max-height: 560px;
+		overflow: auto;
+	}
+
+	&__empty {
+		padding: 40px 24px;
+		color: $acmcp-text-tertiary;
+		text-align: center;
+	}
+
+	&__warning {
+		padding: 20px 24px;
+		border-left: 4px solid devxpert-token('warning-border');
+		background: devxpert-token('warning-bg');
+		color: $acmcp-text-primary;
+
+		strong {
+			font-size: 14px;
+		}
+
+		p {
+			margin: 6px 0 12px;
+			line-height: 1.55;
+		}
+	}
+}
+
+.devxpert-mcp-tools-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 13px 16px;
+	border-bottom: 1px solid devxpert-token('hairline');
+
+	&:last-child {
+		border-bottom: 0;
+	}
+
+	&__tick {
+		flex: none;
+		width: 18px;
+		color: devxpert-token('success-text');
+		font-weight: 700;
+		text-align: center;
+	}
+
+	&__main {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__titlerow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 9px;
+	}
+
+	&__title {
+		color: $acmcp-text-primary;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__slug {
+		display: inline-block;
+		margin-top: 5px;
+		padding: 2px 7px;
+		border-radius: 2px;
+		background: devxpert-token('hairline');
+		color: $acmcp-text-primary;
+		font-size: 12px;
+		word-break: break-all;
+	}
+
+	&__desc {
+		margin-top: 7px;
+		color: $acmcp-text-tertiary;
+		font-size: 13px;
+		line-height: 1.55;
+	}
+}
+
+// Tool, Prompt, Resource and Built-in are kinds, not states. The word tells
+// them apart; four hues only added colours that had to be learned.
+.devxpert-mcp-tools-type-badge {
+	display: inline-block;
+	padding: 1px 8px;
+	border: 1px solid devxpert-token('border');
+	border-radius: 2px;
+	background: devxpert-token('surface');
+	color: devxpert-token('muted');
+	font-size: 12px;
+	font-weight: 500;
+
+	&--builtin {
+		border-color: devxpert-token('brand-tint-border');
+		background: devxpert-token('brand-tint');
+		color: devxpert-token('brand-strong');
+	}
+}
+
+.devxpert-mcp-tools-pending {
+	margin: 4px 0 0;
+	color: $acmcp-text-tertiary;
+}
+
+.devxpert-mcp-tools-about {
+	margin: 20px 0 0;
+	color: $acmcp-text-tertiary;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.devxpert-mcp-tools-saving {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 24px;
+	color: $acmcp-text-tertiary;
+	font-size: 13px;
+}

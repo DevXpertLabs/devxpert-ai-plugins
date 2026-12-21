@@ -92,7 +92,7 @@ final class DangerZoneTab extends AbstractServerTab {
 		);
 
 		printf(
-			'<h2 style="color:#d63638;">%s</h2>',
+			'<h2 class="devxpert-danger-title">%s</h2>',
 			esc_html__( 'Danger Zone', 'devxpert-mcp' )
 		);
 		printf(
@@ -110,7 +110,7 @@ final class DangerZoneTab extends AbstractServerTab {
 			esc_html__( 'Yes, I understand this is permanent.', 'devxpert-mcp' )
 		);
 		printf(
-			'<p><button type="submit" class="button button-primary" style="background:#d63638; border-color:#d63638;" data-devxpert-confirm="%s">%s</button></p>',
+			'<p><button type="submit" class="button button-primary devxpert-btn-danger" data-devxpert-confirm="%s">%s</button></p>',
 			esc_attr__( 'Delete this server? This action cannot be undone.', 'devxpert-mcp' ),
 			esc_html__( 'Delete Server', 'devxpert-mcp' )
 		);

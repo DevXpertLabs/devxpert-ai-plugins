@@ -38,13 +38,13 @@ const Step13_WpCliDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
-			<h3 style={ { margin: '0 0 6px', fontSize: 16 } }>
+			<h3 className="qs-panel-title">
 				{ __(
 					'STDIO Transport (Local / Subprocess Mode)',
 					'devxpert-mcp'
 				) }
 			</h3>
-			<p style={ { fontSize: 13, color: '#757575', lineHeight: 1.55, marginBottom: 20 } }>
+			<p className="qs-hint">
 				{ __(
 					'MCP clients can also connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. Ideal for local WordPress installs — no credentials transmitted over the network.',
 					'devxpert-mcp'

@@ -29,9 +29,9 @@ function Row( { label, value } ) {
 	}
 
 	return (
-		<div style={ { display: 'flex', gap: '12px', padding: '2px 0' } }>
-			<span style={ { minWidth: '160px', color: '#646970' } }>{ label }</span>
-			<span style={ { wordBreak: 'break-word' } }>{ String( value ) }</span>
+		<div className="devxpert-mcp-activity__detail-row">
+			<span className="devxpert-mcp-activity__detail-label">{ label }</span>
+			<span className="devxpert-mcp-activity__detail-value">{ String( value ) }</span>
 		</div>
 	);
 }
@@ -100,7 +100,7 @@ export default function DetailPanel( { event } ) {
 	}
 
 	return (
-		<div style={ { padding: '8px 0', fontSize: '13px' } }>
+		<div className="devxpert-mcp-activity__detail">
 			<Row label={ __( 'When', 'devxpert-mcp' ) } value={ detail.created_at_local } />
 			<Row label={ __( 'Server', 'devxpert-mcp' ) } value={ detail.server_slug } />
 			<Row
@@ -137,19 +137,10 @@ export default function DetailPanel( { event } ) {
 
 			{ detail.input_preview && (
 				<>
-					<p style={ { margin: '12px 0 4px', color: '#646970' } }>
+					<p className="devxpert-mcp-activity__detail-heading">
 						{ __( 'Input (redacted, truncated)', 'devxpert-mcp' ) }
 					</p>
-					<pre
-						style={ {
-							margin: 0,
-							padding: '8px',
-							background: '#f6f7f7',
-							overflowX: 'auto',
-							whiteSpace: 'pre-wrap',
-							wordBreak: 'break-word',
-						} }
-					>
+					<pre>
 						{ detail.input_preview }
 					</pre>
 				</>
@@ -157,19 +148,10 @@ export default function DetailPanel( { event } ) {
 
 			{ detail.output_preview && (
 				<>
-					<p style={ { margin: '12px 0 4px', color: '#646970' } }>
+					<p className="devxpert-mcp-activity__detail-heading">
 						{ __( 'Result', 'devxpert-mcp' ) }
 					</p>
-					<pre
-						style={ {
-							margin: 0,
-							padding: '8px',
-							background: '#f6f7f7',
-							overflowX: 'auto',
-							whiteSpace: 'pre-wrap',
-							wordBreak: 'break-word',
-						} }
-					>
+					<pre>
 						{ detail.output_preview }
 					</pre>
 				</>
@@ -177,7 +159,7 @@ export default function DetailPanel( { event } ) {
 
 			{ detail.event_type === 'request' && (
 				<>
-					<p style={ { margin: '12px 0 4px', fontWeight: 600 } }>
+					<p className="devxpert-mcp-activity__detail-heading">
 						{ __( 'Abilities run', 'devxpert-mcp' ) } ({ children.length })
 					</p>
 					{ children.length === 0 ? (

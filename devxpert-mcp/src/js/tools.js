@@ -38,7 +38,7 @@ import '../scss/tools.scss';
  *
  * F025: no longer filters the left "All abilities" pool — protocol slugs are
  * first-class entries visible in both panes with the recommended-defaults
- * color treatment (see TYPE_STYLE.Built-in).
+ * color treatment (the `--builtin` badge).
  *
  * F087: also the boot-time fallback for `toolSlugs` — PHP seeds the tool-level
  * list with exactly these three (`ToolPolicy::PROTOCOL_TOOLS`).
@@ -92,19 +92,6 @@ const BUILTIN_ABILITIES = [
 		type: 'Built-in',
 	},
 ];
-
-/**
- * Type badge palette — matches the mockup at tools-ui.zip → Tools Selection.dc.html:178-183.
- * `Built-in` is F020's addition for the three protocol tools shown always-added
- * in the right column — muted amber to visually distinguish from operator-curated
- * types.
- */
-const TYPE_STYLE = {
-	Tool: { bg: '#e5f0f8', fg: '#0a4b78' },
-	Prompt: { bg: '#f3e8fd', fg: '#6b21a8' },
-	Resource: { bg: '#e6f6ec', fg: '#0a6b3d' },
-	'Built-in': { bg: '#fef7e0', fg: '#8a6d00' },
-};
 
 /**
  * Defensive filter boundary. Mirrors src/js/abilities.js:safeApplyFilters —
@@ -165,26 +152,13 @@ function AbilityRow( { ability, side, onAction, actionLabel, busy } ) {
 		{ side },
 	);
 	// F025: protocol tools are first-class entries in either pane; they no
-	// longer occupy their own "locked" side. Detect by slug so the visual
-	// treatment ("Built-in" badge + #fef7e0 background) travels with the row
-	// regardless of which pane it's in.
+	// longer occupy their own "locked" side. Detect by slug so the "Built-in"
+	// badge travels with the row regardless of which pane it's in.
 	const isProtocolTool = PROTOCOL_TOOL_SLUGS.includes( ability.name );
-	const typeStyle = isProtocolTool
-		? TYPE_STYLE[ 'Built-in' ]
-		: TYPE_STYLE[ ability.type ] || { bg: '#f0f0f1', fg: '#50575e' };
 	const rowClass = [ 'devxpert-mcp-tools-row', decoration.className ]
 		.filter( Boolean )
 		.join( ' ' );
 	const showCheckmark = side === 'added';
-	// F025: protocol rows keep the recommended-defaults tint in both panes.
-	// Non-protocol added rows keep the F020 subtle blue; non-protocol available
-	// rows keep the neutral white.
-	let rowBg = '';
-	if ( isProtocolTool ) {
-		rowBg = '#fef7e0';
-	} else if ( side === 'added' ) {
-		rowBg = '#f9fcff';
-	}
 	const displayType = isProtocolTool ? 'Built-in' : ability.type;
 	// Every added row reads the same. The tick means "added to this server",
 	// which is a CURATION state — it does not claim the tool is being served
@@ -196,124 +170,57 @@ function AbilityRow( { ability, side, onAction, actionLabel, busy } ) {
 	// one, so a server configured exactly as intended read as fifteen problems.
 	// What IS being served is stated once, in the line above the panes, where
 	// one sentence serves the whole list instead of decorating every row.
-	const badgeStyle = isProtocolTool
-		? { bg: '#fdefb2', fg: '#8a6d00' }
-		: { bg: '#e6f6ec', fg: '#0a6b3d' };
 
 	return createElement(
 		'div',
-		{
-			className: rowClass,
-			style: {
-				display: 'flex',
-				alignItems: 'flex-start',
-				gap: '12px',
-				padding: '13px 16px',
-				borderBottom: '1px solid #f0f0f1',
-				background: rowBg,
-			},
-		},
+		{ className: rowClass },
 		showCheckmark
 			? createElement(
 				'span',
-				{
-					style: {
-						flex: 'none',
-						width: '22px',
-						height: '22px',
-						borderRadius: '50%',
-						background: badgeStyle.bg,
-						color: badgeStyle.fg,
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						fontSize: '13px',
-						fontWeight: 700,
-						marginTop: '1px',
-					},
-				},
+				{ className: 'devxpert-mcp-tools-row__tick', 'aria-hidden': true },
 				'✓',
 			)
 			: null,
 		decoration.prepend || null,
 		createElement(
 			'div',
-			{ style: { flex: 1, minWidth: 0 } },
+			{ className: 'devxpert-mcp-tools-row__main' },
 			createElement(
 				'div',
-				{
-					style: {
-						display: 'flex',
-						alignItems: 'center',
-						gap: '9px',
-						flexWrap: 'wrap',
-					},
-				},
+				{ className: 'devxpert-mcp-tools-row__titlerow' },
 				createElement(
 					'span',
-					{
-						style: {
-							fontSize: '14px',
-							fontWeight: 700,
-							color: '#1d2327',
-						},
-					},
+					{ className: 'devxpert-mcp-tools-row__title' },
 					ability.label || ability.name,
 				),
 				displayType
 					? createElement(
 						'span',
 						{
-							style: {
-								display: 'inline-block',
-								fontSize: '11.5px',
-								fontWeight: 600,
-								borderRadius: '3px',
-								padding: '2px 8px',
-								background: typeStyle.bg,
-								color: typeStyle.fg,
-							},
+							className: isProtocolTool
+								? 'devxpert-mcp-tools-type-badge devxpert-mcp-tools-type-badge--builtin'
+								: 'devxpert-mcp-tools-type-badge',
 						},
 						displayType,
 					)
 					: null,
 			),
 			createElement(
-				'div',
-				{ style: { marginTop: '5px' } },
-				createElement(
-					'code',
-					{
-						style: {
-							fontSize: '12px',
-							background: '#f0f0f1',
-							color: '#2c3338',
-							padding: '2px 7px',
-							borderRadius: '3px',
-							wordBreak: 'break-all',
-						},
-					},
-					ability.name,
-				),
+				'code',
+				{ className: 'devxpert-mcp-tools-row__slug' },
+				ability.name,
 			),
 			ability.description
 				? createElement(
 					'div',
-					{
-						style: {
-							fontSize: '12.5px',
-							color: '#646970',
-							lineHeight: 1.55,
-							marginTop: '7px',
-						},
-					},
+					{ className: 'devxpert-mcp-tools-row__desc' },
 					ability.description,
 				)
 				: null,
 			decoration.append || null,
 		),
 		createElement( Button, {
-			variant: side === 'added' ? 'secondary' : 'primary',
+			variant: 'secondary',
 			isSmall: true,
 			disabled: !! busy,
 			onClick: () => onAction( ability.name ),
@@ -953,8 +860,7 @@ function ToolsApp( { serverId } ) {
 					? createElement(
 						'p',
 						{
-							className: 'description',
-							style: { margin: '4px 0 0', color: '#646970' },
+							className: 'description devxpert-mcp-tools-pending',
 						},
 						membership.pending,
 					)
@@ -1061,63 +967,32 @@ function ToolsApp( { serverId } ) {
 		// only ever agree or be a bug.
 		createElement(
 			'div',
-			{
-				style: {
-					display: 'grid',
-					gridTemplateColumns: '1fr 1fr',
-					gap: '20px',
-					marginTop: '22px',
-					alignItems: 'start',
-				},
-			},
+			{ className: 'devxpert-mcp-tools-panes' },
 			// LEFT column: available abilities.
 			createElement(
-				'div',
-				{
-					style: {
-						border: '1px solid #c3c4c7',
-						borderRadius: '8px',
-						overflow: 'hidden',
-						display: 'flex',
-						flexDirection: 'column',
-					},
-				},
+				'section',
+				{ className: 'devxpert-mcp-tools-pane' },
 				createElement(
 					'div',
-					{
-						style: {
-							padding: '13px 16px',
-							background: '#f6f7f7',
-							borderBottom: '1px solid #c3c4c7',
-							display: 'flex',
-							alignItems: 'center',
-							justifyContent: 'space-between',
-							gap: '10px',
-						},
-					},
+					{ className: 'devxpert-mcp-tools-pane__head' },
 					createElement(
-						'div',
-						null,
-						createElement(
-							'span',
-							{ style: { fontSize: '14px', fontWeight: 700 } },
-							__( 'Available tools', 'devxpert-mcp' ),
-						),
-						' ',
-						createElement(
-							'span',
-							{ style: { fontSize: '12.5px', color: '#646970' } },
-							sprintf(
-								/* translators: %d: available ability count */
-								__( '%d available', 'devxpert-mcp' ),
-								visibleAvailable.length,
-							),
+						'h3',
+						{ className: 'devxpert-mcp-tools-pane__title' },
+						__( 'Available tools', 'devxpert-mcp' ),
+					),
+					createElement(
+						'span',
+						{ className: 'devxpert-mcp-tools-pane__count' },
+						sprintf(
+							/* translators: %d: available ability count */
+							__( '%d available', 'devxpert-mcp' ),
+							visibleAvailable.length,
 						),
 					),
 				),
 				createElement(
 					'div',
-					{ style: { padding: '12px 14px', borderBottom: '1px solid #e0e0e2' } },
+					{ className: 'devxpert-mcp-tools-pane__search' },
 					createElement( SearchControl, {
 						value: search,
 						onChange: setSearch,
@@ -1126,11 +1001,11 @@ function ToolsApp( { serverId } ) {
 				),
 				createElement(
 					'div',
-					{ style: { maxHeight: '560px', overflow: 'auto' } },
+					{ className: 'devxpert-mcp-tools-pane__list' },
 					visibleAvailable.length === 0
 						? createElement(
 							'div',
-							{ style: { padding: '40px 24px', textAlign: 'center', color: '#646970' } },
+							{ className: 'devxpert-mcp-tools-pane__empty' },
 							search.trim()
 								? __( 'No tools match your search.', 'devxpert-mcp' )
 								: __( 'Every available tool has been added to this server.', 'devxpert-mcp' ),
@@ -1149,111 +1024,54 @@ function ToolsApp( { serverId } ) {
 			),
 			// RIGHT column: added tools.
 			createElement(
-				'div',
-				{
-					style: {
-						border: '1px solid #c3c4c7',
-						borderRadius: '8px',
-						overflow: 'hidden',
-						display: 'flex',
-						flexDirection: 'column',
-					},
-				},
+				'section',
+				{ className: 'devxpert-mcp-tools-pane' },
 				createElement(
 					'div',
-					{
-						style: {
-							padding: '13px 16px',
-							background: '#f0f6fc',
-							borderBottom: '1px solid #c3c4c7',
-							display: 'flex',
-							alignItems: 'center',
-							justifyContent: 'space-between',
-							gap: '10px',
-						},
-					},
+					{ className: 'devxpert-mcp-tools-pane__head' },
 					createElement(
-						'div',
-						null,
-						createElement(
-							'span',
-							{ style: { fontSize: '14px', fontWeight: 700 } },
-							__( 'Added as tools', 'devxpert-mcp' ),
-						),
-						' ',
-						createElement(
-							'span',
-							{
-								style: {
-									display: 'inline-flex',
-									alignItems: 'center',
-									justifyContent: 'center',
-									minWidth: '20px',
-									height: '20px',
-									padding: '0 6px',
-									borderRadius: '10px',
-									background: '#2271b1',
-									color: '#fff',
-									fontSize: '12px',
-									fontWeight: 700,
-								},
-								title: __(
-									'Composed union of enabled built-in defaults and curated abilities.',
-									'devxpert-mcp',
-								),
-							},
-							String( shown.size ),
-						),
+						'h3',
+						{ className: 'devxpert-mcp-tools-pane__title' },
+						__( 'Added as tools', 'devxpert-mcp' ),
+					),
+					createElement(
+						'span',
+						{
+							className: 'devxpert-mcp-tools-pane__count',
+							title: __(
+								'Composed union of enabled built-in defaults and curated abilities.',
+								'devxpert-mcp',
+							),
+						},
+						String( shown.size ),
 					),
 				),
 				createElement(
 					'div',
-					{ style: { maxHeight: '632px', overflow: 'auto', flex: 1 } },
-					// F025: single unified list — protocol slugs (with #fef7e0
-					// background applied via AbilityRow's isProtocolTool
-					// detection) render first, curated slugs after. The former
-					// separate "Always available" section is gone; operators
-					// can now Remove protocol slugs via the confirmation dialog.
+					{ className: 'devxpert-mcp-tools-pane__list' },
+					// F025: single unified list. Protocol slugs render first,
+					// curated slugs after. Operators can Remove protocol slugs
+					// via the confirmation dialog.
 					addedRows.length === 0
 						? createElement(
 							// FR-017 empty-state warning banner: rendered
 							// INSIDE the pane so operators immediately see
 							// why the pane is empty and how to recover.
 							'div',
-							{
-								style: {
-									padding: '20px 24px',
-									background: '#fcf9f0',
-									borderLeft: '4px solid #dba617',
-								},
-							},
+							{ className: 'devxpert-mcp-tools-pane__warning' },
 							createElement(
-								'div',
-								{
-									style: {
-										fontSize: '14px',
-										fontWeight: 700,
-										color: '#3c434a',
-										marginBottom: '6px',
-									},
-								},
+								'strong',
+								null,
 								__(
 									'This server has no tools',
 									'devxpert-mcp',
 								),
 							),
 							createElement(
-								'div',
-								{
-									style: {
-										fontSize: '13px',
-										color: '#3c434a',
-										lineHeight: 1.55,
-										marginBottom: '12px',
-									},
-								},
+								'p',
+								null,
 								__(
-									"This server has no tools. AI clients can't discover or execute abilities. Click Reset to restore defaults.",
+									"AI clients can't discover or run abilities here. Reset to restore the defaults.",
 									'devxpert-mcp',
 								),
 							),
@@ -1384,28 +1202,13 @@ function ToolsApp( { serverId } ) {
 				),
 			)
 			: null,
-		// mcp-adapter info banner (always visible below the columns).
+		// mcp-adapter note (always visible below the columns).
 		createElement(
-			'div',
-			{
-				style: {
-					display: 'flex',
-					alignItems: 'flex-start',
-					gap: '12px',
-					background: '#fff',
-					border: '1px solid #c3c4c7',
-					borderLeft: '4px solid #2271b1',
-					padding: '13px 16px',
-					marginTop: '20px',
-				},
-			},
-			createElement(
-				'div',
-				{ style: { fontSize: '13.5px', color: '#3c434a', lineHeight: 1.55 } },
-				__(
-					'Every ability added here is exposed as an MCP tool through the wordpress/mcp-adapter package. AI clients call these tools to run the underlying WordPress abilities registered in the Abilities tab.',
-					'devxpert-mcp',
-				),
+			'p',
+			{ className: 'devxpert-mcp-tools-about' },
+			__(
+				'Every ability added here is exposed as an MCP tool through the wordpress/mcp-adapter package. AI clients call these tools to run the underlying WordPress abilities registered in the Abilities tab.',
+				'devxpert-mcp',
 			),
 		),
 		// Saving indicator — subtle spinner shown while a POST is in-flight,
@@ -1414,18 +1217,7 @@ function ToolsApp( { serverId } ) {
 		saving
 			? createElement(
 				'div',
-				{
-					style: {
-						display: 'flex',
-						alignItems: 'center',
-						gap: '10px',
-						marginTop: '24px',
-						paddingTop: '20px',
-						borderTop: '1px solid #e0e0e2',
-						fontSize: '13px',
-						color: '#646970',
-					},
-				},
+				{ className: 'devxpert-mcp-tools-saving' },
 				createElement( Spinner ),
 				__( 'Saving…', 'devxpert-mcp' ),
 			)

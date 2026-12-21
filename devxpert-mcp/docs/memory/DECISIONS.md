@@ -3302,3 +3302,24 @@ the code. The done flag is written only when every step succeeded.
   beside the new one and recreate legacy tables.
 
 **Related**: F095 (`OAuthDataMigration`, whose legacy source tables this migration also renames).
+
+### 2026-12-21 — D66 / DEC-BRAND-TOKENS-SCOPED-BY-BODY-CLASS — One token file, applied through a body class
+
+**Status**
+Active
+
+**Why this is durable**
+Colours were literals spread over SCSS, PHP and JS. Any new screen that adds a literal restarts that drift.
+
+**Decision**
+Colours live in `src/scss/_tokens.scss` and are read with `devxpert-token('name')`. `body.devxpert-mcp-admin`
+scopes the custom properties and the wp-admin overrides. It sits on `<body>` because modals render outside the
+page wrapper. `Admin\Main::is_branded_screen()` is the only place that decides which screens get it, and on the
+shared Settings page it matches only this plugin's two tabs.
+
+**Consequences**
+- A new admin page must be added to `is_branded_screen()` and to `BrandScreenTest`.
+- `templates/oauth/*.php` load no stylesheet and repeat the values.
+- CSS duplicated in Devxpert Pro (D51) needs the same change there.
+
+**Related**: D50, D51, A22, B81, `DESIGN.md`, `specs/102-brand-design-tokens/`.

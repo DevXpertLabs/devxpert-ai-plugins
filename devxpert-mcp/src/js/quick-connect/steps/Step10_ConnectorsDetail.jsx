@@ -155,10 +155,10 @@ const Step10_ConnectorsDetail = () => {
 
 			{ activeConnector && (
 				<div>
-					<h3 style={ { margin: '0 0 12px', fontSize: 16 } }>
+					<h3 className="qs-panel-title">
 						{ activeConnector.name || activeConnector.slug }
 					</h3>
-					<p style={ { fontSize: 13, color: '#757575', marginBottom: 8 } }>
+					<p className="qs-hint">
 						{ __(
 							'MCP URL to paste into your AI client:',
 							'devxpert-mcp'

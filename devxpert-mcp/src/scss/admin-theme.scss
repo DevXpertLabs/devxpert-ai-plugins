@@ -1,0 +1,145 @@
+/**
+ * Admin theme: declares the design tokens and points core controls at them.
+ *
+ * Loaded on every plugin screen by Admin\Main::enqueue_styles(). Everything is
+ * scoped to `.devxpert-mcp-admin`, a class Admin\Main adds to <body>, for two
+ * reasons: modals and popovers render outside `.wrap` and still need the
+ * tokens, and no other wp-admin screen may be recoloured.
+ *
+ * Core's `.button-primary` and link colours follow the user's admin colour
+ * scheme. On these screens the brand wins; the admin bar and menu do not.
+ *
+ * @package Devxpert_MCP
+ */
+
+@import 'tokens';
+
+body.devxpert-mcp-admin {
+
+	@include devxpert-token-properties;
+
+	// @wordpress/components reads these for buttons, toggles, tabs and focus.
+	--wp-admin-theme-color: #5e17eb;
+	--wp-admin-theme-color--rgb: 94, 23, 235;
+	--wp-admin-theme-color-darker-10: #4a10bf;
+	--wp-admin-theme-color-darker-10--rgb: 74, 16, 191;
+	--wp-admin-theme-color-darker-20: #3b0d99;
+	--wp-admin-theme-color-darker-20--rgb: 59, 13, 153;
+}
+
+.devxpert-mcp-admin .wrap {
+
+	a:not([class]),
+	.row-title,
+	.button-link:not(.button-link-delete) {
+		color: devxpert-token('brand');
+
+		&:hover,
+		&:focus {
+			color: devxpert-token('brand-strong');
+		}
+	}
+
+	.button:not(.button-primary, .button-link, .devxpert-btn-delete),
+	.page-title-action {
+		border-color: devxpert-token('brand');
+		color: devxpert-token('brand');
+
+		&:hover,
+		&:focus {
+			border-color: devxpert-token('brand-strong');
+			background: devxpert-token('brand-tint');
+			color: devxpert-token('brand-strong');
+		}
+
+		&:disabled,
+		&.disabled {
+			border-color: devxpert-token('border') !important;
+		}
+	}
+
+	.button-primary:not(:disabled, .disabled, .devxpert-btn-danger) {
+		border-color: devxpert-token('brand');
+		background: devxpert-token('brand');
+		color: #fff;
+
+		&:hover,
+		&:focus,
+		&:active {
+			border-color: devxpert-token('brand-strong');
+			background: devxpert-token('brand-strong');
+			color: #fff;
+		}
+	}
+
+	.button:focus-visible,
+	.page-title-action:focus-visible {
+		box-shadow: none;
+
+		@include devxpert-focus-ring;
+	}
+
+	// wp-admin leaves these with the text cursor, so they do not look clickable.
+	#wpbody-content {
+
+		summary,
+		label[for],
+		input[type="checkbox"]:not(:disabled),
+		input[type="radio"]:not(:disabled) {
+			cursor: pointer;
+		}
+	}
+
+	// The access-control package ships its own indigo. Recolour it here, since
+	// files under vendor/ are not ours to edit.
+	.wpb-ac__save-btn:not(:disabled) {
+		border-radius: 2px;
+		background: devxpert-token('brand');
+
+		&:hover {
+			background: devxpert-token('brand-strong');
+		}
+
+		&:focus-visible {
+			@include devxpert-focus-ring;
+		}
+	}
+
+	.wpb-ac__select:focus,
+	.wpb-ac__search-input:focus {
+		border-color: devxpert-token('brand');
+		box-shadow: 0 0 0 1px devxpert-token('brand');
+	}
+
+	.wpb-ac__checkbox-item input {
+		accent-color: devxpert-token('brand');
+	}
+
+	// The active tab carries the brand on its top edge. Weight and the open
+	// bottom edge already mark it, so colour is never the only signal.
+	.nav-tab-active {
+		box-shadow: inset 0 2px 0 devxpert-token('brand');
+	}
+
+	.nav-tab:focus-visible {
+		box-shadow: none;
+
+		@include devxpert-focus-ring(-2px);
+	}
+}
+
+// Every animation here is feedback, never information, so all of it can go.
+@media (prefers-reduced-motion: reduce) {
+
+	.devxpert-mcp-admin #wpbody-content,
+	.devxpert-mcp-admin .components-modal__frame {
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
