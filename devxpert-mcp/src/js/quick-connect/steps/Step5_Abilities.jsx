@@ -8,7 +8,7 @@
  *
  * Layout:
  *   - Giant "X / Y" count ("enabled for this server / total")
- *   - "Configure abilities one-by-one ↗" secondary link (opens the
+ *   - "Choose abilities one by one" secondary link (opens the
  *     Abilities admin tab in a new browser tab)
  *   - Footer button "Enable all and continue" (registered via
  *     useFooterAction) — runs enable-all POST → refetch → advance in one
@@ -93,9 +93,9 @@ const Step5_Abilities = () => {
 	if ( ! managerActive ) {
 		return (
 			<div>
-				<h2 className="qs__step-title">
+				<h1 className="qs__step-title">
 					{ __( 'What should AI be able to do?', 'devxpert-mcp' ) }
-				</h2>
+				</h1>
 
 				<div className="qs-stat">
 					<span className="qs-stat__value">
@@ -141,9 +141,9 @@ const Step5_Abilities = () => {
 	// "Enable all and continue" (see useFooterAction above).
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'What should AI be able to do?', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 
 			<div className="qs-stat">
 				<span className="qs-stat__value">
@@ -172,14 +172,14 @@ const Step5_Abilities = () => {
 				</Notice>
 			) }
 
-			<div className="qs-done__actions">
+			<div className="qs-done__actions qs-done__actions--spaced">
 				<a
 					className="qs-btn qs-btn--secondary"
 					href={ buildAbilitiesTabUrl() }
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					{ __( 'Configure abilities one-by-one ↗', 'devxpert-mcp' ) }
+					{ __( 'Choose abilities one by one', 'devxpert-mcp' ) }
 				</a>
 			</div>
 

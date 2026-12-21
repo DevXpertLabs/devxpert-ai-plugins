@@ -227,24 +227,34 @@ const App = () => {
 	// Table of every step + the flag that hides it. Keeps totalSteps and
 	// displayIndex in lock-step — one source of truth so adding future
 	// steps only means adding a row here.
+	//
+	// Creating or enabling a server makes its own step skippable afterwards. A
+	// step the user has been through stays in the count, or the number shown in
+	// the header would repeat.
+	const visitedRef = useRef( new Set() );
+	visitedRef.current.add( router.step );
 	const stepVisibilityTable = useMemo( () => [
 		{ id: 1, skip: false },
-		{ id: 2, skip: skips.skipCreate },
+		{ id: 2, skip: skips.skipCreate && ! visitedRef.current.has( '2' ) },
 		{ id: 3, skip: false },
 		{ id: 4, skip: skips.skipAbilitiesGate },
-		{ id: 5, skip: skips.skipAbilities },
-		{ id: 6, skip: skips.skipEnable },
+		{ id: 5, skip: skips.skipAbilities && ! visitedRef.current.has( '5' ) },
+		{ id: 6, skip: skips.skipEnable && ! visitedRef.current.has( '6' ) },
 		{ id: 7, skip: false },
 		{ id: 10, skip: skips.skipConnectorsDetail },
 		{ id: 11, skip: skips.skipClient },
 		{ id: 12, skip: skips.skipNpm },
 		{ id: 13, skip: skips.skipWpcli },
-	], [ skips ] );
+	], [ skips, router.step ] );
 
 	// Dynamic total step count — sum of non-skipped rows.
 	const totalSteps = useMemo(
-		() => stepVisibilityTable.filter( ( row ) => ! row.skip ).length,
-		[ stepVisibilityTable ]
+		() =>
+			stepVisibilityTable.filter( ( row ) => ! row.skip ).length +
+			// Every method leads to one more screen, so count it before the
+			// choice is made. Otherwise "Step 4 of 4" is followed by step 5.
+			( method ? 0 : 1 ),
+		[ stepVisibilityTable, method ]
 	);
 
 	// Dynamic display index — count non-skipped rows up to and including

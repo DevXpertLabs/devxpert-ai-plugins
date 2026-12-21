@@ -3342,7 +3342,7 @@ and the role is removed on deactivation for that reason.
 ### 2026-12-22 — D68 / DEC-SERVER-SECTIONS-OVER-TABS — Six sections are drawn over the server tabs, not in place of them
 
 **Status**
-Active. Replaces D54 for the first navigation level.
+Active. Replaces D54. Feature 106 replaced the two Connect rows it described.
 
 **Why this is durable**
 It looks natural to rename or merge the tabs themselves, and that breaks screens in two other plugins without an error.

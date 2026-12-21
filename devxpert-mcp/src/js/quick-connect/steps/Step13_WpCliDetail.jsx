@@ -38,15 +38,9 @@ const Step13_WpCliDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
-			<h3 className="qs-panel-title">
-				{ __(
-					'STDIO Transport (Local / Subprocess Mode)',
-					'devxpert-mcp'
-				) }
-			</h3>
 			<p className="qs-hint">
 				{ __(
-					'MCP clients can also connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. Ideal for local WordPress installs. No credentials transmitted over the network.',
+					'The client starts WP-CLI on this machine instead of calling the site over the network, so no password is sent.',
 					'devxpert-mcp'
 				) }
 			</p>
@@ -72,7 +66,7 @@ const Step13_WpCliDetail = () => {
 
 			<Notice status="info">
 				{ __(
-					'Choose STDIO for local dev + CI. Choose HTTP (via the MCP Client or Connectors path) when the client is a hosted app that can\'t launch subprocesses on your machine.',
+					'A hosted app cannot start WP-CLI on your machine. For those, go back and choose Paste a link or Config file.',
 					'devxpert-mcp'
 				) }
 			</Notice>

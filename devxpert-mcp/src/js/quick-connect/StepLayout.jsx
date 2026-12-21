@@ -16,21 +16,21 @@
  */
 
 import { useEffect, useRef } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 const STEP_TITLES = {
-	'1': 'Choose a server',
-	'2': 'Create a new server',
-	'3': 'Choose access',
-	'4': 'Enable Abilities Manager',
-	'5': 'Enable abilities',
-	'6': 'Enable server',
-	'7': 'Pick a connection method',
-	'10': 'One-click OAuth setup',
-	'11': 'MCP Client setup',
-	'12': 'npm setup',
-	'13': 'WP-CLI setup',
-	'done': "You're all set!",
+	'1': __( 'Choose a server', 'devxpert-mcp' ),
+	'2': __( 'Create a new server', 'devxpert-mcp' ),
+	'3': __( 'Choose access', 'devxpert-mcp' ),
+	'4': __( 'Enable Abilities Manager', 'devxpert-mcp' ),
+	'5': __( 'Enable abilities', 'devxpert-mcp' ),
+	'6': __( 'Enable server', 'devxpert-mcp' ),
+	'7': __( 'Choose how to connect', 'devxpert-mcp' ),
+	'10': __( 'Paste a link', 'devxpert-mcp' ),
+	'11': __( 'Add it to a config file', 'devxpert-mcp' ),
+	'12': __( 'Run one npm command', 'devxpert-mcp' ),
+	'13': __( 'Connect through WP-CLI', 'devxpert-mcp' ),
+	'done': __( 'Setup is finished', 'devxpert-mcp' ),
 };
 
 const StepLayout = ( {
@@ -51,18 +51,13 @@ const StepLayout = ( {
 	const contentRef = useRef( null );
 	const liveRef = useRef( null );
 
-	// Focus mgmt (FR-010a) — on step change, focus the first interactive
-	// element inside the content pane so keyboard-only users land in the
-	// right place.
+	// On a step change, move focus to the step's heading so a keyboard or screen
+	// reader user starts at the top of the new step (FR-010a).
 	useEffect( () => {
-		if ( ! contentRef.current ) {
-			return;
-		}
-		const focusable = contentRef.current.querySelector(
-			'input, button, select, textarea, [tabindex]:not([tabindex="-1"]), [role="radio"]'
-		);
-		if ( focusable ) {
-			focusable.focus();
+		const title = contentRef.current?.querySelector( 'h1' );
+		if ( title ) {
+			title.setAttribute( 'tabindex', '-1' );
+			title.focus();
 		}
 	}, [ step ] );
 
@@ -162,20 +157,17 @@ const StepLayout = ( {
 			</div>
 
 			<header className="qs__header">
-				{ bootstrap.logoUrl && (
-					<img
-						className="qs__header-logo"
-						src={ bootstrap.logoUrl }
-						alt="Devxpert"
-					/>
+				<span className="qs__header-title">Devxpert</span>
+				{ ! isDone && (
+					<span className="qs__header-count">
+						{ sprintf(
+							/* translators: 1: current step number, 2: number of steps. */
+							__( 'Step %1$d of %2$d', 'devxpert-mcp' ),
+							displayIndex,
+							totalSteps
+						) }
+					</span>
 				) }
-				<span className="qs__header-title">
-					{ /* Header sits next to the Devxpert logo, so the "via Devxpert" */ }
-					{ /* tail is redundant. Every OFF-wizard surface (submenu, admin  */ }
-					{ /* bar, per-row pill, settings tab, plugins.php link) keeps    */ }
-					{ /* the full "Connect via Devxpert" for discoverability.        */ }
-					{ __( 'Connect', 'devxpert-mcp' ) }
-				</span>
 				{ ! isDone && (
 					<a
 						className="qs__header-exit"
@@ -191,12 +183,10 @@ const StepLayout = ( {
 			</header>
 
 			<div className="qs__content" ref={ contentRef }>
-				{ /* Step counter intentionally not rendered — the progress bar
-				     above already communicates position; a redundant
-				     "STEP X OF Y" line above every heading crowded the layout.
-				     The counter is still emitted into the ARIA live region
-				     below (unchanged) so screen readers announce it on
-				     navigation. */ }
+				{ /* The four method screens carry no heading of their own. */ }
+				{ isLast && (
+					<h1 className="qs__step-title">{ STEP_TITLES[ step ] }</h1>
+				) }
 				{ children }
 
 				{ ! isDone && ( () => {

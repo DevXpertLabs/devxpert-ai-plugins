@@ -22,8 +22,6 @@ $accent-callout:   devxpert-token('brand-tint');
 $accent-callout-b: devxpert-token('brand-tint-border');
 
 .devxpert-mcp-ai-connectors {
-	margin-top: 8px;
-
 	> .description {
 		margin: 0 0 20px;
 		color: $card-muted;
@@ -255,26 +253,13 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 
 // ---- Top-level tab bar (unified, with per-connector vs cross-connector groups) --
 
-.devxpert-mcp-ai-connectors__tabs {
-	margin: 0 0 16px;
-	padding-top: 8px;
-	display: flex;
-	align-items: flex-end;
-	flex-wrap: wrap;
-	gap: 0;
-}
+
 
 // Visual separator between the connector tabs (ChatGPT | Claude | Grok | Others)
 // and the cross-connector tabs (Connections | Approved Users | Settings).
 // Sits inline within the .nav-tab-wrapper — no floats, no positioning tricks —
 // so it wraps cleanly with the tabs on narrow screens.
-.devxpert-mcp-ai-connectors__tab-sep {
-	display: inline-block;
-	width: 1px;
-	align-self: stretch;
-	margin: 4px 12px 0;
-	background: $card-border;
-}
+
 
 .devxpert-mcp-ai-connectors__panel {
 	background: transparent;
@@ -285,10 +270,7 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 }
 
 .devxpert-mcp-connector-panel {
-	background: devxpert-token('panel');
-	border: 1px solid $card-border;
-	border-radius: $card-radius;
-	padding: 24px 28px;
+	padding: 0;
 }
 
 .devxpert-mcp-connector-panel__title {
@@ -366,11 +348,7 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 }
 
 .devxpert-mcp-connector-panel__empty {
-	padding: 20px;
-	text-align: center;
-	background: devxpert-token('surface');
-	border: 1px dashed devxpert-token('border');
-	border-radius: 4px;
+	margin: 0 0 24px;
 }
 
 .devxpert-mcp-connector-panel__settings-form {
@@ -409,9 +387,6 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 // ---- Responsive collapse ----------------------------------------------
 
 @media (max-width: 560px) {
-	.devxpert-mcp-connector {
-		padding: 20px 18px;
-	}
 	.devxpert-mcp-connector__copy-row {
 		flex-direction: column;
 	}

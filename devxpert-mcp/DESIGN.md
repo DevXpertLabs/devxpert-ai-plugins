@@ -34,3 +34,10 @@ Source: the public devxpertlabs.com stylesheet, read 2026-12-21. Values live in 
 
 - `templates/oauth/*.php` keep their CSS inline. They are standalone pages that load no other asset, so the values are repeated there; change them together with the tokens.
 - Connector icons and the plugin logo keep their own colours.
+
+## Choosing one of several
+
+- **Joined rows, not cards**: one outline, a rule between options. The chosen one gets a grey fill plus either a violet radio dot (forms) or a heavy ink edge (links). Used by the Connect methods and the wizard.
+- **Many options**: a plain list on the left, the content on the right (`devxpert-picker`). Two columns above the content on a phone.
+- **"Recommended"** is a green word next to the name in lists of options.
+- `src/scss/_connect.scss` holds these rules for both the Connect screen and the wizard.

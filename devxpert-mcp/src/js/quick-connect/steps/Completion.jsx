@@ -11,15 +11,14 @@
 
 import { useMemo, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { CheckIcon } from '../components/icons.jsx';
 import useWizardState from '../hooks/useWizardState.js';
 import useWizardRouter from '../hooks/useWizardRouter.js';
 
 const METHOD_LABELS = {
-	connectors: 'One-click OAuth (Connectors)',
-	client: 'MCP Client (npx bridge)',
-	npm: 'npm CLI',
-	wpcli: 'WP-CLI (STDIO)',
+	connectors: __( 'Paste a link', 'devxpert-mcp' ),
+	client: __( 'Config file', 'devxpert-mcp' ),
+	npm: __( 'npm command', 'devxpert-mcp' ),
+	wpcli: __( 'WP-CLI', 'devxpert-mcp' ),
 };
 
 const Completion = () => {
@@ -85,13 +84,9 @@ const Completion = () => {
 
 	return (
 		<div className="qs-done">
-			<div className="qs-done__mark" aria-hidden="true">
-				<CheckIcon size={ 32 } />
-			</div>
-
-			<h2 className="qs__step-title">
-				{ __( "You're all set!", 'devxpert-mcp' ) }
-			</h2>
+			<h1 className="qs__step-title">
+				{ __( 'Setup is finished', 'devxpert-mcp' ) }
+			</h1>
 
 			<dl className="qs-done__summary">
 				{ summaryRows.map( ( row ) => (
@@ -109,7 +104,7 @@ const Completion = () => {
 					onClick={ gotoServer }
 					disabled={ ! server }
 				>
-					{ __( 'Go to server dashboard', 'devxpert-mcp' ) }
+					{ __( 'Open the server', 'devxpert-mcp' ) }
 				</button>
 				<button
 					type="button"
@@ -129,7 +124,7 @@ const Completion = () => {
 
 			<p className="qs-done__note">
 				{ __(
-					'You can re-run this wizard anytime from the top admin bar.',
+					'You can run this wizard again from Home.',
 					'devxpert-mcp'
 				) }
 			</p>

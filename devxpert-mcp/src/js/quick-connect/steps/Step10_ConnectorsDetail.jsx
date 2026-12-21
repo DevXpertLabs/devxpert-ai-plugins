@@ -131,10 +131,11 @@ const Step10_ConnectorsDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
+			<div className="devxpert-picker">
 			<div
 				role="tablist"
 				aria-label={ __( 'Connector providers', 'devxpert-mcp' ) }
-				style={ { display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' } }
+				className="devxpert-picker__list"
 			>
 				{ connectors.map( ( c ) => {
 					const isActive = c.slug === activeSlug;
@@ -145,7 +146,7 @@ const Step10_ConnectorsDetail = () => {
 							role="tab"
 							aria-selected={ isActive }
 							onClick={ () => setActiveSlug( c.slug ) }
-							className={ isActive ? 'qs-btn' : 'qs-btn qs-btn--secondary' }
+							className="devxpert-picker__link"
 						>
 							{ c.name || c.slug }
 						</button>
@@ -154,7 +155,7 @@ const Step10_ConnectorsDetail = () => {
 			</div>
 
 			{ activeConnector && (
-				<div>
+				<div className="devxpert-picker__body">
 					<h3 className="qs-panel-title">
 						{ activeConnector.name || activeConnector.slug }
 					</h3>
@@ -183,6 +184,7 @@ const Step10_ConnectorsDetail = () => {
 					) }
 				</div>
 			) }
+			</div>
 		</div>
 	);
 };

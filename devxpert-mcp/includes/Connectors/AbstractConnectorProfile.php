@@ -378,7 +378,7 @@ abstract class AbstractConnectorProfile {
 		echo '</div>';
 		echo '<p class="devxpert-mcp-connector__hint description">';
 		esc_html_e(
-			'The Client Secret was displayed once at generation time. If you no longer have it, click Regenerate below to issue a new pair — this revokes every outstanding token.',
+			'The Client Secret was displayed once at generation time. If you no longer have it, click Regenerate below to issue a new pair. This revokes every outstanding token.',
 			'devxpert-mcp'
 		);
 		echo '</p>';

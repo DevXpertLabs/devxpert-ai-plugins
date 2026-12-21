@@ -211,7 +211,7 @@ const Step4_AbilitiesManager = () => {
 						aria-hidden="true"
 					/>
 				) }
-				<h2 className="qs__step-title">{ heading }</h2>
+				<h1 className="qs__step-title">{ heading }</h1>
 
 				<div className="qs__gate-categories">
 					<p className="qs__gate-categories-label">

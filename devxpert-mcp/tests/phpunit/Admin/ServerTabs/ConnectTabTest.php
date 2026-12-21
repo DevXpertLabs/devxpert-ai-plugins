@@ -103,6 +103,32 @@ final class ConnectTabTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Built-in methods say when to use them. One added by a plugin has only its
+	 * label, and must still be listed.
+	 */
+	public function test_nav_explains_built_in_methods_and_keeps_added_ones(): void {
+		add_filter(
+			MethodRegistry::FILTER_NAME,
+			static function ( array $methods ): array {
+				$methods[] = array(
+					'slug'            => 'extra',
+					'label'           => 'Extra <b>way</b>',
+					'priority'        => 60,
+					'render_callback' => static fn () => print( 'EXTRA BODY' ),
+				);
+				return $methods;
+			}
+		);
+		$_GET['method'] = 'extra';
+		$html           = $this->render();
+
+		$this->assertSame( 4, substr_count( $html, 'devxpert-connect-method__hint' ) );
+		$this->assertStringContainsString( 'method=extra', $html );
+		$this->assertStringContainsString( 'EXTRA BODY', $html );
+		$this->assertStringNotContainsString( '<b>way</b>', $html );
+	}
+
+	/**
 	 * The active method is programmatically identifiable (FR-019).
 	 */
 	public function test_active_method_carries_aria_current(): void {

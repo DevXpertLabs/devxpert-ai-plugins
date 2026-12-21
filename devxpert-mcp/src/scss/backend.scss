@@ -1,4 +1,5 @@
 @import 'tokens';
+@import 'connect';
 @import 'permission-override';
 @import 'connectors-empty';
 @import 'import-export';
@@ -66,6 +67,12 @@
 }
 
 // Single-line command variant — shrinks to fit one line of content.
+.mcp-config-json textarea.code {
+	color: devxpert-token('ink');
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+}
+
 .mcp-config-json textarea.mcp-cmd {
 	min-height: 0;
 	height: auto;
@@ -496,136 +503,67 @@
 	background: devxpert-token('surface');
 }
 
-// -------------------------------------------------------------------------
-// MCP Clients — secondary sub-tab nav (pill row above the client details).
-// -------------------------------------------------------------------------
-/*
- * =========================================================================
- * F084 — the three-tier navigation family (FR-017 / SC-007).
- * =========================================================================
- *
- * All three stacked navigation rows on the per-server Edit screen use ONE
- * shape language — WordPress core's `.nav-tab` idiom: tabs sitting on a shared
- * bottom rule, grey when idle, white with the bottom rule cut away when active
- * so the selected tab merges into the panel beneath it.
- *
- * They are told apart by SCALE and TINT, not by shape:
- *
- *   Level 1  ?tab=      WP core `.nav-tab`, untouched          14px
- *   Level 2  ?method=   core `.nav-tab` + `.devxpert-connect-method`   13px
- *   Level 3  ?client=   `.devxpert-client-tab`, same idiom      12px
- *
- * Why a graded family rather than three unrelated treatments: the earlier
- * design used square segments at level 2 and round filled pills at level 3,
- * which made every row look like a different kind of control. Matching the
- * main menu keeps one learnable affordance and lets position + size carry the
- * hierarchy — which is what SC-007 actually asks an observer to read.
- *
- * Level 2 opts into core's own `.nav-tab` classes (it renders only in
- * wp-admin, from `Admin\Partials\ServerTabs\ConnectTab`), so it inherits core's
- * focus, hover and responsive behaviour for free. Level 3 does NOT: it is
- * emitted by `Public\Renderers\MCPClientsBlock`, which is also reachable from
- * the frontend via `[devxpert_mcp_clients_block]`, and a public renderer must
- * not depend on admin-only core classes. It therefore restates the same idiom
- * under its own class names. (Frontend styling of that block is a pre-existing
- * gap — `backend.scss` has never loaded there — and is unchanged by F084.)
- */
+// ---- Connect: the choice of method, then the client list -----------------
+@include devxpert-picker;
+@include devxpert-connect-steps;
 
-// ---- Level 2: connection methods inside the Connect tab -------------------
+.devxpert-connect-title {
+	margin: 28px 0 12px;
+	font-size: 18px;
+	font-weight: 600;
+}
 
-// Border-bottom, padding-top and line-height all come from core's
-// `.nav-tab-wrapper` — only the outer rhythm is set here, so a future core
-// change to the tab strip carries down to this row automatically.
 .devxpert-connect-methods-nav {
-	margin: 8px 0 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	border: 1px solid devxpert-token('control');
+	border-radius: 2px;
+	overflow: hidden;
 }
 
-// Scale core's `.nav-tab` down one step: 14px/6px-10px at level 1 becomes
-// 13px/5px-10px here. Core supplies the geometry; this only adjusts size and
-// weight so the row reads as subordinate to the strip above rather than as a
-// second strip of equal rank.
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab {
-	margin-left: 0;
-	margin-right: 4px;
-	padding: 5px 10px;
-	font-size: 13px;
-	font-weight: 400;
-	line-height: 1.5;
-}
-
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active,
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active:hover,
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active:focus {
-	font-weight: 600;
-	color: devxpert-token('ink');
-}
-
-// Single owner of the gap between the method row and whatever the method
-// renders — including a level-3 picker, which therefore sets no top spacing
-// of its own.
-.devxpert-connect-method-panel {
-	margin-top: 20px;
-}
-
-// ---- Level 3: client picker inside the MCP Clients method -----------------
-// Same `.nav-tab` idiom, one step smaller again. Restated rather than
-// inherited — see the note above about the public renderer boundary.
-
-// No top spacing — `.devxpert-connect-method-panel` owns the gap above.
-// 24px below so the selected client's content clears the rule.
-.devxpert-client-tabs-nav {
+.devxpert-connect-method {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	padding: 0;
-	margin: 0 0 24px;
-	border-bottom: 1px solid devxpert-token('border-strong');
-}
-
-// One step smaller again: 12px/4px-9px.
-.devxpert-client-tab {
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	position: relative;
-	bottom: -1px;
-	margin: 0 4px -1px 0;
-	padding: 4px 9px;
-	border: 1px solid devxpert-token('border-strong');
-	border-bottom: 1px solid devxpert-token('border-strong');
-	background: devxpert-token('border');
-	font-size: 12px;
-	font-weight: 400;
-	line-height: 1.5;
-	color: devxpert-token('muted');
-	text-decoration: none;
-	transition: background 0.1s, color 0.1s;
-}
-
-.devxpert-client-tab:hover,
-.devxpert-client-tab:focus {
-	background: devxpert-token('panel');
+	flex-direction: column;
+	gap: 3px;
+	padding: 12px 16px 14px;
+	border-top: 3px solid transparent;
+	// Drawn as shadows so the lines stay single when the row wraps.
+	box-shadow: 1px 0 0 devxpert-token('border'), 0 1px 0 devxpert-token('border');
 	color: devxpert-token('ink');
 	text-decoration: none;
-	box-shadow: none;
+
+	&:hover {
+		background: devxpert-token('surface');
+		color: devxpert-token('ink');
+	}
+
+	&:focus-visible {
+		@include devxpert-focus-ring(-2px);
+	}
+
+	&__name {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__hint {
+		color: devxpert-token('muted');
+		font-size: 13px;
+		line-height: 1.45;
+	}
 }
 
-.devxpert-client-tab:focus-visible {
-	@include devxpert-focus-ring(-2px);
+.devxpert-connect-method-active {
+	border-top-color: devxpert-token('ink');
+	background: devxpert-token('surface');
 }
 
-.devxpert-client-tab-active,
-.devxpert-client-tab-active:hover,
-.devxpert-client-tab-active:focus {
-	background: devxpert-token('hairline');
-	border-bottom-color: devxpert-token('hairline');
-	color: devxpert-token('ink');
-	font-weight: 600;
-}
+.devxpert-connect-method-panel {
+	margin-top: 28px;
 
-.devxpert-client-tab-icon {
-	font-size: 13px;
-	line-height: 1;
+	.devxpert-picker__body > h2 + .description {
+		margin: 0 0 24px;
+	}
 }
 
 // -------------------------------------------------------------------------
@@ -667,48 +605,6 @@
 	.mcp-config-json textarea {
 		font-size: 11px;
 	}
-}
-
-// F077 — Numbered STEP 1..5 layout on the per-server MCP Clients tab.
-// Same class names + visual as the Quick Connect via Devxpert wizard's step scaffold
-// (see src/scss/quick-connect.scss:681-714). Ported here with explicit
-// color literals so the admin bundle doesn't have to import wizard
-// SCSS variables (see specs/077-admin-tab-step-layout/research.md
-// Decision 1 for the "duplicate over shared partial" tradeoff).
-
-.qs-step {
-	margin-bottom: 20px;
-
-	&:last-of-type {
-		margin-bottom: 0;
-	}
-}
-
-.qs-step-heading {
-	margin: 0 0 10px;
-	font-size: 15px;
-	font-weight: 600;
-	color: devxpert-token('ink'); // resolved from wizard's $qs-text
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	line-height: 1.4;
-}
-
-.qs-step-heading__num {
-	font-size: 12px;
-	font-weight: 600;
-	color: devxpert-token('brand'); // resolved from wizard's $qs-primary
-	padding: 3px 8px;
-	background: devxpert-token('brand-tint'); // light tint of $qs-primary
-	border-radius: 3px;
-	flex: 0 0 auto;
-	line-height: 1.4;
-}
-
-.qs-step-body {
-	// Container for whatever the step needs: a button, an input, a textarea.
-	// No forced alignment — the child element controls its own width.
 }
 
 // ─── Per-OS config paths (issue #159) ────────────────────────────────────
@@ -776,113 +672,10 @@ $acmcp-rule: devxpert-token('border');
 $acmcp-rule-strong: devxpert-token('border-strong');
 $acmcp-surface: devxpert-token('surface');
 
-.devxpert-mcp-route-picker {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	gap: 12px;
-}
-
-.devxpert-mcp-route-card {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-	padding: 16px 18px;
-	background: devxpert-token('panel');
-	border: 1px solid $acmcp-rule-strong;
-	border-radius: 2px;
-	text-decoration: none;
-	color: $acmcp-ink;
-
-	&:hover,
-	&:focus {
-		border-color: $acmcp-accent;
-		color: $acmcp-ink;
-	}
-
-	&:focus-visible {
-		@include devxpert-focus-ring;
-	}
-
-	&.is-selected {
-		border-color: $acmcp-accent;
-		box-shadow: 0 0 0 1px $acmcp-accent;
-	}
-
-	// The dot is decorative. Selection is carried by aria-current on the link,
-	// so a screen reader is told which route is active without being promised
-	// radio-group keyboard behaviour that links do not have.
-	&__mark {
-		flex: none;
-		width: 18px;
-		height: 18px;
-		margin-top: 1px;
-		border: 1.5px solid devxpert-token('control');
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	&.is-selected &__mark {
-		border-color: $acmcp-accent;
-
-		&::after {
-			content: "";
-			width: 8px;
-			height: 8px;
-			border-radius: 50%;
-			background: $acmcp-accent;
-		}
-	}
-
-	&__body {
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
-		min-width: 0;
-	}
-
-	&__title {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		flex-wrap: wrap;
-		font-size: 14px;
-		font-weight: 600;
-	}
-
-	&__badge {
-		padding: 2px 8px;
-		border-radius: 2px;
-		background: devxpert-token('highlight');
-		color: devxpert-token('highlight-ink');
-		font-size: 12px;
-		font-weight: 600;
-	}
-
-	&__desc {
-		font-size: 13px;
-		line-height: 1.55;
-		color: $acmcp-muted;
-		text-wrap: pretty;
-	}
-
-	&__meta {
-		font-size: 12px;
-		font-weight: 500;
-		color: devxpert-token('ink-soft');
-	}
-}
-
 .devxpert-mcp-route-panel {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	padding: 20px 22px;
-	margin-top: 4px;
-	background: devxpert-token('panel');
-	border: 1px solid $acmcp-rule;
-	border-radius: 2px;
 
 	// REQUIRED, not belt-and-braces. The `hidden` attribute only works through
 	// the UA stylesheet's `[hidden] { display: none }`, which ANY author rule
@@ -912,7 +705,7 @@ $acmcp-surface: devxpert-token('surface');
 	}
 
 	&__code {
-		font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+		font-family: Consolas, Monaco, monospace;
 		font-size: 12.5px;
 		line-height: 1.6;
 		background: $acmcp-surface;
@@ -932,70 +725,6 @@ $acmcp-surface: devxpert-token('surface');
 	}
 }
 
-// Lettered sub-steps inside the manual route. Letters, not numbers: these are
-// parts of Step 2, and numbering them 2-5 is what made the screen read as one
-// undifferentiated sequence.
-.devxpert-mcp-substep {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-
-	+ .devxpert-mcp-substep {
-		margin-top: 22px;
-	}
-
-	&__mark {
-		flex: none;
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		background: $acmcp-accent;
-		color: #fff;
-		font-size: 11.5px;
-		font-weight: 700;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	&__body {
-		flex: 1;
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	&__title {
-		font-size: 14px;
-		font-weight: 600;
-	}
-
-	&__inline {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		flex-wrap: wrap;
-	}
-
-	&__hint {
-		font-size: 13px;
-		color: $acmcp-muted;
-	}
-}
-
-.devxpert-mcp-key {
-	display: inline-flex;
-	align-items: center;
-	height: 34px;
-	padding: 0 11px;
-	background: $acmcp-surface;
-	border: 1px solid $acmcp-rule;
-	border-radius: 2px;
-	font-family: "JetBrains Mono", Menlo, Consolas, monospace;
-	font-size: 12.5px;
-}
-
 .devxpert-mcp-paths {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1013,27 +742,8 @@ $acmcp-surface: devxpert-token('surface');
 		background: $acmcp-surface;
 		border: 1px solid $acmcp-rule;
 		border-radius: 2px;
-		font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+		font-family: Consolas, Monaco, monospace;
 		font-size: 12.5px;
-	}
-}
-
-// Plugin-owned callout rather than wp-admin's .notice (A22): this renderer is
-// reachable outside wp-admin, where the admin stylesheet never loads and an
-// inherited class silently renders unstyled.
-.devxpert-mcp-callout {
-	padding: 12px 14px;
-	border-radius: 2px;
-
-	p {
-		margin: 0;
-		font-size: 13px;
-		line-height: 1.6;
-	}
-
-	&--warn {
-		background: devxpert-token('warning-bg');
-		border-left: 4px solid devxpert-token('warning-border');
 	}
 }
 
@@ -1189,13 +899,13 @@ $acmcp-surface: devxpert-token('surface');
 		white-space: nowrap;
 
 		&--mono {
-			font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+			font-family: Consolas, Monaco, monospace;
 			font-size: 12.5px;
 		}
 
 		&--id {
 			padding: 10px 12px;
-			font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+			font-family: Consolas, Monaco, monospace;
 			font-size: 14px;
 			letter-spacing: 1px;
 		}
@@ -1625,7 +1335,7 @@ $acmcp-surface: devxpert-token('surface');
 	border: 1px solid $acmcp-rule-strong;
 	border-radius: 2px;
 	background: $acmcp-surface;
-	font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+	font-family: Consolas, Monaco, monospace;
 	font-size: 12.5px;
 	line-height: 1.65;
 	// Prose with indented values: it must wrap rather than scroll sideways, or

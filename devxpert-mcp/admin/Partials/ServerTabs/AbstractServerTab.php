@@ -518,7 +518,7 @@ abstract class AbstractServerTab {
 	 */
 	protected function client_label_pair( string $client_name, string $vendor ): void {
 		printf(
-			'<p><strong>%1$s</strong> — %2$s</p>',
+			'<p><strong>%1$s</strong>: %2$s</p>',
 			esc_html( $client_name ),
 			esc_html( $vendor )
 		);

@@ -262,14 +262,11 @@ const Step11_ClientDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
-			<span className="qs-group-label">
-				{ __( 'Choose your client', 'devxpert-mcp' ) }
-			</span>
-
+			<div className="devxpert-picker">
 			<div
 				role="tablist"
 				aria-label={ __( 'MCP clients', 'devxpert-mcp' ) }
-				style={ { display: 'flex', gap: 7, flexWrap: 'wrap', marginBottom: 16 } }
+				className="devxpert-picker__list"
 			>
 				{ clients.map( ( c ) => {
 					const isActive = c.slug === activeSlug;
@@ -280,7 +277,7 @@ const Step11_ClientDetail = () => {
 							role="tab"
 							aria-selected={ isActive }
 							onClick={ () => setActiveSlug( c.slug ) }
-							className={ isActive ? 'qs-btn' : 'qs-btn qs-btn--secondary' }
+							className="devxpert-picker__link"
 						>
 							{ /* F076 — picker button body is client name only; the
 							     get_icon() DTO value is intentionally not rendered
@@ -292,6 +289,7 @@ const Step11_ClientDetail = () => {
 				} ) }
 			</div>
 
+			<div className="devxpert-picker__body">
 			{ /* F073 — 4 numbered steps: Generate → Config File → Top-Level Key
 			     → Copy config. The visual walkthrough replaces the earlier
 			     free-form Instructions paragraph; the Access Control notice
@@ -612,6 +610,8 @@ const Step11_ClientDetail = () => {
 						'devxpert-mcp'
 					) }
 				</Notice>
+			</div>
+			</div>
 			</div>
 		</div>
 	);

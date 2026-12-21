@@ -62,7 +62,7 @@ final class AIConnectorsTab extends AbstractServerTab {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Connectors/Integrations/Plugins', 'devxpert-mcp' );
+		return __( 'Paste a link', 'devxpert-mcp' );
 	}
 
 	/**
@@ -134,11 +134,11 @@ final class AIConnectorsTab extends AbstractServerTab {
 			$requested_panel = $profiles[0]->get_slug();
 		}
 
-		echo '<div class="devxpert-mcp-ai-connectors" data-server-id="' . esc_attr( (string) $server_id ) . '" data-wp-rest-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '">';
+		echo '<div class="devxpert-mcp-ai-connectors devxpert-picker" data-server-id="' . esc_attr( (string) $server_id ) . '" data-wp-rest-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '">';
 
 		$this->render_top_tabs( $server, $requested_panel, $profiles );
 
-		echo '<div class="devxpert-mcp-ai-connectors__panel devxpert-mcp-ai-connectors__panel--' . esc_attr( $requested_panel ) . '">';
+		echo '<div class="devxpert-picker__body devxpert-mcp-ai-connectors__panel devxpert-mcp-ai-connectors__panel--' . esc_attr( $requested_panel ) . '">';
 
 		$this->render_panel_dispatch( $server, $requested_panel, $profiles );
 
@@ -171,38 +171,44 @@ final class AIConnectorsTab extends AbstractServerTab {
 	 * @return void
 	 */
 	private function render_top_tabs( array $server, string $selected_panel, array $profiles ): void {
-		echo '<nav class="nav-tab-wrapper devxpert-mcp-ai-connectors__tabs">';
-
-		// Per-connector tabs first — one per registered profile
-		// (Claude, ChatGPT, Grok, Gemini, …).
+		$clients = array();
 		foreach ( $profiles as $profile ) {
-			$slug   = $profile->get_slug();
-			$active = $slug === $selected_panel ? ' nav-tab-active' : '';
-			printf(
-				'<a href="%1$s" class="nav-tab%2$s">%3$s</a>',
-				esc_url( $this->panel_url( $server, $slug ) ),
-				esc_attr( $active ),
-				esc_html( $profile->get_name() )
-			);
+			$clients[ $profile->get_slug() ] = $profile->get_name();
 		}
 
-		// Cross-connector server-wide panels last.
-		$cross_labels = array(
-			'connections'    => __( 'Connections', 'devxpert-mcp' ),
-			'approved-users' => __( 'Approved Users', 'devxpert-mcp' ),
-			'settings'       => __( 'Settings', 'devxpert-mcp' ),
+		printf( '<nav class="devxpert-picker__list" aria-label="%s">', esc_attr__( 'AI clients', 'devxpert-mcp' ) );
+		$this->render_panel_links( $server, $selected_panel, $clients );
+		printf( '<span class="devxpert-picker__group">%s</span>', esc_html__( 'Manage', 'devxpert-mcp' ) );
+		$this->render_panel_links(
+			$server,
+			$selected_panel,
+			array(
+				'connections'    => __( 'Connections', 'devxpert-mcp' ),
+				'approved-users' => __( 'Approved Users', 'devxpert-mcp' ),
+				'settings'       => __( 'Settings', 'devxpert-mcp' ),
+			)
 		);
-		foreach ( $cross_labels as $panel_id => $label ) {
-			$active = $panel_id === $selected_panel ? ' nav-tab-active' : '';
+		echo '</nav>';
+	}
+
+	/**
+	 * Prints one link per panel.
+	 *
+	 * @since 0.4.7
+	 * @param array<string, mixed>  $server   Server row data.
+	 * @param string                $selected Slug of the open panel.
+	 * @param array<string, string> $panels   Panel labels keyed by slug.
+	 * @return void
+	 */
+	private function render_panel_links( array $server, string $selected, array $panels ): void {
+		foreach ( $panels as $slug => $label ) {
 			printf(
-				'<a href="%1$s" class="nav-tab%2$s">%3$s</a>',
-				esc_url( $this->panel_url( $server, $panel_id ) ),
-				esc_attr( $active ),
+				'<a class="devxpert-picker__link" href="%1$s"%2$s>%3$s</a>',
+				esc_url( $this->panel_url( $server, (string) $slug ) ),
+				(string) $slug === $selected ? ' aria-current="page"' : '',
 				esc_html( $label )
 			);
 		}
-
-		echo '</nav>';
 	}
 
 	/**
@@ -367,14 +373,14 @@ final class AIConnectorsTab extends AbstractServerTab {
 			return;
 		}
 
-		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each action button does', 'devxpert-mcp' ) . ':</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
+		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each button does', 'devxpert-mcp' ) . '</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong>: %s</li>',
 			esc_html__( 'Revoke', 'devxpert-mcp' ),
 			esc_html__( 'Marks every token issued by THIS authorization grant on THIS server as revoked. Other connections are unaffected, including other connections by the same user from the same AI host (e.g. a second claude.ai account). The underlying OAuth client rows stay intact; the user can re-authorize from their AI host without re-registering.', 'devxpert-mcp' )
 		);
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong>: %s</li>',
 			esc_html__( 'Delete client (legacy rows only)', 'devxpert-mcp' ),
 			esc_html__( 'Shown only on rows marked (legacy). Tokens issued before per-grant tracking. Revokes this user\'s tokens AND deletes the underlying OAuth client row(s) if no other user still has active tokens on them. Because a client can be shared by several grants and users, deleting it may disconnect others; per-grant rows therefore only offer Revoke.', 'devxpert-mcp' )
 		);
@@ -537,19 +543,19 @@ final class AIConnectorsTab extends AbstractServerTab {
 			echo '</p></div>';
 		}
 
-		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each action button does', 'devxpert-mcp' ) . ':</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
+		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each button does', 'devxpert-mcp' ) . '</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong>: %s</li>',
 			esc_html__( 'Approve', 'devxpert-mcp' ),
 			esc_html__( 'Grants this user permission to complete the OAuth consent flow for any connector on this server.', 'devxpert-mcp' )
 		);
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong>: %s</li>',
 			esc_html__( 'Deny', 'devxpert-mcp' ),
 			esc_html__( 'Removes this user from the pending list without approving. The user must re-attempt the connect flow from their AI host if they want to try again.', 'devxpert-mcp' )
 		);
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong>: %s</li>',
 			esc_html__( 'Revoke approval', 'devxpert-mcp' ),
 			esc_html__( 'Removes this user from the approved list AND revokes every active OAuth token they hold on this server (any connector). The user is disconnected immediately and their next connect attempt re-enters the pending flow.', 'devxpert-mcp' )
 		);

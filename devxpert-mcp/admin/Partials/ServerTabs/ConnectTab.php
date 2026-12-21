@@ -237,23 +237,28 @@ final class ConnectTab extends AbstractServerTab {
 	}
 
 	/**
-	 * Renders the level-2 navigation.
+	 * One line on when to use a built-in method.
 	 *
-	 * Suppressed entirely when fewer than two methods are visible (FR-018) — a
-	 * single lonely control is worse than none. Emits exactly ONE URL shape;
-	 * there is no legacy-shaped branch, because Feature 084 ships no
-	 * compatibility layer for an un-migrated companion.
+	 * @since 0.4.7
+	 * @param string $slug Method slug.
+	 * @return string Empty for a method another plugin added.
+	 */
+	private static function method_hint( string $slug ): string {
+		$hints = array(
+			'ai-connectors' => __( 'For Claude, ChatGPT, Gemini, Grok and Cursor. You approve it on a WordPress screen.', 'devxpert-mcp' ),
+			'clients'       => __( 'For desktop apps and code editors. Uses an application password.', 'devxpert-mcp' ),
+			'npm'           => __( 'For the terminal. One command does the setup.', 'devxpert-mcp' ),
+			'wp-cli'        => __( 'For a client on the same machine as this site. No password needed.', 'devxpert-mcp' ),
+		);
+		return $hints[ $slug ] ?? '';
+	}
+
+	/**
+	 * Renders the choice of connection method.
 	 *
-	 * Uses WordPress core's `.nav-tab-wrapper` / `.nav-tab` classes so this row
-	 * is the same control as the tab strip above it, one step down (FR-017 /
-	 * SC-007): core supplies the geometry, focus and responsive behaviour, and
-	 * `backend.scss` only scales it. This tab renders exclusively in wp-admin,
-	 * so depending on admin-only core classes is sound here — the level-3
-	 * client picker, which is emitted by a public renderer, deliberately
-	 * restates the same idiom under its own classes instead.
-	 *
-	 * The `devxpert-connect-method*` classes are retained alongside the core
-	 * ones as this plugin's own styling and test hooks.
+	 * Left out when fewer than two methods are visible (FR-018): a choice of one
+	 * is not a choice. The `devxpert-connect-method*` classes are this plugin's
+	 * styling and test hooks.
 	 *
 	 * @since 0.4.0
 	 * @param array<string, mixed> $server Server row data.
@@ -266,19 +271,21 @@ final class ConnectTab extends AbstractServerTab {
 			return;
 		}
 
-		echo '<nav class="nav-tab-wrapper devxpert-connect-methods-nav">';
+		printf(
+			'<h2 class="devxpert-connect-title" id="devxpert-connect-title">%s</h2>',
+			esc_html__( 'How do you want to connect?', 'devxpert-mcp' )
+		);
+		echo '<nav class="devxpert-connect-methods-nav" aria-labelledby="devxpert-connect-title">';
 		foreach ( $methods as $method ) {
 			$is_active = $method->slug() === $active->slug();
+			$hint      = self::method_hint( $method->slug() );
 			printf(
-				'<a href="%1$s" class="%2$s"%3$s>%4$s</a>',
+				'<a href="%1$s" class="%2$s"%3$s><span class="devxpert-connect-method__name">%4$s</span>%5$s</a>',
 				esc_url( self::method_url( $server, $method->slug() ) ),
-				esc_attr(
-					$is_active
-						? 'nav-tab nav-tab-active devxpert-connect-method devxpert-connect-method-active'
-						: 'nav-tab devxpert-connect-method'
-				),
+				esc_attr( $is_active ? 'devxpert-connect-method devxpert-connect-method-active' : 'devxpert-connect-method' ),
 				$is_active ? ' aria-current="page"' : '',
-				esc_html( $method->label() )
+				esc_html( $method->label() ),
+				'' !== $hint ? '<span class="devxpert-connect-method__hint">' . esc_html( $hint ) . '</span>' : ''
 			);
 		}
 		echo '</nav>';

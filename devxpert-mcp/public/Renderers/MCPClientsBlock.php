@@ -132,10 +132,11 @@ final class MCPClientsBlock extends AbstractClientRenderer {
 			$active_client = reset( $clients );
 		}
 
-		echo '<div class="mcp-tab-panel devxpert-clients-panel">';
+		echo '<div class="mcp-tab-panel devxpert-clients-panel devxpert-picker">';
 		$this->render_subnav( $clients, $active_client, $context );
+		echo '<div class="devxpert-picker__body">';
 		$this->render_client_details( $server, $context, $active_client );
-		echo '</div>';
+		echo '</div></div>';
 	}
 
 	/**
@@ -148,26 +149,16 @@ final class MCPClientsBlock extends AbstractClientRenderer {
 	 * @return void
 	 */
 	private function render_subnav( array $clients, AbstractMCPClient $active_client, array $context ): void {
-		echo '<div class="devxpert-client-tabs-nav">';
+		printf( '<nav class="devxpert-picker__list" aria-label="%s">', esc_attr__( 'AI clients', 'devxpert-mcp' ) );
 		foreach ( $clients as $client ) {
-			$slug      = $client->get_client_slug();
-			$is_active = ( $client === $active_client );
-			$url       = add_query_arg( 'client', $slug, (string) $context['submit_target_url'] );
-			$css_class = $is_active ? 'devxpert-client-tab devxpert-client-tab-active' : 'devxpert-client-tab';
-
-			// F076 — pill body renders the client name only. The abstract
-			// client method that returns the per-client emoji stays
-			// defined (companion plugins may still consume its return
-			// value via ConnectionMethodRegistry's DTO), but the picker
-			// no longer surfaces the emoji.
 			printf(
-				'<a href="%1$s" class="%2$s"><span>%3$s</span></a>',
-				esc_url( $url ),
-				esc_attr( $css_class ),
+				'<a class="devxpert-picker__link" href="%1$s"%2$s>%3$s</a>',
+				esc_url( add_query_arg( 'client', $client->get_client_slug(), (string) $context['submit_target_url'] ) ),
+				$client === $active_client ? ' aria-current="page"' : '',
 				esc_html( $client->get_client_name() )
 			);
 		}
-		echo '</div>';
+		echo '</nav>';
 	}
 
 	/**
@@ -513,8 +504,8 @@ final class MCPClientsBlock extends AbstractClientRenderer {
 			? sprintf(
 				/* translators: %d: number of Application Passwords already issued for this server. */
 				_n(
-					'%d password already exists for this server — generating another leaves it working.',
-					'%d passwords already exist for this server — generating another leaves them working.',
+					'%d password already exists for this server. Generating another leaves it working.',
+					'%d passwords already exist for this server. Generating another leaves them working.',
 					$count,
 					'devxpert-mcp'
 				),

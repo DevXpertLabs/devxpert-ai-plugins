@@ -6,10 +6,10 @@
  * component ever renders. So by the time we're here, the server is
  * definitively disabled.
  *
- * Footer layout: Back · Continue · Enable & Continue
+ * Footer layout: Back · Continue · Enable and continue
  *   - Continue          → advance without enabling (server stays disabled;
  *                          user can enable later from the server list)
- *   - Enable & Continue → POST /step 6 enabled=true, refetch /state,
+ *   - Enable and continue → POST /step 6 enabled=true, refetch /state,
  *                          then App's auto-skip forwards past step 6
  *                          because state.servers[N].enabled just flipped
  *
@@ -23,13 +23,11 @@
  * @package Devxpert_MCP
  */
 
-import { useCallback, useMemo, useState, createInterpolateElement } from '@wordpress/element';
+import { useCallback, useMemo, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import Notice from '../components/Notice.jsx';
 import useWizardState from '../hooks/useWizardState.js';
 import { useFooterAction, useHideContinue } from '../hooks/useAdvanceGuard.js';
 
-const MCP_ADAPTER_URL = 'https://github.com/wordpress/mcp-adapter';
 
 const Step6_EnableServer = () => {
 	const { saveStep } = useWizardState();
@@ -52,7 +50,7 @@ const Step6_EnableServer = () => {
 
 	const footerAction = useMemo(
 		() => ( {
-			label: __( 'Enable & Continue', 'devxpert-mcp' ),
+			label: __( 'Enable and continue', 'devxpert-mcp' ),
 			onClick: handleEnableAndContinue,
 			isLoading: enabling,
 			disabled: enabling,
@@ -62,75 +60,29 @@ const Step6_EnableServer = () => {
 	useFooterAction( footerAction );
 
 	// Hide the wizard's built-in Continue button on this step. The only
-	// legitimate forward path is "Enable & Continue" — a disabled or
+	// legitimate forward path is "Enable and continue" — a disabled or
 	// clickable-but-does-nothing Continue would just confuse users into
 	// wondering why the wizard won't move. Back still works (they can
-	// revise an earlier choice) and Enable & Continue is the primary CTA.
+	// revise an earlier choice) and Enable and continue is the primary CTA.
 	useHideContinue( true );
 
 	return (
 		<div>
-			<h2 className="qs__step-title">
-				{ __( 'Turn on your MCP endpoint', 'devxpert-mcp' ) }
-			</h2>
+			<h1 className="qs__step-title">
+				{ __( 'Turn on the server', 'devxpert-mcp' ) }
+			</h1>
 			<p className="qs__step-subtitle">
 				{ __(
-					'One more step. Your server needs to be enabled before it will accept any MCP requests.',
+					'This server is off, so it refuses every request, even from administrators. Enable it to accept connections from your AI clients.',
 					'devxpert-mcp'
 				) }
 			</p>
-
-			<div className="qs__gate-card qs__gate-card--warning">
-				<div className="qs__gate-stat">
-					<span
-						className="qs__gate-stat-icon"
-						aria-hidden="true"
-					>
-						⏻
-					</span>
-					<span className="qs__gate-stat-label qs__gate-stat-label--warning">
-						{ __(
-							'Server is currently disabled',
-							'devxpert-mcp'
-						) }
-					</span>
-				</div>
-
-				<p className="qs__gate-copy">
-					{ __(
-						'While disabled, this server rejects every MCP request, even from administrators. Enable it to start accepting connections from your AI clients.',
-						'devxpert-mcp'
-					) }
-				</p>
-
-				<p className="qs__gate-copy qs__gate-copy--muted">
-					{ __(
-						'You can disable this server at any time from the server list.',
-						'devxpert-mcp'
-					) }
-				</p>
-			</div>
-
-			<div style={ { marginTop: 24 } }>
-				<Notice status="info">
-					{ createInterpolateElement(
-						__(
-							'Devxpert MCP runs on top of the <a>MCP Adapter</a> framework and adds an admin safety layer: every server starts disabled so a half-configured server can never accidentally accept requests. Enable this one once you\'ve reviewed its access rules and abilities.',
-							'devxpert-mcp'
-						),
-						{
-							a: (
-								// eslint-disable-next-line jsx-a11y/anchor-has-content
-								<a
-									href={ MCP_ADAPTER_URL }
-									target="_blank"
-									rel="noopener noreferrer"
-								/>
-							),
-						}
-					) }
-				</Notice>
-			</div>
+			<p className="qs-hint">
+				{ __(
+					'Every server starts off so you can review its access and abilities first. You can turn it off again from the server list.',
+					'devxpert-mcp'
+				) }
+			</p>
 		</div>
 	);
 };

@@ -252,7 +252,7 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 			'permissions_bullets' => array(
 				__( 'Read and act on the tools exposed on this MCP server', 'devxpert-mcp' ),
 				__( 'Access the WordPress data your user account has permission to see', 'devxpert-mcp' ),
-				__( 'Connect until you revoke access from the Connectors/Integrations tab', 'devxpert-mcp' ),
+				__( 'Connect until you revoke access from this server\'s Connect section', 'devxpert-mcp' ),
 			),
 		);
 	}

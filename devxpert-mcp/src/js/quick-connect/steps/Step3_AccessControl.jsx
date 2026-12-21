@@ -130,9 +130,9 @@ const Step3_AccessControl = () => {
 	if ( ! server ) {
 		return (
 			<div>
-				<h2 className="qs__step-title">
+				<h1 className="qs__step-title">
 					{ __( 'Who can reach it?', 'devxpert-mcp' ) }
-				</h2>
+				</h1>
 				<p>
 					{ __(
 						'No server selected. Go back to Step 1.',
@@ -145,9 +145,9 @@ const Step3_AccessControl = () => {
 
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'Who can reach this server?', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 
 			{ /* F042 admin-only banner. Keep this string in sync with the
 			     one in admin/Partials/ServerTabs/AccessControlTab.php. */ }
@@ -172,9 +172,9 @@ const Step3_AccessControl = () => {
 				onChange={ handleAcChange }
 			/>
 
-			<p className="qs__step-subtitle" style={ { marginTop: 24 } }>
+			<p className="qs-hint">
 				{ __(
-					'Continue skips saving (leaves current rule as-is). Save and Continue writes your changes and moves on. You can change this anytime under the server\'s Access Control tab.',
+					'Continue keeps the current rule. Save and Continue saves your changes first. You can change this later in the server\'s Access section.',
 					'devxpert-mcp'
 				) }
 			</p>

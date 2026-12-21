@@ -95,9 +95,9 @@ const Step2_ServerCreate = () => {
 
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'Create a new MCP server', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 			<p className="qs__step-subtitle">
 				{ __(
 					'Fill in a name. The rest is auto-filled. Click Continue when you\'re done.',
