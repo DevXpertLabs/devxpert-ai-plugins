@@ -502,6 +502,15 @@ final class Main {
 
 		$menu = \Devxpert_MCP\Admin\Partials\Menu::instance();
 		$this->loader->add_action( 'admin_menu', $menu, 'register_submenu' );
+
+		// F103: Home is the plugin's one visible menu entry. The other pages
+		// stay registered and are hidden on admin_head, after WordPress has
+		// checked access to them, so every existing URL keeps working.
+		$app_shell = \Devxpert_MCP\Admin\Partials\AppShell::instance();
+		$this->loader->add_action( 'admin_menu', \Devxpert_MCP\Admin\Partials\HomePage::instance(), 'register_menu' );
+		$this->loader->add_action( 'admin_head', $app_shell, 'hide_framed_submenus' );
+		$this->loader->add_filter( 'submenu_file', $app_shell, 'highlight_submenu' );
+		$this->loader->add_filter( 'devxpert_menu_order', $app_shell, 'order_menu' );
 		$this->loader->add_filter(
 			'plugin_action_links_' . DEVXPERT_MCP_PLUGIN_BASENAME,
 			$menu,

@@ -277,20 +277,6 @@
 	line-height: 14px;
 }
 
-// The list page's one filled button, beside the outlined "Add New".
-.wrap .page-title-action.devxpert-title-primary {
-	border-color: devxpert-token('brand');
-	background: devxpert-token('brand');
-	color: #fff;
-
-	&:hover,
-	&:focus {
-		border-color: devxpert-token('brand-strong');
-		background: devxpert-token('brand-strong');
-		color: #fff;
-	}
-}
-
 // -------------------------------------------------------------------------
 // Overview tab: status and address first, routing details behind a summary.
 // -------------------------------------------------------------------------

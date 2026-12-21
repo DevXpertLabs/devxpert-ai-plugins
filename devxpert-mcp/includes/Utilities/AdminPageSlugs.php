@@ -27,6 +27,9 @@ final class AdminPageSlugs {
 	/** Top-level menu page slug. Matches `?page=` URL value. */
 	public const PARENT = 'devxpert_mcp';
 
+	/** Home screen, the plugin's one visible menu entry. PARENT stays the server list. */
+	public const HOME = 'devxpert_mcp_home';
+
 	/** Shared Devxpert Settings page tab slug (kept in sync with SettingsMenu::TAB_SLUG). */
 	public const SETTINGS_TAB = 'mcp';
 
@@ -52,6 +55,7 @@ final class AdminPageSlugs {
 		return array(
 			// Post-Feature-010 submenu IDs (under shared `devxpert` parent).
 			'devxpert_page_' . self::PARENT,
+			'devxpert_page_' . self::HOME,
 			// Shared Settings page (Feature 012 — MCP tab lives here).
 			'devxpert_page_devxpert-settings',
 			// Legacy top-level IDs (retained additively per A9).

@@ -50,6 +50,7 @@ final class BrandScreenTest extends WP_UnitTestCase {
 	 */
 	public static function screen_provider(): array {
 		return array(
+			'home'                   => array( array( 'page' => 'devxpert_mcp_home' ), true ),
 			'server list'            => array( array( 'page' => 'devxpert_mcp' ), true ),
 			'clients'                => array( array( 'page' => 'devxpert_mcp_clients' ), true ),
 			'logs'                   => array( array( 'page' => 'devxpert_mcp_logs' ), true ),

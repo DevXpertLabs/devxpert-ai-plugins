@@ -8,11 +8,9 @@
 
 namespace Devxpert_MCP\Admin;
 
-use Devxpert_MCP\Admin\Partials\ActivityLogPage;
-use Devxpert_MCP\Admin\Partials\ClientsPage;
+use Devxpert_MCP\Admin\Partials\AppShell;
 use Devxpert_MCP\Admin\Partials\ImportExportTab;
 use Devxpert_MCP\Admin\Partials\SettingsMenu;
-use Devxpert_MCP\Admin\Partials\TroubleshootPage;
 use Devxpert_MCP\Includes\Abilities\ToolAbilities;
 use Devxpert_MCP\Includes\Utilities\AdminPageSlugs;
 use Devxpert_MCP\Includes\Utilities\LocalEnvironment;
@@ -102,16 +100,7 @@ class Main {
 			return in_array( $tab, array( SettingsMenu::TAB_SLUG, ImportExportTab::TAB_SLUG ), true );
 		}
 
-		return in_array(
-			$page,
-			array(
-				AdminPageSlugs::PARENT,
-				ClientsPage::PAGE_SLUG,
-				ActivityLogPage::PAGE_SLUG,
-				TroubleshootPage::PAGE_SLUG,
-			),
-			true
-		);
+		return in_array( $page, AppShell::page_slugs(), true );
 	}
 
 	/**

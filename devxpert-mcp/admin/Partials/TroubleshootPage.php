@@ -152,6 +152,7 @@ final class TroubleshootPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+		AppShell::instance()->open( AppShell::TROUBLESHOOT );
 		?>
 		<div class="wrap devxpert-mcp-troubleshoot">
 			<h1><?php esc_html_e( 'Troubleshoot the connection', 'devxpert-mcp' ); ?></h1>
@@ -174,5 +175,6 @@ final class TroubleshootPage {
 			</noscript>
 		</div>
 		<?php
+		AppShell::instance()->close();
 	}
 }

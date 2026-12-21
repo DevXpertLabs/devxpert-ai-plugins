@@ -849,16 +849,15 @@ class Settings {
 		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
+		AppShell::instance()->open( AppShell::SERVERS );
 		if ( 'create' === $action ) {
 			$this->render_create_form();
-			return;
-		}
-		if ( 'edit' === $action ) {
+		} elseif ( 'edit' === $action ) {
 			$this->render_edit_page();
-			return;
+		} else {
+			$this->render_servers_table();
 		}
-
-		$this->render_servers_table();
+		AppShell::instance()->close();
 	}
 
 	/**
@@ -880,23 +879,10 @@ class Settings {
 			)
 		);
 
-		$quick_connect_url = esc_url(
-			add_query_arg(
-				array(
-					'page'          => AdminPageSlugs::PARENT,
-					'quick-connect' => '1',
-					'step'          => '1',
-				),
-				admin_url( 'admin.php' )
-			)
-		);
-
 		echo '<div class="wrap">';
 		printf(
-			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action devxpert-title-primary">%s</a> <a href="%s" class="page-title-action">%s</a><hr class="wp-header-end" />',
+			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action">%s</a><hr class="wp-header-end" />',
 			esc_html__( 'MCP Servers', 'devxpert-mcp' ),
-			esc_url( $quick_connect_url ),
-			esc_html__( 'Connect via Devxpert', 'devxpert-mcp' ),
 			esc_url( $create_url ), // SEC-S2: defense in depth — esc_url is idempotent.
 			esc_html__( 'Add New', 'devxpert-mcp' )
 		);
