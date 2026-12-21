@@ -13,6 +13,8 @@
 namespace Devxpert_MCP\Admin\Partials;
 
 use Devxpert_MCP\Includes\Utilities\AdminPageSlugs;
+use Devxpert_MCP\Includes\Utilities\AppRole;
+use Devxpert_MCP\Public\Partials\AppPage;
 use Devxpert_Main_Menu\SettingsPage;
 
 defined( 'ABSPATH' ) || exit;
@@ -29,6 +31,16 @@ final class AppShell {
 	public const ACTIVITY     = 'activity';
 	public const TROUBLESHOOT = 'troubleshoot';
 	public const SETTINGS     = 'settings';
+	public const ABILITIES    = 'abilities';
+	public const INTEGRATIONS = 'integrations';
+
+	/**
+	 * How many open() calls are waiting for their close(). The app opens the
+	 * frame itself, and the pages inside it still call open() and close().
+	 *
+	 * @var int
+	 */
+	private $depth = 0;
 
 	/**
 	 * Singleton instance.
@@ -94,6 +106,37 @@ final class AppShell {
 	}
 
 	/**
+	 * `?page=` slugs the app can show: the framed pages, plus shared Devxpert
+	 * pages that also exist in wp-admin.
+	 *
+	 * @since  0.5.0
+	 * @return string[]
+	 */
+	public static function app_page_slugs(): array {
+		$slugs = array( SettingsPage::SETTINGS_SLUG );
+		foreach ( self::items() as $item ) {
+			$slugs[] = $item['page'];
+		}
+		return array_values( array_unique( array_merge( self::page_slugs(), $slugs ) ) );
+	}
+
+	/**
+	 * Navigation key of a page, or Home when it has none.
+	 *
+	 * @since  0.5.0
+	 * @param  string $page `?page=` slug.
+	 * @return string
+	 */
+	public static function key_for_page( string $page ): string {
+		foreach ( self::items() as $key => $item ) {
+			if ( strtok( $item['page'], '&' ) === $page ) {
+				return $key;
+			}
+		}
+		return self::HOME;
+	}
+
+	/**
 	 * Take the framed pages out of the wp-admin menu, leaving Home.
 	 *
 	 * Runs on `admin_head`, not `admin_menu`: WordPress decides whether a user
@@ -148,11 +191,19 @@ final class AppShell {
 	 * @return void
 	 */
 	public function open( string $current ): void {
+		if ( ++$this->depth > 1 ) {
+			return;
+		}
 		echo '<div class="devxpert-app"><div class="devxpert-app__header">';
 		printf(
-			'<a class="devxpert-app__name" href="%1$s">%2$s</a><a class="button button-primary" href="%3$s">%4$s</a></div>',
+			'<a class="devxpert-app__name" href="%1$s">%2$s</a><a class="devxpert-app__site" href="%3$s">%4$s</a>',
 			esc_url( self::url( self::HOME ) ),
-			esc_html__( 'Devxpert MCP', 'devxpert-mcp' ),
+			esc_html__( 'Devxpert', 'devxpert-mcp' ),
+			esc_url( home_url( '/' ) ),
+			esc_html( get_bloginfo( 'name' ) )
+		);
+		printf(
+			'<a class="button button-primary" href="%1$s">%2$s</a></div>',
 			esc_url( self::wizard_url() ),
 			esc_html__( 'Connect an AI client', 'devxpert-mcp' )
 		);
@@ -170,7 +221,9 @@ final class AppShell {
 				esc_html( $item['label'] )
 			);
 		}
-		echo '</ul></nav><div class="devxpert-app__content">';
+		echo '</ul>';
+		$this->print_account_links();
+		echo '</nav><div class="devxpert-app__content">';
 	}
 
 	/**
@@ -180,7 +233,35 @@ final class AppShell {
 	 * @return void
 	 */
 	public function close(): void {
+		if ( --$this->depth > 0 ) {
+			return;
+		}
 		echo '</div></div>';
+	}
+
+	/**
+	 * Print the signed-in user's links at the end of the navigation.
+	 *
+	 * @return void
+	 */
+	private function print_account_links(): void {
+		$links = array(
+			array( get_edit_profile_url(), 'dashicons-admin-users', wp_get_current_user()->display_name ),
+			array( wp_logout_url( AppPage::url() ), 'dashicons-exit', __( 'Log out', 'devxpert-mcp' ) ),
+		);
+		if ( ! AppRole::is_app_only() ) {
+			array_unshift( $links, array( admin_url(), 'dashicons-wordpress', __( 'WordPress admin', 'devxpert-mcp' ) ) );
+		}
+		echo '<ul class="devxpert-app__account">';
+		foreach ( $links as $link ) {
+			printf(
+				'<li><a class="devxpert-app__link" href="%1$s"><span class="dashicons %2$s" aria-hidden="true"></span>%3$s</a></li>',
+				esc_url( $link[0] ),
+				esc_attr( $link[1] ),
+				esc_html( $link[2] )
+			);
+		}
+		echo '</ul>';
 	}
 
 	/**
@@ -189,7 +270,7 @@ final class AppShell {
 	 * @return array<string, array{label: string, icon: string, page: string}>
 	 */
 	private static function items(): array {
-		return array(
+		$items = array(
 			self::HOME         => array(
 				'label' => __( 'Home', 'devxpert-mcp' ),
 				'icon'  => 'dashicons-admin-home',
@@ -221,5 +302,23 @@ final class AppShell {
 				'page'  => SettingsPage::SETTINGS_SLUG . '&tab=' . SettingsMenu::TAB_SLUG,
 			),
 		);
+
+		// Pages of Devxpert Abilities Manager, when it is active.
+		if ( defined( 'DEVXPERT_ABILITIES_MANAGER_PLUGIN_FILE' ) ) {
+			$abilities = array(
+				self::ABILITIES    => array(
+					'label' => __( 'Abilities', 'devxpert-mcp' ),
+					'icon'  => 'dashicons-superhero-alt',
+					'page'  => 'devxpert-abilities-manager',
+				),
+				self::INTEGRATIONS => array(
+					'label' => __( 'Integrations', 'devxpert-mcp' ),
+					'icon'  => 'dashicons-admin-plugins',
+					'page'  => 'devxpert-integrations',
+				),
+			);
+			$items     = array_slice( $items, 0, 2, true ) + $abilities + $items;
+		}
+		return $items;
 	}
 }

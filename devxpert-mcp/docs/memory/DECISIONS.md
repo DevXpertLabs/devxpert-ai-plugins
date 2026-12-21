@@ -3323,3 +3323,18 @@ shared Settings page it matches only this plugin's two tabs.
 - CSS duplicated in Devxpert Pro (D51) needs the same change there.
 
 **Related**: D50, D51, A22, B81, `DESIGN.md`, `specs/102-brand-design-tokens/`.
+
+### 2026-12-21 — D67 / DEC-APP-OUTSIDE-WP-ADMIN — The plugin's screens run at /devxpert-ai/, not in wp-admin
+
+**Status**
+Active
+
+**Why this is durable**
+Every new screen has to work in both places, and the Devxpert AI role is easy to mistake for a limited one.
+
+**Decision**
+`Public\Partials\AppPage` runs registered admin page callbacks in its own document. Build links with
+`admin_url( 'admin.php?page=...' )`: it is filtered to the app address while the app renders. A hardcoded
+`wp-admin/admin.php` path or a relative `admin.php` link leaves the app. Add a new page to `AppShell::items()`.
+`AppRole` holds administrator capabilities. Its lock-out from wp-admin is about the interface, not permissions,
+and the role is removed on deactivation for that reason.

@@ -14,6 +14,7 @@ use Devxpert_MCP\Admin\Partials\SettingsMenu;
 use Devxpert_MCP\Includes\Abilities\ToolAbilities;
 use Devxpert_MCP\Includes\Utilities\AdminPageSlugs;
 use Devxpert_MCP\Includes\Utilities\LocalEnvironment;
+use Devxpert_MCP\Public\Partials\AppPage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -96,6 +97,9 @@ class Main {
 		$tab  = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
+		if ( AppPage::is_app_request() ) {
+			return true;
+		}
 		if ( 'devxpert-settings' === $page ) {
 			return in_array( $tab, array( SettingsMenu::TAB_SLUG, ImportExportTab::TAB_SLUG ), true );
 		}
@@ -118,6 +122,17 @@ class Main {
 			return (string) $classes;
 		}
 		return trim( $classes . ' devxpert-mcp-admin' );
+	}
+
+	/**
+	 * Styles of the app's login page, which has no admin screen behind it.
+	 *
+	 * @since  0.5.0
+	 * @return void
+	 */
+	public function enqueue_app_login_styles(): void {
+		wp_enqueue_style( 'buttons' );
+		$this->maybe_enqueue_admin_theme();
 	}
 
 	/**

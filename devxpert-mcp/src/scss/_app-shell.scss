@@ -67,7 +67,19 @@
 		}
 	}
 
-	&__name:focus-visible {
+	&__site {
+		margin-right: auto;
+		color: devxpert-token('ink-soft');
+		text-decoration: none;
+
+		&:hover {
+			color: devxpert-token('brand');
+			text-decoration: underline;
+		}
+	}
+
+	&__name:focus-visible,
+	&__site:focus-visible {
 		@include devxpert-focus-ring;
 	}
 
@@ -289,6 +301,153 @@
 			grid-column: 2;
 			grid-row: 1;
 			text-align: right;
+		}
+	}
+}
+
+// The app at its own address (Public\Partials\AppPage): no wp-admin menu,
+// toolbar or footer around the frame.
+body.devxpert-standalone {
+	height: auto;
+	margin: 0;
+	background: devxpert-token('surface');
+
+	#wpbody-content {
+		float: none;
+		width: auto;
+		padding: 0;
+	}
+
+	// Plugins are installed in wp-admin, which this role cannot open.
+	&.devxpert-app-only :is(a[href*="plugin-install.php"], a[href*="/plugins.php"]) {
+		display: none;
+	}
+
+	.devxpert-app {
+		grid-template-columns: 220px minmax(0, 1fr);
+		min-height: 100vh;
+		margin-left: 0;
+
+		// Wide tables scroll here, not the whole page.
+		&__content {
+			overflow-x: auto;
+		}
+
+		&__nav {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 24px;
+		}
+	}
+}
+
+@media (min-width: 783px) {
+
+	// The links stay in reach on long screens.
+	body.devxpert-standalone .devxpert-app__nav {
+		position: sticky;
+		top: 0;
+		align-self: start;
+		min-height: calc(100vh - 65px);
+		max-height: 100vh;
+		box-sizing: border-box;
+		overflow-y: auto;
+	}
+}
+
+@media (max-width: 782px) {
+
+	body.devxpert-standalone .devxpert-app {
+		grid-template-columns: minmax(0, 1fr);
+
+		&__nav {
+			gap: 0;
+		}
+	}
+}
+
+.devxpert-login {
+	max-width: 360px;
+	margin: 0 auto;
+	padding: 12vh 16px 32px;
+	color: devxpert-token('ink');
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+
+	h1 {
+		margin: 0;
+		font-size: 24px;
+		line-height: 1.3;
+	}
+
+	&__lede {
+		margin: 4px 0 24px;
+		color: devxpert-token('ink-soft');
+	}
+
+	form {
+		padding: 24px;
+		border: 1px solid devxpert-token('border');
+		border-radius: 4px;
+		background: devxpert-token('panel');
+	}
+
+	label {
+		display: block;
+		margin-bottom: 4px;
+		font-weight: 600;
+	}
+
+	input[type="text"],
+	input[type="password"] {
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		margin: 0 0 16px;
+		padding: 0 12px;
+		border: 1px solid #8c8f94;
+		border-radius: 4px;
+		box-sizing: border-box;
+		font-size: 16px;
+	}
+
+	input:focus-visible,
+	a:focus-visible {
+		@include devxpert-focus-ring;
+	}
+
+	&__remember {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 400;
+	}
+
+	form .button-primary {
+		width: 100%;
+		min-height: 44px;
+		margin-top: 8px;
+		font-size: 14px;
+	}
+
+	&__error {
+		padding: 12px;
+		border-left: 4px solid #b32d2e;
+		background: devxpert-token('panel');
+	}
+
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		justify-content: space-between;
+		margin-top: 16px;
+
+		a {
+			color: devxpert-token('brand');
 		}
 	}
 }
