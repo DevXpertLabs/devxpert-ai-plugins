@@ -371,12 +371,12 @@ final class AIConnectorsTab extends AbstractServerTab {
 		printf(
 			'<li><strong>%s</strong> — %s</li>',
 			esc_html__( 'Revoke', 'devxpert-mcp' ),
-			esc_html__( 'Marks every token issued by THIS authorization grant on THIS server as revoked. Other connections are unaffected — including other connections by the same user from the same AI host (e.g. a second claude.ai account). The underlying OAuth client rows stay intact; the user can re-authorize from their AI host without re-registering.', 'devxpert-mcp' )
+			esc_html__( 'Marks every token issued by THIS authorization grant on THIS server as revoked. Other connections are unaffected, including other connections by the same user from the same AI host (e.g. a second claude.ai account). The underlying OAuth client rows stay intact; the user can re-authorize from their AI host without re-registering.', 'devxpert-mcp' )
 		);
 		printf(
 			'<li><strong>%s</strong> — %s</li>',
 			esc_html__( 'Delete client (legacy rows only)', 'devxpert-mcp' ),
-			esc_html__( 'Shown only on rows marked (legacy) — tokens issued before per-grant tracking. Revokes this user\'s tokens AND deletes the underlying OAuth client row(s) if no other user still has active tokens on them. Because a client can be shared by several grants and users, deleting it may disconnect others; per-grant rows therefore only offer Revoke.', 'devxpert-mcp' )
+			esc_html__( 'Shown only on rows marked (legacy). Tokens issued before per-grant tracking. Revokes this user\'s tokens AND deletes the underlying OAuth client row(s) if no other user still has active tokens on them. Because a client can be shared by several grants and users, deleting it may disconnect others; per-grant rows therefore only offer Revoke.', 'devxpert-mcp' )
 		);
 		echo '</ul></div>';
 
@@ -721,7 +721,7 @@ final class AIConnectorsTab extends AbstractServerTab {
 		}
 
 		echo '<p class="description">' . esc_html__( 'When a connector is disabled, every active token for it on this server is immediately revoked.', 'devxpert-mcp' ) . '</p>';
-		echo '<p class="description"><em>' . esc_html__( 'Enabling "Any other OAuth-compliant MCP client" always requires per-user admin approval, even when the setting below is off — unknown clients are higher-risk, so each user must be individually approved before /authorize completes.', 'devxpert-mcp' ) . '</em></p>';
+		echo '<p class="description"><em>' . esc_html__( 'Enabling "Any other OAuth-compliant MCP client" always requires per-user admin approval, even when the setting below is off. Unknown clients are higher-risk, so each user must be individually approved before /authorize completes.', 'devxpert-mcp' ) . '</em></p>';
 
 		echo '<hr>';
 
@@ -733,7 +733,7 @@ final class AIConnectorsTab extends AbstractServerTab {
 		);
 		echo '</label></p>';
 		echo '<p class="description">' . esc_html__( 'When enabled, a user must be pre-approved by an admin before they can complete the OAuth consent flow. Pending requests and the approved user list appear in the "Approved Users" panel.', 'devxpert-mcp' ) . '</p>';
-		echo '<p class="description"><em>' . esc_html__( 'Note: Administrators (users with the manage_options capability) bypass this requirement and are auto-added to the approved list on first connection — they can always approve themselves anyway from the Approved Users panel, so the pending step would only add friction.', 'devxpert-mcp' ) . '</em></p>';
+		echo '<p class="description"><em>' . esc_html__( 'Note: Administrators (users with the manage_options capability) bypass this requirement and are auto-added to the approved list on first connection. They can always approve themselves anyway from the Approved Users panel, so the pending step would only add friction.', 'devxpert-mcp' ) . '</em></p>';
 
 		printf(
 			'<p><button type="submit" class="button button-primary">%s</button></p>',

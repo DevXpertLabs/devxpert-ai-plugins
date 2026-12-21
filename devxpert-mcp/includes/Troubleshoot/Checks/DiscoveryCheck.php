@@ -103,7 +103,7 @@ final class DiscoveryCheck implements Check {
 						$url,
 						$probe['error']
 					),
-					__( 'The server cannot reach its own public URL. Ask the host whether loopback HTTP requests are blocked — AI clients will reach it from outside, so this may affect only the checks on this page, but it also means nothing here can be trusted.', 'devxpert-mcp' )
+					__( 'The server cannot reach its own public URL. Ask the host whether loopback HTTP requests are blocked. AI clients will reach it from outside, so this may affect only the checks on this page, but it also means nothing here can be trusted.', 'devxpert-mcp' )
 				);
 			}
 
@@ -135,7 +135,7 @@ final class DiscoveryCheck implements Check {
 					),
 					403 === $probe['code'] || 503 === $probe['code']
 						? __( 'A firewall, bot filter or security plugin is rejecting the request before WordPress runs. The paths below need allowlisting.', 'devxpert-mcp' )
-						: __( 'If the rewrite check above passed, this is not a routing problem — look at what is in front of WordPress.', 'devxpert-mcp' ),
+						: __( 'If the rewrite check above passed, this is not a routing problem. Look at what is in front of WordPress.', 'devxpert-mcp' ),
 					Remedies::paths_for_support()
 				);
 			}
@@ -167,7 +167,7 @@ final class DiscoveryCheck implements Check {
 						$url,
 						$identifying_field
 					),
-					__( 'Deactivate other plugins that implement OAuth discovery, or check the admin notices — this plugin reports a discovery conflict by name when it can detect one.', 'devxpert-mcp' )
+					__( 'Deactivate other plugins that implement OAuth discovery, or check the admin notices. This plugin reports a discovery conflict by name when it can detect one.', 'devxpert-mcp' )
 				);
 			}
 		}

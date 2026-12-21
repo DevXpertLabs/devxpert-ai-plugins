@@ -212,7 +212,7 @@ import '../scss/ai-connectors.scss';
 					// F032 (T043) — surface a distinct error for the cross-server 403 so
 					// operators understand it's not a generic permissions issue.
 					if ( response.status === 403 && response.data && 'devxpert_mcp_oauth_cross_server' === response.data.code ) {
-						window.alert( 'This action can only be performed for the server that owns this client — refresh the page and try again.' );
+						window.alert( 'This action can only be performed for the server that owns this client. Refresh the page and try again.' );
 					} else {
 						window.alert( 'Failed. See console.' );
 					}
@@ -313,7 +313,7 @@ import '../scss/ai-connectors.scss';
 		if ( ! window.confirm(
 			'Revoke this connection?\n\n' +
 			'Every token from this authorization grant on this server will be revoked. ' +
-			'Other connections — including other connections by the same user from the same AI host — are unaffected. ' +
+			'Other connections, including other connections by the same user from the same AI host, are unaffected. ' +
 			'The user can re-authorize from their AI host to reconnect.',
 		) ) {
 			return;
@@ -448,7 +448,7 @@ import '../scss/ai-connectors.scss';
 		if ( ! slug || ! userId ) {
 			return;
 		}
-		if ( ! window.confirm( 'Revoke this user\'s approval for this connector?\n\nThis will ALSO revoke every active OAuth token the user holds for this connector on this server — they will be disconnected immediately and their next connect attempt will re-enter the pending flow.\n\n(To opt out of the token cascade, hook the devxpert_mcp_connector_revoke_tokens_on_approval_revoked filter server-side.)' ) ) {
+		if ( ! window.confirm( 'Revoke this user\'s approval for this connector?\n\nThis will ALSO revoke every active OAuth token the user holds for this connector on this server. They will be disconnected immediately and their next connect attempt will re-enter the pending flow.\n\n(To opt out of the token cascade, hook the devxpert_mcp_connector_revoke_tokens_on_approval_revoked filter server-side.)' ) ) {
 			return;
 		}
 		const ctx = adminBase( wrapper );
@@ -715,7 +715,7 @@ import '../scss/ai-connectors.scss';
 		const labels = {
 			issued: i18n.issued || 'Credentials generated',
 			clientId: i18n.clientId || 'OAuth Client ID',
-			secret: i18n.secret || 'OAuth Client Secret (visible once — copy it now)',
+			secret: i18n.secret || 'OAuth Client Secret (visible once, copy it now)',
 			setup: i18n.setup || 'Setup instructions',
 			copy: i18n.copy || 'Copy',
 			reveal: i18n.reveal || 'Reveal',

@@ -100,7 +100,7 @@ const Step2_ServerCreate = () => {
 			</h2>
 			<p className="qs__step-subtitle">
 				{ __(
-					'Fill in a name — the rest is auto-filled. Click Continue when you\'re done.',
+					'Fill in a name. The rest is auto-filled. Click Continue when you\'re done.',
 					'devxpert-mcp'
 				) }
 			</p>

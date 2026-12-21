@@ -181,7 +181,7 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 
 		ob_start();
 		?>
-		<p class="devxpert-ai-setup-lead"><?php esc_html_e( 'These credentials are for the Grok Business / Enterprise surface at console.x.ai, which is admin-only and requires manual OAuth details. On an individual grok.com account you do not need them — leave the Advanced OAuth fields empty and Grok will register itself.', 'devxpert-mcp' ); ?></p>
+		<p class="devxpert-ai-setup-lead"><?php esc_html_e( 'These credentials are for the Grok Business / Enterprise surface at console.x.ai, which is admin-only and requires manual OAuth details. On an individual grok.com account you do not need them. Leave the Advanced OAuth fields empty and Grok will register itself.', 'devxpert-mcp' ); ?></p>
 		<ol class="devxpert-ai-setup-steps">
 			<li><?php esc_html_e( 'Sign in at console.x.ai with Team Read-Write permissions and select your team.', 'devxpert-mcp' ); ?></li>
 			<li><?php esc_html_e( 'Open Grok Business → Connectors, click + Add Connector, and choose Other.', 'devxpert-mcp' ); ?></li>
@@ -190,17 +190,17 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 			<?php
 				printf(
 					/* translators: %s: OAuth client identifier value. */
-					esc_html__( 'Client ID — paste %s', 'devxpert-mcp' ),
+					esc_html__( 'Client ID. Paste %s', 'devxpert-mcp' ),
 					'<code>' . esc_html( $client_id ) . '</code>'
 				);
 			?>
 				</li>
-			<li><?php esc_html_e( 'Client Secret — click "Reveal" above, then copy and paste it.', 'devxpert-mcp' ); ?></li>
+			<li><?php esc_html_e( 'Client Secret. Click "Reveal" above, then copy and paste it.', 'devxpert-mcp' ); ?></li>
 			<li>
 			<?php
 				printf(
 					/* translators: %s: OAuth authorization endpoint URL. */
-					esc_html__( 'Authorization Endpoint — paste %s', 'devxpert-mcp' ),
+					esc_html__( 'Authorization Endpoint. Paste %s', 'devxpert-mcp' ),
 					'<code>' . esc_html( $authorize_url ) . '</code>'
 				);
 			?>
@@ -209,7 +209,7 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 			<?php
 				printf(
 					/* translators: %s: OAuth token endpoint URL. */
-					esc_html__( 'Token Endpoint — paste %s', 'devxpert-mcp' ),
+					esc_html__( 'Token Endpoint. Paste %s', 'devxpert-mcp' ),
 					'<code>' . esc_html( $token_url ) . '</code>'
 				);
 			?>
@@ -218,7 +218,7 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 			<?php
 				printf(
 					/* translators: %s: the OAuth scope value. */
-					esc_html__( 'Scopes — enter %s', 'devxpert-mcp' ),
+					esc_html__( 'Scopes. Enter %s', 'devxpert-mcp' ),
 					'<code>mcp</code>'
 				);
 			?>
@@ -227,7 +227,7 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 			<?php
 				printf(
 					/* translators: %s: the token endpoint authentication method value. */
-					esc_html__( 'Token Auth Method — choose %s, because the credentials above include a secret.', 'devxpert-mcp' ),
+					esc_html__( 'Token Auth Method. Choose %s, because the credentials above include a secret.', 'devxpert-mcp' ),
 					'<code>client_secret_post</code>'
 				);
 			?>
@@ -299,7 +299,7 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 				array(
 					'text' => __( 'Fill in Name', 'devxpert-mcp' ),
 					'copy' => $this->get_connector_name(),
-					'note' => __( 'Anything works — the name is only so you recognise this connector in your list. This one matches the site.', 'devxpert-mcp' ),
+					'note' => __( 'Anything works. The name is only so you recognise this connector in your list. This one matches the site.', 'devxpert-mcp' ),
 				),
 				array(
 					'text' => __( 'Paste the MCP endpoint URL into Server URL', 'devxpert-mcp' ),
@@ -307,11 +307,11 @@ final class GrokConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abstr
 				),
 				array(
 					'text' => __( 'Click Add Connector, then Connect, and approve the consent screen', 'devxpert-mcp' ),
-					'note' => __( 'There is nothing else to fill in — Grok registers itself and signs in through your browser.', 'devxpert-mcp' ),
+					'note' => __( 'There is nothing else to fill in. Grok registers itself and signs in through your browser.', 'devxpert-mcp' ),
 					'open' => true,
 				),
 			),
-			'plan'       => __( 'Availability depends on your xAI plan. On Business and Enterprise an admin adds the connector from the console.x.ai admin surface instead — that one is different: it does not register itself, so the OAuth credentials must be filled in by hand.', 'devxpert-mcp' ),
+			'plan'       => __( 'Availability depends on your xAI plan. On Business and Enterprise an admin adds the connector from the console.x.ai admin surface instead. That one is different: it does not register itself, so the OAuth credentials must be filled in by hand.', 'devxpert-mcp' ),
 			'docs_url'   => '',
 		);
 

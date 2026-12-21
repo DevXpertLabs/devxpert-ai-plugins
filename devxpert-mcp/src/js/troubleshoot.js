@@ -158,7 +158,7 @@ function renderSummary( checks ) {
 
 	if ( warns ) {
 		el.textContent = __(
-			'No problem found on this server. Note that these checks run from the site to itself, so they cannot see a block that depends on who is calling — read the warnings below before concluding the site is reachable.',
+			'No problem found on this server. Note that these checks run from the site to itself, so they cannot see a block that depends on who is calling. Read the warnings below before concluding the site is reachable.',
 			'devxpert-mcp',
 		);
 		return el;
@@ -193,7 +193,7 @@ async function run( root, button ) {
 	const pending = document.createElement( 'p' );
 	pending.className = 'devxpert-mcp-troubleshoot__pending';
 	pending.textContent = __(
-		'Probing this site over HTTP. This takes a few seconds — each check waits for a real response.',
+		'Probing this site over HTTP. This takes a few seconds. Each check waits for a real response.',
 		'devxpert-mcp',
 	);
 	replace( root, [ pending ] );

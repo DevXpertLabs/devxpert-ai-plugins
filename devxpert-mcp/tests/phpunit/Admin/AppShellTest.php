@@ -98,7 +98,7 @@ final class AppShellTest extends WP_UnitTestCase {
 	public function test_home_guides_a_new_site_and_invents_no_numbers(): void {
 		$html = $this->capture( array( HomePage::instance(), 'render' ) );
 
-		$this->assertStringContainsString( 'Finish setting up', $html );
+		$this->assertStringContainsString( 'Turn on a server', $html );
 		$this->assertStringContainsString( 'No requests recorded yet', $html );
 		$this->assertStringNotContainsString( 'Last 24 hours', $html );
 		$this->assertSame( substr_count( $html, '<div' ), substr_count( $html, '</div>' ) );
@@ -115,7 +115,7 @@ final class AppShellTest extends WP_UnitTestCase {
 		$html = $this->capture( array( HomePage::instance(), 'render' ) );
 
 		$this->assertStringContainsString( 'app-password/issue', $html );
-		$this->assertStringContainsString( 'It is not working', $html );
+		$this->assertStringNotContainsString( 'Connect another client', $html );
 	}
 
 	public function test_home_refuses_a_user_without_the_capability(): void {

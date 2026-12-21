@@ -111,7 +111,7 @@ final class RewriteRulesCheck implements Check {
 			),
 			sprintf(
 				/* translators: %s: URL of the Permalinks settings screen */
-				__( 'The plugin repairs this itself on the next admin page load — reload this page and run the checks again. If it comes back, something on this site is rewriting the rewrite table without this plugin loaded; re-saving Settings → Permalinks (%s) fixes it immediately while you find out what.', 'devxpert-mcp' ),
+				__( 'The plugin repairs this itself on the next admin page load. Reload this page and run the checks again. If it comes back, something on this site is rewriting the rewrite table without this plugin loaded; re-saving Settings → Permalinks (%s) fixes it immediately while you find out what.', 'devxpert-mcp' ),
 				admin_url( 'options-permalink.php' )
 			)
 		);

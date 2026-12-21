@@ -44,7 +44,7 @@ final class DangerZoneTab extends AbstractServerTab {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Danger Zone', 'devxpert-mcp' );
+		return __( 'Delete server', 'devxpert-mcp' );
 	}
 
 	/**
@@ -92,13 +92,13 @@ final class DangerZoneTab extends AbstractServerTab {
 		);
 
 		printf(
-			'<h2 class="devxpert-danger-title">%s</h2>',
-			esc_html__( 'Danger Zone', 'devxpert-mcp' )
+			'<section class="devxpert-panel devxpert-panel--danger"><h2>%s</h2>',
+			esc_html__( 'Delete this server', 'devxpert-mcp' )
 		);
 		printf(
-			'<div class="notice notice-error inline"><p><strong>%s</strong></p><p>%s</p></div>',
+			'<p><strong>%s</strong> %s</p>',
 			esc_html__( 'This action cannot be undone.', 'devxpert-mcp' ),
-			esc_html__( 'Deleting this server removes its database row, associated CLI auth log entries, and Claude Connector configuration. WordPress Application Passwords issued for CLI connections to this server are NOT automatically revoked.', 'devxpert-mcp' )
+			esc_html__( 'Deleting this server removes the server, its command-line login history and its Claude connector setup. Application passwords created for it keep working until you revoke them in your profile.', 'devxpert-mcp' )
 		);
 
 		$this->open_form( $server, 'delete', $post_url );
@@ -112,9 +112,9 @@ final class DangerZoneTab extends AbstractServerTab {
 		printf(
 			'<p><button type="submit" class="button button-primary devxpert-btn-danger" data-devxpert-confirm="%s">%s</button></p>',
 			esc_attr__( 'Delete this server? This action cannot be undone.', 'devxpert-mcp' ),
-			esc_html__( 'Delete Server', 'devxpert-mcp' )
+			esc_html__( 'Delete server', 'devxpert-mcp' )
 		);
 
-		echo '</form>';
+		echo '</form></section>';
 	}
 }

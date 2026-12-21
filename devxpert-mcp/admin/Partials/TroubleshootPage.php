@@ -170,7 +170,7 @@ final class TroubleshootPage {
 
 			<noscript>
 				<p class="description">
-					<?php esc_html_e( 'These checks need JavaScript — they run on demand rather than on page load, because each one makes an outbound HTTP request.', 'devxpert-mcp' ); ?>
+					<?php esc_html_e( 'These checks need JavaScript. They run on demand rather than on page load, because each one makes an outbound HTTP request.', 'devxpert-mcp' ); ?>
 				</p>
 			</noscript>
 		</div>

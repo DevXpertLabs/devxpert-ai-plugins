@@ -153,7 +153,7 @@ final class EdgeLayerCheck implements Check {
 			$this->label(),
 			sprintf(
 				/* translators: 1: comma-separated layer names, 2: Cache-Control header or a placeholder */
-				__( 'In front of or alongside WordPress: %1$s. Discovery responds with Cache-Control: %2$s. This is a list of who to ask, not an accusation — each of these can be configured to pass AI traffic.', 'devxpert-mcp' ),
+				__( 'In front of or alongside WordPress: %1$s. Discovery responds with Cache-Control: %2$s. This is a list of who to ask, not an accusation. Each of these can be configured to pass AI traffic.', 'devxpert-mcp' ),
 				implode( ', ', $stack ),
 				'' !== $cache_control ? $cache_control : __( '(not stated)', 'devxpert-mcp' )
 			),

@@ -320,7 +320,7 @@ const Step11_ClientDetail = () => {
 					</button>
 					<p className="qs-generate-section__desc">
 						{ __(
-							'Creates a one-time password via WordPress Application Passwords. Shown only once — store it safely.',
+							'Creates a one-time password via WordPress Application Passwords. Shown only once. Store it safely.',
 							'devxpert-mcp'
 						) }
 					</p>
@@ -348,7 +348,7 @@ const Step11_ClientDetail = () => {
 							</div>
 							<p className="qs-generate-section__reveal-warning">
 								{ __(
-									'Shown once. The config below now includes this password — copy that to grab both at once.',
+									'Shown once. The config below now includes this password. Copy that to grab both at once.',
 									'devxpert-mcp'
 								) }
 							</p>
@@ -433,7 +433,7 @@ const Step11_ClientDetail = () => {
 						{ sprintf(
 							/* translators: %s: MCP client display name. */
 							__(
-								'Paste this into %s. It will edit its own config file — you do not need to find or open anything.',
+								'Paste this into %s. It will edit its own config file. You do not need to find or open anything.',
 								'devxpert-mcp'
 							),
 							clientName

@@ -24,6 +24,12 @@ $devxpert-tokens: (
 	'highlight': #fabf28,
 	'highlight-ink': #0b0c0f,
 
+	// The app's side menu: the website's ink, with amber marking the open page.
+	'nav': #0b0c0f,
+	'nav-hover': #24262b,
+	'nav-text': #e4e5e7,
+	'nav-muted': #a7aab0,
+
 	// Neutrals. WordPress admin's own greys, so the panels sit inside wp-admin.
 	'ink': #1d2327,
 	'ink-soft': #3c434a,

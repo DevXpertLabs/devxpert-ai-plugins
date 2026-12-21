@@ -1,6 +1,6 @@
 # Devxpert MCP design direction
 
-Reading this as: a WordPress admin tool, for site administrators connecting AI clients, in the native wp-admin language with Devxpertlabs colour.
+Reading this as: a WordPress admin tool, for site administrators connecting AI clients, in a plain, WordPress-familiar language with Devxpertlabs ink, violet and amber.
 
 Dial: ENERGY 1 / RHYTHM 1 / MOTION 1
 
@@ -9,14 +9,21 @@ Dial: ENERGY 1 / RHYTHM 1 / MOTION 1
 Source: the public devxpertlabs.com stylesheet, read 2026-12-21. Values live in `src/scss/_tokens.scss` and nowhere else.
 
 - **Violet `#5E17EB`**: primary buttons, links, the active tab, selection and focus. 7.5:1 on white. The hover shade is darker (`#4A10BF`) rather than the website's lighter `#6D21F0`, because these screens are light and the website is dark.
-- **Amber `#FABF28`**: the "Recommended" badge only, with ink text (11.7:1). Never as text on white (1.7:1).
-- **Neutrals**: WordPress admin's own greys, so panels look like part of wp-admin.
+- **Amber `#FABF28`**: "you are here" in the side menu, and focus there. Nothing else. Never as text on white (1.7:1).
+- **Ink `#0B0C0F`**: the side menu. The website's own background colour, and a dark menu is what WordPress users already know.
+- **Neutrals**: WordPress admin's own greys.
 - **Green, dark amber and red**: status only. Never decoration.
 
 ## Decisions and reasons
 
-- **Light theme**: these screens sit inside wp-admin, which is light. The website's dark theme would fight the frame around it.
-- **System fonts**: match wp-admin and load nothing from a third party.
+- **Light page**: forms, tables and long text are read here for minutes at a time.
+- **IBM Plex Sans**: the text face of devxpertlabs.com, bundled in the plugin so nothing loads from a font service. The website's Space Grotesk headings are left out on purpose: that face is a common AI default. Two weights, 400 and 600.
+- **No cards**: sections are a heading under a rule. A box is only for something that is an object, such as a table or a field.
+- **Motif**: the heavy ink rule above a section, and the amber edge on the open menu item.
+- **One focal point**: Home shows a status sentence and one next step, not a numbered checklist.
+- **No menu icons**: none of the available ones says more than its label.
+- **Status is a word**: green or grey text, not a pill.
+- **No em dashes in interface text.** Descriptions written for AI clients are not covered.
 - **Solid colour, no gradients or glow**: nothing here needs more emphasis than one filled button.
 - **Radius 2px and 4px**: controls and panels. Circles only for radio dots, step numbers, switches and status dots.
 - **Sentence-case labels**: easier to scan than spaced capitals, and translations keep their own casing.

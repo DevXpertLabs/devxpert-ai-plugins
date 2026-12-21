@@ -98,7 +98,7 @@ const Step6_EnableServer = () => {
 
 				<p className="qs__gate-copy">
 					{ __(
-						'While disabled, this server rejects every MCP request — even from administrators. Enable it to start accepting connections from your AI clients.',
+						'While disabled, this server rejects every MCP request, even from administrators. Enable it to start accepting connections from your AI clients.',
 						'devxpert-mcp'
 					) }
 				</p>

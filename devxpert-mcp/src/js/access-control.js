@@ -30,7 +30,7 @@ import '../../vendor/wpboilerplate/wpb-access-control/js/AccessControl.scss';
 	const config = window.devxpertMcpAccessControl || {};
 	if ( ! config.pluginSlug || ! config.resourceKey ) {
 		mount.textContent =
-			'Access Control cannot boot — missing pluginSlug or resourceKey.';
+			'Access Control cannot boot. Missing pluginSlug or resourceKey.';
 		return;
 	}
 

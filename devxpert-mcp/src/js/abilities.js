@@ -95,7 +95,7 @@ const DEFAULT_TOOL_SLUGS = [
 	const config = window.devxpertMcpAbilities || {};
 	if ( ! config.serverId || ! config.namespace ) {
 		mount.textContent = __(
-			'Abilities app cannot boot — missing serverId or namespace.',
+			'Abilities app cannot boot. Missing serverId or namespace.',
 			'devxpert-mcp',
 		);
 		return;
@@ -811,8 +811,8 @@ const DEFAULT_TOOL_SLUGS = [
 			counterCopy = sprintf(
 				/* translators: 1: total ability count, 2: override count */
 				_n(
-					'All %1$d exposed — default policy: expose. %2$d override.',
-					'All %1$d exposed — default policy: expose. %2$d overrides.',
+					'All %1$d exposed. Default policy: expose. %2$d override.',
+					'All %1$d exposed. Default policy: expose. %2$d overrides.',
 					overrideCount,
 					'devxpert-mcp',
 				),
@@ -823,8 +823,8 @@ const DEFAULT_TOOL_SLUGS = [
 			counterCopy = sprintf(
 				/* translators: %d: override count */
 				_n(
-					'All hidden — default policy: hide. %d override.',
-					'All hidden — default policy: hide. %d overrides.',
+					'All hidden. Default policy: hide. %d override.',
+					'All hidden. Default policy: hide. %d overrides.',
 					overrideCount,
 					'devxpert-mcp',
 				),

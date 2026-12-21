@@ -543,7 +543,7 @@ class SettingsMenu {
 			// ageing out separately, which reads as a third per-half number — see the
 			// 2026-10-22 clarification. Say "shared", and say what it costs: heavy
 			// ability traffic shortening the request history is the surprising part.
-			esc_html__( 'The two day counts are separate, so noisy ability rows cannot force their cutoff onto the quieter request history. The maximum is different: it is one hard ceiling shared by both halves, and once the log passes it the oldest events are shed first whatever their kind — so heavy ability traffic can shorten your request history too. 0 means no limit.', 'devxpert-mcp' )
+			esc_html__( 'The two day counts are separate, so noisy ability rows cannot force their cutoff onto the quieter request history. The maximum is different: it is one hard ceiling shared by both halves, and once the log passes it the oldest events are shed first whatever their kind, so heavy ability traffic can shorten your request history too. 0 means no limit.', 'devxpert-mcp' )
 		);
 	}
 }

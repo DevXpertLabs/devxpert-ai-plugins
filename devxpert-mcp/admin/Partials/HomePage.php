@@ -97,8 +97,9 @@ final class HomePage {
 
 		AppShell::instance()->open( AppShell::HOME );
 		echo '<div class="wrap devxpert-home"><h1>' . esc_html__( 'Home', 'devxpert-mcp' ) . '</h1>';
+		$this->render_status( count( $enabled ), (int) $clients['total'] );
 
-		$this->render_setup( ! empty( $enabled ), $clients['total'] > 0, $clients['active'] > 0 );
+		$this->render_next_step( ! empty( $enabled ), $clients['total'] > 0, $clients['active'] > 0 );
 		$this->render_attention( $enabled, $day );
 		$this->render_servers( $servers );
 		$this->render_recent( $recent, $day );
@@ -143,59 +144,69 @@ final class HomePage {
 	}
 
 	/**
-	 * Setup steps. Disappears once all three are done.
+	 * One sentence on whether AI clients can reach this site.
 	 *
-	 * @param bool $has_server  A server is enabled.
-	 * @param bool $has_client  A client has been set up.
+	 * @param int $enabled Number of servers that are on.
+	 * @param int $clients Number of clients that have connected.
+	 * @return void
+	 */
+	private function render_status( int $enabled, int $clients ): void {
+		if ( 0 === $enabled ) {
+			$text = __( 'All servers are off, so no AI client can reach this site.', 'devxpert-mcp' );
+		} else {
+			$text = sprintf(
+				/* translators: %s: number of servers. */
+				_n( '%s server is on.', '%s servers are on.', $enabled, 'devxpert-mcp' ),
+				number_format_i18n( $enabled )
+			) . ' ' . sprintf(
+				/* translators: %s: number of AI clients. */
+				_n( '%s client has connected.', '%s clients have connected.', $clients, 'devxpert-mcp' ),
+				number_format_i18n( $clients )
+			);
+		}
+		echo '<p class="devxpert-home__status">' . esc_html( $text ) . '</p>';
+	}
+
+	/**
+	 * The one thing to do next. Only this block has the filled button, so the
+	 * page has a single main action.
+	 *
+	 * @param bool $has_server  A server is on.
+	 * @param bool $has_client  An AI client has connected before.
 	 * @param bool $has_request A client has called a server. The log is not used for
 	 *                          this: it also records events such as issuing a password.
 	 * @return void
 	 */
-	private function render_setup( bool $has_server, bool $has_client, bool $has_request ): void {
-		if ( $has_server && $has_client && $has_request ) {
-			return;
-		}
-
-		$steps = array(
-			array(
-				$has_server,
+	private function render_next_step( bool $has_server, bool $has_client, bool $has_request ): void {
+		if ( ! $has_server ) {
+			$step = array(
 				__( 'Turn on a server', 'devxpert-mcp' ),
-				__( 'A server decides which tools an AI client can use on this site.', 'devxpert-mcp' ),
+				__( 'A server decides which tools an AI client can use on this site. Pick one from the list and enable it.', 'devxpert-mcp' ),
 				AppShell::url( AppShell::SERVERS ),
 				__( 'Open servers', 'devxpert-mcp' ),
-			),
-			array(
-				$has_client,
-				__( 'Connect an AI client', 'devxpert-mcp' ),
+			);
+		} elseif ( $has_client && ! $has_request ) {
+			$step = array(
+				__( 'Send a first request', 'devxpert-mcp' ),
+				__( 'A client is connected but has not called a server yet. Ask it something about this site. If nothing arrives, run the connection checks.', 'devxpert-mcp' ),
+				AppShell::url( AppShell::TROUBLESHOOT ),
+				__( 'Check the connection', 'devxpert-mcp' ),
+			);
+		} else {
+			$step = array(
+				$has_client ? __( 'Connect another client', 'devxpert-mcp' ) : __( 'Connect an AI client', 'devxpert-mcp' ),
 				__( 'The wizard gives you a link or a configuration to paste into Claude, ChatGPT, Cursor and others.', 'devxpert-mcp' ),
 				AppShell::wizard_url(),
 				__( 'Start the wizard', 'devxpert-mcp' ),
-			),
-			array(
-				$has_request,
-				__( 'Receive the first request', 'devxpert-mcp' ),
-				__( 'Ask your AI client something about this site. The request shows up here.', 'devxpert-mcp' ),
-				AppShell::url( AppShell::TROUBLESHOOT ),
-				__( 'It is not working', 'devxpert-mcp' ),
-			),
-		);
-
-		echo '<section class="devxpert-home__card"><h2>' . esc_html__( 'Finish setting up', 'devxpert-mcp' ) . '</h2><ol class="devxpert-home__steps">';
-		foreach ( $steps as list( $done, $title, $text, $url, $action ) ) {
-			printf(
-				'<li class="devxpert-home__step%1$s"><div><strong>%2$s</strong><p>%3$s</p></div>',
-				$done ? ' is-done' : '',
-				esc_html( $title ),
-				esc_html( $text )
 			);
-			if ( $done ) {
-				echo '<span class="devxpert-home__done">' . esc_html__( 'Done', 'devxpert-mcp' ) . '</span>';
-			} else {
-				printf( '<a class="button" href="%1$s">%2$s</a>', esc_url( $url ), esc_html( $action ) );
-			}
-			echo '</li>';
 		}
-		echo '</ol></section>';
+		printf(
+			'<section class="devxpert-home__next"><h2>%1$s</h2><p>%2$s</p><a class="button button-primary" href="%3$s">%4$s</a></section>',
+			esc_html( $step[0] ),
+			esc_html( $step[1] ),
+			esc_url( $step[2] ),
+			esc_html( $step[3] )
+		);
 	}
 
 	/**
@@ -246,7 +257,7 @@ final class HomePage {
 			return;
 		}
 
-		echo '<section class="devxpert-home__card devxpert-home__card--attention"><h2>' . esc_html__( 'Needs attention', 'devxpert-mcp' ) . '</h2><ul>';
+		echo '<section class="devxpert-home__section devxpert-home__attention"><h2>' . esc_html__( 'Needs attention', 'devxpert-mcp' ) . '</h2><ul>';
 		foreach ( $items as list( $text, $url, $action ) ) {
 			printf(
 				'<li>%1$s <a href="%2$s">%3$s</a></li>',
@@ -265,7 +276,7 @@ final class HomePage {
 	 * @return void
 	 */
 	private function render_servers( array $servers ): void {
-		$this->card_heading( __( 'Servers', 'devxpert-mcp' ), AppShell::SERVERS, __( 'All servers', 'devxpert-mcp' ) );
+		$this->section_heading( __( 'Servers', 'devxpert-mcp' ), AppShell::SERVERS, __( 'All servers', 'devxpert-mcp' ) );
 
 		if ( empty( $servers ) ) {
 			echo '<p>' . esc_html__( 'There are no servers yet. The wizard creates one for you.', 'devxpert-mcp' ) . '</p></section>';
@@ -297,7 +308,7 @@ final class HomePage {
 					esc_html(
 						sprintf(
 							/* translators: %s: server name. */
-							__( 'MCP API URL of %s', 'devxpert-mcp' ),
+							__( 'Address of %s', 'devxpert-mcp' ),
 							(string) $server['server_name']
 						)
 					),
@@ -321,7 +332,7 @@ final class HomePage {
 	 * @return void
 	 */
 	private function render_recent( array $rows, array $day ): void {
-		$this->card_heading( __( 'Recent activity', 'devxpert-mcp' ), AppShell::ACTIVITY, __( 'All activity', 'devxpert-mcp' ) );
+		$this->section_heading( __( 'Recent activity', 'devxpert-mcp' ), AppShell::ACTIVITY, __( 'All activity', 'devxpert-mcp' ) );
 
 		if ( empty( $rows ) ) {
 			echo '<p>' . esc_html__( 'No requests recorded yet. They appear here as soon as an AI client calls a server.', 'devxpert-mcp' ) . '</p></section>';
@@ -379,16 +390,16 @@ final class HomePage {
 	}
 
 	/**
-	 * Open a card with a heading and a link to the full page.
+	 * Open a section with a heading and a link to the full page.
 	 *
-	 * @param string $title Card title.
+	 * @param string $title Section title.
 	 * @param string $key   AppShell navigation key.
 	 * @param string $link  Link text.
 	 * @return void
 	 */
-	private function card_heading( string $title, string $key, string $link ): void {
+	private function section_heading( string $title, string $key, string $link ): void {
 		printf(
-			'<section class="devxpert-home__card"><div class="devxpert-home__heading"><h2>%1$s</h2><a href="%2$s">%3$s</a></div>',
+			'<section class="devxpert-home__section"><div class="devxpert-home__heading"><h2>%1$s</h2><a href="%2$s">%3$s</a></div>',
 			esc_html( $title ),
 			esc_url( AppShell::url( $key ) ),
 			esc_html( $link )

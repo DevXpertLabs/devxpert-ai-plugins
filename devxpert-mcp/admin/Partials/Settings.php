@@ -882,9 +882,13 @@ class Settings {
 		echo '<div class="wrap">';
 		printf(
 			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action">%s</a><hr class="wp-header-end" />',
-			esc_html__( 'MCP Servers', 'devxpert-mcp' ),
+			esc_html__( 'Servers', 'devxpert-mcp' ),
 			esc_url( $create_url ), // SEC-S2: defense in depth — esc_url is idempotent.
-			esc_html__( 'Add New', 'devxpert-mcp' )
+			esc_html__( 'Add server', 'devxpert-mcp' )
+		);
+		printf(
+			'<p class="devxpert-lede">%s</p>',
+			esc_html__( 'Each server has its own address and its own set of tools. An AI client connects to one server at a time.', 'devxpert-mcp' )
 		);
 
 		echo '<form method="post">';
@@ -911,8 +915,10 @@ class Settings {
 		);
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Add New MCP Server', 'devxpert-mcp' ); ?></h1>
-			<form method="post" action="<?php echo esc_url( $post_url ); /* SEC-S2: defense in depth — esc_url is idempotent */ ?>">
+			<p class="devxpert-back"><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . AdminPageSlugs::PARENT ) ); ?>"><?php esc_html_e( 'All servers', 'devxpert-mcp' ); ?></a></p>
+			<h1><?php esc_html_e( 'Add server', 'devxpert-mcp' ); ?></h1>
+			<p class="devxpert-lede"><?php esc_html_e( 'A new server starts switched off, so you can choose its tools and access first.', 'devxpert-mcp' ); ?></p>
+			<form method="post" class="devxpert-panel" action="<?php echo esc_url( $post_url ); /* SEC-S2: defense in depth — esc_url is idempotent */ ?>">
 				<?php wp_nonce_field( 'devxpert_mcp_create_server' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -921,22 +927,10 @@ class Settings {
 					</tr>
 					<tr>
 						<th scope="row"><label for="description"><?php esc_html_e( 'Description', 'devxpert-mcp' ); ?></label></th>
-						<td><textarea id="description" name="description" class="large-text" rows="3"></textarea></td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="server_route_namespace"><?php esc_html_e( 'Route Namespace', 'devxpert-mcp' ); ?></label></th>
-						<td><input type="text" id="server_route_namespace" name="server_route_namespace" value="mcp" class="regular-text" /></td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="server_route"><?php esc_html_e( 'Route', 'devxpert-mcp' ); ?></label></th>
 						<td>
-							<input type="text" id="server_route" name="server_route" class="regular-text" />
-							<p class="description"><?php esc_html_e( 'Defaults to the sanitised name slug if left blank.', 'devxpert-mcp' ); ?></p>
+							<textarea id="description" name="description" class="large-text" rows="3" aria-describedby="description-help"></textarea>
+							<p class="description" id="description-help"><?php esc_html_e( 'AI clients read this when they connect. Say what the server is for.', 'devxpert-mcp' ); ?></p>
 						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="server_version"><?php esc_html_e( 'Version', 'devxpert-mcp' ); ?></label></th>
-						<td><input type="text" id="server_version" name="server_version" value="v1.0.0" class="regular-text" /></td>
 					</tr>
 					<?php
 					// Only worth asking when there is something to choose between.
@@ -966,7 +960,7 @@ class Settings {
 					if ( count( $selectable_types ) > 1 ) :
 						?>
 					<tr>
-						<th scope="row"><label for="server_type"><?php esc_html_e( 'Server Type', 'devxpert-mcp' ); ?></label></th>
+						<th scope="row"><label for="server_type"><?php esc_html_e( 'Server type', 'devxpert-mcp' ); ?></label></th>
 						<td>
 							<?php
 							// F090 (SEC-001) — the operator CHOOSES the type here; the
@@ -1003,17 +997,38 @@ class Settings {
 					</tr>
 					<?php endif; ?>
 				</table>
-				<?php submit_button( __( 'Create Server', 'devxpert-mcp' ) ); ?>
+				<details class="devxpert-panel__more">
+					<summary><?php esc_html_e( 'Address and version', 'devxpert-mcp' ); ?></summary>
+					<p class="description"><?php esc_html_e( 'The address is made from the name. Change it only if you need a specific one.', 'devxpert-mcp' ); ?></p>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><label for="server_route_namespace"><?php esc_html_e( 'Route namespace', 'devxpert-mcp' ); ?></label></th>
+							<td><input type="text" id="server_route_namespace" name="server_route_namespace" value="mcp" class="regular-text" /></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="server_route"><?php esc_html_e( 'Route', 'devxpert-mcp' ); ?></label></th>
+							<td>
+								<input type="text" id="server_route" name="server_route" class="regular-text" aria-describedby="server_route-help" />
+								<p class="description" id="server_route-help"><?php esc_html_e( 'Leave empty to use the name.', 'devxpert-mcp' ); ?></p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="server_version"><?php esc_html_e( 'Version', 'devxpert-mcp' ); ?></label></th>
+							<td><input type="text" id="server_version" name="server_version" value="v1.0.0" class="regular-text" /></td>
+						</tr>
+					</table>
+				</details>
+				<?php submit_button( __( 'Create server', 'devxpert-mcp' ) ); ?>
 			</form>
 		</div>
 		<?php
 	}
 
 	/**
-	 * Four-tab edit page. FR-008 / FR-014.
+	 * One server's page. FR-008 / FR-014.
 	 *
 	 * URL: ?page=devxpert_mcp&action=edit&server=ID&tab=<slug>
-	 * Tabs: general (default), tokens, access_control.
+	 * The tabs are grouped into sections by ServerTabs\Sections.
 	 */
 	private function render_edit_page(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended
@@ -1074,16 +1089,30 @@ class Settings {
 			$tab = (string) array_key_first( $tabs );
 		}
 
+		$sections    = ServerTabs\Sections::group( $tabs );
+		$section_key = ServerTabs\Sections::key_for_tab( $sections, $tab );
+
 		echo '<div class="wrap">';
 		printf(
-			'<h1>%s: %s</h1>',
-			esc_html__( 'Edit MCP Server', 'devxpert-mcp' ),
-			esc_html( $row->server_name )
+			'<p class="devxpert-back"><a href="%1$s">%2$s</a></p>',
+			esc_url( admin_url( 'admin.php?page=' . AdminPageSlugs::PARENT ) ),
+			esc_html__( 'All servers', 'devxpert-mcp' )
+		);
+		printf(
+			'<div class="devxpert-server-heading"><h1>%1$s</h1>%2$s<span class="devxpert-status-badge %3$s">%4$s</span></div><hr class="wp-header-end" />',
+			esc_html( $row->server_name ),
+			wp_kses_post( ProtectedServers::is_recommended( (string) $server['server_slug'] ) ? ProtectedServers::recommended_badge() : '' ),
+			esc_attr( ! empty( $server['is_enabled'] ) ? 'devxpert-status-active' : 'devxpert-status-inactive' ),
+			! empty( $server['is_enabled'] ) ? esc_html__( 'Active', 'devxpert-mcp' ) : esc_html__( 'Inactive', 'devxpert-mcp' )
 		);
 
-		SettingsRenderer::instance()->render_tab_nav( $tabs, $tab, $server_id );
+		SettingsRenderer::instance()->render_section_nav( $sections, $tab, $server_id );
 
-		$registry->render( $tab, $server );
+		// Settings is short, so its parts are on one page under any of their addresses.
+		$slugs = ServerTabs\Sections::SETTINGS === $section_key ? array_keys( $sections[ $section_key ]['tabs'] ) : array( $tab );
+		foreach ( $slugs as $slug ) {
+			$registry->render( (string) $slug, $server );
+		}
 
 		echo '</div>';
 	}

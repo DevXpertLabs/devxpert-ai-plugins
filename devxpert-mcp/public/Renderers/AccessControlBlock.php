@@ -110,7 +110,7 @@ final class AccessControlBlock extends AbstractClientRenderer {
 		if ( '' === $server_slug ) {
 			printf(
 				'<div class="notice notice-warning inline"><p>%s</p></div>',
-				esc_html__( 'Access Control cannot render — this server has no slug.', 'devxpert-mcp' )
+				esc_html__( 'Access Control cannot render. This server has no slug.', 'devxpert-mcp' )
 			);
 			return;
 		}

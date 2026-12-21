@@ -137,7 +137,7 @@ final class AccessControlTab extends AbstractServerTab {
 		echo '<p class="devxpert-mcp-pom__intro">';
 		printf(
 			/* translators: 1: <code>permission_callback</code>, 2: <code>permission_callback</code>. */
-			esc_html__( 'Control how MCP requests to this server evaluate each ability’s %1$s — either flip the coarse per-server override below, or install the Devxpert Abilities Manager for a UI that edits every ability’s %2$s individually.', 'devxpert-mcp' ),
+			esc_html__( 'Control how MCP requests to this server evaluate each ability’s %1$s. Either flip the coarse per-server override below, or install the Devxpert Abilities Manager for a UI that edits every ability’s %2$s individually.', 'devxpert-mcp' ),
 			'<code>permission_callback</code>',
 			'<code>permission_callback</code>'
 		);
@@ -238,8 +238,8 @@ final class AccessControlTab extends AbstractServerTab {
 
 		// Toggle row — checkbox inset with title + secondary status text.
 		$subtitle = $is_on
-			? __( 'Enabled — ALL exposed abilities allowed for MCP requests to this server.', 'devxpert-mcp' )
-			: __( 'Disabled — per-ability access control applies.', 'devxpert-mcp' );
+			? __( 'Enabled. ALL exposed abilities allowed for MCP requests to this server.', 'devxpert-mcp' )
+			: __( 'Disabled. Per-ability access control applies.', 'devxpert-mcp' );
 
 		echo '<div class="devxpert-mcp-pom__toggle-row">';
 		printf(
@@ -252,7 +252,6 @@ final class AccessControlTab extends AbstractServerTab {
 		echo '<span class="devxpert-mcp-pom__toggle-sub">' . esc_html( $subtitle ) . '</span>';
 		echo '</label>';
 		echo '</div>';
-
 
 		// Footer — Save button LEFT, helper text RIGHT (aligned per reference).
 		echo '<div class="devxpert-mcp-pom__footer">';

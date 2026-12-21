@@ -311,6 +311,8 @@ final class AppPage {
 		// The core command palette only lists wp-admin pages.
 		remove_action( 'admin_enqueue_scripts', 'wp_enqueue_command_palette_assets' );
 		wp_enqueue_style( 'colors' );
+		// The palette also brought these styles in, and the React screens use them.
+		wp_enqueue_style( 'wp-components' );
 		wp_enqueue_script( 'utils' );
 		wp_enqueue_script( 'common' );
 		do_action( 'admin_enqueue_scripts', $hook_suffix );

@@ -165,7 +165,7 @@ final class Result {
 			$label,
 			sprintf(
 				/* translators: %s: comma-separated list of check names that failed */
-				__( 'Not run — fix %s first.', 'devxpert-mcp' ),
+				__( 'Not run. Fix %s first.', 'devxpert-mcp' ),
 				implode( ', ', $blockers )
 			)
 		);

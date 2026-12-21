@@ -422,7 +422,7 @@ final class FleetTab extends AbstractServerTab {
 			esc_attr__( 'Generate a new one', 'devxpert-mcp' ),
 			esc_html__( 'New', 'devxpert-mcp' ),
 			esc_html__( 'Copy', 'devxpert-mcp' ),
-			esc_html__( 'Single use — it is replaced automatically as soon as a site connects with it. Already-connected hosts are unaffected.', 'devxpert-mcp' )
+			esc_html__( 'Single use. It is replaced automatically as soon as a site connects with it. Already-connected hosts are unaffected.', 'devxpert-mcp' )
 		);
 
 		// Step 2 — this site's address.

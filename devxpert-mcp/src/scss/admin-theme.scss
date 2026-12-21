@@ -31,6 +31,7 @@ body.devxpert-mcp-admin {
 .devxpert-mcp-admin .wrap {
 
 	a:not([class]),
+	.devxpert-connect-link,
 	.row-title,
 	.button-link:not(.button-link-delete) {
 		color: devxpert-token('brand');
@@ -43,14 +44,15 @@ body.devxpert-mcp-admin {
 
 	.button:not(.button-primary, .button-link, .devxpert-btn-delete),
 	.page-title-action {
-		border-color: devxpert-token('brand');
-		color: devxpert-token('brand');
+		border-color: devxpert-token('control');
+		background: devxpert-token('panel');
+		color: devxpert-token('ink');
 
 		&:hover,
 		&:focus {
-			border-color: devxpert-token('brand-strong');
-			background: devxpert-token('brand-tint');
-			color: devxpert-token('brand-strong');
+			border-color: devxpert-token('ink');
+			background: devxpert-token('surface');
+			color: devxpert-token('ink');
 		}
 
 		&:disabled,

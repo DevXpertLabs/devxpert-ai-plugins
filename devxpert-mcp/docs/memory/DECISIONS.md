@@ -3338,3 +3338,16 @@ Every new screen has to work in both places, and the Devxpert AI role is easy to
 `wp-admin/admin.php` path or a relative `admin.php` link leaves the app. Add a new page to `AppShell::items()`.
 `AppRole` holds administrator capabilities. Its lock-out from wp-admin is about the interface, not permissions,
 and the role is removed on deactivation for that reason.
+
+### 2026-12-22 — D68 / DEC-SERVER-SECTIONS-OVER-TABS — Six sections are drawn over the server tabs, not in place of them
+
+**Status**
+Active. Replaces D54 for the first navigation level.
+
+**Why this is durable**
+It looks natural to rename or merge the tabs themselves, and that breaks screens in two other plugins without an error.
+
+**Decision**
+`ServerTabs\Sections::group()` turns the visible tabs into sections for display. Slugs and `?tab=` addresses stay,
+because this plugin, Devxpert Abilities Manager and Pro decide which assets to load from them. An unknown tab
+becomes its own section at the end, so nothing registered through `devxpert_mcp_server_tabs` can disappear.

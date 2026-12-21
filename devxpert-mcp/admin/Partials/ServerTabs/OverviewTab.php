@@ -125,16 +125,13 @@ final class OverviewTab extends AbstractServerTab {
 			trailingslashit( (string) $server['server_route_namespace'] ) . (string) $server['server_route']
 		);
 
-		$recommended = ProtectedServers::is_recommended( (string) $server['server_slug'] )
-			? ' ' . ProtectedServers::recommended_badge()
-			: '';
-
 		echo '<div class="devxpert-overview">';
 
 		printf(
-			'<div class="devxpert-overview__row devxpert-overview__status"><h2 class="devxpert-overview__name">%1$s%2$s</h2>%3$s</div>',
-			esc_html( (string) $server['server_name'] ),
-			wp_kses_post( $recommended ),
+			'<div class="devxpert-overview__row devxpert-overview__status"><p class="devxpert-overview__name">%1$s</p>%2$s</div>',
+			! empty( $server['is_enabled'] )
+				? esc_html__( 'This server is on. AI clients can use it.', 'devxpert-mcp' )
+				: esc_html__( 'This server is off. AI clients cannot use it.', 'devxpert-mcp' ),
 			wp_kses_post( $this->render_status_control( $server ) )
 		);
 
@@ -148,7 +145,7 @@ final class OverviewTab extends AbstractServerTab {
 		// `.copy-to-clipboard` + `data-field` is the shared handler in backend.js.
 		printf(
 			'<div class="devxpert-overview__row"><label class="devxpert-overview__label" for="devxpert-mcp-server-url">%1$s</label><div class="devxpert-overview__url"><input type="text" id="devxpert-mcp-server-url" value="%2$s" readonly /><button type="button" class="button copy-to-clipboard" data-field="devxpert-mcp-server-url">%3$s</button></div></div>',
-			esc_html__( 'MCP API URL', 'devxpert-mcp' ),
+			esc_html__( 'Server address', 'devxpert-mcp' ),
 			esc_url( $mcp_api_url ),
 			esc_html__( 'Copy URL', 'devxpert-mcp' )
 		);
@@ -235,12 +232,6 @@ final class OverviewTab extends AbstractServerTab {
 	private function render_status_control( array $server ): string {
 		$is_enabled = ! empty( $server['is_enabled'] );
 
-		$badge = sprintf(
-			'<span class="devxpert-status-badge %1$s">%2$s</span>',
-			$is_enabled ? 'devxpert-status-active' : 'devxpert-status-inactive',
-			esc_html( $is_enabled ? __( 'Active', 'devxpert-mcp' ) : __( 'Inactive', 'devxpert-mcp' ) )
-		);
-
 		// redirect_to=edit tells Settings::handle_actions() to send the
 		// user back to this edit page after the toggle, instead of the
 		// server list — the toggle button is embedded on the edit page.
@@ -258,7 +249,7 @@ final class OverviewTab extends AbstractServerTab {
 		);
 
 		$toggle_label = $is_enabled ? __( 'Disable', 'devxpert-mcp' ) : __( 'Enable', 'devxpert-mcp' );
-		$button_class = $is_enabled ? 'button button-small' : 'button button-primary button-small';
+		$button_class = $is_enabled ? 'button' : 'button button-primary';
 
 		$toggle_link = sprintf(
 			' <a href="%1$s" class="%2$s">%3$s</a>',
@@ -267,7 +258,7 @@ final class OverviewTab extends AbstractServerTab {
 			esc_html( $toggle_label )
 		);
 
-		return $badge . $toggle_link;
+		return $toggle_link;
 	}
 
 	/**

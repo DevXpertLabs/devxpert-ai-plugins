@@ -453,7 +453,7 @@ final class MCPClientsBlock extends AbstractClientRenderer {
 				wp_kses(
 					sprintf(
 						/* translators: %s: the injected env var wrapped in <code>. */
-						__( 'Local dev — added %s for local testing. Never use on a live site.', 'devxpert-mcp' ),
+						__( 'Local dev. Added %s for local testing. Never use on a live site.', 'devxpert-mcp' ),
 						'<code>NODE_TLS_REJECT_UNAUTHORIZED: "0"</code>'
 					),
 					array( 'code' => array() )
@@ -643,7 +643,7 @@ final class MCPClientsBlock extends AbstractClientRenderer {
 		$this->passwords_generate_button( $server, $button_context );
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Creates a one-time password via WordPress Application Passwords. Shown only once — store it safely.', 'devxpert-mcp' )
+			esc_html__( 'Creates a one-time password via WordPress Application Passwords. Shown only once. Store it safely.', 'devxpert-mcp' )
 		);
 		echo '</div></div>';
 

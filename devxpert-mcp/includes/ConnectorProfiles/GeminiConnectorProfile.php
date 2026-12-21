@@ -250,7 +250,7 @@ final class GeminiConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 	protected function get_setup_spec( string $mcp_url ): array {
 		$spec = array(
 			'name'       => 'Gemini',
-			'lead'       => __( 'Gemini reaches your site over OAuth. You approve once on a WordPress consent screen — no token to copy.', 'devxpert-mcp' ),
+			'lead'       => __( 'Gemini reaches your site over OAuth. You approve once on a WordPress consent screen. No token to copy.', 'devxpert-mcp' ),
 			'open_label' => __( 'Open Gemini settings', 'devxpert-mcp' ),
 			'open_url'   => 'https://gemini.google.com/personalization-settings',
 			'steps'      => array(
@@ -260,18 +260,18 @@ final class GeminiConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 				array(
 					'text' => __( 'Paste the MCP endpoint URL into MCP Server URL', 'devxpert-mcp' ),
 					'url'  => true,
-					'note' => __( 'The dialog asks for nothing else — there is no name field to fill in.', 'devxpert-mcp' ),
+					'note' => __( 'The dialog asks for nothing else. There is no name field to fill in.', 'devxpert-mcp' ),
 				),
 				array(
 					'text' => __( 'Leave Additional settings empty', 'devxpert-mcp' ),
-					'note' => __( 'Client ID and Client secret stay blank — Gemini registers itself. Fill them only if it asks, using Generate credentials below.', 'devxpert-mcp' ),
+					'note' => __( 'Client ID and Client secret stay blank. Gemini registers itself. Fill them only if it asks, using Generate credentials below.', 'devxpert-mcp' ),
 				),
 				array(
 					'text' => __( 'Click Next, then approve the consent screen', 'devxpert-mcp' ),
 					'open' => true,
 				),
 			),
-			'plan'       => __( 'Works on a consumer Google account. Gemini Enterprise provisions MCP servers through its own admin console instead — see the full guide.', 'devxpert-mcp' ),
+			'plan'       => __( 'Works on a consumer Google account. Gemini Enterprise provisions MCP servers through its own admin console instead. See the full guide.', 'devxpert-mcp' ),
 			'other'      => array(
 				'label' => __( 'Gemini CLI (terminal)', 'devxpert-mcp' ),
 				'desc'  => __( 'Run this, then finish the browser sign-in the CLI prints.', 'devxpert-mcp' ),

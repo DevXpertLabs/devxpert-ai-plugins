@@ -176,7 +176,7 @@ const Step10_ConnectorsDetail = () => {
 					{ ! walkthroughHtml && (
 						<Notice status="info">
 							{ __(
-								'This connector supports Dynamic Client Registration only — paste the MCP URL above into your AI client and it will register itself. No manual credentials to generate.',
+								'This connector supports Dynamic Client Registration only. Paste the MCP URL above into your AI client and it will register itself. No manual credentials to generate.',
 								'devxpert-mcp'
 							) }
 						</Notice>

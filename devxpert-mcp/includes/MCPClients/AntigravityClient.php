@@ -65,7 +65,7 @@ final class AntigravityClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Antigravity — agent-first coding environment (IDE + CLI)', 'devxpert-mcp' );
+		return __( 'Antigravity. Agent-first coding environment (IDE + CLI)', 'devxpert-mcp' );
 	}
 
 	/**

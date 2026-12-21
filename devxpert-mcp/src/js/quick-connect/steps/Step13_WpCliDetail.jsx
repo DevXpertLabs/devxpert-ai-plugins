@@ -46,7 +46,7 @@ const Step13_WpCliDetail = () => {
 			</h3>
 			<p className="qs-hint">
 				{ __(
-					'MCP clients can also connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. Ideal for local WordPress installs — no credentials transmitted over the network.',
+					'MCP clients can also connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. Ideal for local WordPress installs. No credentials transmitted over the network.',
 					'devxpert-mcp'
 				) }
 			</p>

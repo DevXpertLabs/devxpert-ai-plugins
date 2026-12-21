@@ -140,7 +140,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 					{ sprintf(
 						/* translators: %d: consecutive failed writes. */
 						__(
-							'Recording is failing: %d writes have not been saved since the last success. Check the PHP error log — the log may be incomplete.',
+							'Recording is failing: %d writes have not been saved since the last success. Check the PHP error log. The log may be incomplete.',
 							'devxpert-mcp',
 						),
 						config.writeFailures,
@@ -250,7 +250,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 				<p className="description">
 					{ loggingOff
 						? __(
-							'Nothing recorded, because recording is switched off — not because nothing happened.',
+							'Nothing recorded, because recording is switched off, not because nothing happened.',
 							'devxpert-mcp',
 						)
 						: __( 'Nothing happened in this period.', 'devxpert-mcp' ) }
@@ -277,7 +277,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 				>
 					<p>
 						{ __(
-							'Every recorded event is deleted and cannot be recovered. A record of this purge — who, when, and how many — is written afterwards and survives.',
+							'Every recorded event is deleted and cannot be recovered. A record of this purge (who, when and how many) is written afterwards and survives.',
 							'devxpert-mcp',
 						) }
 					</p>

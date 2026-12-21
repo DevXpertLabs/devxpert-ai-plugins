@@ -631,8 +631,8 @@ function ToolsApp( { serverId } ) {
 				pending: sprintf(
 					/* translators: %d: number of tools not yet available. */
 					_n(
-						'%d of these is not available on this site yet, so it is not offered to AI clients. It starts working as soon as the plugin that provides it is active — nothing here needs changing.',
-						'%d of these are not available on this site yet, so they are not offered to AI clients. They start working as soon as the plugin that provides them is active — nothing here needs changing.',
+						'%d of these is not available on this site yet, so it is not offered to AI clients. It starts working as soon as the plugin that provides it is active. Nothing here needs changing.',
+						'%d of these are not available on this site yet, so they are not offered to AI clients. They start working as soon as the plugin that provides them is active. Nothing here needs changing.',
 						waiting.length,
 						'devxpert-mcp',
 					),

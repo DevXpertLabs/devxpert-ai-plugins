@@ -109,19 +109,24 @@
 	vertical-align: middle;
 }
 
+// Status is a word, not a pill: colour and weight are enough in a list.
+.devxpert-status-badge {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: inherit;
+}
+
 .devxpert-status-active {
-	border-color: devxpert-token('success-border');
-	background: devxpert-token('success-bg');
 	color: devxpert-token('success-text');
 	font-weight: 600;
 }
 
-// The one place amber appears, so it still means something when it does.
 .devxpert-recommended-badge {
-	border-color: devxpert-token('highlight');
-	background: devxpert-token('highlight');
-	color: devxpert-token('highlight-ink');
-	font-weight: 600;
+	padding: 0 6px;
+	border-color: devxpert-token('control');
+	background: none;
+	color: devxpert-token('ink-soft');
 }
 
 // -------------------------------------------------------------------------
@@ -206,75 +211,192 @@
 }
 
 // -------------------------------------------------------------------------
-// Server list — column widths.
-// Status + Registered From only render a single small badge each, so cap
-// their widths tightly. Route + Actions absorb the freed horizontal space.
-// WP-Lists adds `.column-<key>` to every <th>/<td> in .wp-list-table.
+// Server list.
 // -------------------------------------------------------------------------
 .wp-list-table.mcp_servers {
-	.column-status,
-	.column-source {
-		width: 120px;
+	.column-status {
+		width: 100px;
+	}
+
+	.column-actions {
+		width: 270px;
+	}
+
+	td {
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+
+	.column-route code {
+		overflow-wrap: anywhere;
 	}
 }
 
-// -------------------------------------------------------------------------
-// Server list — Actions column.
-// Two rows: Edit and Enable/Disable as buttons, then plain links into each
-// tab. The links are quiet on purpose. With every shortcut boxed, a row had
-// seven controls of equal weight and none of them read as the main one.
-// -------------------------------------------------------------------------
-.devxpert-actions-cell {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	align-items: flex-start;
+.devxpert-server-description {
+	margin: 4px 0 0;
+	color: devxpert-token('muted');
 }
 
-.devxpert-actions-primary {
+.devxpert-actions-cell {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 	align-items: center;
 }
 
-.devxpert-actions-quicklinks {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 14px;
-	align-items: center;
-}
-
-.devxpert-actions-quicklinks .devxpert-quicklink {
+.devxpert-connect-link {
 	display: inline-flex;
 	align-items: center;
-	gap: 4px;
-	min-height: 24px;
-	border-radius: devxpert-token('radius-s');
-	color: devxpert-token('muted');
-	font-size: 12px;
-	line-height: 1.5;
-	text-decoration: none;
+	min-height: 26px;
+	margin-left: 6px;
 }
 
-.devxpert-actions-quicklinks .devxpert-quicklink:hover,
-.devxpert-actions-quicklinks .devxpert-quicklink:focus {
-	color: devxpert-token('brand');
-	text-decoration: underline;
-}
-
-.devxpert-actions-quicklinks .devxpert-quicklink:focus-visible {
-	box-shadow: none;
-
-	@include devxpert-focus-ring;
-}
-
-.devxpert-actions-quicklinks .devxpert-quicklink .dashicons {
-	width: 14px;
-	height: 14px;
-	color: inherit;
+// -------------------------------------------------------------------------
+// One server: heading, sections and panels.
+// -------------------------------------------------------------------------
+.devxpert-lede {
+	max-width: 70ch;
+	margin: 4px 0 16px;
+	color: devxpert-token('ink-soft');
 	font-size: 14px;
-	line-height: 14px;
+}
+
+.devxpert-back {
+	margin: 0 0 4px;
+}
+
+.devxpert-server-heading {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	align-items: center;
+
+	h1 {
+		padding: 4px 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.devxpert-sections {
+	margin: 12px 0 20px;
+	border-bottom: 1px solid devxpert-token('border');
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 4px;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	.devxpert-sections__link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		margin-bottom: -1px;
+		padding: 0 12px;
+		border-bottom: 3px solid transparent;
+		box-sizing: border-box;
+		color: devxpert-token('ink-soft');
+		font-size: 14px;
+		text-decoration: none;
+
+		&:hover {
+			color: devxpert-token('brand');
+		}
+
+		&:focus-visible {
+			box-shadow: none;
+
+			@include devxpert-focus-ring(-2px);
+		}
+
+		&[aria-current="page"] {
+			border-bottom-color: devxpert-token('ink');
+			color: devxpert-token('ink');
+			font-weight: 600;
+		}
+	}
+}
+
+// A choice between two pages of one section, so it is smaller and boxed.
+.devxpert-sections--inner {
+	margin: 0 0 16px;
+	border-bottom: 0;
+
+	ul {
+		display: inline-flex;
+		gap: 0;
+		border: 1px solid devxpert-token('control');
+		border-radius: devxpert-token('radius-m');
+		background: devxpert-token('panel');
+	}
+
+	li + li {
+		border-left: 1px solid devxpert-token('control');
+	}
+
+	.devxpert-sections__link {
+		min-height: 36px;
+		margin: 0;
+		padding: 0 16px;
+		border-bottom: 0;
+		font-size: 13px;
+
+		&[aria-current="page"] {
+			background: devxpert-token('ink');
+			color: #fff;
+		}
+	}
+}
+
+.devxpert-panel {
+	max-width: 760px;
+	margin: 0 0 40px;
+
+	h2 {
+		margin: 0 0 4px;
+	}
+
+	.form-table {
+		margin-top: 0;
+	}
+
+	.submit {
+		margin: 0;
+		padding: 16px 0 0;
+	}
+}
+
+.devxpert-panel--danger {
+	padding-top: 14px;
+	border-top: 2px solid devxpert-token('danger-text');
+}
+
+.devxpert-panel__more {
+	padding-top: 12px;
+	border-top: 1px solid devxpert-token('border');
+
+	summary {
+		min-height: 32px;
+		cursor: pointer;
+		font-weight: 600;
+		line-height: 32px;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.devxpert-sections .devxpert-sections__link {
+		padding: 0 10px;
+	}
+
+	.devxpert-sections--inner .devxpert-sections__link {
+		min-height: 44px;
+	}
 }
 
 // -------------------------------------------------------------------------
@@ -282,15 +404,12 @@
 // -------------------------------------------------------------------------
 .devxpert-overview {
 	max-width: 760px;
-	margin: 20px 0 28px;
-	border: 1px solid devxpert-token('border');
-	border-radius: devxpert-token('radius-m');
-	background: devxpert-token('panel');
+	margin: 0 0 32px;
 }
 
 .devxpert-overview__row {
-	padding: 16px 20px;
-	border-bottom: 1px solid devxpert-token('hairline');
+	padding: 14px 0;
+	border-bottom: 1px solid devxpert-token('border');
 }
 
 .devxpert-overview__status {
@@ -303,7 +422,7 @@
 .devxpert-overview__name {
 	margin: 0 auto 0 0;
 	padding: 0;
-	font-size: 16px;
+	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.4;
 	overflow-wrap: anywhere;
@@ -336,7 +455,7 @@
 }
 
 .devxpert-overview__details {
-	padding: 14px 20px;
+	padding: 14px 0;
 
 	> summary {
 		font-weight: 600;

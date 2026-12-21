@@ -322,7 +322,7 @@ abstract class AbstractConnectorProfile {
 		if ( empty( $this->get_redirect_uri_whitelist() ) ) {
 			printf(
 				'<p class="devxpert-mcp-connector__description description">%s</p>',
-				esc_html__( 'This connector supports Dynamic Client Registration only — paste the MCP URL above into your AI client and it will register itself. No manual credentials to generate.', 'devxpert-mcp' )
+				esc_html__( 'This connector supports Dynamic Client Registration only. Paste the MCP URL above into your AI client and it will register itself. No manual credentials to generate.', 'devxpert-mcp' )
 			);
 			return;
 		}

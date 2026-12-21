@@ -135,7 +135,7 @@ const Step3_AccessControl = () => {
 				</h2>
 				<p>
 					{ __(
-						'No server selected — go back to Step 1.',
+						'No server selected. Go back to Step 1.',
 						'devxpert-mcp'
 					) }
 				</p>

@@ -64,7 +64,7 @@ final class AmazonQClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Amazon Q Developer — AWS coding assistant', 'devxpert-mcp' );
+		return __( 'Amazon Q Developer. AWS coding assistant', 'devxpert-mcp' );
 	}
 
 	/**

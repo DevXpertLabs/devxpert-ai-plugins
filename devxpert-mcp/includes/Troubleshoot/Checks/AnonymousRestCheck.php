@@ -92,10 +92,10 @@ final class AnonymousRestCheck implements Check {
 					self::attribution_sentence( $culprits, $reason )
 				),
 				array() === $culprits
-					? __( 'Find the setting that restricts the REST API to logged-in users and allow unauthenticated access — at minimum the devxpert-mcp/v1 and mcp namespaces. It is usually in a security plugin, but a host-level rule or an mu-plugin can do it too. Then run these checks again.', 'devxpert-mcp' )
+					? __( 'Find the setting that restricts the REST API to logged-in users and allow unauthenticated access. At minimum the devxpert-mcp/v1 and mcp namespaces. It is usually in a security plugin, but a host-level rule or an mu-plugin can do it too. Then run these checks again.', 'devxpert-mcp' )
 					: sprintf(
 						/* translators: %s: comma-separated plugin names */
-						__( 'Open %s and allow unauthenticated access to the REST API — at minimum the devxpert-mcp/v1 and mcp namespaces. Then run these checks again.', 'devxpert-mcp' ),
+						__( 'Open %s and allow unauthenticated access to the REST API. At minimum the devxpert-mcp/v1 and mcp namespaces. Then run these checks again.', 'devxpert-mcp' ),
 						implode( __( ', ', 'devxpert-mcp' ), $culprits )
 					),
 				Remedies::paths_for_support()

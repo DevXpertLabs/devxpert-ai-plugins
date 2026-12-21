@@ -359,7 +359,7 @@ abstract class AbstractServerTab {
 		printf(
 			'<div class="notice notice-warning inline"><p><strong>%1$s</strong> %2$s</p></div>',
 			esc_html__( 'Server is disabled.', 'devxpert-mcp' ),
-			esc_html__( 'Enable the server on the Overview tab. You can still edit this tab — your changes take effect the moment the server is enabled.', 'devxpert-mcp' )
+			esc_html__( 'Enable the server on the Overview tab. You can still edit this tab. Your changes take effect the moment the server is enabled.', 'devxpert-mcp' )
 		);
 	}
 

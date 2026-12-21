@@ -84,7 +84,7 @@ final class AbilitiesTab extends AbstractServerTab {
 			printf(
 				'<div class="notice notice-warning inline"><p><strong>%1$s</strong> %2$s</p></div>',
 				esc_html__( 'Server is disabled.', 'devxpert-mcp' ),
-				esc_html__( 'Enable the server on the Overview tab to expose these abilities to MCP clients. You can still curate the exposure set below — your selection will take effect the moment the server is enabled.', 'devxpert-mcp' )
+				esc_html__( 'Enable the server on the Overview tab to expose these abilities to MCP clients. You can still curate the exposure set below. Your selection will take effect the moment the server is enabled.', 'devxpert-mcp' )
 			);
 			// Fall through — the picker is still editable while the server is
 			// disabled so the operator can prepare the exposure set in advance.

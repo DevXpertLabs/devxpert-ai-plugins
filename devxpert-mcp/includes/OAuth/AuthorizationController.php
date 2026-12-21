@@ -127,7 +127,7 @@ final class AuthorizationController {
 		if ( '' === $params['state'] && defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			_doing_it_wrong(
 				'/authorize',
-				esc_html__( 'Missing state parameter — RECOMMENDED under RFC 9700 §2.1. PKCE still protects code-injection.', 'devxpert-mcp' ),
+				esc_html__( 'Missing state parameter. RECOMMENDED under RFC 9700 §2.1. PKCE still protects code-injection.', 'devxpert-mcp' ),
 				'0.1.0'
 			);
 		}
@@ -869,7 +869,7 @@ final class AuthorizationController {
 			__( 'Waiting for admin approval', 'devxpert-mcp' ),
 			array(
 				__( 'This connector requires an administrator to approve your access before you can complete the connection.', 'devxpert-mcp' ),
-				__( 'Your request has been recorded. You can close this window — the administrator will notify you when access is granted, and you can retry the connection from your AI client at that point.', 'devxpert-mcp' ),
+				__( 'Your request has been recorded. You can close this window. The administrator will notify you when access is granted, and you can retry the connection from your AI client at that point.', 'devxpert-mcp' ),
 			),
 			$extra
 		);

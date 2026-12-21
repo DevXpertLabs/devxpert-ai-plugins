@@ -173,7 +173,7 @@ export default function DetailPanel( { event } ) {
 						<ul style={ { margin: 0, paddingLeft: '18px' } }>
 							{ children.map( ( child ) => (
 								<li key={ child.id }>
-									{ child.component_name } — { child.status } ·{ ' ' }
+									{ child.component_name }: { child.status } ·{ ' ' }
 									{ formatDuration( child.duration_ms ) }
 								</li>
 							) ) }

@@ -263,8 +263,8 @@
 				}
 				const injected = injectPasswordIntoConfig( body.password );
 				const displayMsg = injected
-					? 'Password: ' + body.password + ' (also filled into the steps below — shown only once).'
-					: 'Password: ' + body.password + ' (shown only once — copy it now).';
+					? 'Password: ' + body.password + ' (also filled into the steps below, shown only once).'
+					: 'Password: ' + body.password + ' (shown only once, copy it now).';
 				renderStatus( statusEl, displayMsg, 'success' );
 				button.textContent = 'Regenerate Application Password';
 				button.classList.add( 'has-password' );

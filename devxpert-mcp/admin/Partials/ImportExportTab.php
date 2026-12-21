@@ -213,7 +213,7 @@ final class ImportExportTab {
 		echo '<div class="devxpert-ie-card"><div class="devxpert-ie-card__head">';
 		echo '<h2>' . esc_html__( 'Export servers', 'devxpert-mcp' ) . '</h2>';
 		echo '<p>'
-			. esc_html__( 'Pick the servers, then choose which of each one\'s settings travel. Credentials are never included — connected clients re-authorise on the destination site.', 'devxpert-mcp' )
+			. esc_html__( 'Pick the servers, then choose which of each one\'s settings travel. Credentials are never included. Connected clients re-authorise on the destination site.', 'devxpert-mcp' )
 			. '</p>';
 		echo '</div>';
 
@@ -300,7 +300,7 @@ final class ImportExportTab {
 		if ( ExportConstants::ORIGIN_DATABASE !== (string) $row->registered_from ) {
 			printf(
 				'<p class="devxpert-ie-note">%s</p>',
-				esc_html__( 'Its settings travel, but an import can only update this server where it already exists — it cannot create one.', 'devxpert-mcp' )
+				esc_html__( 'Its settings travel, but an import can only update this server where it already exists. It cannot create one.', 'devxpert-mcp' )
 			);
 		}
 
@@ -444,7 +444,7 @@ final class ImportExportTab {
 
 		if ( array() === $snapshots ) {
 			echo '<p class="devxpert-ie-empty">'
-				. esc_html__( 'No snapshots yet — one is taken the first time you import.', 'devxpert-mcp' )
+				. esc_html__( 'No snapshots yet. One is taken the first time you import.', 'devxpert-mcp' )
 				. '</p></div></div>';
 
 			return;
@@ -655,8 +655,8 @@ final class ImportExportTab {
 		$labels = array(
 			ServerImporter::RESULT_UPDATED       => __( 'updated', 'devxpert-mcp' ),
 			ServerImporter::RESULT_CREATED       => __( 'created', 'devxpert-mcp' ),
-			ServerImporter::RESULT_SKIPPED       => __( 'skipped — registered by a plugin that is not installed here', 'devxpert-mcp' ),
-			ServerImporter::RESULT_ROUTE_TAKEN   => __( 'skipped — its address is already used by another server', 'devxpert-mcp' ),
+			ServerImporter::RESULT_SKIPPED       => __( 'skipped. Registered by a plugin that is not installed here', 'devxpert-mcp' ),
+			ServerImporter::RESULT_ROUTE_TAKEN   => __( 'skipped. Its address is already used by another server', 'devxpert-mcp' ),
 			ServerImporter::RESULT_CREATE_FAILED => __( 'could not be created', 'devxpert-mcp' ),
 		);
 

@@ -44,7 +44,7 @@ const SetupRequiredGate = () => {
 			<p>{ setup.message }</p>
 			<p>
 				{ __(
-					'Install and activate it, then return to this step — the server is already enabled, so nothing else needs changing.',
+					'Install and activate it, then return to this step. The server is already enabled, so nothing else needs changing.',
 					'devxpert-mcp'
 				) }
 			</p>

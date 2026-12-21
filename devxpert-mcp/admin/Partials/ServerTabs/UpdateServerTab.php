@@ -45,7 +45,7 @@ final class UpdateServerTab extends AbstractServerTab {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Update Server', 'devxpert-mcp' );
+		return __( 'Server details', 'devxpert-mcp' );
 	}
 
 	/**
@@ -92,10 +92,10 @@ final class UpdateServerTab extends AbstractServerTab {
 			admin_url( 'admin.php' )
 		);
 
-		printf( '<h2>%s</h2>', esc_html__( 'Update Database-Registered Server', 'devxpert-mcp' ) );
+		printf( '<section class="devxpert-panel"><h2>%s</h2>', esc_html__( 'Server details', 'devxpert-mcp' ) );
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'This server was registered dynamically via the database. Update its metadata here.', 'devxpert-mcp' )
+			esc_html__( 'Changing the route namespace or the route changes the server address. Clients that are already connected must be set up again.', 'devxpert-mcp' )
 		);
 
 		$this->open_form( $server, 'update', $post_url );
@@ -104,12 +104,13 @@ final class UpdateServerTab extends AbstractServerTab {
 		echo '<table class="form-table" role="presentation">';
 		$this->render_text_row( 'server_name', __( 'Name', 'devxpert-mcp' ), (string) $server['server_name'], true );
 		$this->render_textarea_row( 'description', __( 'Description', 'devxpert-mcp' ), (string) $server['description'] );
-		$this->render_text_row( 'server_route_namespace', __( 'Route Namespace', 'devxpert-mcp' ), (string) $server['server_route_namespace'], false );
+		$this->render_text_row( 'server_route_namespace', __( 'Route namespace', 'devxpert-mcp' ), (string) $server['server_route_namespace'], false );
 		$this->render_text_row( 'server_route', __( 'Route', 'devxpert-mcp' ), (string) $server['server_route'], false );
 		$this->render_text_row( 'server_version', __( 'Version', 'devxpert-mcp' ), (string) $server['server_version'], false );
 		echo '</table>';
 
-		$this->close_form( __( 'Update Server', 'devxpert-mcp' ) );
+		$this->close_form( __( 'Save changes', 'devxpert-mcp' ) );
+		echo '</section>';
 	}
 
 	/**

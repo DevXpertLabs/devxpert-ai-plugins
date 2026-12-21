@@ -322,7 +322,7 @@ class Main {
 				// per-server tab notice — copy MUST match MCPClientsBlock).
 				'tlsBypass'    => array(
 					'enabled'  => LocalEnvironment::needs_tls_bypass(),
-					'message'  => __( 'Local dev — added NODE_TLS_REJECT_UNAUTHORIZED: "0" for local testing (never use on a live site).', 'devxpert-mcp' ),
+					'message'  => __( 'Local dev. Added NODE_TLS_REJECT_UNAUTHORIZED: "0" for local testing (never use on a live site).', 'devxpert-mcp' ),
 					'linkText' => __( 'More info', 'devxpert-mcp' ),
 					'docUrl'   => LocalEnvironment::troubleshooting_doc_url(),
 				),
@@ -675,7 +675,7 @@ class Main {
 				'confirmRegenerate' => __( 'Regenerating will revoke every outstanding token for this connector. Continue?', 'devxpert-mcp' ),
 				'issued'            => __( 'Credentials generated', 'devxpert-mcp' ),
 				'clientId'          => __( 'OAuth Client ID', 'devxpert-mcp' ),
-				'secret'            => __( 'OAuth Client Secret (visible once — copy it now)', 'devxpert-mcp' ),
+				'secret'            => __( 'OAuth Client Secret (visible once. Copy it now)', 'devxpert-mcp' ),
 				'setup'             => __( 'Setup instructions', 'devxpert-mcp' ),
 				'copy'              => __( 'Copy', 'devxpert-mcp' ),
 			)

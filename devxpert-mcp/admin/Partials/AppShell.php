@@ -1,6 +1,6 @@
 <?php
 /**
- * The frame around every Devxpert MCP screen: header and side navigation.
+ * The frame around every Devxpert MCP screen: side menu and content column.
  *
  * Pages call open() before their own `.wrap` and close() after it. The pages
  * keep their markup, mount points and URLs; only the frame is shared.
@@ -184,7 +184,7 @@ final class AppShell {
 	}
 
 	/**
-	 * Print the header and navigation, and open the content column.
+	 * Print the side menu and open the content column.
 	 *
 	 * @since  0.5.0
 	 * @param  string $current Navigation key of the page being rendered.
@@ -194,36 +194,24 @@ final class AppShell {
 		if ( ++$this->depth > 1 ) {
 			return;
 		}
-		echo '<div class="devxpert-app"><div class="devxpert-app__header">';
 		printf(
-			'<a class="devxpert-app__name" href="%1$s">%2$s</a><a class="devxpert-app__site" href="%3$s">%4$s</a>',
+			'<div class="devxpert-app"><header class="devxpert-app__side"><div class="devxpert-app__brand"><a class="devxpert-app__name" href="%1$s">%2$s</a><a class="devxpert-app__site" href="%3$s">%4$s</a></div>',
 			esc_url( self::url( self::HOME ) ),
 			esc_html__( 'Devxpert', 'devxpert-mcp' ),
 			esc_url( home_url( '/' ) ),
 			esc_html( get_bloginfo( 'name' ) )
 		);
 		printf(
-			'<a class="button button-primary" href="%1$s">%2$s</a></div>',
-			esc_url( self::wizard_url() ),
-			esc_html__( 'Connect an AI client', 'devxpert-mcp' )
-		);
-
-		printf(
-			'<nav class="devxpert-app__nav" aria-label="%s"><ul>',
-			esc_attr__( 'Devxpert MCP', 'devxpert-mcp' )
+			'<button type="button" class="devxpert-app__toggle" aria-expanded="false" aria-controls="devxpert-app-nav">%1$s</button><nav id="devxpert-app-nav" class="devxpert-app__nav" aria-label="%2$s"><ul>',
+			esc_html__( 'Menu', 'devxpert-mcp' ),
+			esc_attr__( 'Devxpert', 'devxpert-mcp' )
 		);
 		foreach ( self::items() as $key => $item ) {
-			printf(
-				'<li><a class="devxpert-app__link" href="%1$s"%2$s><span class="dashicons %3$s" aria-hidden="true"></span>%4$s</a></li>',
-				esc_url( self::url( $key ) ),
-				$key === $current ? ' aria-current="page"' : '',
-				esc_attr( $item['icon'] ),
-				esc_html( $item['label'] )
-			);
+			$this->print_link( self::url( $key ), $item['label'], $key === $current );
 		}
 		echo '</ul>';
 		$this->print_account_links();
-		echo '</nav><div class="devxpert-app__content">';
+		echo '</nav></header><main class="devxpert-app__content">';
 	}
 
 	/**
@@ -236,7 +224,8 @@ final class AppShell {
 		if ( --$this->depth > 0 ) {
 			return;
 		}
-		echo '</div></div>';
+		echo '</main></div>';
+		wp_print_inline_script_tag( "document.querySelector('.devxpert-app__toggle').addEventListener('click',function(){this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');});" );
 	}
 
 	/**
@@ -245,60 +234,63 @@ final class AppShell {
 	 * @return void
 	 */
 	private function print_account_links(): void {
-		$links = array(
-			array( get_edit_profile_url(), 'dashicons-admin-users', wp_get_current_user()->display_name ),
-			array( wp_logout_url( AppPage::url() ), 'dashicons-exit', __( 'Log out', 'devxpert-mcp' ) ),
-		);
-		if ( ! AppRole::is_app_only() ) {
-			array_unshift( $links, array( admin_url(), 'dashicons-wordpress', __( 'WordPress admin', 'devxpert-mcp' ) ) );
-		}
 		echo '<ul class="devxpert-app__account">';
-		foreach ( $links as $link ) {
-			printf(
-				'<li><a class="devxpert-app__link" href="%1$s"><span class="dashicons %2$s" aria-hidden="true"></span>%3$s</a></li>',
-				esc_url( $link[0] ),
-				esc_attr( $link[1] ),
-				esc_html( $link[2] )
-			);
+		if ( ! AppRole::is_app_only() ) {
+			$this->print_link( admin_url(), __( 'WordPress admin', 'devxpert-mcp' ) );
 		}
+		$this->print_link( get_edit_profile_url(), wp_get_current_user()->display_name );
+		$this->print_link( wp_logout_url( AppPage::url() ), __( 'Log out', 'devxpert-mcp' ) );
 		echo '</ul>';
+	}
+
+	/**
+	 * Print one menu link.
+	 *
+	 * Text only: none of the available icons says more than its label.
+	 *
+	 * @param string $url        Address.
+	 * @param string $label      Link text.
+	 * @param bool   $is_current Whether it is the open page.
+	 * @return void
+	 */
+	private function print_link( string $url, string $label, bool $is_current = false ): void {
+		printf(
+			'<li><a class="devxpert-app__link" href="%1$s"%2$s>%3$s</a></li>',
+			esc_url( $url ),
+			$is_current ? ' aria-current="page"' : '',
+			esc_html( $label )
+		);
 	}
 
 	/**
 	 * Navigation entries, in display order.
 	 *
-	 * @return array<string, array{label: string, icon: string, page: string}>
+	 * @return array<string, array{label: string, page: string}>
 	 */
 	private static function items(): array {
 		$items = array(
 			self::HOME         => array(
 				'label' => __( 'Home', 'devxpert-mcp' ),
-				'icon'  => 'dashicons-admin-home',
 				'page'  => AdminPageSlugs::HOME,
 			),
 			self::SERVERS      => array(
 				'label' => __( 'Servers', 'devxpert-mcp' ),
-				'icon'  => 'dashicons-networking',
 				'page'  => AdminPageSlugs::PARENT,
 			),
 			self::CLIENTS      => array(
 				'label' => __( 'Clients', 'devxpert-mcp' ),
-				'icon'  => 'dashicons-groups',
 				'page'  => ClientsPage::PAGE_SLUG,
 			),
 			self::ACTIVITY     => array(
 				'label' => __( 'Activity', 'devxpert-mcp' ),
-				'icon'  => 'dashicons-list-view',
 				'page'  => ActivityLogPage::PAGE_SLUG,
 			),
 			self::TROUBLESHOOT => array(
 				'label' => __( 'Troubleshoot', 'devxpert-mcp' ),
-				'icon'  => 'dashicons-sos',
 				'page'  => TroubleshootPage::PAGE_SLUG,
 			),
 			self::SETTINGS     => array(
 				'label' => __( 'Settings', 'devxpert-mcp' ),
-				'icon'  => 'dashicons-admin-generic',
 				'page'  => SettingsPage::SETTINGS_SLUG . '&tab=' . SettingsMenu::TAB_SLUG,
 			),
 		);
@@ -308,12 +300,10 @@ final class AppShell {
 			$abilities = array(
 				self::ABILITIES    => array(
 					'label' => __( 'Abilities', 'devxpert-mcp' ),
-					'icon'  => 'dashicons-superhero-alt',
 					'page'  => 'devxpert-abilities-manager',
 				),
 				self::INTEGRATIONS => array(
 					'label' => __( 'Integrations', 'devxpert-mcp' ),
-					'icon'  => 'dashicons-admin-plugins',
 					'page'  => 'devxpert-integrations',
 				),
 			);

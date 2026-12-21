@@ -51,7 +51,7 @@ const METHODS = [
 		key: 'npm',
 		title: __( 'npm (one-line install)', 'devxpert-mcp' ),
 		description: __(
-			'Run a single npx command — no config files, no JSON.',
+			'Run a single npx command. No config files, no JSON.',
 			'devxpert-mcp'
 		),
 		icon: TerminalIcon,
