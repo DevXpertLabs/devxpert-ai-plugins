@@ -158,9 +158,9 @@ class NoticesPageRenderer {
 		<header class="devxpert-mcp-notices__head">
 			<div class="devxpert-mcp-notices__pill">
 				<span class="devxpert-mcp-notices__pill-dot"></span>
-				<?php esc_html_e( 'Devxpert system notices', 'devxpert' ); ?>
+				<?php esc_html_e( 'Devxpert system notices', 'devxpert-mcp' ); ?>
 			</div>
-			<h1><?php esc_html_e( 'Notices', 'devxpert' ); ?></h1>
+			<h1><?php esc_html_e( 'Notices', 'devxpert-mcp' ); ?></h1>
 			<p>
 				<?php
 				$total    = count( $notices );
@@ -170,7 +170,7 @@ class NoticesPageRenderer {
 						'%s item across your Devxpert plugins needs your attention.',
 						'%s items across your Devxpert plugins need your attention.',
 						$total,
-						'devxpert'
+						'devxpert-mcp'
 					),
 					'<strong>' . esc_html( number_format_i18n( $total ) ) . '</strong>'
 				);
@@ -181,8 +181,8 @@ class NoticesPageRenderer {
 
 		<?php if ( empty( $notices ) ) : ?>
 			<div class="devxpert-mcp-notices__empty">
-				<strong><?php esc_html_e( 'All clear.', 'devxpert' ); ?></strong>
-				<?php esc_html_e( 'No plugins are reporting issues right now.', 'devxpert' ); ?>
+				<strong><?php esc_html_e( 'All clear.', 'devxpert-mcp' ); ?></strong>
+				<?php esc_html_e( 'No plugins are reporting issues right now.', 'devxpert-mcp' ); ?>
 			</div>
 		<?php else : ?>
 			<div class="devxpert-mcp-notices__list">

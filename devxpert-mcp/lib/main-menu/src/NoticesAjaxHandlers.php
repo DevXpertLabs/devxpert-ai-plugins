@@ -32,7 +32,7 @@ class NoticesAjaxHandlers {
 		// Only users who can actually see the summary should be able to dismiss it.
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( [
-				'message' => __( 'You do not have permission for this action.', 'devxpert' ),
+				'message' => __( 'You do not have permission for this action.', 'devxpert-mcp' ),
 				'code'    => 'forbidden',
 			] );
 		}
@@ -40,7 +40,7 @@ class NoticesAjaxHandlers {
 		$fp = isset( $_POST['fp'] ) ? sanitize_key( wp_unslash( $_POST['fp'] ) ) : '';
 		if ( '' === $fp ) {
 			wp_send_json_error( [
-				'message' => __( 'Missing fingerprint.', 'devxpert' ),
+				'message' => __( 'Missing fingerprint.', 'devxpert-mcp' ),
 				'code'    => 'missing_fp',
 			] );
 		}
@@ -50,7 +50,7 @@ class NoticesAjaxHandlers {
 		// mask a future notice set that happens to hash to the same value.
 		if ( $fp !== $this->notices->fingerprint() ) {
 			wp_send_json_error( [
-				'message' => __( 'Fingerprint does not match the current notice set.', 'devxpert' ),
+				'message' => __( 'Fingerprint does not match the current notice set.', 'devxpert-mcp' ),
 				'code'    => 'stale_fp',
 			] );
 		}

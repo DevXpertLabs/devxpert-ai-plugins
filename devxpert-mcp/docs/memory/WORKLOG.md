@@ -393,3 +393,13 @@ unchanged. `pro/README.txt` is left out of the release. Plugin Check errors: 1,8
 Not done: `pro/src` JS still uses `devxpert-pro` (no build setup for `pro/` in the repo, so `pro/build` can't be
 rebuilt to match); `lib/main-menu` still uses the `devxpert` text domain (29 errors).
 Learned: PHPStan's paths skip `pro/`, so check Pro changes at runtime (switch it on in the test copy).
+
+## 2026-12-22 — F108 readme name, menu text domain, source link, "Advanced features"
+
+Readme title is now just "Devxpert MCP" (matches the plugin header; no WordPress / Claude / ChatGPT in the name).
+`lib/main-menu` text domain moved from `devxpert` to `devxpert-mcp` (29 Plugin Check errors). New `== Development ==`
+readme section links the public source and gives build steps. The owner named the bundled module "Advanced
+features", free for everyone; the stored option `devxpert_pro_active` and addresses are unchanged.
+Plugin Check: 42 errors left (direct-access guards, translator comments, 2 escaping, 3 false-positive offloading).
+Open: the owner wants a free key to turn the advanced features on; not built, see the conversation note on
+WordPress.org Guideline 5/7 (a key, even free, for local features is usually rejected).

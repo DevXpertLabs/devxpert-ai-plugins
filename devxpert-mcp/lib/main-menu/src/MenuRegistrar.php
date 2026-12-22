@@ -68,8 +68,8 @@ class MenuRegistrar {
 
 	public function register_parent(): void {
 		add_menu_page(
-			__( 'Devxpert', 'devxpert' ),
-			__( 'Devxpert', 'devxpert' ),
+			__( 'Devxpert', 'devxpert-mcp' ),
+			__( 'Devxpert', 'devxpert-mcp' ),
 			'manage_options',
 			$this->parent_slug,
 			[ $this->dashboard_renderer, 'render' ]
@@ -79,8 +79,8 @@ class MenuRegistrar {
 	public function register_settings_submenu(): void {
 		$this->hook_suffix = add_submenu_page(
 			$this->parent_slug,
-			__( 'Settings', 'devxpert' ),
-			__( 'Settings', 'devxpert' ),
+			__( 'Settings', 'devxpert-mcp' ),
+			__( 'Settings', 'devxpert-mcp' ),
 			'manage_options',
 			$this->settings_slug,
 			[ $this->settings_renderer, 'render' ]
@@ -106,18 +106,18 @@ class MenuRegistrar {
 		if ( $count > 0 ) {
 			$menu_title = sprintf(
 				/* translators: %s: notice count HTML bubble */
-				__( 'Notices %s', 'devxpert' ),
+				__( 'Notices %s', 'devxpert-mcp' ),
 				'<span class="awaiting-mod devxpert-notices-count count-' . absint( $count ) . '"><span class="devxpert-notices-count-num">'
 					. esc_html( number_format_i18n( $count ) )
 					. '</span></span>'
 			);
 		} else {
-			$menu_title = __( 'Notices', 'devxpert' );
+			$menu_title = __( 'Notices', 'devxpert-mcp' );
 		}
 
 		$this->notices_hook_suffix = add_submenu_page(
 			$this->parent_slug,
-			__( 'Notices', 'devxpert' ),
+			__( 'Notices', 'devxpert-mcp' ),
 			$menu_title,
 			'manage_options',
 			$this->notices_slug,

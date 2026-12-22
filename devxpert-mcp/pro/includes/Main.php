@@ -523,7 +523,7 @@ final class Main {
 					<?php
 					printf(
 						/* translators: %s: minimum required Devxpert MCP version. */
-						esc_html__( 'The extra modules need Devxpert MCP %s or newer.', 'devxpert-mcp' ),
+						esc_html__( 'The advanced features need Devxpert MCP %s or newer.', 'devxpert-mcp' ),
 						esc_html( HostDependencies::min_version( HostDependencies::MCP_MANAGER ) )
 					);
 					?>
@@ -602,7 +602,7 @@ final class Main {
 						<?php
 						printf(
 							/* translators: 1: sibling plugin name, 2: required version, 3: installed version */
-							esc_html__( 'The extra modules need %1$s %2$s or newer. Version %3$s is installed, so the related features are paused.', 'devxpert-mcp' ),
+							esc_html__( 'The advanced features need %1$s %2$s or newer. Version %3$s is installed, so the related features are paused.', 'devxpert-mcp' ),
 							esc_html( (string) $dependency['label'] ),
 							esc_html( (string) $dependency['required'] ),
 							esc_html( (string) $dependency['installed'] )

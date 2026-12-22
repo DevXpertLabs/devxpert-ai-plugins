@@ -264,7 +264,7 @@ final class QuickSetupPage {
 					</div>
 
 					<div class="qs__notice qs__notice--info">
-						<?php esc_html_e( 'The extra modules need Devxpert MCP to work. They add the connectors listed above. Install Devxpert MCP to start using them.', 'devxpert-mcp' ); ?>
+						<?php esc_html_e( 'The advanced features need Devxpert MCP to work. They add the connectors listed above. Install Devxpert MCP to start using them.', 'devxpert-mcp' ); ?>
 					</div>
 
 					<div class="qs__footer">

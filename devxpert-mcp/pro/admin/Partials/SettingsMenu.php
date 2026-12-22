@@ -60,7 +60,7 @@ class SettingsMenu {
 
 		$tabs[] = array(
 			'slug'     => self::TAB_SLUG,
-			'label'    => __( 'Extra modules', 'devxpert-mcp' ),
+			'label'    => __( 'Advanced features', 'devxpert-mcp' ),
 			'priority' => 30,
 		);
 

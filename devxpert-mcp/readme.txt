@@ -1,4 +1,4 @@
-=== Devxpert MCP – WordPress MCP Server & Admin for MCP Adapter, Claude & ChatGPT ===
+=== Devxpert MCP ===
 Contributors: devxpert
 Tags: mcp, ai, mcp-adapter, claude, chatgpt
 Requires at least: 6.9
@@ -205,6 +205,12 @@ Revoke it from the connections dashboard, delete its Application Password, or di
 
 The Model Context Protocol is an open standard, introduced by Anthropic and adopted across the AI industry, that lets AI assistants discover and call tools on a service.
 
+== Development ==
+
+The JavaScript and CSS in `build/` and `pro/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `pro/src/`.
+
+To build `build/` from `src/`, use Node 18 or newer and run `npm install` and then `npm run build` in the `devxpert-mcp` folder. PHP libraries in `vendor/` are installed with `composer install --no-dev`.
+
 == Support ==
 
 Support: [devxpert.com](https://devxpert.com/).
@@ -239,7 +245,7 @@ Adds a Clients screen listing every assistant that has connected to your site, k
 Adds Fleet, which lets an agency's WordPress site manage yours. It is switched off by default and does nothing until you pair it yourself, and your existing AI access is untouched — no reconnecting is needed. This release does change the database: the activity log gains a column recording which managing site made a request, applied automatically on update.
 
 = 0.4.6 =
-Removes the `[devxpert_mcp_servers]` shortcode and the embeds block — both moved to the extra modules. If you use that shortcode on a page, turn on the extra modules from the Devxpert dashboard after updating, or the page will show nothing in its place. Everything else is safe to update: servers, connections and abilities are untouched, no reconnecting is needed and there is no database change. Adds a Troubleshoot screen, and fixes connection details being cached for an hour and OAuth addresses 404ing until Permalinks were re-saved.
+Removes the `[devxpert_mcp_servers]` shortcode and the embeds block — both moved to the advanced features. If you use that shortcode on a page, turn on the advanced features from the Devxpert dashboard after updating, or the page will show nothing in its place. Everything else is safe to update: servers, connections and abilities are untouched, no reconnecting is needed and there is no database change. Adds a Troubleshoot screen, and fixes connection details being cached for an hour and OAuth addresses 404ing until Permalinks were re-saved.
 
 = 0.4.3 =
 Adds a Firefox-only note explaining why a connection can fail silently there, and stops an uninstall leaving one settings row behind. No settings change and no reconnecting needed.
@@ -279,7 +285,7 @@ The Devxpert server is recommended again and preselected in Quick Connect. Exist
 * **For developers: a plugin can now add toolsets to a server type it does not own.** The new `devxpert_mcp_server_type_tools` filter receives the resolved tool list and hands it back, so contributions compose. Previously the only route was re-declaring the whole type entry, which clobbered its label and description and meant whichever plugin registered last silently erased the other's contribution.
 
 = 0.4.7 =
-* **New: another WordPress site can now look after this one — Fleet, the free half.** An agency with the extra modules turned on can manage your site from their own dashboard. A new server called **Fleet** is seeded for you and is **switched off by default** — nothing can reach your site until you turn it on and pair it yourself.
+* **New: another WordPress site can now look after this one — Fleet, the free half.** An agency with the advanced features turned on can manage your site from their own dashboard. A new server called **Fleet** is seeded for you and is **switched off by default** — nothing can reach your site until you turn it on and pair it yourself.
 * **You start the pairing, not them.** You paste a security ID from their dashboard and press Connect; your site introduces itself to theirs. Nobody types your admin password into somebody else's site, and you can remove the host at any time from your own screen — their access stops immediately, without asking them.
 * **Their access is a signature, not a password.** Every request from the hub is signed, and your site stores only the public half. There is no shared credential sitting in your database to leak, and no secret ever travels inside a web address where it would be written into server logs and browser history.
 * **Fleet traffic is kept separate from your own.** It arrives on its own address, so the AI access you already use is untouched and entirely independent. The Logs, Abilities and Access Control tabs on the Fleet server therefore describe hub activity and nothing else.
@@ -287,7 +293,7 @@ The Devxpert server is recommended again and preselected in Quick Connect. Exist
 * **Fixed: Quick Connect offered servers that cannot be connected to.** Some server types exist to be reached by other software rather than by an assistant. They were listed anyway, so choosing one led to a connection that could never complete.
 
 = 0.4.6 =
-* **Removed: the front-end embed shortcode and block.** `[devxpert_mcp_servers]`, the per-server Embeds tab and the transports behind them have moved to the extra modules, which is where the rest of the publishing surface already lived. If you have that shortcode on a page it will stop rendering when you update, and the page will show nothing in its place — turn on the extra modules to keep it. Nothing else is affected: servers, connections, abilities and access control are untouched, and no connected assistant notices the difference.
+* **Removed: the front-end embed shortcode and block.** `[devxpert_mcp_servers]`, the per-server Embeds tab and the transports behind them have moved to the advanced features, which is where the rest of the publishing surface already lived. If you have that shortcode on a page it will stop rendering when you update, and the page will show nothing in its place — turn on the advanced features to keep it. Nothing else is affected: servers, connections, abilities and access control are untouched, and no connected assistant notices the difference.
 * **New: a Troubleshoot screen that says why an assistant cannot connect.** Until now the admin showed nothing when a connection failed — the assistant reported its own unhelpful error and every check you could reach said the site was healthy, because it was. The new screen under **Devxpert → Troubleshoot** probes this site the way an assistant does and reports eight checks with a plain-language reason and, where it helps, text you can paste straight into a hosting ticket. It runs only when you press the button, and it changes nothing.
 * **It names the plugin that is blocking you.** If something refuses unauthenticated access to the REST API — which blocks the very first step of every connection, before any credential exists — the screen now names the plugin responsible and quotes the error that plugin returned, instead of telling you "a security plugin" and leaving you to deactivate thirty of them one at a time.
 * **It checks the things that actually break connections.** Whether a cache is serving an assistant a stale copy of your site's connection details; whether a security rule is rejecting non-browser visitors (Claude connects as `python-httpx`, and "block Python" rules ship switched on in some firewall plugins); whether the OAuth web addresses resolve at all; and which caching or security layers sit in front of the site. It is honest about its own blind spot: every check runs from the site to itself, so it cannot see a block based on where the visitor is connecting from, and it says so rather than showing a green tick.
