@@ -136,69 +136,6 @@
 	color: devxpert-token('ink-soft');
 }
 
-// -------------------------------------------------------------------------
-// Back link in the edit-page title
-// -------------------------------------------------------------------------
-.devxpert-back-link {
-	font-size: 13px;
-	font-weight: 400;
-	color: devxpert-token('brand');
-	text-decoration: none;
-	margin-right: 8px;
-	vertical-align: middle;
-}
-
-.devxpert-back-link:hover {
-	color: devxpert-token('brand-strong');
-	text-decoration: underline;
-}
-
-// -------------------------------------------------------------------------
-// Danger Zone tab link — red tint in the tab nav
-// -------------------------------------------------------------------------
-.devxpert-tab-danger {
-	color: devxpert-token('danger-text') !important;
-}
-
-.devxpert-tab-danger:hover,
-.devxpert-tab-danger-active {
-	color: devxpert-token('danger-text') !important;
-	border-bottom-color: devxpert-token('danger-text') !important;
-}
-
-// -------------------------------------------------------------------------
-// Danger zone — delete section
-// -------------------------------------------------------------------------
-.devxpert-danger-zone {
-	margin-top: 32px;
-	padding: 16px 20px;
-	border: 1px solid devxpert-token('danger-text');
-	border-radius: 4px;
-	background: devxpert-token('danger-bg');
-}
-
-.devxpert-danger-zone h3 {
-	margin: 0 0 8px;
-	color: devxpert-token('danger-text');
-	font-size: 14px;
-}
-
-.devxpert-danger-zone .description {
-	margin: 0 0 12px;
-}
-
-.devxpert-btn-delete {
-	color: devxpert-token('danger-text') !important;
-	border-color: devxpert-token('danger-text') !important;
-	background: devxpert-token('panel') !important;
-}
-
-.devxpert-btn-delete:hover {
-	color: #fff !important;
-	background: devxpert-token('danger-text') !important;
-	border-color: devxpert-token('danger-text') !important;
-}
-
 .wrap .button-primary.devxpert-btn-danger {
 	border-color: devxpert-token('danger-text');
 	background: devxpert-token('danger-text');
@@ -493,16 +430,6 @@
 	}
 }
 
-// -------------------------------------------------------------------------
-// Access Control tab — fieldset inset around provider options.
-// -------------------------------------------------------------------------
-.devxpert-ac-options-row fieldset {
-	padding: 8px 12px;
-	border: 1px solid devxpert-token('border');
-	border-radius: 3px;
-	background: devxpert-token('surface');
-}
-
 // ---- Connect: the choice of method, then the client list -----------------
 @include devxpert-picker;
 @include devxpert-connect-steps;
@@ -604,52 +531,6 @@
 
 	.mcp-config-json textarea {
 		font-size: 11px;
-	}
-}
-
-// ─── Per-OS config paths (issue #159) ────────────────────────────────────
-//
-// A two-column definition list: OS label, then the path. Every supported OS is
-// visible at once — an earlier tabbed switcher was rejected on review, and
-// with two short paths there is nothing to gain by hiding one behind a click.
-//
-// Grid rather than float/table so the paths align on a single column edge
-// regardless of label width, and so it collapses to stacked rows on narrow
-// screens without a media query fighting it.
-
-.qs-os-paths {
-	display: grid;
-	grid-template-columns: max-content minmax(0, 1fr);
-	gap: 6px 12px;
-	margin: 0;
-	align-items: baseline;
-}
-
-.qs-os-paths__os {
-	margin: 0;
-	font-size: 13px;
-	font-weight: 600;
-	line-height: 1.5;
-	color: devxpert-token('ink');
-	white-space: nowrap;
-}
-
-.qs-os-paths__path {
-	margin: 0;
-	min-width: 0;
-
-	code {
-		display: inline-block;
-		max-width: 100%;
-		padding: 2px 8px;
-		background: devxpert-token('surface');
-		border-radius: 3px;
-		font-size: 12px;
-		line-height: 1.5;
-		color: devxpert-token('ink');
-		// Paths are long and must stay readable and selectable; wrap rather
-		// than truncate, since a half-shown path is worse than a wrapped one.
-		overflow-wrap: anywhere;
 	}
 }
 

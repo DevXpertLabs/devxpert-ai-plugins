@@ -3351,3 +3351,19 @@ It looks natural to rename or merge the tabs themselves, and that breaks screens
 `ServerTabs\Sections::group()` turns the visible tabs into sections for display. Slugs and `?tab=` addresses stay,
 because this plugin, Devxpert Abilities Manager and Pro decide which assets to load from them. An unknown tab
 becomes its own section at the end, so nothing registered through `devxpert_mcp_server_tabs` can disappear.
+
+### 2026-12-22 — D69 / DEC-FLAT-SCREENS-SHARED-CONNECT — Screens are ruled lists; Connect and the wizard share one stylesheet
+
+**Status**
+Active
+
+**Why this is durable**
+New screens tend to come back as cards with tinted badges, and the wizard tends to drift from Connect.
+
+**Decision**
+Sections are separated by rules, not boxed. Results and states are coloured words, not filled badges. A two-way
+switch is joined buttons with `aria-pressed`, the chosen one in ink. Connect and the wizard both include
+`src/scss/_connect.scss`. Devxpert Abilities Manager's wizard stylesheet uses the same unscoped `.qs-*` names
+and loads on our wizard page, so ours is scoped under `.devxpert-mcp-quick-connect-wrap` and resets what leaks.
+Before removing a style, search every plugin, not just this one: Abilities Manager renders some of our classes.
+

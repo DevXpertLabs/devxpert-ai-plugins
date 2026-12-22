@@ -7,5 +7,5 @@
 - [x] T005 Server list and create form
 - [x] T006 Six server sections in place of nine tabs
 - [x] T007 Connect screen and wizard
-- [ ] T008 Clients, Activity and Troubleshoot content; remove unused styles
-- [ ] T009 Full checks, security review, click-through, report, memory (replaces D54)
+- [x] T008 Clients, Activity and Troubleshoot content; remove unused styles
+- [x] T009 Full checks, security review, click-through, report, memory (replaces D54)

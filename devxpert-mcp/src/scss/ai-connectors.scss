@@ -40,33 +40,6 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 	max-width: 720px;
 }
 
-// ---- Info note (tab intro) --------------------------------------------
-
-.devxpert-mcp-ai-connectors__note {
-	display: flex;
-	align-items: flex-start;
-	gap: 10px;
-	margin: 0 0 20px;
-	padding: 12px 16px;
-	background: $accent-callout;
-	border: 1px solid $accent-callout-b;
-	border-left: 4px solid $accent;
-	border-radius: 4px;
-	color: devxpert-token('ink');
-	font-size: 13px;
-	line-height: 1.5;
-}
-
-.devxpert-mcp-ai-connectors__note-icon {
-	flex-shrink: 0;
-	color: $accent;
-	margin-top: 1px;
-}
-
-.devxpert-mcp-ai-connectors__note-text {
-	flex: 1;
-}
-
 .devxpert-mcp-connector {
 	// Chrome removed. The setup panel inside renders its own card — border,
 	// padding and shadow — so styling this element too produced a card inside
@@ -280,61 +253,6 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 	color: devxpert-token('ink');
 }
 
-.devxpert-mcp-connector-panel__label {
-	margin: 0 0 8px;
-	font-size: 13px;
-	font-weight: 500;
-	color: devxpert-token('ink');
-}
-
-// The blue-callout styling of `.devxpert-mcp-connector-panel__setup` that
-// stood here was a leftover from before F095 T078 moved the panel into
-// `_connector-setup-panel.scss`. Because that partial is imported at the top
-// of this file, the later rule here won the cascade and silently replaced the
-// shared white card with a tinted callout — on THIS surface only.
-//
-// Quick Connect imports the same partial without an override, so the two
-// surfaces rendered the same component differently, which is precisely what
-// the shared partial exists to prevent. Deleting the override restores one
-// look in both places; the element-level rules below still apply.
-// Nothing styles `.devxpert-mcp-connector-panel__setup` here any more.
-//
-// The element rules that stood here — a `code` background and paragraph
-// margins — came from the pre-F095 callout and outlived it. Because this
-// file imports the shared partial at the top, they won the cascade and
-// silently repainted the panel's own URL and command blocks: a #eef4fb
-// tint over the intended #f6f7f7, and 1px 6px padding fighting a fixed
-// 40px height. The panel now owns every element inside it.
-
-.devxpert-mcp-connector-panel__advanced {
-	margin-top: 24px;
-	border-top: 1px solid $card-border;
-	padding-top: 16px;
-}
-
-.devxpert-mcp-connector-panel__advanced > summary {
-	cursor: pointer;
-	font-size: 13px;
-	color: $accent;
-	margin-bottom: 12px;
-
-	&:hover { color: $accent-hover; }
-}
-
-.devxpert-mcp-connector-panel__advanced-body {
-	padding-top: 12px;
-
-	.description {
-		font-size: 12px;
-		color: $card-hint;
-		background: devxpert-token('surface');
-		border-left: 3px solid devxpert-token('border');
-		padding: 8px 12px;
-		border-radius: 3px;
-		margin: 0 0 16px;
-	}
-}
-
 .devxpert-mcp-connector-panel__table {
 	margin-top: 8px;
 
@@ -362,15 +280,6 @@ $accent-callout-b: devxpert-token('brand-tint-border');
 	.description {
 		margin: 2px 0 12px 24px;
 		color: $card-hint;
-	}
-}
-
-.devxpert-mcp-connector-panel__pending-list {
-	margin: 0 0 20px;
-	padding: 0 0 0 20px;
-
-	li {
-		margin-bottom: 6px;
 	}
 }
 

@@ -90,6 +90,7 @@ This is a compact routing map for durable memory. Keep it short. It points to so
 | D66 / DEC-BRAND-TOKENS-SCOPED-BY-BODY-CLASS | All colours live in `src/scss/_tokens.scss`, read via `devxpert-token()`. `body.devxpert-mcp-admin` scopes them; `Admin\Main::is_branded_screen()` decides which screens get it, so a new admin page must be added there and to `BrandScreenTest` | Admin styling | tokens, brand, scss, body-class | Active | DECISIONS.md |
 | D67 / DEC-APP-OUTSIDE-WP-ADMIN | Screens run at `/devxpert-ai/` through `Public\Partials\AppPage`. Build links with `admin_url( 'admin.php?page=...' )`, never relative or hardcoded; add new pages to `AppShell::items()`. The Devxpert AI role has administrator capabilities: the wp-admin lock-out is not a permission boundary | Admin screens, roles | app, role, login, admin_url | Active | DECISIONS.md |
 | D68 / DEC-SERVER-SECTIONS-OVER-TABS | `ServerTabs\Sections` groups server tabs into six sections. Tab slugs and `?tab=` addresses must not change: this plugin, Abilities Manager and Pro load assets from them. Replaces D54 (the Connect rows were replaced by feature 106) | Server page navigation | tabs, sections, navigation | Active | DECISIONS.md |
+| D69 / DEC-FLAT-SCREENS-SHARED-CONNECT | Ruled sections, results as words, joined `aria-pressed` switches. Connect and the wizard share `_connect.scss`; Abilities Manager's `.qs-*` styles leak into our wizard. Search every plugin before removing a style |
 
 ## Architecture Constraints
 | ID | Constraint | Scope | Tags | Source |

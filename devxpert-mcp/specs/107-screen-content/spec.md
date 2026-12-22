@@ -20,4 +20,4 @@
 
 ## Not done yet
 
-Unused styles are not removed yet (left for T009 with the security review, so they can be checked against every screen at once).
+Nothing left. The 29 unused class rules were removed in the final pass, checked by compiling before and after.

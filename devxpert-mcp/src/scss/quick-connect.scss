@@ -600,48 +600,6 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	}
 }
 
-// F073 — Config File / Top-Level Key metadata rows on Step 11. Mirrors the
-// per-server Clients tab (public/Renderers/MCPClientsBlock.php:205-221) so
-// operators see the same layout regardless of which surface they entered
-// through. Label is fixed-width so keys and paths line up between rows;
-// value renders as a bordered readonly input (WP-native look) to match the
-// tab exactly.
-.devxpert-mcp-quick-connect-wrap .qs-meta-row {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	font-size: 13px;
-	line-height: 1.5;
-	padding: 6px 0;
-}
-
-.devxpert-mcp-quick-connect-wrap .qs-meta-label {
-	font-weight: 600;
-	color: $qs-text;
-	flex: 0 0 120px;
-}
-
-.devxpert-mcp-quick-connect-wrap .qs-meta-input {
-	flex: 1 1 auto;
-	min-width: 0;
-	font-family: SFMono-Regular, Consolas, monospace;
-	font-size: 12px;
-	padding: 6px 10px;
-	background: devxpert-token('surface');
-	border: 1px solid devxpert-token('border');
-	border-radius: 3px;
-	color: $qs-text;
-	cursor: text;
-}
-
-// Full-width variant — used inside .qs-step-body where the input has no
-// sibling label pill next to it (the step-heading already labels it).
-.devxpert-mcp-quick-connect-wrap .qs-meta-input--full {
-	display: block;
-	width: 100%;
-	box-sizing: border-box;
-}
-
 // F073 — Generate section now lives inside a .qs-step-body. Drop the earlier
 // standalone framing (top border, padding-left offset) since the step scaffold
 // provides that structure.
