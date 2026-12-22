@@ -29,11 +29,11 @@ final class Get_Achievement extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-achievement',
-			'slug_label'     => __( 'LearnDash Get Achievement', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Achievement', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-achievement',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash achievement', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single achievement definition: its trigger, points, occurrence limit, badge image, popup message, the five scope keys that decide when it applies, and how many times it has been awarded. A scope key of "all" is a wildcard and an empty one means not applicable to this trigger.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash achievement', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single achievement definition: its trigger, points, occurrence limit, badge image, popup message, the five scope keys that decide when it applies, and how many times it has been awarded. A scope key of "all" is a wildcard and an empty one means not applicable to this trigger.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

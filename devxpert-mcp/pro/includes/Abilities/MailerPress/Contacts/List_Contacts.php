@@ -25,11 +25,11 @@ final class List_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-contacts',
-			'slug_label'     => __( 'MailerPress List Contacts', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress List Contacts', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-contacts',
 			'args' => array(
-				'label'               => __( 'List MailerPress contacts', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of MailerPress contacts with optional search. Supports free-text search over email + name. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress contacts', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of MailerPress contacts with optional search. Supports free-text search over email + name. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

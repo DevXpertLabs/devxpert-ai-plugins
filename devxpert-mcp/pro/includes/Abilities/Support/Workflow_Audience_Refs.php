@@ -141,7 +141,7 @@ final class Workflow_Audience_Refs {
 				'settings' => $settings,
 				'error'    => sprintf(
 					/* translators: 1: step key, 2: settings key, 3: optional " (step x)" */
-					__( '%1$s%3$s has no %2$s set. MailerPress would store the step and fail the job for every subscriber who reaches it.', 'devxpert-pro' ),
+					__( '%1$s%3$s has no %2$s set. MailerPress would store the step and fail the job for every subscriber who reaches it.', 'devxpert-mcp' ),
 					$key,
 					$settings_key,
 					$where
@@ -156,7 +156,7 @@ final class Workflow_Audience_Refs {
 				'settings' => $settings,
 				'error'    => sprintf(
 					/* translators: 1: "tag" or "list", 2: optional " (step x)" */
-					__( 'Could not read the MailerPress %1$s list to validate %2$s, so nothing was written.', 'devxpert-pro' ),
+					__( 'Could not read the MailerPress %1$s list to validate %2$s, so nothing was written.', 'devxpert-mcp' ),
 					$kind,
 					$where
 				),
@@ -173,7 +173,7 @@ final class Workflow_Audience_Refs {
 					'settings' => $settings,
 					'error'    => sprintf(
 						/* translators: 1: step key, 2: optional " (step x)", 3: "tag"/"list", 4: the id, 5: valid ids */
-						__( '%1$s%2$s references %3$s id %4$s, which does not exist on this site. Nothing was written. Valid ids: %5$s', 'devxpert-pro' ),
+						__( '%1$s%2$s references %3$s id %4$s, which does not exist on this site. Nothing was written. Valid ids: %5$s', 'devxpert-mcp' ),
 						$key,
 						$where,
 						$kind,
@@ -190,7 +190,7 @@ final class Workflow_Audience_Refs {
 					'settings' => $settings,
 					'error'    => sprintf(
 						/* translators: 1: step key, 2: optional " (step x)", 3: "tag"/"list", 4: the name, 5: known names */
-						__( '%1$s%2$s references %3$s "%4$s", which does not exist on this site. MailerPress requires a numeric id here and would fail the job at run time. Nothing was written. Known %3$ss: %5$s', 'devxpert-pro' ),
+						__( '%1$s%2$s references %3$s "%4$s", which does not exist on this site. MailerPress requires a numeric id here and would fail the job at run time. Nothing was written. Known %3$ss: %5$s', 'devxpert-mcp' ),
 						$key,
 						$where,
 						$kind,
@@ -204,7 +204,7 @@ final class Workflow_Audience_Refs {
 			$id   = $map['names'][ $needle ];
 			$note = sprintf(
 				/* translators: 1: step key, 2: optional " (step x)", 3: "tag"/"list", 4: name, 5: resolved id */
-				__( '%1$s%2$s: resolved %3$s "%4$s" to id %5$d — MailerPress requires the id, not the name.', 'devxpert-pro' ),
+				__( '%1$s%2$s: resolved %3$s "%4$s" to id %5$d — MailerPress requires the id, not the name.', 'devxpert-mcp' ),
 				$key,
 				$where,
 				$kind,

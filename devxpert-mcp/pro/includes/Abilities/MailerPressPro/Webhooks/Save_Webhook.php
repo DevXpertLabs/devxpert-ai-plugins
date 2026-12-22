@@ -27,11 +27,11 @@ final class Save_Webhook extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'save-webhook',
-			'slug_label'     => __( 'Save (create or update) a MailerPress Pro webhook', 'devxpert-pro' ),
+			'slug_label'     => __( 'Save (create or update) a MailerPress Pro webhook', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/save-webhook',
 			'args'           => array(
-				'label'               => __( 'Save (create or update) a MailerPress Pro webhook', 'devxpert-pro' ),
-				'description'         => __( 'Create or update an incoming webhook by id. If `secret` is omitted MailerPress generates a random one on first save. `webhook_id` must be alphanumeric with hyphens / underscores only.', 'devxpert-pro' ),
+				'label'               => __( 'Save (create or update) a MailerPress Pro webhook', 'devxpert-mcp' ),
+				'description'         => __( 'Create or update an incoming webhook by id. If `secret` is omitted MailerPress generates a random one on first save. `webhook_id` must be alphanumeric with hyphens / underscores only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,7 +74,7 @@ final class Save_Webhook extends Ability_Definition {
 			return MailerPress_Pro_Guard::unavailable_envelope();
 		}
 		try {
-			$webhook_id = trim( (string) ( $input['webhook_id'] ?? '' ) ); if ( '' === $webhook_id || ! preg_match( '/^[a-zA-Z0-9_-]+$/', $webhook_id ) ) { return array( 'success' => false, 'message' => __( 'webhook_id must be non-empty and match /^[a-zA-Z0-9_-]+$/.', 'devxpert-pro' ), 'error_code' => 'invalid_webhook_id' ); }
+			$webhook_id = trim( (string) ( $input['webhook_id'] ?? '' ) ); if ( '' === $webhook_id || ! preg_match( '/^[a-zA-Z0-9_-]+$/', $webhook_id ) ) { return array( 'success' => false, 'message' => __( 'webhook_id must be non-empty and match /^[a-zA-Z0-9_-]+$/.', 'devxpert-mcp' ), 'error_code' => 'invalid_webhook_id' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'POST', 'webhooks/' . $webhook_id, array( 'secret' => (string) ( $input['secret'] ?? '' ), 'enabled' => (bool) ( $input['enabled'] ?? true ), 'description' => (string) ( $input['description'] ?? '' ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

@@ -39,11 +39,11 @@ final class Get_Campaign_Send_Html extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-campaign-send-html',
-			'slug_label'     => __( 'Get a MailerPress campaign\'s compiled send HTML', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get a MailerPress campaign\'s compiled send HTML', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign-send-html',
 			'args'           => array(
-				'label'               => __( 'Get a MailerPress campaign\'s compiled send HTML', 'devxpert-pro' ),
-				'description'         => __( 'Returns the exact HTML this campaign would send right now — the compiled artifact, not the block-tree JSON that get-campaign returns. The two are stored separately and can disagree: the block tree is what the editor shows, the compiled HTML is what recipients receive. Use this to verify a campaign is actually current before trusting it, especially after any programmatic edit.', 'devxpert-pro' ),
+				'label'               => __( 'Get a MailerPress campaign\'s compiled send HTML', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the exact HTML this campaign would send right now — the compiled artifact, not the block-tree JSON that get-campaign returns. The two are stored separately and can disagree: the block tree is what the editor shows, the compiled HTML is what recipients receive. Use this to verify a campaign is actually current before trusting it, especially after any programmatic edit.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -97,7 +97,7 @@ final class Get_Campaign_Send_Html extends Ability_Definition {
 			if ( $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive campaign id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive campaign id is required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_campaign_id',
 				);
 			}
@@ -124,11 +124,11 @@ final class Get_Campaign_Send_Html extends Ability_Definition {
 			);
 
 			if ( ! $present ) {
-				$data['verdict'] = __( 'No compiled HTML exists for this campaign. It has never been saved in the visual editor, so sending it now would fail.', 'devxpert-pro' );
+				$data['verdict'] = __( 'No compiled HTML exists for this campaign. It has never been saved in the visual editor, so sending it now would fail.', 'devxpert-mcp' );
 			} elseif ( $looks_like_block_tree ) {
-				$data['verdict'] = __( 'The compiled slot contains a JSON block tree rather than HTML. MailerPress discards this at send time and the campaign will fail to send.', 'devxpert-pro' );
+				$data['verdict'] = __( 'The compiled slot contains a JSON block tree rather than HTML. MailerPress discards this at send time and the campaign will fail to send.', 'devxpert-mcp' );
 			} else {
-				$data['verdict'] = __( 'Compiled HTML is present.', 'devxpert-pro' );
+				$data['verdict'] = __( 'Compiled HTML is present.', 'devxpert-mcp' );
 			}
 
 			if ( false !== ( $input['include_html'] ?? true ) ) {

@@ -37,11 +37,11 @@ final class Query_Activity extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'query-activity',
-			'slug_label'     => __( 'LearnDash Query Activity', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Query Activity', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/query-activity',
 			'args'           => array(
-				'label'               => __( 'Query LearnDash activity records', 'devxpert-pro' ),
-				'description'         => __( 'The general reporting query across LearnDash activity: who started or completed what, and when. Filter by courses, users, groups, step type (course, lesson, topic, quiz, access) and completion status, and narrow by date range. This is the same data source as LearnDash\'s own reporting screens, so the numbers agree with what an admin sees. Pass users as ids, logins or emails. For one learner in one course, get-user-progress is more direct.', 'devxpert-pro' ),
+				'label'               => __( 'Query LearnDash activity records', 'devxpert-mcp' ),
+				'description'         => __( 'The general reporting query across LearnDash activity: who started or completed what, and when. Filter by courses, users, groups, step type (course, lesson, topic, quiz, access) and completion status, and narrow by date range. This is the same data source as LearnDash\'s own reporting screens, so the numbers agree with what an admin sees. Pass users as ids, logins or emails. For one learner in one course, get-user-progress is more direct.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -159,7 +159,7 @@ final class Query_Activity extends Ability_Definition {
 					return LearnDash_Guard::failure(
 						sprintf(
 							/* translators: %s: comma-separated list of user references */
-							__( 'None of the supplied users matched a WordPress account: %s. Refusing to run unfiltered, which would report on everyone.', 'devxpert-pro' ),
+							__( 'None of the supplied users matched a WordPress account: %s. Refusing to run unfiltered, which would report on everyone.', 'devxpert-mcp' ),
 							implode( ', ', $unresolved )
 						),
 						'learndash_user_not_found'
@@ -224,7 +224,7 @@ final class Query_Activity extends Ability_Definition {
 				$data['warnings']   = array(
 					sprintf(
 						/* translators: %s: comma-separated list of user references */
-						__( 'These did not match any WordPress user and were excluded from the filter: %s.', 'devxpert-pro' ),
+						__( 'These did not match any WordPress user and were excluded from the filter: %s.', 'devxpert-mcp' ),
 						implode( ', ', $unresolved )
 					),
 				);

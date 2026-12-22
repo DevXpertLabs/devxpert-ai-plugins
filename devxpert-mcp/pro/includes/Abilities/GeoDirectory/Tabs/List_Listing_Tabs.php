@@ -36,11 +36,11 @@ final class List_Listing_Tabs extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-listing-tabs',
-			'slug_label'     => __( 'GeoDirectory List Listing Tabs', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Listing Tabs', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-listing-tabs',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory listing tabs', 'devxpert-pro' ),
-				'description'         => __( 'Returns the tab layout for a listing type — the tabs shown on a single listing page. Call this before adding, reordering, or removing a tab so you have the real ids and current sort order. Tabs are not REST-exposed; this reads them directly from the tab layout table.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory listing tabs', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the tab layout for a listing type — the tabs shown on a single listing page. Call this before adding, reordering, or removing a tab so you have the real ids and current sort order. Tabs are not REST-exposed; this reads them directly from the tab layout table.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -116,10 +116,10 @@ final class List_Listing_Tabs extends Ability_Definition {
 					'tabs'       => $tabs,
 					'count'      => count( $tabs ),
 					'tab_types'  => array(
-						'meta'      => __( 'Renders one custom field, named by tab_key.', 'devxpert-pro' ),
-						'standard'  => __( 'A built-in section such as reviews, post_map, or post_images.', 'devxpert-pro' ),
-						'fieldset'  => __( 'A grouping header from the custom-field fieldset of the same key.', 'devxpert-pro' ),
-						'shortcode' => __( 'Arbitrary content — tab_content holds the shortcode or HTML.', 'devxpert-pro' ),
+						'meta'      => __( 'Renders one custom field, named by tab_key.', 'devxpert-mcp' ),
+						'standard'  => __( 'A built-in section such as reviews, post_map, or post_images.', 'devxpert-mcp' ),
+						'fieldset'  => __( 'A grouping header from the custom-field fieldset of the same key.', 'devxpert-mcp' ),
+						'shortcode' => __( 'Arbitrary content — tab_content holds the shortcode or HTML.', 'devxpert-mcp' ),
 					),
 				),
 			);

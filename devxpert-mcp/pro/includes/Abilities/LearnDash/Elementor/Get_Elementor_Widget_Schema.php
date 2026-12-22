@@ -38,11 +38,11 @@ final class Get_Elementor_Widget_Schema extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-elementor-widget-schema',
-			'slug_label'     => __( 'LearnDash Get Elementor Widget Schema', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Elementor Widget Schema', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-elementor-widget-schema',
 			'args'           => array(
-				'label'               => __( 'Get a LearnDash Elementor widget\'s settings and element shape', 'devxpert-pro' ),
-				'description'         => __( 'Return one LearnDash Elementor widget\'s settings keys, the shortcode parameter each maps to, and a ready-to-adapt _elementor_data element for it. Use list-elementor-widgets first to get a valid widget_type. The element shape is what you write into the page\'s _elementor_data JSON — an Elementor layout is an array of sections containing columns containing widgets, and this returns the widget-level object to drop into that structure. Settings are read from a live widget instance, so if the list comes back unavailable the widget type and shortcode are still correct and usable.', 'devxpert-pro' ),
+				'label'               => __( 'Get a LearnDash Elementor widget\'s settings and element shape', 'devxpert-mcp' ),
+				'description'         => __( 'Return one LearnDash Elementor widget\'s settings keys, the shortcode parameter each maps to, and a ready-to-adapt _elementor_data element for it. Use list-elementor-widgets first to get a valid widget_type. The element shape is what you write into the page\'s _elementor_data JSON — an Elementor layout is an array of sections containing columns containing widgets, and this returns the widget-level object to drop into that structure. Settings are read from a live widget instance, so if the list comes back unavailable the widget type and shortcode are still correct and usable.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -92,7 +92,7 @@ final class Get_Elementor_Widget_Schema extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: submitted widget type, 2: comma-separated list of valid widget types */
-						__( '%1$s is not a LearnDash Elementor widget. Valid types: %2$s.', 'devxpert-pro' ),
+						__( '%1$s is not a LearnDash Elementor widget. Valid types: %2$s.', 'devxpert-mcp' ),
 						'' === $widget ? '(empty)' : '"' . $widget . '"',
 						implode( ', ', array_keys( LearnDash_Guard::ELEMENTOR_WIDGETS ) )
 					),
@@ -131,13 +131,13 @@ final class Get_Elementor_Widget_Schema extends Ability_Definition {
 				// mangled on the way out.
 				'element_shape'  => '{"id":"REPLACE7","elType":"widget","widgetType":"' . $widget . '","settings":{},"elements":[]}',
 				'element_notes'  => array(
-					__( 'element_shape is JSON, ready to embed. `id` must be replaced with a unique 7-character hex string per element.', 'devxpert-pro' ),
-					__( '`settings` must stay a JSON object. An empty array is not equivalent and Elementor will reject the layout.', 'devxpert-pro' ),
-					__( 'A widget cannot sit at the top level: _elementor_data is an array of sections, each containing columns, each containing widgets.', 'devxpert-pro' ),
+					__( 'element_shape is JSON, ready to embed. `id` must be replaced with a unique 7-character hex string per element.', 'devxpert-mcp' ),
+					__( '`settings` must stay a JSON object. An empty array is not equivalent and Elementor will reject the layout.', 'devxpert-mcp' ),
+					__( 'A widget cannot sit at the top level: _elementor_data is an array of sections, each containing columns, each containing widgets.', 'devxpert-mcp' ),
 				),
 				'layout_storage' => array(
 					'meta_key' => '_elementor_data',
-					'note'     => __( 'Write the finished layout to the _elementor_data post meta as JSON using the content toolset. Editing post_content on an Elementor page changes nothing a visitor sees.', 'devxpert-pro' ),
+					'note'     => __( 'Write the finished layout to the _elementor_data post meta as JSON using the content toolset. Editing post_content on an Elementor page changes nothing a visitor sees.', 'devxpert-mcp' ),
 				),
 			);
 
@@ -147,7 +147,7 @@ final class Get_Elementor_Widget_Schema extends Ability_Definition {
 				// send an agent to write a widget with no configuration.
 				$data['settings_available'] = false;
 				$data['warnings']           = array(
-					__( 'The settings list could not be read — Elementor would not construct the widget outside an editor request. The widget type, shortcode and element shape above are still correct; consult the shortcode\'s own documentation for its parameters.', 'devxpert-pro' ),
+					__( 'The settings list could not be read — Elementor would not construct the widget outside an editor request. The widget type, shortcode and element shape above are still correct; consult the shortcode\'s own documentation for its parameters.', 'devxpert-mcp' ),
 				);
 			} else {
 				$data['settings_available'] = true;

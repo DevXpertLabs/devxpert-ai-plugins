@@ -33,11 +33,11 @@ final class Manage_Notification extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-notification',
-			'slug_label'     => __( 'LearnDash Manage Notification', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Notification', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-notification',
 			'args'           => array(
-				'label'               => __( 'Create or update a LearnDash notification email', 'devxpert-pro' ),
-				'description'         => __( 'Create a notification email or update an existing one. Set action=create with a title, trigger and body, or action=update with a notification_id. The title is the email subject and the body is its content — LearnDash merge shortcodes such as [user_login], [course_title] and [quiz_title] work there and are stored raw. Scope it to a specific course, lesson, topic, quiz or group, or leave the scope empty to fire for all of them. delay plus delay_unit send it later rather than immediately. Status defaults to publish, because a draft notification never sends.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a LearnDash notification email', 'devxpert-mcp' ),
+				'description'         => __( 'Create a notification email or update an existing one. Set action=create with a title, trigger and body, or action=update with a notification_id. The title is the email subject and the body is its content — LearnDash merge shortcodes such as [user_login], [course_title] and [quiz_title] work there and are stored raw. Scope it to a specific course, lesson, topic, quiz or group, or leave the scope empty to fire for all of them. delay plus delay_unit send it later rather than immediately. Status defaults to publish, because a draft notification never sends.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -152,7 +152,7 @@ final class Manage_Notification extends Ability_Definition {
 			$action = trim( (string) ( $input['action'] ?? '' ) );
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return LearnDash_Guard::failure(
-					__( 'action must be either "create" or "update".', 'devxpert-pro' ),
+					__( 'action must be either "create" or "update".', 'devxpert-mcp' ),
 					'learndash_invalid_action'
 				);
 			}
@@ -165,7 +165,7 @@ final class Manage_Notification extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: submitted trigger, 2: comma-separated list of valid triggers */
-						__( '%1$s is not a notification trigger. Valid triggers: %2$s.', 'devxpert-pro' ),
+						__( '%1$s is not a notification trigger. Valid triggers: %2$s.', 'devxpert-mcp' ),
 						'"' . $trigger . '"',
 						implode( ', ', LearnDash_Guard::NOTIFICATION_TRIGGERS )
 					),
@@ -176,14 +176,14 @@ final class Manage_Notification extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
 					return LearnDash_Guard::failure(
-						__( 'A non-empty title is required — it is the email subject.', 'devxpert-pro' ),
+						__( 'A non-empty title is required — it is the email subject.', 'devxpert-mcp' ),
 						'learndash_missing_title'
 					);
 				}
 
 				if ( '' === $trigger ) {
 					return LearnDash_Guard::failure(
-						__( 'A trigger is required to create a notification — without one it can never send. See list-notification-triggers.', 'devxpert-pro' ),
+						__( 'A trigger is required to create a notification — without one it can never send. See list-notification-triggers.', 'devxpert-mcp' ),
 						'learndash_missing_trigger'
 					);
 				}
@@ -231,7 +231,7 @@ final class Manage_Notification extends Ability_Definition {
 
 			if ( ! $post instanceof \WP_Post ) {
 				return LearnDash_Guard::failure(
-					__( 'The notification was written but could not be read back. Check the WordPress debug log.', 'devxpert-pro' ),
+					__( 'The notification was written but could not be read back. Check the WordPress debug log.', 'devxpert-mcp' ),
 					'learndash_write_readback_failed'
 				);
 			}
@@ -255,7 +255,7 @@ final class Manage_Notification extends Ability_Definition {
 
 			if ( 'publish' !== $post->post_status ) {
 				$data['warnings'] = array(
-					__( 'This notification is not published, so it will never send.', 'devxpert-pro' ),
+					__( 'This notification is not published, so it will never send.', 'devxpert-mcp' ),
 				);
 			}
 

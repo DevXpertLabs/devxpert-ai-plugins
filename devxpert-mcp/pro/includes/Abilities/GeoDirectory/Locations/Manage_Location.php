@@ -41,11 +41,11 @@ final class Manage_Location extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-location',
-			'slug_label'     => __( 'GeoDirectory Manage Location', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Manage Location', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/manage-location',
 			'args'           => array(
-				'label'               => __( 'Create, update, or default a GeoDirectory location', 'devxpert-pro' ),
-				'description'         => __( 'Manage the locations a directory covers. Requires the Location Manager add-on. action=create adds a city (naming its region and country, which are stored on the same row), action=update edits one by location_id, action=set_default makes one the site default. City, region, country, latitude and longitude are all required on create and update. Deleting is a separate ability.', 'devxpert-pro' ),
+				'label'               => __( 'Create, update, or default a GeoDirectory location', 'devxpert-mcp' ),
+				'description'         => __( 'Manage the locations a directory covers. Requires the Location Manager add-on. action=create adds a city (naming its region and country, which are stored on the same row), action=update edits one by location_id, action=set_default makes one the site default. City, region, country, latitude and longitude are all required on create and update. Deleting is a separate ability.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -143,7 +143,7 @@ final class Manage_Location extends Ability_Definition {
 			if ( 'create' !== $action && 'update' !== $action ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'action must be one of: create, update, set_default.', 'devxpert-pro' ),
+					'message'    => __( 'action must be one of: create, update, set_default.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_action',
 				);
 			}
@@ -172,7 +172,7 @@ final class Manage_Location extends Ability_Definition {
 		if ( ! $is_create && $location_id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=update requires location_id. Call geodirectory/list-locations to find it.', 'devxpert-pro' ),
+				'message'    => __( 'action=update requires location_id. Call geodirectory/list-locations to find it.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_location_id',
 			);
 		}
@@ -206,7 +206,7 @@ final class Manage_Location extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %s: parameter name */
-						__( '%s must be numeric.', 'devxpert-pro' ),
+						__( '%s must be numeric.', 'devxpert-mcp' ),
 						$coord
 					),
 					'error_code' => 'geodirectory_invalid_coordinate',
@@ -220,7 +220,7 @@ final class Manage_Location extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: %s: comma-separated list of missing field names */
-					__( 'Location Manager requires the complete set on both create and update; missing: %s. A partial update is not supported here.', 'devxpert-pro' ),
+					__( 'Location Manager requires the complete set on both create and update; missing: %s. A partial update is not supported here.', 'devxpert-mcp' ),
 					implode( ', ', $missing )
 				),
 				'error_code' => 'geodirectory_incomplete_location',
@@ -271,7 +271,7 @@ final class Manage_Location extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: %s: submitted country name */
-					__( 'Location Manager rejected the write and returned no id. The most common cause is an unrecognised country name (%s) — it is validated against GeoDirectory\'s own country list. Check the spelling against geodirectory/list-locations with type=countries.', 'devxpert-pro' ),
+					__( 'Location Manager rejected the write and returned no id. The most common cause is an unrecognised country name (%s) — it is validated against GeoDirectory\'s own country list. Check the spelling against geodirectory/list-locations with type=countries.', 'devxpert-mcp' ),
 					$country
 				),
 				'error_code' => 'geodirectory_location_write_rejected',
@@ -306,7 +306,7 @@ final class Manage_Location extends Ability_Definition {
 		if ( $location_id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=set_default requires location_id.', 'devxpert-pro' ),
+				'message'    => __( 'action=set_default requires location_id.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_location_id',
 			);
 		}
@@ -318,7 +318,7 @@ final class Manage_Location extends Ability_Definition {
 			'data'    => array(
 				'action'      => 'set_default',
 				'location_id' => $location_id,
-				'note'        => __( 'The default location seeds the city/region/country on new listings that omit them.', 'devxpert-pro' ),
+				'note'        => __( 'The default location seeds the city/region/country on new listings that omit them.', 'devxpert-mcp' ),
 			),
 		);
 	}

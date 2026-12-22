@@ -27,11 +27,11 @@ final class Update_Contact extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-contact',
-			'slug_label'     => __( 'MailerPress Update Contact', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Update Contact', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-contact',
 			'args'           => array(
-				'label'               => __( 'Update a MailerPress contact', 'devxpert-pro' ),
-				'description'         => __( 'Modify a single MailerPress contact by id — email, first/last name, status, list add/remove, tag add/remove, custom-field values. Only supplied fields are changed; omitted fields are preserved.', 'devxpert-pro' ),
+				'label'               => __( 'Update a MailerPress contact', 'devxpert-mcp' ),
+				'description'         => __( 'Modify a single MailerPress contact by id — email, first/last name, status, list add/remove, tag add/remove, custom-field values. Only supplied fields are changed; omitted fields are preserved.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -118,7 +118,7 @@ final class Update_Contact extends Ability_Definition {
 			if ( $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive contact id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive contact id is required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_contact_id',
 				);
 			}

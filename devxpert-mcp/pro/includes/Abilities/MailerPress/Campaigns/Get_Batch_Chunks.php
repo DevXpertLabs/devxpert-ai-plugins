@@ -27,11 +27,11 @@ final class Get_Batch_Chunks extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-batch-chunks',
-			'slug_label'     => __( 'Get MailerPress batch chunks', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress batch chunks', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-batch-chunks',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress batch chunks', 'devxpert-pro' ),
-				'description'         => __( 'Debug-oriented drill-down into a send batch\'s chunks (unit of Action Scheduler dispatch). Useful when a batch stalls — inspect which chunks are pending / processing / completed and their scheduled_at times.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress batch chunks', 'devxpert-mcp' ),
+				'description'         => __( 'Debug-oriented drill-down into a send batch\'s chunks (unit of Action Scheduler dispatch). Useful when a batch stalls — inspect which chunks are pending / processing / completed and their scheduled_at times.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -77,7 +77,7 @@ final class Get_Batch_Chunks extends Ability_Definition {
 		}
 		try {
 			$batch_id = (int) ( $input['batch_id'] ?? 0 );
-			if ( $batch_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive batch id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_batch_id' ); }
+			if ( $batch_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive batch id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_batch_id' ); }
 			$params = array(
 				'page'     => (int) ( $input['page'] ?? 1 ),
 				'per_page' => (int) ( $input['per_page'] ?? 50 ),

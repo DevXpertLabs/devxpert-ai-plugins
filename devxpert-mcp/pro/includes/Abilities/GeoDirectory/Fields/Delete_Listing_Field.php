@@ -39,11 +39,11 @@ final class Delete_Listing_Field extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-listing-field',
-			'slug_label'     => __( 'GeoDirectory Delete Listing Field (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Delete Listing Field (destructive)', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-listing-field',
 			'args'           => array(
-				'label'               => __( 'Delete a GeoDirectory listing field (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a custom field from a listing type. THIS DROPS THE DATABASE COLUMN and discards that field\'s value for every listing of this type — it is not recoverable. Requires confirm_name matching the field\'s htmlvar_name AND confirm_data_loss. To simply hide a field while keeping its data, use manage-listing-field with is_active: false instead.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a GeoDirectory listing field (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a custom field from a listing type. THIS DROPS THE DATABASE COLUMN and discards that field\'s value for every listing of this type — it is not recoverable. Requires confirm_name matching the field\'s htmlvar_name AND confirm_data_loss. To simply hide a field while keeping its data, use manage-listing-field with is_active: false instead.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -104,7 +104,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 			if ( $id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive field id and a non-empty confirm_name are both required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive field id and a non-empty confirm_name are both required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_delete_input',
 				);
 			}
@@ -112,7 +112,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 			if ( empty( $input['confirm_data_loss'] ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'confirm_data_loss must be true. Deleting this field drops its database column and discards the stored value for every listing of this type. If you only want to hide the field, call geodirectory/manage-listing-field with is_active: false instead.', 'devxpert-pro' ),
+					'message'    => __( 'confirm_data_loss must be true. Deleting this field drops its database column and discards the stored value for every listing of this type. If you only want to hide the field, call geodirectory/manage-listing-field with is_active: false instead.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_data_loss_unconfirmed',
 				);
 			}
@@ -141,7 +141,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: field id, 2: listing post type */
-						__( 'Guardrail lookup failed — could not read field %1$d for %2$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail lookup failed — could not read field %1$d for %2$s. Delete aborted.', 'devxpert-mcp' ),
 						$id,
 						$post_type
 					),
@@ -157,7 +157,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: field id */
-						__( 'Guardrail lookup returned no htmlvar_name for field %d. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail lookup returned no htmlvar_name for field %d. Delete aborted.', 'devxpert-mcp' ),
 						$id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',
@@ -169,7 +169,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: field id, 3: actual htmlvar_name */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match field %2$d\'s current htmlvar_name %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match field %2$d\'s current htmlvar_name %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$id,
 						$actual_name
@@ -195,7 +195,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 					'post_type'    => $post_type,
 					'id'           => $id,
 					'htmlvar_name' => $actual_name,
-					'note'         => __( 'The database column was dropped along with any matching sort option. This cannot be undone.', 'devxpert-pro' ),
+					'note'         => __( 'The database column was dropped along with any matching sort option. This cannot be undone.', 'devxpert-mcp' ),
 				),
 			);
 		} catch ( \Throwable $e ) {

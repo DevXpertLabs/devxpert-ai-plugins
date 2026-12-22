@@ -30,11 +30,11 @@ final class Get_Member extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-member',
-			'slug_label'     => __( 'BuddyBoss Get Member', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Member', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-member',
 			'args'           => array(
-				'label'               => __( 'Get one BuddyBoss member', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single member by id: their name, login, registration date, last activity and avatar, plus their profile field values from xProfile. Profile fields are returned only when the Profile Fields component is active; if it is off the member record still comes back and the profile section says so. Use list-members to find an id.', 'devxpert-pro' ),
+				'label'               => __( 'Get one BuddyBoss member', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single member by id: their name, login, registration date, last activity and avatar, plus their profile field values from xProfile. Profile fields are returned only when the Profile Fields component is active; if it is off the member record still comes back and the profile section says so. Use list-members to find an id.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

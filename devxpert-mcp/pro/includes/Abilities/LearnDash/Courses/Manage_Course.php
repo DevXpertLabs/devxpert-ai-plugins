@@ -34,11 +34,11 @@ final class Manage_Course extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-course',
-			'slug_label'     => __( 'LearnDash Manage Course', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Course', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-course',
 			'args'           => array(
-				'label'               => __( 'Create or update a LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'Create a new course or update an existing one. Set action=create with a title, or action=update with a course_id. Post fields (title, content, status, author) and LearnDash settings can both be set; settings are written through LearnDash\'s own accessor so mirrored meta stays consistent. Common setting keys: course_price_type (open, free, paynow, subscribe, closed), course_price, course_access_list, course_prerequisite_enabled, course_disable_lesson_progression, certificate. Use get-course first to see the current settings for a course.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new course or update an existing one. Set action=create with a title, or action=update with a course_id. Post fields (title, content, status, author) and LearnDash settings can both be set; settings are written through LearnDash\'s own accessor so mirrored meta stays consistent. Common setting keys: course_price_type (open, free, paynow, subscribe, closed), course_price, course_access_list, course_prerequisite_enabled, course_disable_lesson_progression, certificate. Use get-course first to see the current settings for a course.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -124,7 +124,7 @@ final class Manage_Course extends Ability_Definition {
 			$action = trim( (string) ( $input['action'] ?? '' ) );
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return LearnDash_Guard::failure(
-					__( 'action must be either "create" or "update".', 'devxpert-pro' ),
+					__( 'action must be either "create" or "update".', 'devxpert-mcp' ),
 					'learndash_invalid_action'
 				);
 			}
@@ -139,7 +139,7 @@ final class Manage_Course extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
 					return LearnDash_Guard::failure(
-						__( 'A non-empty title is required to create a course.', 'devxpert-pro' ),
+						__( 'A non-empty title is required to create a course.', 'devxpert-mcp' ),
 						'learndash_missing_title'
 					);
 				}
@@ -158,7 +158,7 @@ final class Manage_Course extends Ability_Definition {
 
 				if ( empty( $payload ) && empty( $input['settings'] ) ) {
 					return LearnDash_Guard::failure(
-						__( 'Nothing to update — supply at least one post field or a settings object.', 'devxpert-pro' ),
+						__( 'Nothing to update — supply at least one post field or a settings object.', 'devxpert-mcp' ),
 						'learndash_empty_update'
 					);
 				}
@@ -178,7 +178,7 @@ final class Manage_Course extends Ability_Definition {
 
 			if ( null === $course ) {
 				return LearnDash_Guard::failure(
-					__( 'The course was written but could not be read back. Check the WordPress debug log.', 'devxpert-pro' ),
+					__( 'The course was written but could not be read back. Check the WordPress debug log.', 'devxpert-mcp' ),
 					'learndash_write_readback_failed'
 				);
 			}

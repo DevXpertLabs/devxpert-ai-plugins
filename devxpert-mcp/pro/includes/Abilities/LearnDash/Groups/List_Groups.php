@@ -29,11 +29,11 @@ final class List_Groups extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-groups',
-			'slug_label'     => __( 'LearnDash List Groups', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Groups', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-groups',
 			'args'           => array(
-				'label'               => __( 'List LearnDash groups', 'devxpert-pro' ),
-				'description'         => __( 'List LearnDash groups. A group bundles learners together and assigns them a set of courses in one go, and can have leaders who manage it. Supports keyword search, status and author filters, sorting and pagination. Use get-group for one group\'s detail, list-group-members for who is in it, and manage-group-courses for what it grants.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash groups', 'devxpert-mcp' ),
+				'description'         => __( 'List LearnDash groups. A group bundles learners together and assigns them a set of courses in one go, and can have leaders who manage it. Supports keyword search, status and author filters, sorting and pagination. Use get-group for one group\'s detail, list-group-members for who is in it, and manage-group-courses for what it grants.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

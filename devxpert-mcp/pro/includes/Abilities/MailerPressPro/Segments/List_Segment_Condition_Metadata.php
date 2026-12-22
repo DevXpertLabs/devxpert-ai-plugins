@@ -27,11 +27,11 @@ final class List_Segment_Condition_Metadata extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-segment-condition-metadata',
-			'slug_label'     => __( 'List MailerPress Pro segment condition metadata', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress Pro segment condition metadata', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-segment-condition-metadata',
 			'args'           => array(
-				'label'               => __( 'List MailerPress Pro segment condition metadata', 'devxpert-pro' ),
-				'description'         => __( 'Discover the available condition types, operators, and value shapes usable in a segment\'s `conditions` payload. Read this before authoring a create/update call.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress Pro segment condition metadata', 'devxpert-mcp' ),
+				'description'         => __( 'Discover the available condition types, operators, and value shapes usable in a segment\'s `conditions` payload. Read this before authoring a create/update call.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -46,11 +46,11 @@ final class Manage_Certificate_Template extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-certificate-template',
-			'slug_label'     => __( 'LearnDash Manage Certificate Template', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Certificate Template', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-certificate-template',
 			'args'           => array(
-				'label'               => __( 'Create or update a LearnDash certificate template', 'devxpert-pro' ),
-				'description'         => __( 'Create a new Certificate Builder template or update an existing one. Set action=create with a title and background_attachment_id, or action=update with a certificate_id. A background image is required — Certificate Builder hard-fails at render time without one, so a template that lacks it is broken rather than plain. Page setup is controlled by page_size (Letter or A4), orientation (L or P), font (see list-certificate-fonts) and container_width. The body accepts these blocks: core/paragraph, core/heading, core/columns, core/spacer, core/image, core/quote, core/list, core/separator, core/shortcode, and LearnDash\'s ld-courseinfo, ld-usermeta, ld-groupinfo and ld-quizinfo. Anything else renders through a shortcode fallback and usually comes out broken. Assign the finished template to a course or quiz with manage-course.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a LearnDash certificate template', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new Certificate Builder template or update an existing one. Set action=create with a title and background_attachment_id, or action=update with a certificate_id. A background image is required — Certificate Builder hard-fails at render time without one, so a template that lacks it is broken rather than plain. Page setup is controlled by page_size (Letter or A4), orientation (L or P), font (see list-certificate-fonts) and container_width. The body accepts these blocks: core/paragraph, core/heading, core/columns, core/spacer, core/image, core/quote, core/list, core/separator, core/shortcode, and LearnDash\'s ld-courseinfo, ld-usermeta, ld-groupinfo and ld-quizinfo. Anything else renders through a shortcode fallback and usually comes out broken. Assign the finished template to a course or quiz with manage-course.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -151,7 +151,7 @@ final class Manage_Certificate_Template extends Ability_Definition {
 			$action = trim( (string) ( $input['action'] ?? '' ) );
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return LearnDash_Guard::failure(
-					__( 'action must be either "create" or "update".', 'devxpert-pro' ),
+					__( 'action must be either "create" or "update".', 'devxpert-mcp' ),
 					'learndash_invalid_action'
 				);
 			}
@@ -177,7 +177,7 @@ final class Manage_Certificate_Template extends Ability_Definition {
 				$body  = $this->inner_markup( $existing );
 			} elseif ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
 				return LearnDash_Guard::failure(
-					__( 'A non-empty title is required to create a certificate template.', 'devxpert-pro' ),
+					__( 'A non-empty title is required to create a certificate template.', 'devxpert-mcp' ),
 					'learndash_missing_title'
 				);
 			}
@@ -189,7 +189,7 @@ final class Manage_Certificate_Template extends Ability_Definition {
 					return LearnDash_Guard::failure(
 						sprintf(
 							/* translators: %d: submitted attachment id */
-							__( '%d is not a media library attachment. Nothing was changed.', 'devxpert-pro' ),
+							__( '%d is not a media library attachment. Nothing was changed.', 'devxpert-mcp' ),
 							$attachment_id
 						),
 						'learndash_invalid_attachment'
@@ -204,7 +204,7 @@ final class Manage_Certificate_Template extends Ability_Definition {
 			// a learner opens their certificate.
 			if ( empty( $attrs['id'] ) && empty( $attrs['backgroundImage'] ) ) {
 				return LearnDash_Guard::failure(
-					__( 'A background image is required. Certificate Builder calls wp_die() when rendering a template without one, so this would create a certificate nobody can view. Pass background_attachment_id.', 'devxpert-pro' ),
+					__( 'A background image is required. Certificate Builder calls wp_die() when rendering a template without one, so this would create a certificate nobody can view. Pass background_attachment_id.', 'devxpert-mcp' ),
 					'learndash_missing_background'
 				);
 			}
@@ -275,7 +275,7 @@ final class Manage_Certificate_Template extends Ability_Definition {
 
 			if ( null === $post ) {
 				return LearnDash_Guard::failure(
-					__( 'The template was written but could not be read back. Check the WordPress debug log.', 'devxpert-pro' ),
+					__( 'The template was written but could not be read back. Check the WordPress debug log.', 'devxpert-mcp' ),
 					'learndash_write_readback_failed'
 				);
 			}

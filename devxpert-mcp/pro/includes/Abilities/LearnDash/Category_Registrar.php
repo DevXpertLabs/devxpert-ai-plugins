@@ -53,7 +53,7 @@ final class Category_Registrar {
 			LearnDash_Guard::CATEGORY,
 			array(
 				'label'       => LearnDash_Guard::CATEGORY_LABEL,
-				'description' => __( 'Abilities for managing a LearnDash LMS: courses and the lessons, topics, quizzes and questions they are built from; who is enrolled and how far they have progressed; groups, their members and their leaders; and quiz and activity reporting. Extends to LearnDash achievements and certificate templates when those add-ons are active. Gated on the LearnDash LMS plugin being active.', 'devxpert-pro' ),
+				'description' => __( 'Abilities for managing a LearnDash LMS: courses and the lessons, topics, quizzes and questions they are built from; who is enrolled and how far they have progressed; groups, their members and their leaders; and quiz and activity reporting. Extends to LearnDash achievements and certificate templates when those add-ons are active. Gated on the LearnDash LMS plugin being active.', 'devxpert-mcp' ),
 			)
 		);
 	}

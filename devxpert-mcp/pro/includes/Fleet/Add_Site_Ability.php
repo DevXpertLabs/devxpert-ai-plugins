@@ -78,8 +78,8 @@ final class Add_Site_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'Add a site to this fleet', 'devxpert-pro' ),
-				'description'         => __( 'Pair another WordPress site with this hub so it can be managed from here. Needs the site\'s address and the twelve-character security ID shown on that site\'s Fleet screen. Call it once without "confirmed" to see which site would be added and change nothing, then again with confirmed set to true to actually pair it. Once paired, use the fleet tool\'s "tools" and "call" actions to work with the site.', 'devxpert-pro' ),
+				'label'               => __( 'Add a site to this fleet', 'devxpert-mcp' ),
+				'description'         => __( 'Pair another WordPress site with this hub so it can be managed from here. Needs the site\'s address and the twelve-character security ID shown on that site\'s Fleet screen. Call it once without "confirmed" to see which site would be added and change nothing, then again with confirmed set to true to actually pair it. Once paired, use the fleet tool\'s "tools" and "call" actions to work with the site.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => self::input_schema(),
 				'output_schema'       => array( 'type' => 'object' ),
@@ -170,7 +170,7 @@ final class Add_Site_Ability {
 		if ( '' === $host ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_url',
-				__( 'That is not a site address. Give the full address including https://, for example "https://example.com".', 'devxpert-pro' ),
+				__( 'That is not a site address. Give the full address including https://, for example "https://example.com".', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -178,7 +178,7 @@ final class Add_Site_Ability {
 		if ( '' === $security_id ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_missing_security_id',
-				__( 'A security ID is required. It is the twelve-character code on the Fleet screen of the site being added.', 'devxpert-pro' ),
+				__( 'A security ID is required. It is the twelve-character code on the Fleet screen of the site being added.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -201,10 +201,10 @@ final class Add_Site_Ability {
 			'site'    => self::shape( $site ),
 			'message' => sprintf(
 				/* translators: %s: the name of the site that was added. */
-				__( '%s is now managed by this hub.', 'devxpert-pro' ),
+				__( '%s is now managed by this hub.', 'devxpert-mcp' ),
 				(string) ( $site['label'] ?? $host )
 			),
-			'hint'    => __( 'Call "fleet/site-tools" with this site key to see what it can do, "fleet/tool-info" for a tool\'s schema, then "fleet/call-site" to run it. "fleet/list-sites" shows every site this hub manages.', 'devxpert-pro' ),
+			'hint'    => __( 'Call "fleet/site-tools" with this site key to see what it can do, "fleet/tool-info" for a tool\'s schema, then "fleet/call-site" to run it. "fleet/list-sites" shows every site this hub manages.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -228,7 +228,7 @@ final class Add_Site_Ability {
 			'host'                  => $host,
 			'message'               => sprintf(
 				/* translators: %s: hostname of the site that would be added. */
-				__( 'This would give this hub standing access to manage %s. Nothing has been changed. Repeat the call with confirmed set to true once the person has agreed.', 'devxpert-pro' ),
+				__( 'This would give this hub standing access to manage %s. Nothing has been changed. Repeat the call with confirmed set to true once the person has agreed.', 'devxpert-mcp' ),
 				$host
 			),
 		);

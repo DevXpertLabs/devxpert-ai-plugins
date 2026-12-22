@@ -35,11 +35,11 @@ final class Get_Activity extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-activity',
-			'slug_label'     => __( 'BuddyBoss Get Activity', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Activity', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-activity',
 			'args'           => array(
-				'label'               => __( 'Get one activity item and its comments', 'devxpert-pro' ),
-				'description'         => __( 'Returns a single activity item — author, component, type, privacy, spam flag and content — together with its comment thread. The comments matter more than the item usually does: deleting an activity item deletes every comment beneath it, and that subtree is often far larger than the post that started it. The comment count returned here is the number delete-activity checks confirm_comment_count against, so read this first when planning a deletion.', 'devxpert-pro' ),
+				'label'               => __( 'Get one activity item and its comments', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a single activity item — author, component, type, privacy, spam flag and content — together with its comment thread. The comments matter more than the item usually does: deleting an activity item deletes every comment beneath it, and that subtree is often far larger than the post that started it. The comment count returned here is the number delete-activity checks confirm_comment_count against, so read this first when planning a deletion.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -87,7 +87,7 @@ final class Get_Activity extends Ability_Definition {
 			$activity_id = (int) ( $input['activity_id'] ?? 0 );
 			if ( $activity_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'activity_id is required. Use list-activity to find it.', 'devxpert-pro' ),
+					__( 'activity_id is required. Use list-activity to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_activity_id'
 				);
 			}
@@ -147,7 +147,7 @@ final class Get_Activity extends Ability_Definition {
 					'total'    => count( $flat ),
 					'reported' => isset( $raw['comment_count'] ) ? (int) $raw['comment_count'] : null,
 					'items'    => $flat,
-					'note'     => __( 'Deleting the parent activity deletes every one of these comments.', 'devxpert-pro' ),
+					'note'     => __( 'Deleting the parent activity deletes every one of these comments.', 'devxpert-mcp' ),
 				);
 			}
 

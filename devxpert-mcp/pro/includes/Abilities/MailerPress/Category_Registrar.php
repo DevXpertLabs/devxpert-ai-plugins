@@ -60,7 +60,7 @@ final class Category_Registrar {
 			MailerPress_Guard::CATEGORY,
 			array(
 				'label'       => MailerPress_Guard::CATEGORY_LABEL,
-				'description' => __( 'Abilities for managing MailerPress: contacts + engagement history, campaigns + statistics, lists, tags, and destructive/scheduled sends. Gated on the MailerPress plugin being active.', 'devxpert-pro' ),
+				'description' => __( 'Abilities for managing MailerPress: contacts + engagement history, campaigns + statistics, lists, tags, and destructive/scheduled sends. Gated on the MailerPress plugin being active.', 'devxpert-mcp' ),
 			)
 		);
 	}

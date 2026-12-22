@@ -27,11 +27,11 @@ final class Get_Contact_Campaign_History extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-contact-campaign-history',
-			'slug_label'     => __( 'Get MailerPress campaigns a contact received', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress campaigns a contact received', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-contact-campaign-history',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress campaigns a contact received', 'devxpert-pro' ),
-				'description'         => __( 'Every campaign that reached this contact (via list membership or tag targeting at the time of send). Complements get-contact-activity by pivoting on the campaign axis.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress campaigns a contact received', 'devxpert-mcp' ),
+				'description'         => __( 'Every campaign that reached this contact (via list membership or tag targeting at the time of send). Complements get-contact-activity by pivoting on the campaign axis.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -72,7 +72,7 @@ final class Get_Contact_Campaign_History extends Ability_Definition {
 		}
 		try {
 			$contact_id = (int) ( $input['contact_id'] ?? 0 );
-			if ( $contact_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive contact id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_contact_id' ); }
+			if ( $contact_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive contact id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_contact_id' ); }
 			$params = array();
 			$envelope = MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'contact/' . $contact_id . '/campaigns', $params ) );
 			if ( ! empty( $envelope['success'] ) && isset( $envelope['data'] ) && is_array( $envelope['data'] ) && ( empty( $envelope['data'] ) || array_keys( $envelope['data'] ) === range( 0, count( $envelope['data'] ) - 1 ) ) ) {

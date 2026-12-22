@@ -39,11 +39,11 @@ final class Delete_Package extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-package',
-			'slug_label'     => __( 'GeoDirectory Delete Pricing Package (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Delete Pricing Package (destructive)', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-package',
 			'args'           => array(
-				'label'               => __( 'Delete a GeoDirectory pricing package (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a pricing package and its settings. Requires the Pricing Manager add-on and confirm_name matching the package name. Listings on the package are NOT deleted but are left pointing at a package that no longer exists, so that case requires confirm_orphan_listings. The default package cannot be deleted — set another as default first.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a GeoDirectory pricing package (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a pricing package and its settings. Requires the Pricing Manager add-on and confirm_name matching the package name. Listings on the package are NOT deleted but are left pointing at a package that no longer exists, so that case requires confirm_orphan_listings. The default package cannot be deleted — set another as default first.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -108,7 +108,7 @@ final class Delete_Package extends Ability_Definition {
 			if ( $package_id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive package_id and a non-empty confirm_name are both required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive package_id and a non-empty confirm_name are both required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_delete_input',
 				);
 			}
@@ -121,7 +121,7 @@ final class Delete_Package extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: package id */
-						__( 'Guardrail lookup failed — no pricing package with id %d exists. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail lookup failed — no pricing package with id %d exists. Delete aborted.', 'devxpert-mcp' ),
 						$package_id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',
@@ -133,7 +133,7 @@ final class Delete_Package extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: package id, 3: actual package name */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match package %2$d\'s current name %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match package %2$d\'s current name %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$package_id,
 						$actual_name
@@ -149,7 +149,7 @@ final class Delete_Package extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %s: package name */
-						__( '%s is the default package and cannot be deleted. Make another package the default with geodirectory/manage-package (action=set_default) first.', 'devxpert-pro' ),
+						__( '%s is the default package and cannot be deleted. Make another package the default with geodirectory/manage-package (action=set_default) first.', 'devxpert-mcp' ),
 						$actual_name
 					),
 					'error_code' => 'geodirectory_default_package_undeletable',
@@ -164,7 +164,7 @@ final class Delete_Package extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: number of listings, 2: package name */
-						__( '%1$d listing(s) are still on package %2$s. Deleting it leaves them pointing at a package that no longer exists, which changes which fields they expose and how renewal behaves. Move them to another package first, or pass confirm_orphan_listings: true.', 'devxpert-pro' ),
+						__( '%1$d listing(s) are still on package %2$s. Deleting it leaves them pointing at a package that no longer exists, which changes which fields they expose and how renewal behaves. Move them to another package first, or pass confirm_orphan_listings: true.', 'devxpert-mcp' ),
 						$attached,
 						$actual_name
 					),

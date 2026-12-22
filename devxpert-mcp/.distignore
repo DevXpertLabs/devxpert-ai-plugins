@@ -81,3 +81,6 @@ phpunit.xml.dist
 /pro/src
 phpstan-baseline.neon
 phpstan-bootstrap.php
+
+# Developer notes for the bundled modules; the plugin readme is readme.txt
+/pro/README.txt

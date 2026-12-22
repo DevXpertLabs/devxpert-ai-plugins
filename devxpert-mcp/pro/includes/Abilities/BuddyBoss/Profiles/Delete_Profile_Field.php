@@ -38,11 +38,11 @@ final class Delete_Profile_Field extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-profile-field',
-			'slug_label'     => __( 'BuddyBoss Delete Profile Field', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Delete Profile Field', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-profile-field',
 			'args'           => array(
-				'label'               => __( 'Delete a profile field, optionally with every member\'s answer', 'devxpert-pro' ),
-				'description'         => __( 'DESTRUCTIVE. Removes a profile field from the community. confirm_name must match the field name exactly. By default the stored answers are LEFT in the database — the field disappears but its values survive and return if the field is recreated. Passing confirm_data_loss with the number of members who have answered additionally destroys every one of those answers, permanently. Get that number wrong and the refusal tells you the real one, which is the point: a field that sounds disposable often is not. To delete a whole field group use delete-profile-field-group, which is a larger operation again.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a profile field, optionally with every member\'s answer', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE. Removes a profile field from the community. confirm_name must match the field name exactly. By default the stored answers are LEFT in the database — the field disappears but its values survive and return if the field is recreated. Passing confirm_data_loss with the number of members who have answered additionally destroys every one of those answers, permanently. Get that number wrong and the refusal tells you the real one, which is the point: a field that sounds disposable often is not. To delete a whole field group use delete-profile-field-group, which is a larger operation again.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -94,7 +94,7 @@ final class Delete_Profile_Field extends Ability_Definition {
 
 			if ( $field_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'field_id is required.', 'devxpert-pro' ),
+					__( 'field_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_field_id'
 				);
 			}
@@ -139,7 +139,7 @@ final class Delete_Profile_Field extends Ability_Definition {
 					return BuddyBoss_Guard::failure(
 						sprintf(
 							/* translators: 1: submitted count, 2: real count, 3: field name */
-							__( 'confirm_data_loss was %1$d but %2$d member(s) have answered "%3$s". Nothing was changed. Pass %2$d to destroy those answers, or omit confirm_data_loss entirely to remove the field while keeping them.', 'devxpert-pro' ),
+							__( 'confirm_data_loss was %1$d but %2$d member(s) have answered "%3$s". Nothing was changed. Pass %2$d to destroy those answers, or omit confirm_data_loss entirely to remove the field while keeping them.', 'devxpert-mcp' ),
 							$submitted,
 							$answered,
 							$name
@@ -169,10 +169,10 @@ final class Delete_Profile_Field extends Ability_Definition {
 					'data_destroyed'   => $delete_data,
 					'answers_affected' => $delete_data ? $answered : 0,
 					'note'             => $delete_data
-						? __( 'The field and every member answer to it are gone permanently.', 'devxpert-pro' )
+						? __( 'The field and every member answer to it are gone permanently.', 'devxpert-mcp' )
 						: sprintf(
 							/* translators: %d: number of retained answers */
-							__( 'The field is gone but %d stored answer(s) remain in the database. They are invisible now and would reappear if a field with the same id were recreated.', 'devxpert-pro' ),
+							__( 'The field is gone but %d stored answer(s) remain in the database. They are invisible now and would reappear if a field with the same id were recreated.', 'devxpert-mcp' ),
 							$answered
 						),
 				)

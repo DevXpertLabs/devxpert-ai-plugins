@@ -37,11 +37,11 @@ final class Delete_Activity extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-activity',
-			'slug_label'     => __( 'BuddyBoss Delete Activity', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Delete Activity', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-activity',
 			'args'           => array(
-				'label'               => __( 'Permanently delete an activity item and its comments', 'devxpert-pro' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes an activity item together with every comment beneath it — usually far more content than the item itself contains. Items that have comments additionally require confirm_comment_count to match the live number of comments, which get-activity reports; items with none do not, so the confirmation stays meaningful instead of becoming a reflex. To hide spam rather than destroy it, use act-on-activity with spam=true, which is reversible.', 'devxpert-pro' ),
+				'label'               => __( 'Permanently delete an activity item and its comments', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes an activity item together with every comment beneath it — usually far more content than the item itself contains. Items that have comments additionally require confirm_comment_count to match the live number of comments, which get-activity reports; items with none do not, so the confirmation stays meaningful instead of becoming a reflex. To hide spam rather than destroy it, use act-on-activity with spam=true, which is reversible.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -89,7 +89,7 @@ final class Delete_Activity extends Ability_Definition {
 
 			if ( $activity_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'activity_id is required.', 'devxpert-pro' ),
+					__( 'activity_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_activity_id'
 				);
 			}
@@ -128,13 +128,13 @@ final class Delete_Activity extends Ability_Definition {
 					// caller typed. Saying "was -1" would send them looking for a
 					// value they never supplied.
 					$submitted_text = -1 === $submitted
-						? __( 'not provided', 'devxpert-pro' )
+						? __( 'not provided', 'devxpert-mcp' )
 						: (string) $submitted;
 
 					return BuddyBoss_Guard::failure(
 						sprintf(
 							/* translators: 1: what was submitted, 2: real count, 3: excerpt of the item */
-							__( 'confirm_comment_count was %1$s, but this item has %2$d comment(s) which would all be deleted with it. Nothing was changed. The item begins: "%3$s".', 'devxpert-pro' ),
+							__( 'confirm_comment_count was %1$s, but this item has %2$d comment(s) which would all be deleted with it. Nothing was changed. The item begins: "%3$s".', 'devxpert-mcp' ),
 							$submitted_text,
 							$comment_count,
 							$excerpt
@@ -158,7 +158,7 @@ final class Delete_Activity extends Ability_Definition {
 					'activity_id'      => $activity_id,
 					'comments_deleted' => $comment_count,
 					'excerpt'          => $excerpt,
-					'note'             => __( 'The item and every comment beneath it are gone. This cannot be undone.', 'devxpert-pro' ),
+					'note'             => __( 'The item and every comment beneath it are gone. This cannot be undone.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {
@@ -207,7 +207,7 @@ final class Delete_Activity extends Ability_Definition {
 		$text = trim( preg_replace( '/\s+/', ' ', $text ) ?? '' );
 
 		if ( '' === $text ) {
-			return __( '(no text content)', 'devxpert-pro' );
+			return __( '(no text content)', 'devxpert-mcp' );
 		}
 
 		return mb_strimwidth( $text, 0, 80, '…' );

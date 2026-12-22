@@ -22,7 +22,7 @@ class Memberium extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'Memberium Membership', 'devxpert-pro' );
+		return __( 'Memberium Membership', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -63,7 +63,7 @@ class Memberium extends AbstractProvider {
 				if ( '' === $name ) {
 					$name = sprintf(
 						/* translators: %d: Memberium membership tag ID */
-						__( 'Membership #%d', 'devxpert-pro' ),
+						__( 'Membership #%d', 'devxpert-mcp' ),
 						(int) $level_id
 					);
 				}

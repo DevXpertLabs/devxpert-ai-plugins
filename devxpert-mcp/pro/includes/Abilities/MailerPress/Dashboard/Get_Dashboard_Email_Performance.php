@@ -28,11 +28,11 @@ final class Get_Dashboard_Email_Performance extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-dashboard-email-performance',
-			'slug_label'     => __( 'Get MailerPress dashboard email-performance summary', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress dashboard email-performance summary', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-dashboard-email-performance',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress dashboard email-performance summary', 'devxpert-pro' ),
-				'description'         => __( 'Aggregate open + click + unsubscribe rates over the past `interval` days (default 7). One row per metric per day.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress dashboard email-performance summary', 'devxpert-mcp' ),
+				'description'         => __( 'Aggregate open + click + unsubscribe rates over the past `interval` days (default 7). One row per metric per day.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

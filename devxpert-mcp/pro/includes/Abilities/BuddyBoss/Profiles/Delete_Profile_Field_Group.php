@@ -39,11 +39,11 @@ final class Delete_Profile_Field_Group extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-profile-field-group',
-			'slug_label'     => __( 'BuddyBoss Delete Profile Field Group', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Delete Profile Field Group', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-profile-field-group',
 			'args'           => array(
-				'label'               => __( 'Delete a profile field group and every field in it', 'devxpert-pro' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a profile field group together with every field inside it, and every member\'s answer to every one of those fields. This is a much larger operation than delete-profile-field, which is why it asks a different question: confirm_field_count must equal the number of fields in the group, and confirm_name must match its name. The primary field group cannot be deleted — it holds the member name that every profile on the site depends on. Call list-profile-fields first to see what the group contains.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a profile field group and every field in it', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a profile field group together with every field inside it, and every member\'s answer to every one of those fields. This is a much larger operation than delete-profile-field, which is why it asks a different question: confirm_field_count must equal the number of fields in the group, and confirm_name must match its name. The primary field group cannot be deleted — it holds the member name that every profile on the site depends on. Call list-profile-fields first to see what the group contains.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -95,7 +95,7 @@ final class Delete_Profile_Field_Group extends Ability_Definition {
 
 			if ( $group_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'group_id is required.', 'devxpert-pro' ),
+					__( 'group_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_group_id'
 				);
 			}
@@ -106,7 +106,7 @@ final class Delete_Profile_Field_Group extends Ability_Definition {
 			// that through an API.
 			if ( 1 === $group_id ) {
 				return BuddyBoss_Guard::failure(
-					__( 'The primary field group cannot be deleted. It holds the name fields that every profile on this site depends on, and removing it would leave all members without a display name. Delete individual fields inside it instead, if that is really what you want.', 'devxpert-pro' ),
+					__( 'The primary field group cannot be deleted. It holds the name fields that every profile on this site depends on, and removing it would leave all members without a display name. Delete individual fields inside it instead, if that is really what you want.', 'devxpert-mcp' ),
 					'devxpert_primary_group_protected'
 				);
 			}
@@ -156,13 +156,13 @@ final class Delete_Profile_Field_Group extends Ability_Definition {
 
 			if ( $submitted !== $field_count ) {
 				$submitted_text = -1 === $submitted
-					? __( 'not provided', 'devxpert-pro' )
+					? __( 'not provided', 'devxpert-mcp' )
 					: (string) $submitted;
 
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: what was submitted, 2: real count, 3: group name, 4: field names */
-						__( 'confirm_field_count was %1$s but "%3$s" contains %2$d field(s): %4$s. Every one of them, and every member answer to them, would be destroyed. Nothing was changed.', 'devxpert-pro' ),
+						__( 'confirm_field_count was %1$s but "%3$s" contains %2$d field(s): %4$s. Every one of them, and every member answer to them, would be destroyed. Nothing was changed.', 'devxpert-mcp' ),
 						$submitted_text,
 						$field_count,
 						$name,
@@ -187,7 +187,7 @@ final class Delete_Profile_Field_Group extends Ability_Definition {
 					'name'           => $name,
 					'fields_deleted' => $field_count,
 					'field_names'    => $this->field_names( $fields ),
-					'note'           => __( 'The group, its fields and every answer to them are gone. This cannot be undone.', 'devxpert-pro' ),
+					'note'           => __( 'The group, its fields and every answer to them are gone. This cannot be undone.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

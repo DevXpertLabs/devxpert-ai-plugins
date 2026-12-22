@@ -35,11 +35,11 @@ final class Attach_Step extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'attach-step',
-			'slug_label'     => __( 'LearnDash Attach Step', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Attach Step', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/attach-step',
 			'args'           => array(
-				'label'               => __( 'Attach a step to a LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'Attach an existing lesson, topic or quiz to a course under a chosen parent. Valid pairings: a course accepts lessons and quizzes; a lesson accepts topics and quizzes; a topic accepts quizzes only. Omit parent_id to attach directly to the course. The step must already exist — create it with manage-lesson, manage-topic or manage-quiz first. Setting set_primary=true (the default) makes this course the step\'s primary course, which matters when a step is shared across several courses.', 'devxpert-pro' ),
+				'label'               => __( 'Attach a step to a LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'Attach an existing lesson, topic or quiz to a course under a chosen parent. Valid pairings: a course accepts lessons and quizzes; a lesson accepts topics and quizzes; a topic accepts quizzes only. Omit parent_id to attach directly to the course. The step must already exist — create it with manage-lesson, manage-topic or manage-quiz first. Setting set_primary=true (the default) makes this course the step\'s primary course, which matters when a step is shared across several courses.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -125,7 +125,7 @@ final class Attach_Step extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: child post type, 2: parent post type */
-						__( 'LearnDash rejected attaching a %1$s under a %2$s. Valid pairings: course accepts lesson and quiz; lesson accepts topic and quiz; topic accepts quiz only. Nothing was changed.', 'devxpert-pro' ),
+						__( 'LearnDash rejected attaching a %1$s under a %2$s. Valid pairings: course accepts lesson and quiz; lesson accepts topic and quiz; topic accepts quiz only. Nothing was changed.', 'devxpert-mcp' ),
 						(string) get_post_type( $step_id ),
 						(string) get_post_type( $parent_id )
 					),
@@ -172,7 +172,7 @@ final class Attach_Step extends Ability_Definition {
 			// course is attached but unusable by the progress abilities.
 			if ( ( $input['set_primary'] ?? true ) && $primary_course !== $course_id ) {
 				$data['warnings'] = array(
-					__( 'The step was attached but its primary course did not resolve to this course. Progress abilities will need course_id passed explicitly.', 'devxpert-pro' ),
+					__( 'The step was attached but its primary course did not resolve to this course. Progress abilities will need course_id passed explicitly.', 'devxpert-mcp' ),
 				);
 			}
 

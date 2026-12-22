@@ -27,11 +27,11 @@ final class Create_Free_Custom_Field extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-free-custom-field',
-			'slug_label'     => __( 'Create a MailerPress custom-field definition (free plugin)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Create a MailerPress custom-field definition (free plugin)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-free-custom-field',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress custom-field definition (free plugin)', 'devxpert-pro' ),
-				'description'         => __( 'Create a contact custom-field definition via the FREE plugin\'s endpoint (`POST /custom-field`). Distinct from `mailerpress-pro/create-custom-field` which uses the Pro-only `/custom-fields` (plural) route. Use this on sites without MailerPress Pro.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress custom-field definition (free plugin)', 'devxpert-mcp' ),
+				'description'         => __( 'Create a contact custom-field definition via the FREE plugin\'s endpoint (`POST /custom-field`). Distinct from `mailerpress-pro/create-custom-field` which uses the Pro-only `/custom-fields` (plural) route. Use this on sites without MailerPress Pro.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -35,11 +35,11 @@ final class Set_Enrollment_Date extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'set-enrollment-date',
-			'slug_label'     => __( 'LearnDash Set Enrollment Date', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Set Enrollment Date', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/set-enrollment-date',
 			'args'           => array(
-				'label'               => __( 'Change when a learner\'s LearnDash enrolment started', 'devxpert-pro' ),
-				'description'         => __( 'Set the date a learner\'s access to a course began. Accepts either a Unix timestamp or a UTC date string like 2026-01-31 or 2026-01-31 09:00:00. This is not cosmetic: LearnDash computes drip-feed lesson release and access expiry from this date, so backdating can release lessons early and can expire access immediately. The response reports the recomputed expiry and whether access is now expired. The learner must already be enrolled — use enroll-user first.', 'devxpert-pro' ),
+				'label'               => __( 'Change when a learner\'s LearnDash enrolment started', 'devxpert-mcp' ),
+				'description'         => __( 'Set the date a learner\'s access to a course began. Accepts either a Unix timestamp or a UTC date string like 2026-01-31 or 2026-01-31 09:00:00. This is not cosmetic: LearnDash computes drip-feed lesson release and access expiry from this date, so backdating can release lessons early and can expire access immediately. The response reports the recomputed expiry and whether access is now expired. The learner must already be enrolled — use enroll-user first.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -107,7 +107,7 @@ final class Set_Enrollment_Date extends Ability_Definition {
 
 			if ( ! $product->user_has_access( $user ) ) {
 				return LearnDash_Guard::failure(
-					__( 'That learner is not enrolled, so there is no enrolment date to change. Use enroll-user first.', 'devxpert-pro' ),
+					__( 'That learner is not enrolled, so there is no enrolment date to change. Use enroll-user first.', 'devxpert-mcp' ),
 					'learndash_not_enrolled'
 				);
 			}
@@ -116,7 +116,7 @@ final class Set_Enrollment_Date extends Ability_Definition {
 
 			if ( null === $timestamp ) {
 				return LearnDash_Guard::failure(
-					__( 'enrolled_at could not be read as a date. Pass a Unix timestamp, or a UTC string such as 2026-01-31 or 2026-01-31 09:00:00.', 'devxpert-pro' ),
+					__( 'enrolled_at could not be read as a date. Pass a Unix timestamp, or a UTC string such as 2026-01-31 or 2026-01-31 09:00:00.', 'devxpert-mcp' ),
 					'learndash_invalid_date'
 				);
 			}

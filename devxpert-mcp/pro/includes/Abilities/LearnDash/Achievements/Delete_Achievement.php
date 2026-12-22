@@ -38,11 +38,11 @@ final class Delete_Achievement extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-achievement',
-			'slug_label'     => __( 'LearnDash Delete Achievement (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Delete Achievement (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-achievement',
 			'args'           => array(
-				'label'               => __( 'Delete a LearnDash achievement (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete an achievement badge. DESTRUCTIVE. Requires confirm_title to exactly match the achievement\'s current title. Permanently deleting it (force=true) also erases every award of that badge for EVERY learner on the site and reduces all their points totals — that cascade is irreversible, so it additionally requires confirm_data_loss=true. Trashing it (force=false, the default) does not trigger the cascade and is reversible, so prefer that. To remove a badge from one learner instead, use revoke-achievement.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a LearnDash achievement (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete an achievement badge. DESTRUCTIVE. Requires confirm_title to exactly match the achievement\'s current title. Permanently deleting it (force=true) also erases every award of that badge for EVERY learner on the site and reduces all their points totals — that cascade is irreversible, so it additionally requires confirm_data_loss=true. Trashing it (force=false, the default) does not trigger the cascade and is reversible, so prefer that. To remove a badge from one learner instead, use revoke-achievement.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -127,7 +127,7 @@ final class Delete_Achievement extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: %d: number of award records that would be destroyed */
-						__( 'Permanently deleting this achievement will also erase %d award record(s) across every learner who earned it, reducing their points. Pass confirm_data_loss=true to proceed, or force=false to trash it and keep the awards. Nothing was deleted.', 'devxpert-pro' ),
+						__( 'Permanently deleting this achievement will also erase %d award record(s) across every learner who earned it, reducing their points. Pass confirm_data_loss=true to proceed, or force=false to trash it and keep the awards. Nothing was deleted.', 'devxpert-mcp' ),
 						$awarded
 					),
 					'learndash_data_loss_unconfirmed'
@@ -138,7 +138,7 @@ final class Delete_Achievement extends Ability_Definition {
 
 			if ( ! $deleted ) {
 				return LearnDash_Guard::failure(
-					__( 'WordPress refused to delete the achievement. It may already be gone, or a plugin blocked the deletion.', 'devxpert-pro' ),
+					__( 'WordPress refused to delete the achievement. It may already be gone, or a plugin blocked the deletion.', 'devxpert-mcp' ),
 					'learndash_delete_failed'
 				);
 			}

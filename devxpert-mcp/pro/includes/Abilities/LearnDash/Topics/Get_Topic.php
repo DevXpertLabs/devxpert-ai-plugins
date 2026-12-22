@@ -30,11 +30,11 @@ final class Get_Topic extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-topic',
-			'slug_label'     => __( 'LearnDash Get Topic', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Topic', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-topic',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash topic', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single topic by id: its post fields and its full LearnDash settings (assignment upload rules, video progression, forced timer). Use get-course-structure to see which lesson it sits under.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash topic', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single topic by id: its post fields and its full LearnDash settings (assignment upload rules, video progression, forced timer). Use get-course-structure to see which lesson it sits under.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

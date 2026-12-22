@@ -28,7 +28,7 @@ final class Ai_Connector_Embed_Transport extends Abstract_Embed_Transport {
 	 * {@inheritDoc}
 	 */
 	public function get_checkbox_label(): string {
-		return __( 'AI Connectors', 'devxpert-pro' );
+		return __( 'AI Connectors', 'devxpert-mcp' );
 	}
 
 	/**

@@ -55,7 +55,7 @@ final class LearnDash_Toolset implements Devxpert_Toolset_Integration {
 	 * @return string
 	 */
 	public function toolset_label(): string {
-		return __( 'LearnDash', 'devxpert-pro' );
+		return __( 'LearnDash', 'devxpert-mcp' );
 	}
 
 	/**
@@ -65,7 +65,7 @@ final class LearnDash_Toolset implements Devxpert_Toolset_Integration {
 	public function toolset_description(): string {
 		return __(
 			'LearnDash LMS: read, create, update and delete courses and the lessons, topics, quizzes and questions they are built from, and arrange those steps into a course outline; enrol and unenrol learners, inspect their access and mark their progress; manage groups, their members, their leaders and the courses assigned to them; and report on activity, quiz attempts and course-wide progress. Some abilities depend on LearnDash add-ons — Achievements for badges and points, Certificate Builder for certificate templates — and report plainly when the add-on is absent rather than failing obscurely. Deleting a course, lesson, topic, quiz, question, group, achievement or certificate template is permanent, as is resetting a learner\'s progress, so those require administrator rights and must be confirmed. Narrow action=discover with sub_group: courses, lessons, topics, quizzes, questions, structure, enrollment, progress, groups, reporting, achievements and certificates. action=execute runs one ability.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 

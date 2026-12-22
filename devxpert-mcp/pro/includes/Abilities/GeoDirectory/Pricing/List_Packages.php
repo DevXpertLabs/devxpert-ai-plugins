@@ -34,11 +34,11 @@ final class List_Packages extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-packages',
-			'slug_label'     => __( 'GeoDirectory List Pricing Packages', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Pricing Packages', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-packages',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory pricing packages', 'devxpert-pro' ),
-				'description'         => __( 'List the pricing packages for a listing type — price, billing interval, trial terms, recurring settings, and which is the default. Requires the Pricing Manager add-on. Call this before assigning a package to a listing or editing package-gated fields.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory pricing packages', 'devxpert-mcp' ),
+				'description'         => __( 'List the pricing packages for a listing type — price, billing interval, trial terms, recurring settings, and which is the default. Requires the Pricing Manager add-on. Call this before assigning a package to a listing or editing package-gated fields.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -115,7 +115,7 @@ final class List_Packages extends Ability_Definition {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: %d: package id */
-							__( 'No pricing package with id %d exists.', 'devxpert-pro' ),
+							__( 'No pricing package with id %d exists.', 'devxpert-mcp' ),
 							$single_id
 						),
 						'error_code' => 'geodirectory_package_not_found',
@@ -216,14 +216,14 @@ final class List_Packages extends Ability_Definition {
 	 */
 	private function interval_label( int $interval, string $unit ): string {
 		if ( $interval <= 0 ) {
-			return __( 'never expires', 'devxpert-pro' );
+			return __( 'never expires', 'devxpert-mcp' );
 		}
 
 		$units = array(
-			'D' => __( 'day(s)', 'devxpert-pro' ),
-			'W' => __( 'week(s)', 'devxpert-pro' ),
-			'M' => __( 'month(s)', 'devxpert-pro' ),
-			'Y' => __( 'year(s)', 'devxpert-pro' ),
+			'D' => __( 'day(s)', 'devxpert-mcp' ),
+			'W' => __( 'week(s)', 'devxpert-mcp' ),
+			'M' => __( 'month(s)', 'devxpert-mcp' ),
+			'Y' => __( 'year(s)', 'devxpert-mcp' ),
 		);
 
 		return $interval . ' ' . ( $units[ strtoupper( $unit ) ] ?? $unit );

@@ -43,11 +43,11 @@ final class List_Listings extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-listings',
-			'slug_label'     => __( 'GeoDirectory List Listings', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Listings', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-listings',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory listings', 'devxpert-pro' ),
-				'description'         => __( 'Search and filter directory listings. Supports keyword search, status/author filters, category and tag filters, and sorting. When the Location Manager add-on is active it also supports proximity search: pass `near` (an address or the literal "me"), or `latitude`+`longitude`, together with a `distance` radius, and sort by `distance`. Returns each listing with all of its custom fields.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory listings', 'devxpert-mcp' ),
+				'description'         => __( 'Search and filter directory listings. Supports keyword search, status/author filters, category and tag filters, and sorting. When the Location Manager add-on is active it also supports proximity search: pass `near` (an address or the literal "me"), or `latitude`+`longitude`, together with a `distance` radius, and sort by `distance`. Returns each listing with all of its custom fields.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -215,7 +215,7 @@ final class List_Listings extends Ability_Definition {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: %s: comma-separated parameter names */
-							__( 'Location and proximity filtering (%s) requires the GeoDirectory Location Manager add-on, which is not active on this site. Re-run without those parameters to list listings unfiltered.', 'devxpert-pro' ),
+							__( 'Location and proximity filtering (%s) requires the GeoDirectory Location Manager add-on, which is not active on this site. Re-run without those parameters to list listings unfiltered.', 'devxpert-mcp' ),
 							implode( ', ', array_keys( $requested_location ) )
 						),
 						'error_code' => 'geodirectory_location_manager_required',
@@ -231,7 +231,7 @@ final class List_Listings extends Ability_Definition {
 							'success'    => false,
 							'message'    => sprintf(
 								/* translators: %s: parameter name */
-								__( '%s must be numeric.', 'devxpert-pro' ),
+								__( '%s must be numeric.', 'devxpert-mcp' ),
 								$numeric
 							),
 							'error_code' => 'geodirectory_invalid_coordinate',
@@ -244,13 +244,13 @@ final class List_Listings extends Ability_Definition {
 				if ( $has_lat !== $has_lon ) {
 					return array(
 						'success'    => false,
-						'message'    => __( 'latitude and longitude must be supplied together.', 'devxpert-pro' ),
+						'message'    => __( 'latitude and longitude must be supplied together.', 'devxpert-mcp' ),
 						'error_code' => 'geodirectory_incomplete_coordinates',
 					);
 				}
 
 				if ( isset( $requested_location['distance'] ) && ! $has_lat && ! isset( $requested_location['near'] ) ) {
-					$warnings[] = __( 'distance was supplied without `near` or latitude/longitude, so no origin point exists and the radius will not apply.', 'devxpert-pro' );
+					$warnings[] = __( 'distance was supplied without `near` or latitude/longitude, so no origin point exists and the radius will not apply.', 'devxpert-mcp' );
 				}
 
 				foreach ( $requested_location as $key => $value ) {

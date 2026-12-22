@@ -8,14 +8,13 @@
  * Both surfaces run the same gate cascade and the same markup builder, so they
  * cannot drift:
  *
- *   1. licence + host availability (see `Mcp_Embeds::is_enabled()`)
+ *   1. host availability and the toggle (see `Mcp_Embeds::is_enabled()`)
  *   2. server slug resolves to a real server
  *   3. mcp-manager's Access Control allows the current user
  *   4. per-DTO: master toggle ON and that DTO enabled for the server
  *
- * Any miss returns an empty string — never an upsell in page output. That keeps
- * an unlicensed or misconfigured site rendering nothing rather than leaking a
- * marketing message into someone's published page.
+ * Any miss returns an empty string, so a misconfigured site renders nothing
+ * rather than an error message in someone's published page.
  *
  * ## Escaping
  *
@@ -117,7 +116,7 @@ final class Mcp_Embed_Renderer {
 	 * Register the block.
 	 *
 	 * Server-rendered via `render_callback` rather than save-serialized, so
-	 * the licence gate and Access Control are evaluated on every request
+	 * the toggle and Access Control are evaluated on every request
 	 * instead of being baked into post content when the editor saved it.
 	 *
 	 * Points at the BUILT directory: `wp-scripts` copies `block.json` next to
@@ -204,7 +203,7 @@ final class Mcp_Embed_Renderer {
 	 * @return string
 	 */
 	private function render( array $atts ): string {
-		// Gate 0 — licence, host dependency and the site-wide toggle.
+		// Gate 0 — host dependency and the site-wide toggle.
 		if ( ! Mcp_Embeds::is_enabled() ) {
 			return '';
 		}

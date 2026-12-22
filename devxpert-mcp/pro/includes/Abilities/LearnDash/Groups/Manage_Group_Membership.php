@@ -35,11 +35,11 @@ final class Manage_Group_Membership extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group-membership',
-			'slug_label'     => __( 'LearnDash Manage Group Membership', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Group Membership', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group-membership',
 			'args'           => array(
-				'label'               => __( 'Add or remove LearnDash group members', 'devxpert-pro' ),
-				'description'         => __( 'Add learners to a group or remove them from it. Pass add and/or remove as arrays of user ids, logins or email addresses — this is incremental, so members you do not mention are left alone. Adding someone grants every course the group carries; removing them revokes that access unless they also hold the course directly. Progress is never deleted. The response reports the resulting member count and names anything that could not be resolved to a user.', 'devxpert-pro' ),
+				'label'               => __( 'Add or remove LearnDash group members', 'devxpert-mcp' ),
+				'description'         => __( 'Add learners to a group or remove them from it. Pass add and/or remove as arrays of user ids, logins or email addresses — this is incremental, so members you do not mention are left alone. Adding someone grants every course the group carries; removing them revokes that access unless they also hold the course directly. Progress is never deleted. The response reports the resulting member count and names anything that could not be resolved to a user.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -102,7 +102,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 
 			if ( empty( $add_refs ) && empty( $remove_refs ) ) {
 				return LearnDash_Guard::failure(
-					__( 'Supply at least one of add or remove. Neither was given, so there was nothing to do.', 'devxpert-pro' ),
+					__( 'Supply at least one of add or remove. Neither was given, so there was nothing to do.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}
@@ -143,7 +143,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 				$data['warnings']   = array(
 					sprintf(
 						/* translators: %s: comma-separated list of unresolved user references */
-						__( 'These did not match any WordPress user and were skipped: %s.', 'devxpert-pro' ),
+						__( 'These did not match any WordPress user and were skipped: %s.', 'devxpert-mcp' ),
 						implode( ', ', $missing )
 					),
 				);

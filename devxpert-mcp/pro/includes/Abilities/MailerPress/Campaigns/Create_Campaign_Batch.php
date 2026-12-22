@@ -27,11 +27,11 @@ final class Create_Campaign_Batch extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-campaign-batch',
-			'slug_label'     => __( 'Create a MailerPress campaign send batch', 'devxpert-pro' ),
+			'slug_label'     => __( 'Create a MailerPress campaign send batch', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-campaign-batch',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress campaign send batch', 'devxpert-pro' ),
-				'description'         => __( 'Initialize the send batch (queue) for a compiled campaign. Splits recipients into chunks and hands off to Action Scheduler. Requires the compiled HTML + sender config + audience targeting. `sendType=\'immediate\'` sends right away; `sendType=\'future\'` schedules for `scheduledAt`.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress campaign send batch', 'devxpert-mcp' ),
+				'description'         => __( 'Initialize the send batch (queue) for a compiled campaign. Splits recipients into chunks and hands off to Action Scheduler. Requires the compiled HTML + sender config + audience targeting. `sendType=\'immediate\'` sends right away; `sendType=\'future\'` schedules for `scheduledAt`.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

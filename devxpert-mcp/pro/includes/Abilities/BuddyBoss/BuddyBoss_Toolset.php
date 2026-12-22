@@ -52,7 +52,7 @@ final class BuddyBoss_Toolset implements Devxpert_Toolset_Integration {
 	 * @return string
 	 */
 	public function toolset_label(): string {
-		return __( 'BuddyBoss', 'devxpert-pro' );
+		return __( 'BuddyBoss', 'devxpert-mcp' );
 	}
 
 	/**
@@ -62,7 +62,7 @@ final class BuddyBoss_Toolset implements Devxpert_Toolset_Integration {
 	public function toolset_description(): string {
 		return __(
 			'BuddyBoss community platform: read and manage members and their profile fields; post, edit and moderate activity and reactions; create and run social groups including membership, roles, invites and join requests; send and manage private messages; manage member connections; upload and organise photos, videos and documents; run forum discussions, topics and replies; handle notifications, email invites and subscriptions; and report on community engagement. Start with get-community-overview: BuddyBoss is built from sixteen independently switchable components, and an ability whose component is off will say so rather than failing obscurely. Two limits worth knowing before you plan work: BuddyBoss exposes no admin moderation queue over its API, so members can be blocked and content reported but NOT suspended or hidden site-wide; and forums can be created and edited but not deleted. Deleting a member, group, profile field, activity item or media item is permanent and must be confirmed. Narrow action=discover with sub_group: orientation, members, profiles, activity, groups, connections, messages, notifications, media, documents, attachments, forums, moderation, invites and reporting. action=execute runs one ability.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 

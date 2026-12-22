@@ -38,11 +38,11 @@ final class Manage_Activity extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-activity',
-			'slug_label'     => __( 'BuddyBoss Manage Activity', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Activity', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-activity',
 			'args'           => array(
-				'label'               => __( 'Post or edit an activity update', 'devxpert-pro' ),
-				'description'         => __( 'Posts a new activity update or edits an existing one. Set privacy deliberately: an item carries its own privacy independent of where it was posted, so an update in a private group can still be public, and once posted it has already reached the feeds. Pass group_id to post into a group. Editing is time-limited on most sites — BuddyBoss enforces an edit window from the post time — and a refusal for that reason is reported as such rather than as a generic failure. Use act-on-activity to favourite or spam an item, and delete-activity to remove one.', 'devxpert-pro' ),
+				'label'               => __( 'Post or edit an activity update', 'devxpert-mcp' ),
+				'description'         => __( 'Posts a new activity update or edits an existing one. Set privacy deliberately: an item carries its own privacy independent of where it was posted, so an update in a private group can still be public, and once posted it has already reached the feeds. Pass group_id to post into a group. Editing is time-limited on most sites — BuddyBoss enforces an edit window from the post time — and a refusal for that reason is reported as such rather than as a generic failure. Use act-on-activity to favourite or spam an item, and delete-activity to remove one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -112,7 +112,7 @@ final class Manage_Activity extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be create or update.', 'devxpert-pro' ),
+					__( 'action must be create or update.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -134,7 +134,7 @@ final class Manage_Activity extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === $content ) {
 					return BuddyBoss_Guard::failure(
-						__( 'create needs content.', 'devxpert-pro' ),
+						__( 'create needs content.', 'devxpert-mcp' ),
 						'devxpert_missing_content'
 					);
 				}
@@ -158,14 +158,14 @@ final class Manage_Activity extends Ability_Definition {
 
 				if ( $activity_id <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'update needs activity_id. Use list-activity to find it.', 'devxpert-pro' ),
+						__( 'update needs activity_id. Use list-activity to find it.', 'devxpert-mcp' ),
 						'devxpert_missing_activity_id'
 					);
 				}
 
 				if ( empty( $params ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'Nothing to update — pass content or privacy.', 'devxpert-pro' ),
+						__( 'Nothing to update — pass content or privacy.', 'devxpert-mcp' ),
 						'devxpert_nothing_to_update'
 					);
 				}
@@ -226,7 +226,7 @@ final class Manage_Activity extends Ability_Definition {
 		if ( $window > 0 ) {
 			$envelope['message'] = sprintf(
 				/* translators: 1: the underlying message, 2: edit window in minutes */
-				__( '%1$s This site allows activity edits for %2$d minute(s) after posting; older items cannot be edited by anyone, including administrators. Delete and repost instead if the content must change.', 'devxpert-pro' ),
+				__( '%1$s This site allows activity edits for %2$d minute(s) after posting; older items cannot be edited by anyone, including administrators. Delete and repost instead if the content must change.', 'devxpert-mcp' ),
 				$message,
 				(int) round( $window / 60 )
 			);

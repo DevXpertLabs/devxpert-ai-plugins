@@ -29,11 +29,11 @@ final class Set_Default_List extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'set-default-list',
-			'slug_label'     => __( 'MailerPress Set Default List', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Set Default List', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/set-default-list',
 			'args'           => array(
-				'label'               => __( 'Set a MailerPress list as the site default', 'devxpert-pro' ),
-				'description'         => __( 'Mark the given list as the site default — every subsequent opt-in that arrives without an explicit list target gets added here. Only one list can be the default at a time; the previous default is demoted automatically by MailerPress.', 'devxpert-pro' ),
+				'label'               => __( 'Set a MailerPress list as the site default', 'devxpert-mcp' ),
+				'description'         => __( 'Mark the given list as the site default — every subsequent opt-in that arrives without an explicit list target gets added here. Only one list can be the default at a time; the previous default is demoted automatically by MailerPress.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -81,7 +81,7 @@ final class Set_Default_List extends Ability_Definition {
 			if ( $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive list id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive list id is required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_list_id',
 				);
 			}

@@ -35,11 +35,11 @@ final class Manage_Product_Courses extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-product-courses',
-			'slug_label'     => __( 'LearnDash Manage Product Courses', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Product Courses', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-product-courses',
 			'args'           => array(
-				'label'               => __( 'Change which LearnDash courses a WooCommerce product grants', 'devxpert-pro' ),
-				'description'         => __( 'Add or remove the LearnDash courses and groups a WooCommerce product grants. Pass add_courses, remove_courses, add_groups and/or remove_groups as arrays of post ids — this is incremental, so anything you do not mention stays linked. IMPORTANT: this only affects FUTURE purchases. Customers who already bought the product keep whatever they were enrolled in at the time; removing a course here does not revoke their access, and adding one does not grant it to them. Use enroll-user or unenroll-user for existing customers.', 'devxpert-pro' ),
+				'label'               => __( 'Change which LearnDash courses a WooCommerce product grants', 'devxpert-mcp' ),
+				'description'         => __( 'Add or remove the LearnDash courses and groups a WooCommerce product grants. Pass add_courses, remove_courses, add_groups and/or remove_groups as arrays of post ids — this is incremental, so anything you do not mention stays linked. IMPORTANT: this only affects FUTURE purchases. Customers who already bought the product keep whatever they were enrolled in at the time; removing a course here does not revoke their access, and adding one does not grant it to them. Use enroll-user or unenroll-user for existing customers.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -118,7 +118,7 @@ final class Manage_Product_Courses extends Ability_Definition {
 
 			if ( empty( $add_courses ) && empty( $remove_courses ) && empty( $add_groups ) && empty( $remove_groups ) ) {
 				return LearnDash_Guard::failure(
-					__( 'Supply at least one of add_courses, remove_courses, add_groups or remove_groups. Nothing was given, so there was nothing to do.', 'devxpert-pro' ),
+					__( 'Supply at least one of add_courses, remove_courses, add_groups or remove_groups. Nothing was given, so there was nothing to do.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}
@@ -140,7 +140,7 @@ final class Manage_Product_Courses extends Ability_Definition {
 					return LearnDash_Guard::failure(
 						sprintf(
 							/* translators: 1: comma-separated post ids, 2: expected entity type */
-							__( 'These ids are not a %2$s on this site: %1$s. Nothing was changed.', 'devxpert-pro' ),
+							__( 'These ids are not a %2$s on this site: %1$s. Nothing was changed.', 'devxpert-mcp' ),
 							implode( ', ', $bad ),
 							$key
 						),
@@ -170,7 +170,7 @@ final class Manage_Product_Courses extends Ability_Definition {
 					'group_ids'        => $groups,
 					'grants_nothing'   => empty( $courses ) && empty( $groups ),
 					'affects'          => 'future purchases only',
-					'note'             => __( 'Existing customers are unaffected: LearnDash enrols at order completion, so this does not retroactively grant or revoke access. Use enroll-user or unenroll-user for them.', 'devxpert-pro' ),
+					'note'             => __( 'Existing customers are unaffected: LearnDash enrols at order completion, so this does not retroactively grant or revoke access. Use enroll-user or unenroll-user for them.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

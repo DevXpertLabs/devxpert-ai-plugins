@@ -27,11 +27,11 @@ final class Upload_Campaign_Image extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'upload-campaign-image',
-			'slug_label'     => __( 'Upload an image for use in a MailerPress campaign', 'devxpert-pro' ),
+			'slug_label'     => __( 'Upload an image for use in a MailerPress campaign', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/upload-campaign-image',
 			'args'           => array(
-				'label'               => __( 'Upload an image for use in a MailerPress campaign', 'devxpert-pro' ),
-				'description'         => __( 'Sideload an image into WP\'s media library so it can be referenced in campaign HTML. `url` accepts either a fully-qualified remote URL OR a `data:image/*;base64,...` data URI. Returns the WP attachment id + available image size URLs (thumbnail / medium / large / full).', 'devxpert-pro' ),
+				'label'               => __( 'Upload an image for use in a MailerPress campaign', 'devxpert-mcp' ),
+				'description'         => __( 'Sideload an image into WP\'s media library so it can be referenced in campaign HTML. `url` accepts either a fully-qualified remote URL OR a `data:image/*;base64,...` data URI. Returns the WP attachment id + available image size URLs (thumbnail / medium / large / full).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

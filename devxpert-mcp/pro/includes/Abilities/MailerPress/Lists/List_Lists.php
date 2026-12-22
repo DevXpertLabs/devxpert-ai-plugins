@@ -25,11 +25,11 @@ final class List_Lists extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-lists',
-			'slug_label'     => __( 'MailerPress List Lists', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress List Lists', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-lists',
 			'args' => array(
-				'label'               => __( 'List MailerPress subscriber lists', 'devxpert-pro' ),
-				'description'         => __( 'List MailerPress subscriber lists with per-list contact counts + default-list flag. MailerPress paginates this endpoint and defaults to 20 per page, so check `count` / `pages` in the response and raise `per_page` or walk `page` to see them all. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress subscriber lists', 'devxpert-mcp' ),
+				'description'         => __( 'List MailerPress subscriber lists with per-list contact counts + default-list flag. MailerPress paginates this endpoint and defaults to 20 per page, so check `count` / `pages` in the response and raise `per_page` or walk `page` to see them all. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -30,11 +30,11 @@ final class List_Quizzes extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-quizzes',
-			'slug_label'     => __( 'LearnDash List Quizzes', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Quizzes', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-quizzes',
 			'args'           => array(
-				'label'               => __( 'List LearnDash quizzes', 'devxpert-pro' ),
-				'description'         => __( 'Search and filter LearnDash quizzes. Pass course_id to list only the quizzes belonging to one course, or omit it to search the whole quiz library. Returns a compact summary per quiz. A quiz can be attached at course, lesson or topic level — use get-course-structure to see where each one sits, and list-questions for its questions.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash quizzes', 'devxpert-mcp' ),
+				'description'         => __( 'Search and filter LearnDash quizzes. Pass course_id to list only the quizzes belonging to one course, or omit it to search the whole quiz library. Returns a compact summary per quiz. A quiz can be attached at course, lesson or topic level — use get-course-structure to see where each one sits, and list-questions for its questions.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

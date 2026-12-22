@@ -27,11 +27,11 @@ final class Create_Segment extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-segment',
-			'slug_label'     => __( 'Create a MailerPress Pro segment', 'devxpert-pro' ),
+			'slug_label'     => __( 'Create a MailerPress Pro segment', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/create-segment',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress Pro segment', 'devxpert-pro' ),
-				'description'         => __( 'Create a new segment. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}` — MailerPress\'s runtime evaluator (`contactBySegment`) rejects any other shape with `invalid_conditions`. Consult list-segment-condition-metadata first for the valid `type` / `operator` values per condition.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress Pro segment', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new segment. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}` — MailerPress\'s runtime evaluator (`contactBySegment`) rejects any other shape with `invalid_conditions`. Consult list-segment-condition-metadata first for the valid `type` / `operator` values per condition.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

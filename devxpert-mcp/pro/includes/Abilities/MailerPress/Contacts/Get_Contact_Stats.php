@@ -27,11 +27,11 @@ final class Get_Contact_Stats extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-contact-stats',
-			'slug_label'     => __( 'Get MailerPress contact aggregate stats', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress contact aggregate stats', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-contact-stats',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress contact aggregate stats', 'devxpert-pro' ),
-				'description'         => __( 'Rolled-up engagement KPIs for a contact: total opens, total clicks, total unsubscribes, total attributed revenue (WooCommerce), last-activity timestamp. Optional `campaign_id` narrows to one campaign.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress contact aggregate stats', 'devxpert-mcp' ),
+				'description'         => __( 'Rolled-up engagement KPIs for a contact: total opens, total clicks, total unsubscribes, total attributed revenue (WooCommerce), last-activity timestamp. Optional `campaign_id` narrows to one campaign.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -73,7 +73,7 @@ final class Get_Contact_Stats extends Ability_Definition {
 		}
 		try {
 			$contact_id = (int) ( $input['contact_id'] ?? 0 );
-			if ( $contact_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive contact id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_contact_id' ); }
+			if ( $contact_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive contact id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_contact_id' ); }
 			$params = array();
 			if ( isset( $input['campaign_id'] ) ) { $params['campaign_id'] = (int) $input['campaign_id']; }
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'stats/' . $contact_id, $params ) );

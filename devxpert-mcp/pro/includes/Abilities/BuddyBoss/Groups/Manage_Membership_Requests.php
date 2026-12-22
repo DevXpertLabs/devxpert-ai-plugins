@@ -37,11 +37,11 @@ final class Manage_Membership_Requests extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-membership-requests',
-			'slug_label'     => __( 'BuddyBoss Manage Membership Requests', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Membership Requests', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-membership-requests',
 			'args'           => array(
-				'label'               => __( 'List, approve or reject requests to join a group', 'devxpert-pro' ),
-				'description'         => __( 'Handles requests FROM members TO join a group — the opposite direction from manage-group-invites, which is the group inviting members. Only private groups produce requests: public groups are joined directly and hidden groups are invitation-only, so an empty queue on those is expected rather than meaningful. action=list shows who is waiting, action=approve admits them, action=reject declines. Approving joins the member immediately.', 'devxpert-pro' ),
+				'label'               => __( 'List, approve or reject requests to join a group', 'devxpert-mcp' ),
+				'description'         => __( 'Handles requests FROM members TO join a group — the opposite direction from manage-group-invites, which is the group inviting members. Only private groups produce requests: public groups are joined directly and hidden groups are invitation-only, so an empty queue on those is expected rather than meaningful. action=list shows who is waiting, action=approve admits them, action=reject declines. Approving joins the member immediately.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -109,7 +109,7 @@ final class Manage_Membership_Requests extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'approve', 'reject' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be list, approve or reject.', 'devxpert-pro' ),
+					__( 'action must be list, approve or reject.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -118,7 +118,7 @@ final class Manage_Membership_Requests extends Ability_Definition {
 
 			if ( $request_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'request_id is required. Use action=list to find it.', 'devxpert-pro' ),
+					__( 'request_id is required. Use action=list to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_request_id'
 				);
 			}
@@ -140,8 +140,8 @@ final class Manage_Membership_Requests extends Ability_Definition {
 					'action'     => $action,
 					'request_id' => $request_id,
 					'note'       => 'approve' === $action
-						? __( 'The request was approved and the member has joined the group.', 'devxpert-pro' )
-						: __( 'The request was rejected and removed. The member can request again.', 'devxpert-pro' ),
+						? __( 'The request was approved and the member has joined the group.', 'devxpert-mcp' )
+						: __( 'The request was rejected and removed. The member can request again.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {
@@ -205,7 +205,7 @@ final class Manage_Membership_Requests extends Ability_Definition {
 			if ( null !== $status && 'private' !== $status ) {
 				$data['note'] = sprintf(
 					/* translators: 1: group id, 2: its status */
-					__( 'Group %1$d is %2$s, and only private groups generate membership requests. An empty list here means the group cannot receive requests, not that nobody wants to join.', 'devxpert-pro' ),
+					__( 'Group %1$d is %2$s, and only private groups generate membership requests. An empty list here means the group cannot receive requests, not that nobody wants to join.', 'devxpert-mcp' ),
 					$group_id,
 					$status
 				);

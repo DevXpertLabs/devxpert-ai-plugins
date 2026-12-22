@@ -36,11 +36,11 @@ final class Unenroll_User extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'unenroll-user',
-			'slug_label'     => __( 'LearnDash Unenroll User (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Unenroll User (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/unenroll-user',
 			'args'           => array(
-				'label'               => __( 'Unenroll a user from a LearnDash course or group (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Revoke a learner\'s access to a course, or remove them from a group. DESTRUCTIVE in the sense that it takes access away — requires confirm_user_email to exactly match the target learner\'s email address. Their progress and quiz history are NOT deleted, so re-enrolling restores their position; use reset-user-progress if erasing the record is what you actually want. Removing someone from a group revokes every course that group carried, and the response lists them.', 'devxpert-pro' ),
+				'label'               => __( 'Unenroll a user from a LearnDash course or group (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Revoke a learner\'s access to a course, or remove them from a group. DESTRUCTIVE in the sense that it takes access away — requires confirm_user_email to exactly match the target learner\'s email address. Their progress and quiz history are NOT deleted, so re-enrolling restores their position; use reset-user-progress if erasing the record is what you actually want. Removing someone from a group revokes every course that group carried, and the response lists them.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -39,11 +39,11 @@ final class Manage_Api_Keys extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-api-keys',
-			'slug_label'     => __( 'MailerPress Manage API Keys (omnibus)', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Manage API Keys (omnibus)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/manage-api-keys',
 			'args'           => array(
-				'label'               => __( 'Manage MailerPress API keys (omnibus)', 'devxpert-pro' ),
-				'description'         => __( 'MailerPress API-key lifecycle via a single omnibus surface. `action` picks the operation: `list`, `create` (metadata only — the raw key is returned once), `update` (metadata), `revoke` (soft: marks inactive), `reactivate`, `delete` (hard: requires `confirm_id` guardrail matching `id`). Distinct from Pro embed-keys — these are integration API keys for MailerPress\'s own admin API.', 'devxpert-pro' ),
+				'label'               => __( 'Manage MailerPress API keys (omnibus)', 'devxpert-mcp' ),
+				'description'         => __( 'MailerPress API-key lifecycle via a single omnibus surface. `action` picks the operation: `list`, `create` (metadata only — the raw key is returned once), `update` (metadata), `revoke` (soft: marks inactive), `reactivate`, `delete` (hard: requires `confirm_id` guardrail matching `id`). Distinct from Pro embed-keys — these are integration API keys for MailerPress\'s own admin API.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -119,7 +119,7 @@ final class Manage_Api_Keys extends Ability_Definition {
 			if ( in_array( $action, array( 'update', 'revoke', 'reactivate', 'delete' ), true ) && $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %s: action name */ __( 'A positive `id` is required for action=%s.', 'devxpert-pro' ), $action ),
+					'message'    => sprintf( /* translators: %s: action name */ __( 'A positive `id` is required for action=%s.', 'devxpert-mcp' ), $action ),
 					'error_code' => 'invalid_api_key_id',
 				);
 			}
@@ -133,7 +133,7 @@ final class Manage_Api_Keys extends Ability_Definition {
 				case 'create':
 					$params = $this->build_metadata_params( $input );
 					if ( empty( $params['name'] ) ) {
-						return array( 'success' => false, 'message' => __( '`name` (non-empty) is required for action=create.', 'devxpert-pro' ), 'error_code' => 'invalid_api_key_input' );
+						return array( 'success' => false, 'message' => __( '`name` (non-empty) is required for action=create.', 'devxpert-mcp' ), 'error_code' => 'invalid_api_key_input' );
 					}
 					return MailerPress_Guard::to_envelope(
 						MailerPress_Guard::dispatch_rest( 'POST', 'api-keys', $params )
@@ -162,7 +162,7 @@ final class Manage_Api_Keys extends Ability_Definition {
 							'success'    => false,
 							'message'    => sprintf(
 								/* translators: 1: confirm_id, 2: id */
-								__( 'Guardrail mismatch: confirm_id (%1$d) must equal id (%2$d). Hard delete aborted.', 'devxpert-pro' ),
+								__( 'Guardrail mismatch: confirm_id (%1$d) must equal id (%2$d). Hard delete aborted.', 'devxpert-mcp' ),
 								$confirm_id,
 								$id
 							),
@@ -176,7 +176,7 @@ final class Manage_Api_Keys extends Ability_Definition {
 				default:
 					return array(
 						'success'    => false,
-						'message'    => __( 'Unknown `action`. Valid: list, create, update, revoke, reactivate, delete.', 'devxpert-pro' ),
+						'message'    => __( 'Unknown `action`. Valid: list, create, update, revoke, reactivate, delete.', 'devxpert-mcp' ),
 						'error_code' => 'invalid_api_key_action',
 					);
 			}

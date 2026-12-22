@@ -28,11 +28,11 @@ final class Create_Contact extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-contact',
-			'slug_label'     => __( 'MailerPress Create Contact', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Create Contact', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-contact',
 			'args' => array(
-				'label'               => __( 'Create a MailerPress contact', 'devxpert-pro' ),
-				'description'         => __( 'Create a single MailerPress contact with email, optional first/last name, and optional list / tag / custom-field assignments. Behavior depends on MailerPress settings — double-opt-in installations will trigger a confirmation email; single-opt-in creates immediately.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress contact', 'devxpert-mcp' ),
+				'description'         => __( 'Create a single MailerPress contact with email, optional first/last name, and optional list / tag / custom-field assignments. Behavior depends on MailerPress settings — double-opt-in installations will trigger a confirmation email; single-opt-in creates immediately.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -93,7 +93,7 @@ final class Create_Contact extends Ability_Definition {
 		if ( '' === $email || ! is_email( $email ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'A valid email address is required.', 'devxpert-pro' ),
+				'message'    => __( 'A valid email address is required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_email',
 			);
 		}

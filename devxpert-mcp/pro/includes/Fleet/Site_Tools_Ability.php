@@ -60,8 +60,8 @@ final class Site_Tools_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'See what a managed site can do', 'devxpert-pro' ),
-				'description'         => __( 'List the tools one managed site offers, with a short description and what that site says about each tool\'s risk. Takes a site key from "fleet/list-sites". This hub does not know what any site offers and the tools differ between sites, so ask rather than guessing a name. Then call "fleet/tool-info" for one tool\'s full input schema, and "fleet/call-site" to run it. Reads only; changes nothing.', 'devxpert-pro' ),
+				'label'               => __( 'See what a managed site can do', 'devxpert-mcp' ),
+				'description'         => __( 'List the tools one managed site offers, with a short description and what that site says about each tool\'s risk. Takes a site key from "fleet/list-sites". This hub does not know what any site offers and the tools differ between sites, so ask rather than guessing a name. Then call "fleet/tool-info" for one tool\'s full input schema, and "fleet/call-site" to run it. Reads only; changes nothing.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -154,7 +154,7 @@ final class Site_Tools_Ability {
 			'label' => (string) $site['label'],
 			'count' => count( $tools ),
 			'tools' => $tools,
-			'hint'  => __( 'Call "fleet/tool-info" with this site and one of these tool names for its full input schema, then "fleet/call-site" to run it here or "fleet/ask-sites" to run it across several. Sites do not all offer the same tools — check another with "fleet/site-tools" rather than assuming. Where "flags" is missing the site published nothing about that tool\'s risk; it does not mean the tool is safe.', 'devxpert-pro' ),
+			'hint'  => __( 'Call "fleet/tool-info" with this site and one of these tool names for its full input schema, then "fleet/call-site" to run it here or "fleet/ask-sites" to run it across several. Sites do not all offer the same tools — check another with "fleet/site-tools" rather than assuming. Where "flags" is missing the site published nothing about that tool\'s risk; it does not mean the tool is safe.', 'devxpert-mcp' ),
 		);
 	}
 }

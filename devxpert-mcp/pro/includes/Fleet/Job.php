@@ -198,7 +198,7 @@ final class Job {
 		if ( array() === $sites ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_job_no_sites',
-				__( 'A job needs at least one site.', 'devxpert-pro' )
+				__( 'A job needs at least one site.', 'devxpert-mcp' )
 			);
 		}
 
@@ -254,7 +254,7 @@ final class Job {
 		if ( empty( $id ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_job_not_created',
-				__( 'The job could not be recorded, so it was not started. Nothing was sent to any site.', 'devxpert-pro' )
+				__( 'The job could not be recorded, so it was not started. Nothing was sent to any site.', 'devxpert-mcp' )
 			);
 		}
 
@@ -276,7 +276,7 @@ final class Job {
 		if ( ! $row instanceof Job_Row ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_job_not_created',
-				__( 'The job was recorded but could not be read back.', 'devxpert-pro' )
+				__( 'The job was recorded but could not be read back.', 'devxpert-mcp' )
 			);
 		}
 
@@ -394,7 +394,7 @@ final class Job {
 		if ( '' === $job_key ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_job_unknown',
-				__( 'No job key given.', 'devxpert-pro' ),
+				__( 'No job key given.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -406,7 +406,7 @@ final class Job {
 				'devxpert_pro_fleet_job_unknown',
 				sprintf(
 					/* translators: %s: the job key that was asked for. */
-					__( 'There is no fleet job called "%s". Start the request again without a job key.', 'devxpert-pro' ),
+					__( 'There is no fleet job called "%s". Start the request again without a job key.', 'devxpert-mcp' ),
 					$job_key
 				),
 				array( 'status' => 404 )
@@ -418,7 +418,7 @@ final class Job {
 		if ( self::CANCELLED === $row->status ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_job_cancelled',
-				__( 'That job was cancelled and cannot be resumed. Start the request again if it is still wanted.', 'devxpert-pro' ),
+				__( 'That job was cancelled and cannot be resumed. Start the request again if it is still wanted.', 'devxpert-mcp' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -428,7 +428,7 @@ final class Job {
 				'devxpert_pro_fleet_job_stale',
 				sprintf(
 					/* translators: %s: human-readable age, e.g. "2 weeks". */
-					__( 'That job was started %s ago and is too old to carry on. The fleet may have changed since. Ask again from the beginning so the person can see what would be affected now.', 'devxpert-pro' ),
+					__( 'That job was started %s ago and is too old to carry on. The fleet may have changed since. Ask again from the beginning so the person can see what would be affected now.', 'devxpert-mcp' ),
 					human_time_diff( $job->created_at() )
 				),
 				array( 'status' => 409 )
@@ -971,7 +971,7 @@ final class Job {
 		if ( ! is_array( $chunk ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_chunk',
-				__( 'The "chunk" option takes an object naming the argument to split and how many per round, e.g. {"argument": "plugins", "size": 3}.', 'devxpert-pro' ),
+				__( 'The "chunk" option takes an object naming the argument to split and how many per round, e.g. {"argument": "plugins", "size": 3}.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -982,7 +982,7 @@ final class Job {
 		if ( '' === $argument || $size < 1 ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_chunk',
-				__( 'Chunking needs both the name of the argument to split and a size of at least 1.', 'devxpert-pro' ),
+				__( 'Chunking needs both the name of the argument to split and a size of at least 1.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -992,9 +992,9 @@ final class Job {
 				'devxpert_pro_fleet_bad_chunk',
 				sprintf(
 					/* translators: 1: the argument named for chunking, 2: comma-separated argument names. */
-					__( 'There is no list at "%1$s" to split. Use a dotted path when the list is nested — for a toolset call it is usually "parameters.<name>". The top-level arguments given are: %2$s', 'devxpert-pro' ),
+					__( 'There is no list at "%1$s" to split. Use a dotted path when the list is nested — for a toolset call it is usually "parameters.<name>". The top-level arguments given are: %2$s', 'devxpert-mcp' ),
 					$argument,
-					array() === $arguments ? __( '(none)', 'devxpert-pro' ) : implode( ', ', array_keys( $arguments ) )
+					array() === $arguments ? __( '(none)', 'devxpert-mcp' ) : implode( ', ', array_keys( $arguments ) )
 				),
 				array( 'status' => 400 )
 			);

@@ -110,11 +110,11 @@ final class List_Display_Blocks extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-display-blocks',
-			'slug_label'     => __( 'GeoDirectory List Display Blocks', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Display Blocks', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-display-blocks',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory display blocks', 'devxpert-pro' ),
-				'description'         => __( 'Returns every GeoDirectory block available for building directory pages, with its block name, shortcode, purpose, and ready-to-insert block markup. CALL THIS BEFORE EDITING ANY DIRECTORY PAGE: GeoDirectory blocks are registered from JavaScript at runtime, so they do not appear in the WordPress block registry and cannot be discovered any other way. Filter by `group` to get just the blocks for an archive, search, single-listing, or form page.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory display blocks', 'devxpert-mcp' ),
+				'description'         => __( 'Returns every GeoDirectory block available for building directory pages, with its block name, shortcode, purpose, and ready-to-insert block markup. CALL THIS BEFORE EDITING ANY DIRECTORY PAGE: GeoDirectory blocks are registered from JavaScript at runtime, so they do not appear in the WordPress block registry and cannot be discovered any other way. Filter by `group` to get just the blocks for an archive, search, single-listing, or form page.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -193,9 +193,9 @@ final class List_Display_Blocks extends Ability_Definition {
 					'count'          => count( $blocks ),
 					'block_category' => 'geodirectory',
 					'usage'          => array(
-						__( 'Insert the `markup` value directly into a page\'s post_content to add the block.', 'devxpert-pro' ),
-						__( 'The sd_shortcode attribute must match the shortcode in the block body, or the block renders empty.', 'devxpert-pro' ),
-						__( 'Most blocks accept extra shortcode attributes (e.g. post_type, category, sort). Add them inside both the sd_shortcode attribute and the body shortcode.', 'devxpert-pro' ),
+						__( 'Insert the `markup` value directly into a page\'s post_content to add the block.', 'devxpert-mcp' ),
+						__( 'The sd_shortcode attribute must match the shortcode in the block body, or the block renders empty.', 'devxpert-mcp' ),
+						__( 'Most blocks accept extra shortcode attributes (e.g. post_type, category, sort). Add them inside both the sd_shortcode attribute and the body shortcode.', 'devxpert-mcp' ),
 					),
 				),
 			);

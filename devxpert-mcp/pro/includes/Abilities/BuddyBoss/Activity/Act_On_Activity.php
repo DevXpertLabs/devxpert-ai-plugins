@@ -37,11 +37,11 @@ final class Act_On_Activity extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'act-on-activity',
-			'slug_label'     => __( 'BuddyBoss Act On Activity', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Act On Activity', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/act-on-activity',
 			'args'           => array(
-				'label'               => __( 'Favourite or spam-flag an activity item', 'devxpert-pro' ),
-				'description'         => __( 'Sets whether an activity item is favourited or marked as spam. Pass the state you want as a boolean; both are safe to retry, because the item is read first and nothing is sent when it is already in that state. Marking as spam is the REVERSIBLE way to take something out of the feeds — the item survives and can be unmarked — so prefer it to delete-activity, which is permanent and also destroys every comment on the item.', 'devxpert-pro' ),
+				'label'               => __( 'Favourite or spam-flag an activity item', 'devxpert-mcp' ),
+				'description'         => __( 'Sets whether an activity item is favourited or marked as spam. Pass the state you want as a boolean; both are safe to retry, because the item is read first and nothing is sent when it is already in that state. Marking as spam is the REVERSIBLE way to take something out of the feeds — the item survives and can be unmarked — so prefer it to delete-activity, which is permanent and also destroys every comment on the item.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -93,7 +93,7 @@ final class Act_On_Activity extends Ability_Definition {
 
 			if ( $activity_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'activity_id is required.', 'devxpert-pro' ),
+					__( 'activity_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_activity_id'
 				);
 			}
@@ -103,7 +103,7 @@ final class Act_On_Activity extends Ability_Definition {
 
 			if ( null === $wants_favorite && null === $wants_spam ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Pass favorited or spam.', 'devxpert-pro' ),
+					__( 'Pass favorited or spam.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_do'
 				);
 			}
@@ -164,7 +164,7 @@ final class Act_On_Activity extends Ability_Definition {
 					'applied'     => $applied,
 					'unchanged'   => $unchanged,
 					'note'        => empty( $applied )
-						? __( 'Already in the requested state; nothing was sent. Safe to retry.', 'devxpert-pro' )
+						? __( 'Already in the requested state; nothing was sent. Safe to retry.', 'devxpert-mcp' )
 						: null,
 				)
 			);
@@ -192,7 +192,7 @@ final class Act_On_Activity extends Ability_Definition {
 	private function set_spam( int $activity_id, bool $spam ): ?array {
 		if ( ! class_exists( '\\BP_Activity_Activity' ) ) {
 			return BuddyBoss_Guard::failure(
-				__( 'Activity classes are unavailable on this site.', 'devxpert-pro' ),
+				__( 'Activity classes are unavailable on this site.', 'devxpert-mcp' ),
 				'devxpert_activity_unavailable'
 			);
 		}
@@ -206,7 +206,7 @@ final class Act_On_Activity extends Ability_Definition {
 		if ( $spam ) {
 			if ( ! function_exists( 'bp_activity_mark_as_spam' ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Spam handling is unavailable on this site.', 'devxpert-pro' ),
+					__( 'Spam handling is unavailable on this site.', 'devxpert-mcp' ),
 					'devxpert_spam_unavailable'
 				);
 			}
@@ -215,7 +215,7 @@ final class Act_On_Activity extends Ability_Definition {
 		} else {
 			if ( ! function_exists( 'bp_activity_mark_as_ham' ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Spam handling is unavailable on this site.', 'devxpert-pro' ),
+					__( 'Spam handling is unavailable on this site.', 'devxpert-mcp' ),
 					'devxpert_spam_unavailable'
 				);
 			}

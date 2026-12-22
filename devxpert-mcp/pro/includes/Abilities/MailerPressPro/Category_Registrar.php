@@ -37,7 +37,7 @@ final class Category_Registrar {
 			MailerPress_Pro_Guard::CATEGORY,
 			array(
 				'label'       => MailerPress_Pro_Guard::CATEGORY_LABEL,
-				'description' => __( 'Abilities for managing MailerPress Pro: segments, custom fields, transactional-email overrides, webhooks, and embed API keys. Gated on the MailerPress Pro plugin being active.', 'devxpert-pro' ),
+				'description' => __( 'Abilities for managing MailerPress Pro: segments, custom fields, transactional-email overrides, webhooks, and embed API keys. Gated on the MailerPress Pro plugin being active.', 'devxpert-mcp' ),
 			)
 		);
 	}

@@ -26,11 +26,11 @@ final class Create_List extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-list',
-			'slug_label'     => __( 'MailerPress Create List', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Create List', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-list',
 			'args' => array(
-				'label'               => __( 'Create a MailerPress subscriber list', 'devxpert-pro' ),
-				'description'         => __( 'Create a new MailerPress subscriber list (segment). Lists are used to group contacts for targeted campaign sends.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress subscriber list', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new MailerPress subscriber list (segment). Lists are used to group contacts for targeted campaign sends.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -84,7 +84,7 @@ final class Create_List extends Ability_Definition {
 		if ( '' === $title ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'A non-empty title is required.', 'devxpert-pro' ),
+				'message'    => __( 'A non-empty title is required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_list_title',
 			);
 		}

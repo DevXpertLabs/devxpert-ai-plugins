@@ -62,8 +62,8 @@ final class Call_Site_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'Run a tool on one managed site', 'devxpert-pro' ),
-				'description'         => __( 'Run one of a managed site\'s own tools on that site, and return what it answered. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools" — read its schema with "fleet/tool-info" first rather than guessing arguments, because this reaches a live site. Anything that changes the site is refused on the first call and answered with what would run — show that to the person, then repeat with confirmed=true. To run the same tool across several sites at once, use "fleet/ask-sites" instead.', 'devxpert-pro' ),
+				'label'               => __( 'Run a tool on one managed site', 'devxpert-mcp' ),
+				'description'         => __( 'Run one of a managed site\'s own tools on that site, and return what it answered. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools" — read its schema with "fleet/tool-info" first rather than guessing arguments, because this reaches a live site. Anything that changes the site is refused on the first call and answered with what would run — show that to the person, then repeat with confirmed=true. To run the same tool across several sites at once, use "fleet/ask-sites" instead.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -140,7 +140,7 @@ final class Call_Site_Ability {
 		if ( '' === $tool ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_incomplete',
-				__( 'A call needs both a site key and a tool name. Call "fleet/site-tools" for the names a site offers.', 'devxpert-pro' ),
+				__( 'A call needs both a site key and a tool name. Call "fleet/site-tools" for the names a site offers.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}

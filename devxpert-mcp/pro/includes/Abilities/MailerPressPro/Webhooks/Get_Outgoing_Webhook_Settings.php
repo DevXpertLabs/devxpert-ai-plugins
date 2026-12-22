@@ -27,11 +27,11 @@ final class Get_Outgoing_Webhook_Settings extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-outgoing-webhook-settings',
-			'slug_label'     => __( 'Get MailerPress Pro outgoing-webhook settings', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress Pro outgoing-webhook settings', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/get-outgoing-webhook-settings',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress Pro outgoing-webhook settings', 'devxpert-pro' ),
-				'description'         => __( 'Return the consolidated outgoing-webhook settings blob (event catalogue + configs + async-enabled flag). The `global_secret` field is masked to `***` when set. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress Pro outgoing-webhook settings', 'devxpert-mcp' ),
+				'description'         => __( 'Return the consolidated outgoing-webhook settings blob (event catalogue + configs + async-enabled flag). The `global_secret` field is masked to `***` when set. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

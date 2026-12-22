@@ -66,9 +66,9 @@ final class ProActivation {
 		?>
 		<div class="devxpert-dashboard__card devxpert-dashboard__card--pro">
 			<h2>
-				<?php esc_html_e( 'Devxpert Pro', 'devxpert-mcp' ); ?>
+				<?php esc_html_e( 'Extra modules', 'devxpert-mcp' ); ?>
 				<?php if ( $active ) : ?>
-					<span class="devxpert-pro-badge"><?php esc_html_e( 'Active', 'devxpert-mcp' ); ?></span>
+					<span class="devxpert-pro-badge"><?php esc_html_e( 'On', 'devxpert-mcp' ); ?></span>
 				<?php endif; ?>
 			</h2>
 			<p>
@@ -91,7 +91,7 @@ final class ProActivation {
 				}
 				?>
 				<button type="submit" class="button <?php echo $active ? '' : 'button-primary'; ?>">
-					<?php echo $active ? esc_html__( 'Deactivate Pro', 'devxpert-mcp' ) : esc_html__( 'Activate Pro', 'devxpert-mcp' ); ?>
+					<?php echo $active ? esc_html__( 'Turn off extra modules', 'devxpert-mcp' ) : esc_html__( 'Turn on extra modules', 'devxpert-mcp' ); ?>
 				</button>
 			</form>
 		</div>
@@ -175,14 +175,14 @@ final class ProActivation {
 
 		if ( 'pro_activated' === $notice ) {
 			$class = 'notice-success';
-			$text  = __( 'Devxpert Pro is active.', 'devxpert-mcp' );
+			$text  = __( 'Extra modules are on.', 'devxpert-mcp' );
 		} elseif ( 'pro_deactivated' === $notice ) {
 			$class = 'notice-info';
-			$text  = __( 'Devxpert Pro is switched off. Its settings and data are kept.', 'devxpert-mcp' );
+			$text  = __( 'Extra modules are off. Their settings and data are kept.', 'devxpert-mcp' );
 		} else {
 			$class  = 'notice-error';
 			$reason = 0 === strpos( $notice, 'pro_denied:' ) ? substr( $notice, strlen( 'pro_denied:' ) ) : '';
-			$text   = '' !== $reason ? $reason : __( 'Devxpert Pro could not be activated.', 'devxpert-mcp' );
+			$text   = '' !== $reason ? $reason : __( 'Extra modules could not be turned on.', 'devxpert-mcp' );
 		}
 
 		printf( '<div class="notice %1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $text ) );

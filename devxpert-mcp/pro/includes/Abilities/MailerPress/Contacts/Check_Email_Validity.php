@@ -27,11 +27,11 @@ final class Check_Email_Validity extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'check-email-validity',
-			'slug_label'     => __( 'Check MailerPress email validity', 'devxpert-pro' ),
+			'slug_label'     => __( 'Check MailerPress email validity', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/check-email-validity',
 			'args'           => array(
-				'label'               => __( 'Check MailerPress email validity', 'devxpert-pro' ),
-				'description'         => __( 'Test whether an email already exists as a contact on this site. Returns `{exists: bool}`. Use before create-contact to avoid dup errors, or during import prep. `exclude_id` skips one contact (useful when checking against a contact being renamed).', 'devxpert-pro' ),
+				'label'               => __( 'Check MailerPress email validity', 'devxpert-mcp' ),
+				'description'         => __( 'Test whether an email already exists as a contact on this site. Returns `{exists: bool}`. Use before create-contact to avoid dup errors, or during import prep. `exclude_id` skips one contact (useful when checking against a contact being renamed).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

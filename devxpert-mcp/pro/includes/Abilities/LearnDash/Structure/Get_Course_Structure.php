@@ -33,11 +33,11 @@ final class Get_Course_Structure extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-course-structure',
-			'slug_label'     => __( 'LearnDash Get Course Structure', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Course Structure', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-course-structure',
 			'args'           => array(
-				'label'               => __( 'Get a LearnDash course outline', 'devxpert-pro' ),
-				'description'         => __( 'Return the full outline of a course as a nested tree: its lessons in order, the topics under each lesson, and quizzes wherever they sit (course level, lesson level or topic level). Also returns section headings and a total step count. Use this before attach-step, detach-step or reorder-steps, which all operate on ids from this tree.', 'devxpert-pro' ),
+				'label'               => __( 'Get a LearnDash course outline', 'devxpert-mcp' ),
+				'description'         => __( 'Return the full outline of a course as a nested tree: its lessons in order, the topics under each lesson, and quizzes wherever they sit (course level, lesson level or topic level). Also returns section headings and a total step count. Use this before attach-step, detach-step or reorder-steps, which all operate on ids from this tree.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

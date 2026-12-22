@@ -46,11 +46,11 @@ final class List_Notifications extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-notifications',
-			'slug_label'     => __( 'BuddyBoss List Notifications', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Notifications', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-notifications',
 			'args'           => array(
-				'label'               => __( 'List one member\'s notifications', 'devxpert-pro' ),
-				'description'         => __( 'Returns a member\'s notifications with their ids, component, action, related item and read state — the id is what manage-notification needs. user_id is required: the underlying route would otherwise default to the administrator running the tool. Unlike BuddyBoss, this returns READ and UNREAD notifications by default; the bare route returns unread only, which would make a member who has read everything look as though they were never notified of anything. Narrow with state=unread or state=read, or filter by component_name.', 'devxpert-pro' ),
+				'label'               => __( 'List one member\'s notifications', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a member\'s notifications with their ids, component, action, related item and read state — the id is what manage-notification needs. user_id is required: the underlying route would otherwise default to the administrator running the tool. Unlike BuddyBoss, this returns READ and UNREAD notifications by default; the bare route returns unread only, which would make a member who has read everything look as though they were never notified of anything. Narrow with state=unread or state=read, or filter by component_name.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -116,7 +116,7 @@ final class List_Notifications extends Ability_Definition {
 			$user_id = (int) ( $input['user_id'] ?? 0 );
 			if ( $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'user_id is required. Without it BuddyBoss returns the notifications of whoever is running this tool, not the member you meant.', 'devxpert-pro' ),
+					__( 'user_id is required. Without it BuddyBoss returns the notifications of whoever is running this tool, not the member you meant.', 'devxpert-mcp' ),
 					'devxpert_missing_user_id'
 				);
 			}
@@ -211,9 +211,9 @@ final class List_Notifications extends Ability_Definition {
 						array_filter(
 							array(
 								'all' === $state
-									? __( 'Read and unread were fetched separately and merged, so `total` counts what was returned rather than a server-side total; page through each state individually for exact paging.', 'devxpert-pro' )
+									? __( 'Read and unread were fetched separately and merged, so `total` counts what was returned rather than a server-side total; page through each state individually for exact paging.', 'devxpert-mcp' )
 									: null,
-								__( 'BuddyBoss only returns notifications from registered notification components. Rows from other components — messages is commonly one — exist but are not visible to this route.', 'devxpert-pro' ),
+								__( 'BuddyBoss only returns notifications from registered notification components. Rows from other components — messages is commonly one — exist but are not visible to this route.', 'devxpert-mcp' ),
 							)
 						)
 					),

@@ -48,11 +48,11 @@ final class Prune_Email_Logs extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'prune-email-logs',
-			'slug_label'     => __( 'Prune MailerPress email logs (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Prune MailerPress email logs (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/prune-email-logs',
 			'args'           => array(
-				'label'               => __( 'Prune MailerPress email logs (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete email send-log rows in one call, matched by age, status, service, campaign, recipient, or subject pattern. Run with dry_run: true first to see exactly what matches, then pass confirm_count equal to that number. Aborts if the count has changed. MailerPress provides no delete route or retention policy for this table, so rows accumulate indefinitely.', 'devxpert-pro' ),
+				'label'               => __( 'Prune MailerPress email logs (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete email send-log rows in one call, matched by age, status, service, campaign, recipient, or subject pattern. Run with dry_run: true first to see exactly what matches, then pass confirm_count equal to that number. Aborts if the count has changed. MailerPress provides no delete route or retention policy for this table, so rows accumulate indefinitely.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -144,7 +144,7 @@ final class Prune_Email_Logs extends Ability_Definition {
 			if ( empty( $where ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'No filter supplied, which would delete every log row. Pass at least one of older_than_days, status, service, campaign_id, to_email, subject_like, or test_sends_only.', 'devxpert-pro' ),
+					'message'    => __( 'No filter supplied, which would delete every log row. Pass at least one of older_than_days, status, service, campaign_id, to_email, subject_like, or test_sends_only.', 'devxpert-mcp' ),
 					'error_code' => 'refusing_unfiltered_prune',
 				);
 			}
@@ -171,10 +171,10 @@ final class Prune_Email_Logs extends Ability_Definition {
 						'sample'        => is_array( $sample ) ? $sample : array(),
 						'filters'       => $this->describe( $input ),
 						'next_step'     => 0 === $count
-							? __( 'Nothing matches this filter, so there is nothing to delete.', 'devxpert-pro' )
+							? __( 'Nothing matches this filter, so there is nothing to delete.', 'devxpert-mcp' )
 							: sprintf(
 								/* translators: %d: number of matching rows */
-								__( 'Re-run with dry_run: false and confirm_count: %d to delete these rows.', 'devxpert-pro' ),
+								__( 'Re-run with dry_run: false and confirm_count: %d to delete these rows.', 'devxpert-mcp' ),
 								$count
 							),
 					),
@@ -186,7 +186,7 @@ final class Prune_Email_Logs extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: number of matching rows */
-						__( 'confirm_count is required when dry_run is false. This filter currently matches %d row(s).', 'devxpert-pro' ),
+						__( 'confirm_count is required when dry_run is false. This filter currently matches %d row(s).', 'devxpert-mcp' ),
 						$count
 					),
 					'error_code' => 'confirm_count_required',
@@ -199,7 +199,7 @@ final class Prune_Email_Logs extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: supplied count, 2: actual count */
-						__( 'Guardrail mismatch: confirm_count %1$d does not match the %2$d row(s) this filter matches right now. Nothing was deleted. Re-run with dry_run: true to see the current set.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_count %1$d does not match the %2$d row(s) this filter matches right now. Nothing was deleted. Re-run with dry_run: true to see the current set.', 'devxpert-mcp' ),
 						$confirm,
 						$count
 					),
@@ -213,7 +213,7 @@ final class Prune_Email_Logs extends Ability_Definition {
 					'data'    => array(
 						'deleted' => 0,
 						'filters' => $this->describe( $input ),
-						'note'    => __( 'Nothing matched, so nothing was deleted.', 'devxpert-pro' ),
+						'note'    => __( 'Nothing matched, so nothing was deleted.', 'devxpert-mcp' ),
 					),
 				);
 			}
@@ -224,7 +224,7 @@ final class Prune_Email_Logs extends Ability_Definition {
 			if ( false === $deleted ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'The delete failed at the database layer. Nothing was removed.', 'devxpert-pro' ),
+					'message'    => __( 'The delete failed at the database layer. Nothing was removed.', 'devxpert-mcp' ),
 					'error_code' => 'prune_failed',
 				);
 			}

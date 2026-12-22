@@ -42,11 +42,11 @@ final class Create_Workflow extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-workflow',
-			'slug_label'     => __( 'Create a MailerPress workflow', 'devxpert-pro' ),
+			'slug_label'     => __( 'Create a MailerPress workflow', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-workflow',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress workflow', 'devxpert-pro' ),
-				'description'         => __( 'Create a MailerPress workflow (automation) atomically from an automation + nodes payload. Non-template workflows with any non-TRIGGER step require MailerPress Pro. Discover valid trigger/action/condition keys via `mailerpress/list-workflow-triggers`, `list-workflow-actions`, and `list-workflow-conditions` before composing nodes. Node wiring uses `step_id` string handles + `next_step_id` / `alternative_step_id` pointers; CONDITION nodes carry `settings.branches` for multi-way splits.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress workflow', 'devxpert-mcp' ),
+				'description'         => __( 'Create a MailerPress workflow (automation) atomically from an automation + nodes payload. Non-template workflows with any non-TRIGGER step require MailerPress Pro. Discover valid trigger/action/condition keys via `mailerpress/list-workflow-triggers`, `list-workflow-actions`, and `list-workflow-conditions` before composing nodes. Node wiring uses `step_id` string handles + `next_step_id` / `alternative_step_id` pointers; CONDITION nodes carry `settings.branches` for multi-way splits.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

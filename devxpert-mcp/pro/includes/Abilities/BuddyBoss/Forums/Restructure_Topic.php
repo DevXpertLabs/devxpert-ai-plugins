@@ -37,11 +37,11 @@ final class Restructure_Topic extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'restructure-topic',
-			'slug_label'     => __( 'BuddyBoss Restructure Topic', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Restructure Topic', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/restructure-topic',
 			'args'           => array(
-				'label'               => __( 'Merge or split discussion topics (irreversible)', 'devxpert-pro' ),
-				'description'         => __( 'DESTRUCTIVE AND IRREVERSIBLE. Merges one topic into another, or splits a topic at a chosen reply. Merging moves every reply out of the source topic and the source stops existing as a topic; splitting moves a reply and all replies after it into a different topic. Neither can be undone by re-running this. Both require confirm_title to exactly match the title of the topic being restructured, which this checks against the live record — call get-topic first for the title and the reply count. Use act-on-topic for close, sticky, spam and trash, all of which are reversible.', 'devxpert-pro' ),
+				'label'               => __( 'Merge or split discussion topics (irreversible)', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND IRREVERSIBLE. Merges one topic into another, or splits a topic at a chosen reply. Merging moves every reply out of the source topic and the source stops existing as a topic; splitting moves a reply and all replies after it into a different topic. Neither can be undone by re-running this. Both require confirm_title to exactly match the title of the topic being restructured, which this checks against the live record — call get-topic first for the title and the reply count. Use act-on-topic for close, sticky, spam and trash, all of which are reversible.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -127,14 +127,14 @@ final class Restructure_Topic extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'merge', 'split' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be merge or split.', 'devxpert-pro' ),
+					__( 'action must be merge or split.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
 
 			if ( $topic_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'topic_id is required.', 'devxpert-pro' ),
+					__( 'topic_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_topic_id'
 				);
 			}
@@ -169,8 +169,8 @@ final class Restructure_Topic extends Ability_Definition {
 					'reply_count'  => $topic['reply_count'] ?? null,
 					'note'         => sprintf(
 						/* translators: %s: number of replies */
-						__( 'This topic has %s replies, all of which this operation moves. It cannot be undone.', 'devxpert-pro' ),
-						null === $topic['reply_count'] ? __( 'an unknown number of', 'devxpert-pro' ) : (string) $topic['reply_count']
+						__( 'This topic has %s replies, all of which this operation moves. It cannot be undone.', 'devxpert-mcp' ),
+						null === $topic['reply_count'] ? __( 'an unknown number of', 'devxpert-mcp' ) : (string) $topic['reply_count']
 					),
 				);
 
@@ -188,14 +188,14 @@ final class Restructure_Topic extends Ability_Definition {
 
 				if ( $destination <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'merge needs destination_id — the topic that will receive the replies.', 'devxpert-pro' ),
+						__( 'merge needs destination_id — the topic that will receive the replies.', 'devxpert-mcp' ),
 						'devxpert_missing_destination'
 					);
 				}
 
 				if ( $destination === $topic_id ) {
 					return BuddyBoss_Guard::failure(
-						__( 'A topic cannot be merged into itself.', 'devxpert-pro' ),
+						__( 'A topic cannot be merged into itself.', 'devxpert-mcp' ),
 						'devxpert_invalid_destination'
 					);
 				}
@@ -211,7 +211,7 @@ final class Restructure_Topic extends Ability_Definition {
 
 				if ( $reply_id <= 0 || ! in_array( $option, array( 'reply', 'existing' ), true ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'split needs reply_id and split_option (reply or existing).', 'devxpert-pro' ),
+						__( 'split needs reply_id and split_option (reply or existing).', 'devxpert-mcp' ),
 						'devxpert_missing_parameters'
 					);
 				}
@@ -224,7 +224,7 @@ final class Restructure_Topic extends Ability_Definition {
 
 					if ( '' === $new_title ) {
 						return BuddyBoss_Guard::failure(
-							__( 'split_option=reply starts a new topic, so new_title is required.', 'devxpert-pro' ),
+							__( 'split_option=reply starts a new topic, so new_title is required.', 'devxpert-mcp' ),
 							'devxpert_missing_new_title'
 						);
 					}
@@ -235,7 +235,7 @@ final class Restructure_Topic extends Ability_Definition {
 
 					if ( $destination <= 0 ) {
 						return BuddyBoss_Guard::failure(
-							__( 'split_option=existing needs destination_id.', 'devxpert-pro' ),
+							__( 'split_option=existing needs destination_id.', 'devxpert-mcp' ),
 							'devxpert_missing_destination'
 						);
 					}
@@ -258,7 +258,7 @@ final class Restructure_Topic extends Ability_Definition {
 					'topic_id'         => $topic_id,
 					'replies_affected' => $topic['reply_count'] ?? null,
 					'result'           => $result['data'] ?? null,
-					'note'             => __( 'This change is not reversible by re-running this ability.', 'devxpert-pro' ),
+					'note'             => __( 'This change is not reversible by re-running this ability.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

@@ -40,11 +40,11 @@ final class Manage_Package extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-package',
-			'slug_label'     => __( 'GeoDirectory Manage Pricing Package', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Manage Pricing Package', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/manage-package',
 			'args'           => array(
-				'label'               => __( 'Create, update, or default a GeoDirectory pricing package', 'devxpert-pro' ),
-				'description'         => __( 'Manage pricing packages for a listing type. Requires the Pricing Manager add-on. action=create adds a package, action=update edits one by id, action=set_default makes one the default for new listings. Call geodirectory/list-packages first for current ids. Deleting is a separate ability.', 'devxpert-pro' ),
+				'label'               => __( 'Create, update, or default a GeoDirectory pricing package', 'devxpert-mcp' ),
+				'description'         => __( 'Manage pricing packages for a listing type. Requires the Pricing Manager add-on. action=create adds a package, action=update edits one by id, action=set_default makes one the default for new listings. Call geodirectory/list-packages first for current ids. Deleting is a separate ability.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -183,7 +183,7 @@ final class Manage_Package extends Ability_Definition {
 			if ( 'create' !== $action && 'update' !== $action ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'action must be one of: create, update, set_default.', 'devxpert-pro' ),
+					'message'    => __( 'action must be one of: create, update, set_default.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_action',
 				);
 			}
@@ -213,7 +213,7 @@ final class Manage_Package extends Ability_Definition {
 		if ( ! $is_create && $package_id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=update requires package_id. Call geodirectory/list-packages to find it.', 'devxpert-pro' ),
+				'message'    => __( 'action=update requires package_id. Call geodirectory/list-packages to find it.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_package_id',
 			);
 		}
@@ -222,7 +222,7 @@ final class Manage_Package extends Ability_Definition {
 		if ( $is_create && '' === $name ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=create requires a package name.', 'devxpert-pro' ),
+				'message'    => __( 'action=create requires a package name.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_package_name',
 			);
 		}
@@ -256,7 +256,7 @@ final class Manage_Package extends Ability_Definition {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: %s: parameter name */
-							__( '%s must be one of D, W, M, Y.', 'devxpert-pro' ),
+							__( '%s must be one of D, W, M, Y.', 'devxpert-mcp' ),
 							$key
 						),
 						'error_code' => 'geodirectory_invalid_time_unit',
@@ -287,7 +287,7 @@ final class Manage_Package extends Ability_Definition {
 		if ( empty( $result ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'Pricing Manager returned no package id, so nothing was saved.', 'devxpert-pro' ),
+				'message'    => __( 'Pricing Manager returned no package id, so nothing was saved.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_package_write_rejected',
 			);
 		}
@@ -314,7 +314,7 @@ final class Manage_Package extends Ability_Definition {
 		if ( $package_id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=set_default requires package_id.', 'devxpert-pro' ),
+				'message'    => __( 'action=set_default requires package_id.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_package_id',
 			);
 		}
@@ -325,7 +325,7 @@ final class Manage_Package extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: %d: package id */
-					__( 'No pricing package with id %d exists.', 'devxpert-pro' ),
+					__( 'No pricing package with id %d exists.', 'devxpert-mcp' ),
 					$package_id
 				),
 				'error_code' => 'geodirectory_package_not_found',
@@ -343,7 +343,7 @@ final class Manage_Package extends Ability_Definition {
 				'package_id' => $package_id,
 				'name'       => (string) ( $package['name'] ?? '' ),
 				'post_type'  => (string) ( $package['post_type'] ?? '' ),
-				'note'       => __( 'New listings on this type now default to this package. The previous default was cleared.', 'devxpert-pro' ),
+				'note'       => __( 'New listings on this type now default to this package. The previous default was cleared.', 'devxpert-mcp' ),
 			),
 		);
 	}

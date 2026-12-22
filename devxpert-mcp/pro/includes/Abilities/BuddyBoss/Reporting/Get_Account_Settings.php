@@ -34,11 +34,11 @@ final class Get_Account_Settings extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-account-settings',
-			'slug_label'     => __( 'BuddyBoss Get Account Settings', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Account Settings', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-account-settings',
 			'args'           => array(
-				'label'               => __( 'Read a member\'s account and notification preferences', 'devxpert-pro' ),
-				'description'         => __( 'Returns a member\'s own settings — notification preferences, profile visibility and messaging rules. Useful for answering "why is this person not receiving notifications" without guessing. Read-only on purpose: these are choices a member made about their own privacy and email, and changing them through an API would override a stated preference silently. If they need changing, the member should change them.', 'devxpert-pro' ),
+				'label'               => __( 'Read a member\'s account and notification preferences', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a member\'s own settings — notification preferences, profile visibility and messaging rules. Useful for answering "why is this person not receiving notifications" without guessing. Read-only on purpose: these are choices a member made about their own privacy and email, and changing them through an API would override a stated preference silently. If they need changing, the member should change them.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -117,7 +117,7 @@ final class Get_Account_Settings extends Ability_Definition {
 				array(
 					'user_id'  => $params['user_id'] ?? get_current_user_id(),
 					'sections' => $sections,
-					'note'     => __( 'Read-only. These are the member\'s own preferences and are not writable through this suite.', 'devxpert-pro' ),
+					'note'     => __( 'Read-only. These are the member\'s own preferences and are not writable through this suite.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

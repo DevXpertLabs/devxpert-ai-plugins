@@ -27,11 +27,11 @@ final class Get_Campaign_Stats extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-campaign-stats',
-			'slug_label'     => __( 'MailerPress Get Campaign Stats', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Get Campaign Stats', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign-stats',
 			'args' => array(
-				'label'               => __( 'Get MailerPress campaign statistics', 'devxpert-pro' ),
-				'description'         => __( 'Bulk-fetch engagement statistics (opens, clicks, unsubscribes, delivery status) for one or more MailerPress campaigns in a single call. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress campaign statistics', 'devxpert-mcp' ),
+				'description'         => __( 'Bulk-fetch engagement statistics (opens, clicks, unsubscribes, delivery status) for one or more MailerPress campaigns in a single call. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -84,7 +84,7 @@ final class Get_Campaign_Stats extends Ability_Definition {
 		if ( empty( $ids ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'At least one positive campaign id is required.', 'devxpert-pro' ),
+				'message'    => __( 'At least one positive campaign id is required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_campaign_ids',
 			);
 		}

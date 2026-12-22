@@ -48,11 +48,11 @@ final class Get_Community_Overview extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-community-overview',
-			'slug_label'     => __( 'BuddyBoss Get Community Overview', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Community Overview', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-community-overview',
 			'args'           => array(
-				'label'               => __( 'Get an overview of this BuddyBoss community', 'devxpert-pro' ),
-				'description'         => __( 'START HERE on any BuddyBoss site. Reports which of the sixteen components are switched on, the community\'s size, the site-wide settings, and what the current user is permitted to do. BuddyBoss only registers a component\'s REST routes while that component is active, so roughly two thirds of the abilities in this group are unreachable on a typical site — this tells you which, in one call, instead of one failed request at a time. Narrow with sections to skip parts you do not need. Settings are read-only here by design: writing them could disable the very REST switches these abilities depend on.', 'devxpert-pro' ),
+				'label'               => __( 'Get an overview of this BuddyBoss community', 'devxpert-mcp' ),
+				'description'         => __( 'START HERE on any BuddyBoss site. Reports which of the sixteen components are switched on, the community\'s size, the site-wide settings, and what the current user is permitted to do. BuddyBoss only registers a component\'s REST routes while that component is active, so roughly two thirds of the abilities in this group are unreachable on a typical site — this tells you which, in one call, instead of one failed request at a time. Narrow with sections to skip parts you do not need. Settings are read-only here by design: writing them could disable the very REST switches these abilities depend on.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -122,9 +122,9 @@ final class Get_Community_Overview extends Ability_Definition {
 			}
 
 			$data['limits'] = array(
-				__( 'Admin moderation is not exposed by BuddyBoss over REST: members can be blocked and content reported, but there is no route to suspend a member or hide content site-wide.', 'devxpert-pro' ),
-				__( 'Forums can be created and edited but not deleted — deleting one cascades to every topic and reply inside it.', 'devxpert-pro' ),
-				__( 'Site settings and component activation are read-only here. They can rewrite the REST switches these abilities depend on.', 'devxpert-pro' ),
+				__( 'Admin moderation is not exposed by BuddyBoss over REST: members can be blocked and content reported, but there is no route to suspend a member or hide content site-wide.', 'devxpert-mcp' ),
+				__( 'Forums can be created and edited but not deleted — deleting one cascades to every topic and reply inside it.', 'devxpert-mcp' ),
+				__( 'Site settings and component activation are read-only here. They can rewrite the REST switches these abilities depend on.', 'devxpert-mcp' ),
 			);
 
 			return BuddyBoss_Guard::success( $data );
@@ -165,7 +165,7 @@ final class Get_Community_Overview extends Ability_Definition {
 			'inactive'       => $inactive,
 			'active_count'   => count( $active ),
 			'inactive_count' => count( $inactive ),
-			'note'           => __( 'Abilities whose component appears under inactive will decline with buddyboss_component_inactive until it is switched on. Documents and videos have no component of their own — BuddyBoss keeps them switched together with media.', 'devxpert-pro' ),
+			'note'           => __( 'Abilities whose component appears under inactive will decline with buddyboss_component_inactive until it is switched on. Documents and videos have no component of their own — BuddyBoss keeps them switched together with media.', 'devxpert-mcp' ),
 		);
 	}
 

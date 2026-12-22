@@ -27,11 +27,11 @@ final class Pause_Campaign_Batch extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'pause-campaign-batch',
-			'slug_label'     => __( 'Pause an in-flight MailerPress campaign send batch', 'devxpert-pro' ),
+			'slug_label'     => __( 'Pause an in-flight MailerPress campaign send batch', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/pause-campaign-batch',
 			'args'           => array(
-				'label'               => __( 'Pause an in-flight MailerPress campaign send batch', 'devxpert-pro' ),
-				'description'         => __( 'Cancel pending Action Scheduler actions for a running send batch and set the campaign back to draft. Chunks not yet dispatched are deleted. Contacts already emailed in earlier chunks stay emailed.', 'devxpert-pro' ),
+				'label'               => __( 'Pause an in-flight MailerPress campaign send batch', 'devxpert-mcp' ),
+				'description'         => __( 'Cancel pending Action Scheduler actions for a running send batch and set the campaign back to draft. Chunks not yet dispatched are deleted. Contacts already emailed in earlier chunks stay emailed.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

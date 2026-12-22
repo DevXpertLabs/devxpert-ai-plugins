@@ -29,11 +29,11 @@ final class List_Tags extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-tags',
-			'slug_label'     => __( 'MailerPress List Tags', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress List Tags', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-tags',
 			'args'           => array(
-				'label'               => __( 'List MailerPress tags', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of MailerPress tags with optional free-text search on tag name. Every tag id + name returned here is safe to reference in create-contact / update-contact / bulk-update-contacts (add_tags / remove_tags params).', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress tags', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of MailerPress tags with optional free-text search on tag name. Every tag id + name returned here is safe to reference in create-contact / update-contact / bulk-update-contacts (add_tags / remove_tags params).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

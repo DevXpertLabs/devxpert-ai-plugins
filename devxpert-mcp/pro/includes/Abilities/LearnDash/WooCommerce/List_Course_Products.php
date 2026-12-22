@@ -31,11 +31,11 @@ final class List_Course_Products extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-course-products',
-			'slug_label'     => __( 'LearnDash List Course Products', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Course Products', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-course-products',
 			'args'           => array(
-				'label'               => __( 'List the WooCommerce products that grant LearnDash access', 'devxpert-pro' ),
-				'description'         => __( 'List WooCommerce products that grant access to LearnDash courses or groups, with what each one grants. Pass course_id to find which products sell one specific course. Products reported with grants_nothing=true are purchasable but linked to no course or group, which is the usual cause of a learner who has paid and has no access. Requires both WooCommerce and the LearnDash WooCommerce Integration add-on.', 'devxpert-pro' ),
+				'label'               => __( 'List the WooCommerce products that grant LearnDash access', 'devxpert-mcp' ),
+				'description'         => __( 'List WooCommerce products that grant access to LearnDash courses or groups, with what each one grants. Pass course_id to find which products sell one specific course. Products reported with grants_nothing=true are purchasable but linked to no course or group, which is the usual cause of a learner who has paid and has no access. Requires both WooCommerce and the LearnDash WooCommerce Integration add-on.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

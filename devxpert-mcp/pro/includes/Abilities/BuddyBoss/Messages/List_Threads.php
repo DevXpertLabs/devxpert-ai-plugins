@@ -39,11 +39,11 @@ final class List_Threads extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-threads',
-			'slug_label'     => __( 'BuddyBoss List Message Threads', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Message Threads', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-threads',
 			'args'           => array(
-				'label'               => __( 'List one member\'s private message threads', 'devxpert-pro' ),
-				'description'         => __( 'Returns the message threads in one member\'s mailbox, with each thread\'s id, participants, unread count, message count and latest excerpt. user_id is REQUIRED and names whose mailbox to open: BuddyBoss has no site-wide message list, and leaving it off would quietly return the administrator\'s own inbox as though it were the community\'s. Reading another member\'s threads is permitted here because administrators hold bp_moderate, so treat it as the privacy-crossing action it is. Pass box=sentbox for what they sent, or type=unread to narrow.', 'devxpert-pro' ),
+				'label'               => __( 'List one member\'s private message threads', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the message threads in one member\'s mailbox, with each thread\'s id, participants, unread count, message count and latest excerpt. user_id is REQUIRED and names whose mailbox to open: BuddyBoss has no site-wide message list, and leaving it off would quietly return the administrator\'s own inbox as though it were the community\'s. Reading another member\'s threads is permitted here because administrators hold bp_moderate, so treat it as the privacy-crossing action it is. Pass box=sentbox for what they sent, or type=unread to narrow.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -115,7 +115,7 @@ final class List_Threads extends Ability_Definition {
 			$user_id = (int) ( $input['user_id'] ?? 0 );
 			if ( $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'user_id is required — it names whose mailbox to open. BuddyBoss has no site-wide message list, and omitting it would return your own inbox rather than the community\'s messages.', 'devxpert-pro' ),
+					__( 'user_id is required — it names whose mailbox to open. BuddyBoss has no site-wide message list, and omitting it would return your own inbox rather than the community\'s messages.', 'devxpert-mcp' ),
 					'devxpert_missing_user_id'
 				);
 			}
@@ -182,7 +182,7 @@ final class List_Threads extends Ability_Definition {
 					// Echoed deliberately: these threads belong to one mailbox,
 					// and a summary that omits whose would read as site-wide.
 					'mailbox_user_id' => $user_id,
-					'note'            => __( 'These are one member\'s threads only. BuddyBoss provides no site-wide message list; re-run per member to cover more.', 'devxpert-pro' ),
+					'note'            => __( 'These are one member\'s threads only. BuddyBoss provides no site-wide message list; re-run per member to cover more.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

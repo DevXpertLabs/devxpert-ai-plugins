@@ -51,11 +51,11 @@ final class Find_Workflows_Using extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'find-workflows-using',
-			'slug_label'     => __( 'Find MailerPress workflows using a tag or list', 'devxpert-pro' ),
+			'slug_label'     => __( 'Find MailerPress workflows using a tag or list', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/find-workflows-using',
 			'args'           => array(
-				'label'               => __( 'Find MailerPress workflows using a tag or list', 'devxpert-pro' ),
-				'description'         => __( 'Returns every automation that references a given tag or list — in a trigger, an action, or a condition — with the exact steps involved. Call this before renaming or deleting a tag or list: nothing else surfaces the dependency, and the id is stored under four different JSON shapes, so scanning by eye reliably misses cases. Pass `name` as well as `id` to also catch conditions that reference the tag or list by name.', 'devxpert-pro' ),
+				'label'               => __( 'Find MailerPress workflows using a tag or list', 'devxpert-mcp' ),
+				'description'         => __( 'Returns every automation that references a given tag or list — in a trigger, an action, or a condition — with the exact steps involved. Call this before renaming or deleting a tag or list: nothing else surfaces the dependency, and the id is stored under four different JSON shapes, so scanning by eye reliably misses cases. Pass `name` as well as `id` to also catch conditions that reference the tag or list by name.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -118,7 +118,7 @@ final class Find_Workflows_Using extends Ability_Definition {
 			if ( ! in_array( $type, array( 'tag', 'list' ), true ) || $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'type must be "tag" or "list", and a positive id is required.', 'devxpert-pro' ),
+					'message'    => __( 'type must be "tag" or "list", and a positive id is required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_lookup_input',
 				);
 			}
@@ -190,14 +190,14 @@ final class Find_Workflows_Using extends Ability_Definition {
 				$data['unreadable_steps'] = $unreadable;
 				$data['warning']          = sprintf(
 					/* translators: %d: number of steps whose settings could not be parsed */
-					__( '%d step(s) have settings that are not valid JSON and could not be searched, so this result is not exhaustive. Treat "safe to delete" with caution.', 'devxpert-pro' ),
+					__( '%d step(s) have settings that are not valid JSON and could not be searched, so this result is not exhaustive. Treat "safe to delete" with caution.', 'devxpert-mcp' ),
 					$unreadable
 				);
 				$data['safe_to_delete'] = false;
 			}
 
 			if ( '' === $name ) {
-				$data['note'] = __( 'Searched by id only. Condition rules can also reference a tag or list by name — pass `name` to cover those too.', 'devxpert-pro' );
+				$data['note'] = __( 'Searched by id only. Condition rules can also reference a tag or list by name — pass `name` to cover those too.', 'devxpert-mcp' );
 			}
 
 			return array(

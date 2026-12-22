@@ -36,11 +36,11 @@ final class Manage_Settings extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-settings',
-			'slug_label'     => __( 'MailerPress Manage Settings (omnibus)', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Manage Settings (omnibus)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/manage-settings',
 			'args'           => array(
-				'label'               => __( 'Manage MailerPress settings (omnibus)', 'devxpert-pro' ),
-				'description'         => __( 'Read / write MailerPress plugin settings via a single omnibus surface. `action` picks the operation: `get-active-provider` (info read), `connect-provider` (add or update a provider), `disconnect-provider` (drop the active provider), `set-primary-email-service` (choose active provider), `export-settings` (dump), `import-settings` (restore). Sub-params depend on the action — see per-action notes.', 'devxpert-pro' ),
+				'label'               => __( 'Manage MailerPress settings (omnibus)', 'devxpert-mcp' ),
+				'description'         => __( 'Read / write MailerPress plugin settings via a single omnibus surface. `action` picks the operation: `get-active-provider` (info read), `connect-provider` (add or update a provider), `disconnect-provider` (drop the active provider), `set-primary-email-service` (choose active provider), `export-settings` (dump), `import-settings` (restore). Sub-params depend on the action — see per-action notes.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -117,7 +117,7 @@ final class Manage_Settings extends Ability_Definition {
 				case 'connect-provider':
 					$key = trim( (string) ( $input['key'] ?? '' ) );
 					if ( '' === $key ) {
-						return array( 'success' => false, 'message' => __( '`key` is required for action=connect-provider.', 'devxpert-pro' ), 'error_code' => 'invalid_settings_input' );
+						return array( 'success' => false, 'message' => __( '`key` is required for action=connect-provider.', 'devxpert-mcp' ), 'error_code' => 'invalid_settings_input' );
 					}
 					$params = array( 'key' => $key );
 					if ( array_key_exists( 'activated', $input ) ) {
@@ -139,7 +139,7 @@ final class Manage_Settings extends Ability_Definition {
 				case 'set-primary-email-service':
 					$key = trim( (string) ( $input['key'] ?? '' ) );
 					if ( '' === $key ) {
-						return array( 'success' => false, 'message' => __( '`key` is required for action=set-primary-email-service.', 'devxpert-pro' ), 'error_code' => 'invalid_settings_input' );
+						return array( 'success' => false, 'message' => __( '`key` is required for action=set-primary-email-service.', 'devxpert-mcp' ), 'error_code' => 'invalid_settings_input' );
 					}
 					return MailerPress_Guard::to_envelope(
 						MailerPress_Guard::dispatch_rest( 'POST', 'set-primary-email-service', array( 'key' => $key ) )
@@ -163,7 +163,7 @@ final class Manage_Settings extends Ability_Definition {
 						$params['groups'] = array_values( array_map( 'strval', $input['groups'] ) );
 					}
 					if ( empty( $params['data'] ) ) {
-						return array( 'success' => false, 'message' => __( '`data` (non-empty) is required for action=import-settings.', 'devxpert-pro' ), 'error_code' => 'invalid_settings_input' );
+						return array( 'success' => false, 'message' => __( '`data` (non-empty) is required for action=import-settings.', 'devxpert-mcp' ), 'error_code' => 'invalid_settings_input' );
 					}
 					return MailerPress_Guard::to_envelope(
 						MailerPress_Guard::dispatch_rest( 'POST', 'import-settings', $params )
@@ -172,7 +172,7 @@ final class Manage_Settings extends Ability_Definition {
 				default:
 					return array(
 						'success'    => false,
-						'message'    => __( 'Unknown `action`. Valid: get-active-provider, connect-provider, disconnect-provider, set-primary-email-service, export-settings, import-settings.', 'devxpert-pro' ),
+						'message'    => __( 'Unknown `action`. Valid: get-active-provider, connect-provider, disconnect-provider, set-primary-email-service, export-settings, import-settings.', 'devxpert-mcp' ),
 						'error_code' => 'invalid_settings_action',
 					);
 			}

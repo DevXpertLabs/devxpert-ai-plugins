@@ -12,12 +12,10 @@
  *      nothing to publish. Note `HostDependencies::is_usable()` returns true
  *      when the sibling is absent (it means "not outdated"), which is why the
  *      presence check is explicit here.
- *   2. Freemius licence — this is a paid feature.
- *   3. the site-wide operator toggle.
+ *   2. the site-wide operator toggle.
  *
- * Every failure is a silent no-op. Nothing here ever prints an upsell: an
- * unlicensed site renders an empty string into its page rather than leaking a
- * marketing message into published content.
+ * Every failure is a silent no-op: the site renders an empty string into its
+ * page rather than an error message in published content.
  *
  * @package    Devxpert_Pro
  * @subpackage Includes\McpEmbeds
@@ -67,7 +65,6 @@ final class Mcp_Embeds {
 	 */
 	public static function is_enabled(): bool {
 		return self::host_is_present()
-			&& self::is_licensed()
 			&& self::is_toggled_on();
 	}
 
@@ -79,19 +76,6 @@ final class Mcp_Embeds {
 	public static function host_is_present(): bool {
 		return HostDependencies::is_present( HostDependencies::MCP_MANAGER )
 			&& HostDependencies::is_usable( HostDependencies::MCP_MANAGER );
-	}
-
-	/**
-	 * Does this install carry a usable Pro licence?
-	 *
-	 * Null-safe: `devxpert_pro()` returns null when the vendored Freemius SDK
-	 * is missing, which must not fatal.
-	 *
-	 * @since 0.11.0
-	 */
-	public static function is_licensed(): bool {
-		$fs = function_exists( 'devxpert_pro' ) ? \devxpert_pro() : null;
-		return null !== $fs && $fs->can_use_premium_code();
 	}
 
 	/**

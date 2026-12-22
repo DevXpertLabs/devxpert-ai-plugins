@@ -73,8 +73,8 @@ final class Remove_Site_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'Remove a site from this fleet', 'devxpert-pro' ),
-				'description'         => __( 'Stop managing one of the sites in this fleet. Identify it by the site key from "fleet/list-sites", or by its address. Call it once without "confirmed" to see which site would be removed and change nothing, then again with confirmed set to true. This stops this hub reaching the site; it does not revoke this hub\'s access on the site itself, which is done from that site\'s own Fleet settings.', 'devxpert-pro' ),
+				'label'               => __( 'Remove a site from this fleet', 'devxpert-mcp' ),
+				'description'         => __( 'Stop managing one of the sites in this fleet. Identify it by the site key from "fleet/list-sites", or by its address. Call it once without "confirmed" to see which site would be removed and change nothing, then again with confirmed set to true. This stops this hub reaching the site; it does not revoke this hub\'s access on the site itself, which is done from that site\'s own Fleet settings.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => self::input_schema(),
 				'output_schema'       => array( 'type' => 'object' ),
@@ -147,7 +147,7 @@ final class Remove_Site_Ability {
 		if ( '' === $needle ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_missing_site',
-				__( 'Name the site to remove — either its site key or its address.', 'devxpert-pro' ),
+				__( 'Name the site to remove — either its site key or its address.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -159,7 +159,7 @@ final class Remove_Site_Ability {
 				'devxpert_pro_fleet_unknown_site',
 				sprintf(
 					/* translators: %s: what the caller asked for. */
-					__( 'No site in this fleet matches "%s". Call "fleet/list-sites" to see what this hub manages.', 'devxpert-pro' ),
+					__( 'No site in this fleet matches "%s". Call "fleet/list-sites" to see what this hub manages.', 'devxpert-mcp' ),
 					$needle
 				),
 				array( 'status' => 404 )
@@ -175,7 +175,7 @@ final class Remove_Site_Ability {
 				'devxpert_pro_fleet_remove_failed',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s could not be removed. It may already have been removed by someone else.', 'devxpert-pro' ),
+					__( '%s could not be removed. It may already have been removed by someone else.', 'devxpert-mcp' ),
 					(string) $site['label']
 				),
 				array( 'status' => 500 )
@@ -190,7 +190,7 @@ final class Remove_Site_Ability {
 			'access_revoked' => false,
 			'message'        => sprintf(
 				/* translators: %s: site label. */
-				__( 'This hub no longer manages %s. The site still holds this hub\'s access key — to revoke it, remove this hub from that site\'s own Fleet settings.', 'devxpert-pro' ),
+				__( 'This hub no longer manages %s. The site still holds this hub\'s access key — to revoke it, remove this hub from that site\'s own Fleet settings.', 'devxpert-mcp' ),
 				(string) $site['label']
 			),
 		);
@@ -283,7 +283,7 @@ final class Remove_Site_Ability {
 			'site'                  => self::shape( $site ),
 			'message'               => sprintf(
 				/* translators: %s: site label. */
-				__( 'This would stop this hub managing %s. Nothing has been changed. Repeat the call with confirmed set to true once the person has agreed.', 'devxpert-pro' ),
+				__( 'This would stop this hub managing %s. Nothing has been changed. Repeat the call with confirmed set to true once the person has agreed.', 'devxpert-mcp' ),
 				(string) $site['label']
 			),
 		);

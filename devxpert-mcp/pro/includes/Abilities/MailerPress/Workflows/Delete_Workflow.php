@@ -31,11 +31,11 @@ final class Delete_Workflow extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-workflow',
-			'slug_label'     => __( 'Delete a MailerPress workflow', 'devxpert-pro' ),
+			'slug_label'     => __( 'Delete a MailerPress workflow', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/delete-workflow',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress workflow', 'devxpert-pro' ),
-				'description'         => __( 'Destructively delete a workflow + its steps + associated A/B tests. Requires `confirm_name` matching the workflow\'s current name — a defense-in-depth guardrail against id-only deletes.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress workflow', 'devxpert-mcp' ),
+				'description'         => __( 'Destructively delete a workflow + its steps + associated A/B tests. Requires `confirm_name` matching the workflow\'s current name — a defense-in-depth guardrail against id-only deletes.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -79,20 +79,20 @@ final class Delete_Workflow extends Ability_Definition {
 			$id           = (int) ( $input['id'] ?? 0 );
 			$confirm_name = (string) ( $input['confirm_name'] ?? '' );
 			if ( $id <= 0 ) {
-				return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_workflow_id' );
+				return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_workflow_id' );
 			}
 			if ( '' === $confirm_name ) {
-				return array( 'success' => false, 'message' => __( 'confirm_name is required.', 'devxpert-pro' ), 'error_code' => 'delete_guardrail_missing_confirm' );
+				return array( 'success' => false, 'message' => __( 'confirm_name is required.', 'devxpert-mcp' ), 'error_code' => 'delete_guardrail_missing_confirm' );
 			}
 
 			// Look up current name to enforce the guardrail.
 			$lookup = MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'workflows/' . $id, array() ) );
 			if ( empty( $lookup['success'] ) || empty( $lookup['data']['automation']['name'] ) ) {
-				return array( 'success' => false, 'message' => __( 'Workflow not found — cannot verify confirm_name.', 'devxpert-pro' ), 'error_code' => 'delete_guardrail_lookup_failed' );
+				return array( 'success' => false, 'message' => __( 'Workflow not found — cannot verify confirm_name.', 'devxpert-mcp' ), 'error_code' => 'delete_guardrail_lookup_failed' );
 			}
 			$actual_name = (string) $lookup['data']['automation']['name'];
 			if ( $actual_name !== $confirm_name ) {
-				return array( 'success' => false, 'message' => __( 'confirm_name does not match the workflow\'s current name.', 'devxpert-pro' ), 'error_code' => 'delete_guardrail_mismatch' );
+				return array( 'success' => false, 'message' => __( 'confirm_name does not match the workflow\'s current name.', 'devxpert-mcp' ), 'error_code' => 'delete_guardrail_mismatch' );
 			}
 
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'DELETE', 'workflows/' . $id, array() ) );

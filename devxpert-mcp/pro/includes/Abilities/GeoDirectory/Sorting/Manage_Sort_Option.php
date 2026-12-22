@@ -47,11 +47,11 @@ final class Manage_Sort_Option extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-sort-option',
-			'slug_label'     => __( 'GeoDirectory Manage Sort Option', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Manage Sort Option', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/manage-sort-option',
 			'args'           => array(
-				'label'               => __( 'Create, update, or reorder a GeoDirectory sort option', 'devxpert-pro' ),
-				'description'         => __( 'Manage the "Sort by" dropdown on archive and search pages. action=create adds an option, action=update edits one by id, action=reorder sets the dropdown order. Each sort direction is its own record, so making a field sortable both ways means creating two options. Call geodirectory/list-sort-options first for current ids. Deleting is a separate ability.', 'devxpert-pro' ),
+				'label'               => __( 'Create, update, or reorder a GeoDirectory sort option', 'devxpert-mcp' ),
+				'description'         => __( 'Manage the "Sort by" dropdown on archive and search pages. action=create adds an option, action=update edits one by id, action=reorder sets the dropdown order. Each sort direction is its own record, so making a field sortable both ways means creating two options. Call geodirectory/list-sort-options first for current ids. Deleting is a separate ability.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -171,7 +171,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 
 			return array(
 				'success'    => false,
-				'message'    => __( 'action must be one of: create, update, reorder.', 'devxpert-pro' ),
+				'message'    => __( 'action must be one of: create, update, reorder.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_invalid_action',
 			);
 		} catch ( \Throwable $e ) {
@@ -194,7 +194,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 		if ( ! $is_create && $id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=update requires the id of an existing sort option. Call geodirectory/list-sort-options to find it.', 'devxpert-pro' ),
+				'message'    => __( 'action=update requires the id of an existing sort option. Call geodirectory/list-sort-options to find it.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_sort_id',
 			);
 		}
@@ -205,7 +205,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 		if ( $is_create && ( '' === $htmlvar_name || '' === $frontend_title ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=create requires both htmlvar_name and frontend_title.', 'devxpert-pro' ),
+				'message'    => __( 'action=create requires both htmlvar_name and frontend_title.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_sort_args',
 			);
 		}
@@ -227,7 +227,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: field key, 2: sort direction */
-						__( 'A sort option for %1$s (%2$s) already exists. Direction is part of a sort option\'s identity, so update the existing one via geodirectory/list-sort-options instead of creating a duplicate.', 'devxpert-pro' ),
+						__( 'A sort option for %1$s (%2$s) already exists. Direction is part of a sort option\'s identity, so update the existing one via geodirectory/list-sort-options instead of creating a duplicate.', 'devxpert-mcp' ),
 						$htmlvar_name,
 						$direction
 					),
@@ -292,7 +292,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: 1: field key, 2: sort direction */
-					__( 'GeoDirectory skipped this write. A sort option for %1$s (%2$s) most likely already exists — direction is part of a sort option\'s identity, so check for an existing record with that exact pair via geodirectory/list-sort-options and update it instead.', 'devxpert-pro' ),
+					__( 'GeoDirectory skipped this write. A sort option for %1$s (%2$s) most likely already exists — direction is part of a sort option\'s identity, so check for an existing record with that exact pair via geodirectory/list-sort-options and update it instead.', 'devxpert-mcp' ),
 					$htmlvar_name,
 					$direction
 				),
@@ -334,7 +334,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 		if ( ! is_array( $order ) || array() === $order ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=reorder requires a non-empty `order` array.', 'devxpert-pro' ),
+				'message'    => __( 'action=reorder requires a non-empty `order` array.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_order',
 			);
 		}
@@ -359,7 +359,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: 1: number supplied, 2: number that exist */
-					__( 'Reorder needs the complete sort-option list: %1$d supplied but this listing type has %2$d. Position in the array becomes the new order, so omitting one would silently move it. Call geodirectory/list-sort-options and send them all.', 'devxpert-pro' ),
+					__( 'Reorder needs the complete sort-option list: %1$d supplied but this listing type has %2$d. Position in the array becomes the new order, so omitting one would silently move it. Call geodirectory/list-sort-options and send them all.', 'devxpert-mcp' ),
 					count( $order ),
 					$expected
 				),
@@ -374,7 +374,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 			if ( $option_id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Every entry in `order` needs a positive sort option id.', 'devxpert-pro' ),
+					'message'    => __( 'Every entry in `order` needs a positive sort option id.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_order_entry',
 				);
 			}

@@ -27,11 +27,11 @@ final class Track_Import_Progress extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'track-import-progress',
-			'slug_label'     => __( 'Track a MailerPress import batch\'s progress', 'devxpert-pro' ),
+			'slug_label'     => __( 'Track a MailerPress import batch\'s progress', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/track-import-progress',
 			'args'           => array(
-				'label'               => __( 'Track a MailerPress import batch\'s progress', 'devxpert-pro' ),
-				'description'         => __( 'Poll the status of an ongoing import batch. Returns processed / total counts + per-chunk status. Use for progress bars after import-contacts kicked off a batch.', 'devxpert-pro' ),
+				'label'               => __( 'Track a MailerPress import batch\'s progress', 'devxpert-mcp' ),
+				'description'         => __( 'Poll the status of an ongoing import batch. Returns processed / total counts + per-chunk status. Use for progress bars after import-contacts kicked off a batch.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -72,7 +72,7 @@ final class Track_Import_Progress extends Ability_Definition {
 		}
 		try {
 			$batch_id = (int) ( $input['batch_id'] ?? 0 );
-			if ( $batch_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive batch id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_batch_id' ); }
+			if ( $batch_id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive batch id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_batch_id' ); }
 			$params = array();
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'contacts/import/progress/' . $batch_id, $params ) );
 		} catch ( \Throwable $e ) {

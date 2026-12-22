@@ -31,11 +31,11 @@ final class Get_User_Progress extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-user-progress',
-			'slug_label'     => __( 'LearnDash Get User Progress', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get User Progress', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-user-progress',
 			'args'           => array(
-				'label'               => __( 'Get a learner\'s progress through a LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'Report how far a learner has got through one course: overall status and percentage, the completion date if finished, and a per-step breakdown showing which lessons, topics and quizzes are done. Pass include_steps=false for just the summary. Pass the learner as a user id, login or email.', 'devxpert-pro' ),
+				'label'               => __( 'Get a learner\'s progress through a LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'Report how far a learner has got through one course: overall status and percentage, the completion date if finished, and a per-step breakdown showing which lessons, topics and quizzes are done. Pass include_steps=false for just the summary. Pass the learner as a user id, login or email.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

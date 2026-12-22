@@ -31,11 +31,11 @@ final class Get_Media extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-media',
-			'slug_label'     => __( 'BuddyBoss Get Media', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Media', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-media',
 			'args'           => array(
-				'label'               => __( 'Get one photo, document or video', 'devxpert-pro' ),
-				'description'         => __( 'Returns a single media item with its owner, privacy, container and URL. Note that an item inside a group takes the group\'s visibility whatever its own privacy field says, so this reports the group alongside the privacy value rather than letting "public" be read at face value. Pass the same type you would to list-media.', 'devxpert-pro' ),
+				'label'               => __( 'Get one photo, document or video', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a single media item with its owner, privacy, container and URL. Note that an item inside a group takes the group\'s visibility whatever its own privacy field says, so this reports the group alongside the privacy value rather than letting "public" be read at face value. Pass the same type you would to list-media.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -87,14 +87,14 @@ final class Get_Media extends Ability_Definition {
 
 			if ( $media_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'media_id is required.', 'devxpert-pro' ),
+					__( 'media_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_media_id'
 				);
 			}
 
 			if ( null === $base ) {
 				return BuddyBoss_Guard::failure(
-					__( 'type must be photo, document or video.', 'devxpert-pro' ),
+					__( 'type must be photo, document or video.', 'devxpert-mcp' ),
 					'devxpert_invalid_type'
 				);
 			}
@@ -120,7 +120,7 @@ final class Get_Media extends Ability_Definition {
 				$data['effective_visibility'] = array(
 					'governed_by' => 'group',
 					'group_id'    => $item['group_id'],
-					'note'        => __( 'This item belongs to a group, so the group\'s privacy governs who can see it regardless of the privacy value above.', 'devxpert-pro' ),
+					'note'        => __( 'This item belongs to a group, so the group\'s privacy governs who can see it regardless of the privacy value above.', 'devxpert-mcp' ),
 				);
 			}
 

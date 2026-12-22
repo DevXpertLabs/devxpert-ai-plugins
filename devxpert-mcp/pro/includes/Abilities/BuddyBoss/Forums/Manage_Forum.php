@@ -47,11 +47,11 @@ final class Manage_Forum extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-forum',
-			'slug_label'     => __( 'BuddyBoss Manage Forum', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Forum', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-forum',
 			'args'           => array(
-				'label'               => __( 'Create or update a forum', 'devxpert-pro' ),
-				'description'         => __( 'Creates a forum or updates an existing one — title, description, parent, status, type and whether it is open or closed. Set type=category to make a container that holds other forums but accepts no topics of its own. Forums CANNOT be deleted through this suite: deleting one cascades into every topic and reply inside it, which is better done in wp-admin where the scale of it is visible. This ability writes the forum post type directly because BuddyBoss exposes no write route for forums, so unlike the rest of this group it performs its own bbPress capability checks.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a forum', 'devxpert-mcp' ),
+				'description'         => __( 'Creates a forum or updates an existing one — title, description, parent, status, type and whether it is open or closed. Set type=category to make a container that holds other forums but accepts no topics of its own. Forums CANNOT be deleted through this suite: deleting one cascades into every topic and reply inside it, which is better done in wp-admin where the scale of it is visible. This ability writes the forum post type directly because BuddyBoss exposes no write route for forums, so unlike the rest of this group it performs its own bbPress capability checks.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -125,7 +125,7 @@ final class Manage_Forum extends Ability_Definition {
 		try {
 			if ( ! function_exists( 'bbp_insert_forum' ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'bbPress forum functions are unavailable, so forums cannot be written on this site.', 'devxpert-pro' ),
+					__( 'bbPress forum functions are unavailable, so forums cannot be written on this site.', 'devxpert-mcp' ),
 					'devxpert_bbpress_unavailable'
 				);
 			}
@@ -134,7 +134,7 @@ final class Manage_Forum extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be create or update. Forums cannot be deleted through this suite.', 'devxpert-pro' ),
+					__( 'action must be create or update. Forums cannot be deleted through this suite.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -175,7 +175,7 @@ final class Manage_Forum extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === $title ) {
 					return BuddyBoss_Guard::failure(
-						__( 'create needs a title.', 'devxpert-pro' ),
+						__( 'create needs a title.', 'devxpert-mcp' ),
 						'devxpert_missing_title'
 					);
 				}
@@ -186,7 +186,7 @@ final class Manage_Forum extends Ability_Definition {
 			} else {
 				if ( $forum_id <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'update needs forum_id. Use list-forums to find it.', 'devxpert-pro' ),
+						__( 'update needs forum_id. Use list-forums to find it.', 'devxpert-mcp' ),
 						'devxpert_missing_forum_id'
 					);
 				}
@@ -204,7 +204,7 @@ final class Manage_Forum extends Ability_Definition {
 				return BuddyBoss_Guard::failure(
 					is_wp_error( $new_id )
 						? $new_id->get_error_message()
-						: __( 'bbPress did not return a forum id.', 'devxpert-pro' ),
+						: __( 'bbPress did not return a forum id.', 'devxpert-mcp' ),
 					'devxpert_forum_write_failed'
 				);
 			}
@@ -242,7 +242,7 @@ final class Manage_Forum extends Ability_Definition {
 					'action'   => $action,
 					'forum_id' => $new_id,
 					'forum'    => $forum,
-					'note'     => __( 'Forums are written directly through bbPress because BuddyBoss registers no forum write route. Deletion is not available here.', 'devxpert-pro' ),
+					'note'     => __( 'Forums are written directly through bbPress because BuddyBoss registers no forum write route. Deletion is not available here.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {
@@ -262,7 +262,7 @@ final class Manage_Forum extends Ability_Definition {
 		}
 
 		return BuddyBoss_Guard::failure(
-			__( 'You do not have bbPress\'s publish_forums capability, which is required to create a forum.', 'devxpert-pro' ),
+			__( 'You do not have bbPress\'s publish_forums capability, which is required to create a forum.', 'devxpert-mcp' ),
 			'devxpert_cannot_create_forum'
 		);
 	}
@@ -285,7 +285,7 @@ final class Manage_Forum extends Ability_Definition {
 		return BuddyBoss_Guard::failure(
 			sprintf(
 				/* translators: %d: forum id */
-				__( 'You do not have bbPress\'s edit_forum capability for forum %d.', 'devxpert-pro' ),
+				__( 'You do not have bbPress\'s edit_forum capability for forum %d.', 'devxpert-mcp' ),
 				$forum_id
 			),
 			'devxpert_cannot_edit_forum'

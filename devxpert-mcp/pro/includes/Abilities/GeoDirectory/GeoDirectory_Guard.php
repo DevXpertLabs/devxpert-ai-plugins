@@ -171,7 +171,7 @@ final class GeoDirectory_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: %s: GeoDirectory add-on name */
-				__( 'This ability requires the GeoDirectory %s add-on, which is not active on this site.', 'devxpert-pro' ),
+				__( 'This ability requires the GeoDirectory %s add-on, which is not active on this site.', 'devxpert-mcp' ),
 				$addon
 			),
 			'error_code' => 'geodirectory_addon_required',
@@ -234,7 +234,7 @@ final class GeoDirectory_Guard {
 	public static function unavailable_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'GeoDirectory is not active on this site. Install and activate GeoDirectory to use this ability.', 'devxpert-pro' ),
+			'message'    => __( 'GeoDirectory is not active on this site. Install and activate GeoDirectory to use this ability.', 'devxpert-mcp' ),
 			'error_code' => 'geodirectory_unavailable',
 		);
 	}
@@ -247,7 +247,7 @@ final class GeoDirectory_Guard {
 	public static function api_disabled_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( "GeoDirectory's REST API is disabled. Enable it under GeoDirectory → Settings → API before using this ability.", 'devxpert-pro' ),
+			'message'    => __( "GeoDirectory's REST API is disabled. Enable it under GeoDirectory → Settings → API before using this ability.", 'devxpert-mcp' ),
 			'error_code' => 'geodirectory_api_disabled',
 		);
 	}
@@ -264,9 +264,9 @@ final class GeoDirectory_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: 1: submitted post type, 2: comma-separated list of valid post types */
-				__( '%1$s is not a GeoDirectory listing type on this site. Valid types: %2$s.', 'devxpert-pro' ),
+				__( '%1$s is not a GeoDirectory listing type on this site. Valid types: %2$s.', 'devxpert-mcp' ),
 				'' === $post_type ? '(empty)' : $post_type,
-				empty( $known ) ? __( '(none registered)', 'devxpert-pro' ) : implode( ', ', $known )
+				empty( $known ) ? __( '(none registered)', 'devxpert-mcp' ) : implode( ', ', $known )
 			),
 			'error_code' => 'geodirectory_unknown_post_type',
 		);
@@ -281,7 +281,7 @@ final class GeoDirectory_Guard {
 	public static function exception_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'GeoDirectory ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-pro' ),
+			'message'    => __( 'GeoDirectory ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-mcp' ),
 			'error_code' => 'geodirectory_ability_exception',
 		);
 	}
@@ -361,7 +361,7 @@ final class GeoDirectory_Guard {
 				'success'    => false,
 				'message'    => is_array( $data ) && isset( $data['message'] )
 					? (string) $data['message']
-					: sprintf( /* translators: %d: HTTP status code */ __( 'GeoDirectory returned HTTP %d.', 'devxpert-pro' ), $status ),
+					: sprintf( /* translators: %d: HTTP status code */ __( 'GeoDirectory returned HTTP %d.', 'devxpert-mcp' ), $status ),
 				'error_code' => is_array( $data ) && isset( $data['code'] )
 					? (string) $data['code']
 					: 'geodirectory_error',
@@ -484,7 +484,7 @@ final class GeoDirectory_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: %s: the missing GeoDirectory function or class name */
-				__( 'GeoDirectory is active but %s is not loaded in this request, so this ability cannot run. This usually means the GeoDirectory version installed here does not provide it.', 'devxpert-pro' ),
+				__( 'GeoDirectory is active but %s is not loaded in this request, so this ability cannot run. This usually means the GeoDirectory version installed here does not provide it.', 'devxpert-mcp' ),
 				$symbol
 			),
 			'error_code' => 'geodirectory_api_missing',
@@ -563,7 +563,7 @@ final class GeoDirectory_Guard {
 				$params,
 				array(
 					'success'    => false,
-					'message'    => __( '`fields` must be an object of htmlvar_name => value pairs. Call geodirectory/list-listing-fields to see the valid keys for this listing type.', 'devxpert-pro' ),
+					'message'    => __( '`fields` must be an object of htmlvar_name => value pairs. Call geodirectory/list-listing-fields to see the valid keys for this listing type.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_fields',
 				),
 			);
@@ -579,7 +579,7 @@ final class GeoDirectory_Guard {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: %s: the rejected field key */
-							__( '`%s` is a reserved argument of this ability and cannot be set through `fields`. Pass it as a top-level argument instead.', 'devxpert-pro' ),
+							__( '`%s` is a reserved argument of this ability and cannot be set through `fields`. Pass it as a top-level argument instead.', 'devxpert-mcp' ),
 							$key
 						),
 						'error_code' => 'geodirectory_reserved_field_key',

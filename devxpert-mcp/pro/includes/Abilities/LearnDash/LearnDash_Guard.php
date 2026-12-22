@@ -219,7 +219,7 @@ final class LearnDash_Guard {
 	public static function unavailable_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'LearnDash LMS is not active on this site. Install and activate LearnDash to use this ability.', 'devxpert-pro' ),
+			'message'    => __( 'LearnDash LMS is not active on this site. Install and activate LearnDash to use this ability.', 'devxpert-mcp' ),
 			'error_code' => 'learndash_unavailable',
 		);
 	}
@@ -234,8 +234,8 @@ final class LearnDash_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: 1: installed LearnDash version, 2: minimum supported version */
-				__( 'LearnDash %1$s is older than the minimum supported version %2$s. Update LearnDash to use this ability.', 'devxpert-pro' ),
-				defined( 'LEARNDASH_VERSION' ) ? (string) LEARNDASH_VERSION : __( '(unknown)', 'devxpert-pro' ),
+				__( 'LearnDash %1$s is older than the minimum supported version %2$s. Update LearnDash to use this ability.', 'devxpert-mcp' ),
+				defined( 'LEARNDASH_VERSION' ) ? (string) LEARNDASH_VERSION : __( '(unknown)', 'devxpert-mcp' ),
 				self::MIN_VERSION
 			),
 			'error_code' => 'learndash_unsupported_version',
@@ -253,7 +253,7 @@ final class LearnDash_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: %s: LearnDash add-on name */
-				__( 'This ability requires the LearnDash %s add-on, which is not active on this site.', 'devxpert-pro' ),
+				__( 'This ability requires the LearnDash %s add-on, which is not active on this site.', 'devxpert-mcp' ),
 				$addon
 			),
 			'error_code' => 'learndash_addon_required',
@@ -272,7 +272,7 @@ final class LearnDash_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: 1: LearnDash entity type, 2: submitted post ID */
-				__( 'No %1$s found with ID %2$d on this site.', 'devxpert-pro' ),
+				__( 'No %1$s found with ID %2$d on this site.', 'devxpert-mcp' ),
 				$key,
 				$post_id
 			),
@@ -294,7 +294,7 @@ final class LearnDash_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: %s: LearnDash function or class name */
-				__( 'This ability expected LearnDash to provide %s, which is not available. The installed LearnDash version may be incompatible.', 'devxpert-pro' ),
+				__( 'This ability expected LearnDash to provide %s, which is not available. The installed LearnDash version may be incompatible.', 'devxpert-mcp' ),
 				$symbol
 			),
 			'error_code' => 'learndash_missing_api',
@@ -310,7 +310,7 @@ final class LearnDash_Guard {
 	public static function exception_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'LearnDash ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-pro' ),
+			'message'    => __( 'LearnDash ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-mcp' ),
 			'error_code' => 'learndash_ability_exception',
 		);
 	}
@@ -393,7 +393,7 @@ final class LearnDash_Guard {
 				'success'    => false,
 				'message'    => is_array( $data ) && isset( $data['message'] )
 					? (string) $data['message']
-					: sprintf( /* translators: %d: HTTP status code */ __( 'LearnDash returned HTTP %d.', 'devxpert-pro' ), $status ),
+					: sprintf( /* translators: %d: HTTP status code */ __( 'LearnDash returned HTTP %d.', 'devxpert-mcp' ), $status ),
 				'error_code' => is_array( $data ) && isset( $data['code'] )
 					? (string) $data['code']
 					: 'learndash_error',
@@ -811,8 +811,8 @@ final class LearnDash_Guard {
 			'ld30_active_theme'  => $ld30,
 			'widgets_registered' => true === $ld30,
 			'note'               => true === $ld30
-				? __( 'LD30 is the active LearnDash theme, so the widget group is offered in Elementor. Widgets marked context_gated additionally depend on which template type is being edited.', 'devxpert-pro' )
-				: __( 'The LearnDash widget group is NOT offered in Elementor: Widgets::register() returns early unless LD30 is the active LearnDash theme. The widgets below still exist in the add-on, but nothing will register them until the theme is switched.', 'devxpert-pro' ),
+				? __( 'LD30 is the active LearnDash theme, so the widget group is offered in Elementor. Widgets marked context_gated additionally depend on which template type is being edited.', 'devxpert-mcp' )
+				: __( 'The LearnDash widget group is NOT offered in Elementor: Widgets::register() returns early unless LD30 is the active LearnDash theme. The widgets below still exist in the add-on, but nothing will register them until the theme is switched.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -1330,7 +1330,7 @@ final class LearnDash_Guard {
 				self::failure(
 					sprintf(
 						/* translators: %s: the submitted user reference */
-						__( 'No WordPress user matches %s. Pass a user id, login or email address.', 'devxpert-pro' ),
+						__( 'No WordPress user matches %s. Pass a user id, login or email address.', 'devxpert-mcp' ),
 						'' === trim( (string) $raw ) ? '(empty)' : '"' . (string) $raw . '"'
 					),
 					'learndash_user_not_found'
@@ -1386,7 +1386,7 @@ final class LearnDash_Guard {
 		return self::failure(
 			sprintf(
 				/* translators: %d: course or group post id */
-				__( 'LearnDash could not load %d as an enrollable product. It must be a published course or group.', 'devxpert-pro' ),
+				__( 'LearnDash could not load %d as an enrollable product. It must be a published course or group.', 'devxpert-mcp' ),
 				$post_id
 			),
 			'learndash_product_unavailable'
@@ -1410,7 +1410,7 @@ final class LearnDash_Guard {
 
 		if ( '' === $submitted ) {
 			return self::failure(
-				__( "A confirm_user_email matching the target learner's email address is required for this destructive ability.", 'devxpert-pro' ),
+				__( "A confirm_user_email matching the target learner's email address is required for this destructive ability.", 'devxpert-mcp' ),
 				'invalid_delete_input'
 			);
 		}
@@ -1419,7 +1419,7 @@ final class LearnDash_Guard {
 			return self::failure(
 				sprintf(
 					/* translators: 1: submitted email, 2: the user's actual email */
-					__( 'confirm_user_email %1$s does not match user %2$s. Nothing was changed.', 'devxpert-pro' ),
+					__( 'confirm_user_email %1$s does not match user %2$s. Nothing was changed.', 'devxpert-mcp' ),
 					'"' . $submitted . '"',
 					'"' . $actual . '"'
 				),
@@ -1480,7 +1480,7 @@ final class LearnDash_Guard {
 
 		if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 			return self::failure(
-				__( 'action must be either "create" or "update".', 'devxpert-pro' ),
+				__( 'action must be either "create" or "update".', 'devxpert-mcp' ),
 				'learndash_invalid_action'
 			);
 		}
@@ -1498,7 +1498,7 @@ final class LearnDash_Guard {
 				return self::failure(
 					sprintf(
 						/* translators: %s: LearnDash entity label */
-						__( 'A non-empty title is required to create a %s.', 'devxpert-pro' ),
+						__( 'A non-empty title is required to create a %s.', 'devxpert-mcp' ),
 						$label
 					),
 					'learndash_missing_title'
@@ -1519,7 +1519,7 @@ final class LearnDash_Guard {
 
 			if ( empty( $payload ) && empty( $input['settings'] ) ) {
 				return self::failure(
-					__( 'Nothing to update — supply at least one post field or a settings object.', 'devxpert-pro' ),
+					__( 'Nothing to update — supply at least one post field or a settings object.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}
@@ -1540,7 +1540,7 @@ final class LearnDash_Guard {
 			return self::failure(
 				sprintf(
 					/* translators: %s: LearnDash entity label */
-					__( 'The %s was written but could not be read back. Check the WordPress debug log.', 'devxpert-pro' ),
+					__( 'The %s was written but could not be read back. Check the WordPress debug log.', 'devxpert-mcp' ),
 					$label
 				),
 				'learndash_write_readback_failed'
@@ -1612,7 +1612,7 @@ final class LearnDash_Guard {
 			return self::failure(
 				sprintf(
 					/* translators: %s: LearnDash entity label */
-					__( 'WordPress refused to delete the %s. It may already be gone, or a plugin blocked the deletion.', 'devxpert-pro' ),
+					__( 'WordPress refused to delete the %s. It may already be gone, or a plugin blocked the deletion.', 'devxpert-mcp' ),
 					$label
 				),
 				'learndash_delete_failed'
@@ -1651,7 +1651,7 @@ final class LearnDash_Guard {
 
 		if ( '' === $submitted ) {
 			return self::failure(
-				__( 'A confirm_title matching the record\'s current title is required for this destructive ability.', 'devxpert-pro' ),
+				__( 'A confirm_title matching the record\'s current title is required for this destructive ability.', 'devxpert-mcp' ),
 				'invalid_delete_input'
 			);
 		}
@@ -1660,7 +1660,7 @@ final class LearnDash_Guard {
 			return self::failure(
 				sprintf(
 					/* translators: 1: submitted confirmation, 2: the record's actual title */
-					__( 'confirm_title %1$s does not match the record\'s current title %2$s. Nothing was deleted.', 'devxpert-pro' ),
+					__( 'confirm_title %1$s does not match the record\'s current title %2$s. Nothing was deleted.', 'devxpert-mcp' ),
 					'"' . $submitted . '"',
 					'"' . $actual . '"'
 				),
@@ -1714,7 +1714,7 @@ final class LearnDash_Guard {
 	public static function rest_disabled_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( "This ability writes through LearnDash's own REST controller so the question's ProQuiz record stays in sync, but LearnDash's REST API is disabled. Enable it under LearnDash → Settings → REST API, or create the question in wp-admin.", 'devxpert-pro' ),
+			'message'    => __( "This ability writes through LearnDash's own REST controller so the question's ProQuiz record stays in sync, but LearnDash's REST API is disabled. Enable it under LearnDash → Settings → REST API, or create the question in wp-admin.", 'devxpert-mcp' ),
 			'error_code' => 'learndash_rest_disabled',
 		);
 	}

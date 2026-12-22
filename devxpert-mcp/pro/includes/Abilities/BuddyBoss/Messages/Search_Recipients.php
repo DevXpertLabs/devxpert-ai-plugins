@@ -32,11 +32,11 @@ final class Search_Recipients extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'search-recipients',
-			'slug_label'     => __( 'BuddyBoss Search Message Recipients', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Search Message Recipients', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/search-recipients',
 			'args'           => array(
-				'label'               => __( 'Find members who can be messaged', 'devxpert-pro' ),
-				'description'         => __( 'Searches for members who are able to RECEIVE a private message, which is narrower than the member directory: a site can restrict messaging to connections or to members of shared groups, and blocks are honoured, so somebody list-members returns may still be unreachable. Use this before send-message to resolve names to ids and to find out in advance whether the message can be delivered at all.', 'devxpert-pro' ),
+				'label'               => __( 'Find members who can be messaged', 'devxpert-mcp' ),
+				'description'         => __( 'Searches for members who are able to RECEIVE a private message, which is narrower than the member directory: a site can restrict messaging to connections or to members of shared groups, and blocks are honoured, so somebody list-members returns may still be unreachable. Use this before send-message to resolve names to ids and to find out in advance whether the message can be delivered at all.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -114,7 +114,7 @@ final class Search_Recipients extends Ability_Definition {
 					'returned'   => count( $rows ),
 					'total'      => BuddyBoss_Guard::total_from( $response ),
 					'note'       => empty( $rows )
-						? __( 'Nobody matched. This list is restricted to members who can actually be messaged, so a member who exists may still be absent here because of the site\'s messaging rules or a block.', 'devxpert-pro' )
+						? __( 'Nobody matched. This list is restricted to members who can actually be messaged, so a member who exists may still be absent here because of the site\'s messaging rules or a block.', 'devxpert-mcp' )
 						: null,
 				)
 			);

@@ -28,11 +28,11 @@ final class Rename_List extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'rename-list',
-			'slug_label'     => __( 'MailerPress Rename List', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Rename List', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/rename-list',
 			'args'           => array(
-				'label'               => __( 'Rename a MailerPress subscriber list', 'devxpert-pro' ),
-				'description'         => __( 'Rename an existing MailerPress subscriber list. Accepts a `name` param for consistency with other rename abilities; MailerPress\'s underlying endpoint reads it as `title` (translated internally).', 'devxpert-pro' ),
+				'label'               => __( 'Rename a MailerPress subscriber list', 'devxpert-mcp' ),
+				'description'         => __( 'Rename an existing MailerPress subscriber list. Accepts a `name` param for consistency with other rename abilities; MailerPress\'s underlying endpoint reads it as `title` (translated internally).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -87,7 +87,7 @@ final class Rename_List extends Ability_Definition {
 			if ( $id <= 0 || '' === $name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'positive list id and name (non-empty) are both required.', 'devxpert-pro' ),
+					'message'    => __( 'positive list id and name (non-empty) are both required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_rename_input',
 				);
 			}

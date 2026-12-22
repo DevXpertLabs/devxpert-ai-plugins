@@ -28,11 +28,11 @@ final class List_Workflows extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-workflows',
-			'slug_label'     => __( 'List MailerPress workflows', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress workflows', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-workflows',
 			'args'           => array(
-				'label'               => __( 'List MailerPress workflows', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of MailerPress workflows (automations). Filters by status + trigger_type. Each row includes stats + A/B test info. Non-standard MailerPress param name `perPages` is translated from our clean `per_page`. `status` values are unvalidated server-side; agents should filter to known workflow statuses (DRAFT, ENABLED, DISABLED).', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress workflows', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of MailerPress workflows (automations). Filters by status + trigger_type. Each row includes stats + A/B test info. Non-standard MailerPress param name `perPages` is translated from our clean `per_page`. `status` values are unvalidated server-side; agents should filter to known workflow statuses (DRAFT, ENABLED, DISABLED).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

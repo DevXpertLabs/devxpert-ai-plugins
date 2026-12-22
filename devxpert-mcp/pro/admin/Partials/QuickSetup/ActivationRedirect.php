@@ -1,39 +1,33 @@
 <?php
 /**
  * ActivationRedirect — one-shot redirect to the missing-dependency Quick
- * Setup wizard after license activation.
+ * Setup wizard after activation.
  *
  * Feature 012: state-based trigger. On every `admin_init`, checks whether
  * the wizard should render "right now" and redirects if so. State is
- * persistent (option-backed) rather than transient-based, because Freemius's
- * `fs_after_connect_<slug>` fires inconsistently across activation paths
- * (fresh opt-in vs license entry vs premium reactivation) and would often
- * mis-time the transient.
+ * persistent (option-backed) rather than transient-based, so a missed
+ * request cannot mis-time it.
  *
  * `admin_init` fires on far more than real page views — `admin-ajax.php`
  * fires it too (wp-admin/admin-ajax.php:45), as do cron, REST and XML-RPC
  * requests. Because the "shown" option is a permanent one-shot, burning it
- * on a request whose response the browser throws away (a Heartbeat POST, one
- * of Freemius's own opt-in AJAX calls) spends the wizard forever without the
+ * on a request whose response the browser throws away (a Heartbeat POST)
+ * spends the wizard forever without the
  * operator ever seeing it. Guard 1 exists to stop exactly that.
  *
  * Guards (all must pass to redirect):
  *   1. This is a real, navigable admin page view: not AJAX / cron / REST /
  *      XML-RPC / autosave, a GET request, and not one of core's non-viewable
  *      admin endpoints (update.php, options.php, admin-post.php, …).
- *   2. Not mid-Freemius-action (`?fs_action=…`) — let the SDK finish its own
- *      `admin_init` work and land the operator on a real screen first; we
- *      catch them on the next page view.
- *   3. Not already on the wizard page (would loop forever).
- *   4. Not a bulk-plugin-activation flow (`?activate-multi=true`) — leave the
+ *   2. Not already on the wizard page (would loop forever).
+ *   3. Not a bulk-plugin-activation flow (`?activate-multi=true`) — leave the
  *      operator's multi-plugin activate flow alone.
- *   5. Not network-admin (no single activating user in network-wide flows).
- *   6. Current user can `manage_options`.
- *   7. Freemius license is active (`devxpert_pro()->can_use_premium_code()`).
- *   8. mcp-manager is neither site-active nor network-active.
- *   9. The persistent `devxpert_pro_setup_wizard_shown` option is not set
+ *   4. Not network-admin (no single activating user in network-wide flows).
+ *   5. Current user can `manage_options`.
+ *   6. mcp-manager is neither site-active nor network-active.
+ *   7. The persistent `devxpert_pro_setup_wizard_shown` option is not set
  *      (we've never redirected this install to the wizard before).
- *  10. The persistent `devxpert_pro_setup_wizard_dismissed` option is not set
+ *   8. The persistent `devxpert_pro_setup_wizard_dismissed` option is not set
  *      (operator clicked Exit / Continue without installing previously).
  *
  * The "shown" option is NOT written here. It is written by
@@ -96,7 +90,7 @@ final class ActivationRedirect {
 
 	/**
 	 * `admin_init` callback (priority 5). Redirects to the Quick Setup wizard
-	 * on the first admin request after license activation, if mcp-manager is
+	 * on the first admin request after activation, if mcp-manager is
 	 * still missing and the operator hasn't dismissed the wizard before.
 	 *
 	 * Deliberately thin: the decision lives in {@see self::should_redirect()}
@@ -131,14 +125,6 @@ final class ActivationRedirect {
 			return false;
 		}
 
-		// Freemius owns the request while it is processing its own action;
-		// redirecting out from under it would abort the opt-in. We pick the
-		// operator up on the next page view instead.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_GET['fs_action'] ) ) {
-			return false;
-		}
-
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( isset( $_GET['page'] ) && QuickSetupPage::PAGE_SLUG === $_GET['page'] ) {
 			return false;
@@ -154,10 +140,6 @@ final class ActivationRedirect {
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			return false;
-		}
-
-		if ( ! function_exists( 'devxpert_pro' ) || ! \devxpert_pro()->can_use_premium_code() ) {
 			return false;
 		}
 
@@ -208,53 +190,6 @@ final class ActivationRedirect {
 		set_transient( self::ATTEMPTS_TRANSIENT, $attempts + 1, 5 * MINUTE_IN_SECONDS );
 
 		return true;
-	}
-
-	/**
-	 * Freemius `after_license_change` / `after_account_connection` callback —
-	 * re-arm the wizard whenever a licence is newly activated.
-	 *
-	 * The `admin_init` check below is state-based and fires once per install:
-	 * after the operator has seen the wizard (or dismissed it), the persistent
-	 * options keep it shut for good. That is right for a single lifecycle, but
-	 * wrong across licence activations — an operator who opts out and
-	 * re-activates, or activates a licence on a site where the wizard was
-	 * dismissed months ago, should be walked through setup again if the
-	 * dependency is still missing.
-	 *
-	 * Clearing the two options here re-arms the state check; the redirect
-	 * itself still happens on the next navigable page view, with all its
-	 * guards intact. That keeps the reliable delivery path and adds the
-	 * event only as a trigger — deliberately NOT the reverse. Freemius fires
-	 * these actions inconsistently across activation paths (fresh opt-in vs
-	 * licence entry vs premium reactivation), so an event-only design would
-	 * miss activations outright. Belt and braces: if the event never fires,
-	 * first-time activation is still covered by the state check alone.
-	 *
-	 * @param mixed $context `after_license_change` passes a plan-transition
-	 *                       label (string); `after_account_connection` passes
-	 *                       an FS_User object. Typed loosely on purpose.
-	 * @return void
-	 */
-	public function rearm_on_license_change( $context = 'upgraded' ): void {
-		// Only re-arm when the operator GAINED access. `after_license_change`
-		// also fires on downgrade, expiry and routine syncs — re-showing a
-		// setup wizard because a licence quietly renewed would be noise.
-		//
-		// A non-string $context means we were called from
-		// `after_account_connection`, which passes an FS_User: a fresh
-		// connection is always a gain, so there is nothing to filter on.
-		if ( is_string( $context ) ) {
-			$gained = array( 'upgraded', 'changed', 'trial_started' );
-
-			if ( ! in_array( $context, $gained, true ) ) {
-				return;
-			}
-		}
-
-		delete_option( self::SHOWN_OPTION );
-		delete_option( QuickSetupPage::DISMISS_OPTION );
-		delete_transient( self::ATTEMPTS_TRANSIENT );
 	}
 
 	/**

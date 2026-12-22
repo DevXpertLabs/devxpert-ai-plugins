@@ -41,11 +41,11 @@ final class List_Locations extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-locations',
-			'slug_label'     => __( 'GeoDirectory List Locations', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Locations', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-locations',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory locations', 'devxpert-pro' ),
-				'description'         => __( 'List the countries, regions, cities, or neighbourhoods configured on this site. Requires the Location Manager add-on. Note that countries, regions and cities are not separate records — each row is a city carrying its region and country, so the country and region views are projections over the same data.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory locations', 'devxpert-mcp' ),
+				'description'         => __( 'List the countries, regions, cities, or neighbourhoods configured on this site. Requires the Location Manager add-on. Note that countries, regions and cities are not separate records — each row is a city carrying its region and country, so the country and region views are projections over the same data.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -144,7 +144,7 @@ final class List_Locations extends Ability_Definition {
 			if ( 'neighbourhoods' === $type && ! GeoDirectory_Guard::has_neighbourhoods() ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Neighbourhoods are not enabled on this site, so no neighbourhood data exists. Enable them under GeoDirectory → Settings → Locations (the "lm_enable_neighbourhoods" option) first.', 'devxpert-pro' ),
+					'message'    => __( 'Neighbourhoods are not enabled on this site, so no neighbourhood data exists. Enable them under GeoDirectory → Settings → Locations (the "lm_enable_neighbourhoods" option) first.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_neighbourhoods_disabled',
 				);
 			}
@@ -178,7 +178,7 @@ final class List_Locations extends Ability_Definition {
 				);
 
 				if ( in_array( $type, array( 'countries', 'regions' ), true ) ) {
-					$envelope['data']['note'] = __( 'Countries and regions are projections over the city rows in post_locations, not records of their own — there is no id to update or delete at this level.', 'devxpert-pro' );
+					$envelope['data']['note'] = __( 'Countries and regions are projections over the city rows in post_locations, not records of their own — there is no id to update or delete at this level.', 'devxpert-mcp' );
 				}
 			}
 

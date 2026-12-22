@@ -115,8 +115,8 @@ final class Ability_Support {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'Fleet', 'devxpert-pro' ),
-				'description' => __( 'Run abilities on other WordPress sites this one manages.', 'devxpert-pro' ),
+				'label'       => __( 'Fleet', 'devxpert-mcp' ),
+				'description' => __( 'Run abilities on other WordPress sites this one manages.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -158,7 +158,7 @@ final class Ability_Support {
 		if ( ! self::can_dispatch() ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_forbidden',
-				__( 'You do not have permission to use the fleet.', 'devxpert-pro' ),
+				__( 'You do not have permission to use the fleet.', 'devxpert-mcp' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -166,7 +166,7 @@ final class Ability_Support {
 		if ( ! Fleet::is_enabled() ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_disabled',
-				__( 'Fleet is switched off on this site.', 'devxpert-pro' ),
+				__( 'Fleet is switched off on this site.', 'devxpert-mcp' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -187,7 +187,7 @@ final class Ability_Support {
 		if ( '' === $key ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_incomplete',
-				__( 'Name the site. Call "fleet/list-sites" to see the keys.', 'devxpert-pro' ),
+				__( 'Name the site. Call "fleet/list-sites" to see the keys.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -199,7 +199,7 @@ final class Ability_Support {
 				'devxpert_pro_fleet_unknown_site',
 				sprintf(
 					/* translators: %s: the site key that was asked for. */
-					__( 'No managed site called "%s". Call "fleet/list-sites" to see the keys.', 'devxpert-pro' ),
+					__( 'No managed site called "%s". Call "fleet/list-sites" to see the keys.', 'devxpert-mcp' ),
 					$key
 				),
 				array( 'status' => 404 )
@@ -235,7 +235,7 @@ final class Ability_Support {
 				'devxpert_pro_fleet_unreadable_tools',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s answered, but not with a tool list this hub could read. It may be running an older adapter — call a tool on it directly if you know the name.', 'devxpert-pro' ),
+					__( '%s answered, but not with a tool list this hub could read. It may be running an older adapter — call a tool on it directly if you know the name.', 'devxpert-mcp' ),
 					(string) $site['label']
 				),
 				array( 'status' => 502 )
@@ -341,13 +341,13 @@ final class Ability_Support {
 			'message'         => Risk::DESTRUCTIVE === $risk
 				? sprintf(
 					/* translators: 1: tool name, 2: list of site names. */
-					__( '"%1$s" removes or replaces things, and would run on: %2$s. Show this list to the person and repeat the call with confirmed=true only if they agree.', 'devxpert-pro' ),
+					__( '"%1$s" removes or replaces things, and would run on: %2$s. Show this list to the person and repeat the call with confirmed=true only if they agree.', 'devxpert-mcp' ),
 					$subject,
 					implode( ', ', $names )
 				)
 				: sprintf(
 					/* translators: 1: tool name, 2: list of site names. */
-					__( '"%1$s" changes these sites: %2$s. Show this list to the person and repeat the call with confirmed=true only if they agree.', 'devxpert-pro' ),
+					__( '"%1$s" changes these sites: %2$s. Show this list to the person and repeat the call with confirmed=true only if they agree.', 'devxpert-mcp' ),
 					$subject,
 					implode( ', ', $names )
 				),
@@ -463,7 +463,7 @@ final class Ability_Support {
 				'This site also manages %d other WordPress site. Call "fleet/list-sites" to see it, then "fleet/site-tools" for what it can do and "fleet/call-site" to run one of those tools on it.',
 				'This site also manages %d other WordPress sites. Call "fleet/list-sites" to list them, then "fleet/site-tools" for what one can do and "fleet/call-site" to run one of those tools on it.',
 				$count,
-				'devxpert-pro'
+				'devxpert-mcp'
 			),
 			$count
 		);

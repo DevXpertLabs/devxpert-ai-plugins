@@ -174,8 +174,8 @@ CSS;
 	 * @return string Rendered HTML, or '' when a gate refuses.
 	 */
 	public function render_shortcode( $atts_raw ): string {
-		// Host present, licensed, operator toggle on. A failed gate renders an
-		// empty string — never an upsell in someone's published page.
+		// Host present, operator toggle on. A failed gate renders an empty
+		// string in someone's published page.
 		if ( ! Mcp_Embeds::is_enabled() ) {
 			return '';
 		}
@@ -184,7 +184,7 @@ CSS;
 			array(
 				'heading'          => '',
 				'show_description' => '1',
-				'empty_message'    => __( 'You do not have access to any MCP server yet.', 'devxpert-pro' ),
+				'empty_message'    => __( 'You do not have access to any MCP server yet.', 'devxpert-mcp' ),
 			),
 			is_array( $atts_raw ) ? $atts_raw : array(),
 			self::SHORTCODE_TAG

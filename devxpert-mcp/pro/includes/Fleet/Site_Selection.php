@@ -66,7 +66,7 @@ final class Site_Selection {
 		if ( array() === $roster ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_empty',
-				__( 'No sites are connected yet. Connect one from Devxpert → Fleet first.', 'devxpert-pro' )
+				__( 'No sites are connected yet. Connect one from Devxpert → Fleet first.', 'devxpert-mcp' )
 			);
 		}
 
@@ -77,7 +77,7 @@ final class Site_Selection {
 		if ( ! is_array( $selection ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_selection',
-				__( 'Say which sites to use: a list of site keys, or "all". Call "fleet/list-sites" first to see the keys.', 'devxpert-pro' )
+				__( 'Say which sites to use: a list of site keys, or "all". Call "fleet/list-sites" first to see the keys.', 'devxpert-mcp' )
 			);
 		}
 
@@ -94,7 +94,7 @@ final class Site_Selection {
 		if ( array() === $wanted ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_selection',
-				__( 'That list held no site keys. Call "fleet/list-sites" to see which keys exist.', 'devxpert-pro' )
+				__( 'That list held no site keys. Call "fleet/list-sites" to see which keys exist.', 'devxpert-mcp' )
 			);
 		}
 
@@ -120,7 +120,7 @@ final class Site_Selection {
 				'devxpert_pro_fleet_unknown_site',
 				sprintf(
 					/* translators: 1: comma-separated unknown keys, 2: comma-separated known keys. */
-					__( 'No connected site is called %1$s. The sites available are: %2$s', 'devxpert-pro' ),
+					__( 'No connected site is called %1$s. The sites available are: %2$s', 'devxpert-mcp' ),
 					implode( ', ', $unknown ),
 					implode( ', ', array_keys( $by_key ) )
 				)
@@ -181,7 +181,7 @@ final class Site_Selection {
 			'devxpert_pro_fleet_too_many',
 			sprintf(
 				/* translators: 1: requested count, 2: the ceiling. */
-				__( 'That selects %1$d sites and one call may touch at most %2$d. Name the sites explicitly, in batches.', 'devxpert-pro' ),
+				__( 'That selects %1$d sites and one call may touch at most %2$d. Name the sites explicitly, in batches.', 'devxpert-mcp' ),
 				count( $sites ),
 				self::MAX_TARGETS
 			)

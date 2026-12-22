@@ -44,11 +44,11 @@ final class Manage_Achievement extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-achievement',
-			'slug_label'     => __( 'LearnDash Manage Achievement', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Achievement', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-achievement',
 			'args'           => array(
-				'label'               => __( 'Create or update a LearnDash achievement', 'devxpert-pro' ),
-				'description'         => __( 'Create a new achievement badge or update an existing one. Set action=create with a title and trigger, or action=update with an achievement_id. The trigger decides what earns it — see list-achievement-triggers for the valid keys. Scope it with course_id, lesson_id, topic_id, quiz_id or group_id: pass a post id to restrict it, the string "all" as a wildcard, or omit for triggers where it does not apply. Set occurrences to 0 for unlimited repeats. Note that an achievement only fires when published, so status defaults to publish here rather than draft.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a LearnDash achievement', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new achievement badge or update an existing one. Set action=create with a title and trigger, or action=update with an achievement_id. The trigger decides what earns it — see list-achievement-triggers for the valid keys. Scope it with course_id, lesson_id, topic_id, quiz_id or group_id: pass a post id to restrict it, the string "all" as a wildcard, or omit for triggers where it does not apply. Set occurrences to 0 for unlimited repeats. Note that an achievement only fires when published, so status defaults to publish here rather than draft.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -160,7 +160,7 @@ final class Manage_Achievement extends Ability_Definition {
 			$action = trim( (string) ( $input['action'] ?? '' ) );
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return LearnDash_Guard::failure(
-					__( 'action must be either "create" or "update".', 'devxpert-pro' ),
+					__( 'action must be either "create" or "update".', 'devxpert-mcp' ),
 					'learndash_invalid_action'
 				);
 			}
@@ -172,7 +172,7 @@ final class Manage_Achievement extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: submitted trigger, 2: comma-separated list of valid triggers */
-						__( '%1$s is not a trigger on this site. Valid triggers: %2$s.', 'devxpert-pro' ),
+						__( '%1$s is not a trigger on this site. Valid triggers: %2$s.', 'devxpert-mcp' ),
 						'"' . $new_trigger . '"',
 						implode( ', ', array_keys( $triggers ) )
 					),
@@ -185,14 +185,14 @@ final class Manage_Achievement extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
 					return LearnDash_Guard::failure(
-						__( 'A non-empty title is required to create an achievement.', 'devxpert-pro' ),
+						__( 'A non-empty title is required to create an achievement.', 'devxpert-mcp' ),
 						'learndash_missing_title'
 					);
 				}
 
 				if ( '' === $new_trigger ) {
 					return LearnDash_Guard::failure(
-						__( 'A trigger is required to create an achievement — without one it can never be earned. See list-achievement-triggers.', 'devxpert-pro' ),
+						__( 'A trigger is required to create an achievement — without one it can never be earned. See list-achievement-triggers.', 'devxpert-mcp' ),
 						'learndash_missing_trigger'
 					);
 				}
@@ -238,7 +238,7 @@ final class Manage_Achievement extends Ability_Definition {
 
 			if ( ! $post instanceof \WP_Post ) {
 				return LearnDash_Guard::failure(
-					__( 'The achievement was written but could not be read back. Check the WordPress debug log.', 'devxpert-pro' ),
+					__( 'The achievement was written but could not be read back. Check the WordPress debug log.', 'devxpert-mcp' ),
 					'learndash_write_readback_failed'
 				);
 			}
@@ -285,7 +285,7 @@ final class Manage_Achievement extends Ability_Definition {
 
 			if ( 'publish' !== $post->post_status ) {
 				$data['warnings'] = array(
-					__( 'This achievement is not published, so it will never be awarded and will not count toward points totals.', 'devxpert-pro' ),
+					__( 'This achievement is not published, so it will never be awarded and will not count toward points totals.', 'devxpert-mcp' ),
 				);
 			}
 

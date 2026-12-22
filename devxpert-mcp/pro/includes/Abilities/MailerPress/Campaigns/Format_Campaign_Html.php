@@ -27,11 +27,11 @@ final class Format_Campaign_Html extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'format-campaign-html',
-			'slug_label'     => __( 'Format / validate MailerPress campaign HTML', 'devxpert-pro' ),
+			'slug_label'     => __( 'Format / validate MailerPress campaign HTML', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/format-campaign-html',
 			'args'           => array(
-				'label'               => __( 'Format / validate MailerPress campaign HTML', 'devxpert-pro' ),
-				'description'         => __( 'Runs MailerPress\'s HtmlParser::replaceVariables() on the given HTML. Merge-tag validation + tracking-pixel injection preview. Useful for pre-send lint.', 'devxpert-pro' ),
+				'label'               => __( 'Format / validate MailerPress campaign HTML', 'devxpert-mcp' ),
+				'description'         => __( 'Runs MailerPress\'s HtmlParser::replaceVariables() on the given HTML. Merge-tag validation + tracking-pixel injection preview. Useful for pre-send lint.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

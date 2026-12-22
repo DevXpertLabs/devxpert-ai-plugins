@@ -36,11 +36,11 @@ final class Reorder_Steps extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'reorder-steps',
-			'slug_label'     => __( 'LearnDash Reorder Steps', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Reorder Steps', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/reorder-steps',
 			'args'           => array(
-				'label'               => __( 'Reorder steps under a LearnDash parent', 'devxpert-pro' ),
-				'description'         => __( 'Set the order of the steps directly under one parent — the lessons in a course, the topics in a lesson, or the quizzes under a course, lesson or topic. Pass step_ids as the complete list of that level\'s children in the order you want them. The list must contain exactly the ids already at that level: a partial list is rejected rather than guessing where the omitted steps should go. Use get-course-structure to read the current order first.', 'devxpert-pro' ),
+				'label'               => __( 'Reorder steps under a LearnDash parent', 'devxpert-mcp' ),
+				'description'         => __( 'Set the order of the steps directly under one parent — the lessons in a course, the topics in a lesson, or the quizzes under a course, lesson or topic. Pass step_ids as the complete list of that level\'s children in the order you want them. The list must contain exactly the ids already at that level: a partial list is rejected rather than guessing where the omitted steps should go. Use get-course-structure to read the current order first.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -108,14 +108,14 @@ final class Reorder_Steps extends Ability_Definition {
 
 			if ( empty( $step_ids ) ) {
 				return LearnDash_Guard::failure(
-					__( 'step_ids must contain at least one step id.', 'devxpert-pro' ),
+					__( 'step_ids must contain at least one step id.', 'devxpert-mcp' ),
 					'learndash_empty_order'
 				);
 			}
 
 			if ( count( $step_ids ) !== count( array_unique( $step_ids ) ) ) {
 				return LearnDash_Guard::failure(
-					__( 'step_ids contains duplicate ids. Nothing was changed.', 'devxpert-pro' ),
+					__( 'step_ids contains duplicate ids. Nothing was changed.', 'devxpert-mcp' ),
 					'learndash_duplicate_step_ids'
 				);
 			}
@@ -142,7 +142,7 @@ final class Reorder_Steps extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: step type, 2: parent post id */
-						__( 'No %1$s steps found under parent %2$d in this course. Use get-course-structure to see the current outline.', 'devxpert-pro' ),
+						__( 'No %1$s steps found under parent %2$d in this course. Use get-course-structure to see the current outline.', 'devxpert-mcp' ),
 						$step_type,
 						$parent_id > 0 ? $parent_id : $course_id
 					),
@@ -160,7 +160,7 @@ final class Reorder_Steps extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: comma-separated submitted ids, 2: comma-separated current ids */
-						__( 'step_ids must be a complete permutation of the children at this level. Submitted: %1$s. Current: %2$s. Nothing was changed.', 'devxpert-pro' ),
+						__( 'step_ids must be a complete permutation of the children at this level. Submitted: %1$s. Current: %2$s. Nothing was changed.', 'devxpert-mcp' ),
 						implode( ', ', $requested ),
 						implode( ', ', $current )
 					),

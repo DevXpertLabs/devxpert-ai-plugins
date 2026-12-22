@@ -29,11 +29,11 @@ final class List_User_Achievements extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-user-achievements',
-			'slug_label'     => __( 'LearnDash List User Achievements', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List User Achievements', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-user-achievements',
 			'args'           => array(
-				'label'               => __( 'List the achievements a learner has earned', 'devxpert-pro' ),
-				'description'         => __( 'List the badges a learner has earned, newest first, with the points each carried and when it was awarded. A repeatable achievement appears once per time it was earned. Pass the learner as a user id, login or email. Use get-user-points for their running total.', 'devxpert-pro' ),
+				'label'               => __( 'List the achievements a learner has earned', 'devxpert-mcp' ),
+				'description'         => __( 'List the badges a learner has earned, newest first, with the points each carried and when it was awarded. A repeatable achievement appears once per time it was earned. Pass the learner as a user id, login or email. Use get-user-points for their running total.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

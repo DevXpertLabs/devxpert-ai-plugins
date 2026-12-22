@@ -37,11 +37,11 @@ final class Create_Template extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-template',
-			'slug_label'     => __( 'MailerPress Create Template', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Create Template', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-template',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress email template', 'devxpert-pro' ),
-				'description'         => __( 'Create a new MailerPress email template. Requires `name`, at least one entry in `categories`, and a `content` block-editor JSON body. `usage_type` defaults to `newsletter`. Unknown category names are auto-created as new template categories.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress email template', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new MailerPress email template. Requires `name`, at least one entry in `categories`, and a `content` block-editor JSON body. `usage_type` defaults to `newsletter`. Unknown category names are auto-created as new template categories.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -107,7 +107,7 @@ final class Create_Template extends Ability_Definition {
 			if ( '' === $name || empty( $categories ) || empty( $content ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'name (non-empty), categories (non-empty array), and content (non-empty object) are all required.', 'devxpert-pro' ),
+					'message'    => __( 'name (non-empty), categories (non-empty array), and content (non-empty object) are all required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_template_input',
 				);
 			}

@@ -30,11 +30,11 @@ final class List_Topics extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-topics',
-			'slug_label'     => __( 'LearnDash List Topics', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Topics', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-topics',
 			'args'           => array(
-				'label'               => __( 'List LearnDash topics', 'devxpert-pro' ),
-				'description'         => __( 'Search and filter LearnDash topics. Pass course_id to list only the topics belonging to one course, or omit it to search the whole topic library including topics not yet attached anywhere. Returns a compact summary per topic. Creating a topic does not place it under a lesson — use attach-step with the lesson as parent_id.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash topics', 'devxpert-mcp' ),
+				'description'         => __( 'Search and filter LearnDash topics. Pass course_id to list only the topics belonging to one course, or omit it to search the whole topic library including topics not yet attached anywhere. Returns a compact summary per topic. Creating a topic does not place it under a lesson — use attach-step with the lesson as parent_id.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

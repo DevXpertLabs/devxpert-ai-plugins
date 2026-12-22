@@ -39,11 +39,11 @@ final class Assign_Directory_Page extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'assign-directory-page',
-			'slug_label'     => __( 'GeoDirectory Assign Directory Page', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Assign Directory Page', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/assign-directory-page',
 			'args'           => array(
-				'label'               => __( 'Assign a GeoDirectory directory page', 'devxpert-pro' ),
-				'description'         => __( 'Point a GeoDirectory role — Add Listing, Search, Location, Details, Archive, or Archive Item — at a different WordPress page. Use this after building a custom page to make it the live one. Call geodirectory/list-directory-pages first to see current assignments. Note that add/details/archive/archive_item can be set per listing type, and a per-type override beats the site-wide value.', 'devxpert-pro' ),
+				'label'               => __( 'Assign a GeoDirectory directory page', 'devxpert-mcp' ),
+				'description'         => __( 'Point a GeoDirectory role — Add Listing, Search, Location, Details, Archive, or Archive Item — at a different WordPress page. Use this after building a custom page to make it the live one. Call geodirectory/list-directory-pages first to see current assignments. Note that add/details/archive/archive_item can be set per listing type, and a per-type override beats the site-wide value.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -101,7 +101,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted role, 2: comma-separated list of valid roles */
-						__( '%1$s is not a GeoDirectory page role. Valid roles: %2$s.', 'devxpert-pro' ),
+						__( '%1$s is not a GeoDirectory page role. Valid roles: %2$s.', 'devxpert-mcp' ),
 						'' === $role ? '(empty)' : $role,
 						implode( ', ', array_values( GeoDirectory_Guard::PAGE_KEYS ) )
 					),
@@ -112,7 +112,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 			if ( $page_id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive page_id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive page_id is required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_page_id',
 				);
 			}
@@ -125,7 +125,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: page id */
-						__( 'No post with id %d exists, so assigning it would silently break this directory role.', 'devxpert-pro' ),
+						__( 'No post with id %d exists, so assigning it would silently break this directory role.', 'devxpert-mcp' ),
 						$page_id
 					),
 					'error_code' => 'geodirectory_page_not_found',
@@ -136,7 +136,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: page title, 2: page id */
-						__( 'Page %1$s (%2$d) is in the trash. Restore it before assigning it to a directory role.', 'devxpert-pro' ),
+						__( 'Page %1$s (%2$d) is in the trash. Restore it before assigning it to a directory role.', 'devxpert-mcp' ),
 						(string) $page->post_title,
 						$page_id
 					),
@@ -156,7 +156,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: 1: page role, 2: comma-separated list of roles that support overrides */
-							__( 'The %1$s page is site-wide only and has no per-listing-type override. Overrides exist for: %2$s. Re-run without post_type to set the site-wide page.', 'devxpert-pro' ),
+							__( 'The %1$s page is site-wide only and has no per-listing-type override. Overrides exist for: %2$s. Re-run without post_type to set the site-wide page.', 'devxpert-mcp' ),
 							$role,
 							implode(
 								', ',
@@ -225,7 +225,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 				if ( ! empty( $shadowed ) ) {
 					$data['warning'] = sprintf(
 						/* translators: 1: comma-separated listing types, 2: page role */
-						__( 'These listing types have their own %2$s page override and will ignore this site-wide change: %1$s. Re-run with post_type set to change them.', 'devxpert-pro' ),
+						__( 'These listing types have their own %2$s page override and will ignore this site-wide change: %1$s. Re-run with post_type set to change them.', 'devxpert-mcp' ),
 						implode( ', ', $shadowed ),
 						$role
 					);

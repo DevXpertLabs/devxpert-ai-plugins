@@ -27,11 +27,11 @@ final class Delete_Segment extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-segment',
-			'slug_label'     => __( 'Delete a MailerPress Pro segment (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Delete a MailerPress Pro segment (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/delete-segment',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress Pro segment (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a segment. Requires `confirm_name` matching the segment\'s current name at delete-time as the guardrail against id-only mass deletion.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress Pro segment (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a segment. Requires `confirm_name` matching the segment\'s current name at delete-time as the guardrail against id-only mass deletion.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,7 +74,7 @@ final class Delete_Segment extends Ability_Definition {
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
 			$confirm_name = trim( (string) ( $input['confirm_name'] ?? '' ) );
-			if ( $id <= 0 || '' === $confirm_name ) { return array( 'success' => false, 'message' => __( 'positive segment id and confirm_name (non-empty) are both required.', 'devxpert-pro' ), 'error_code' => 'invalid_delete_input' ); }
+			if ( $id <= 0 || '' === $confirm_name ) { return array( 'success' => false, 'message' => __( 'positive segment id and confirm_name (non-empty) are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
 			// MailerPress Pro does NOT expose a `GET /segments/{id}` endpoint,
 			// so we look the segment up by scanning the paginated list
 			// endpoint (`GET /segments`) and matching on `id`. Uses per_page=200
@@ -99,8 +99,8 @@ final class Delete_Segment extends Ability_Definition {
 					break;
 				}
 			}
-			if ( '' === $actual_name ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail lookup failed — segment id %d not found in the first 200 segments. Delete aborted.', 'devxpert-pro' ), $id ), 'error_code' => 'delete_guardrail_lookup_failed' ); }
-			if ( 0 !== strcasecmp( $actual_name, $confirm_name ) ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_name %s does not match the segment %d\'s current name %s. Delete aborted.', 'devxpert-pro' ), $confirm_name, $id, $actual_name ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( '' === $actual_name ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail lookup failed — segment id %d not found in the first 200 segments. Delete aborted.', 'devxpert-mcp' ), $id ), 'error_code' => 'delete_guardrail_lookup_failed' ); }
+			if ( 0 !== strcasecmp( $actual_name, $confirm_name ) ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_name %s does not match the segment %d\'s current name %s. Delete aborted.', 'devxpert-mcp' ), $confirm_name, $id, $actual_name ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'segments/' . $id, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

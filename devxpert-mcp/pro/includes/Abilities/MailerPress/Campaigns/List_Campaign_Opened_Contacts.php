@@ -27,11 +27,11 @@ final class List_Campaign_Opened_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-campaign-opened-contacts',
-			'slug_label'     => __( 'List contacts who opened a MailerPress campaign batch', 'devxpert-pro' ),
+			'slug_label'     => __( 'List contacts who opened a MailerPress campaign batch', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-campaign-opened-contacts',
 			'args'           => array(
-				'label'               => __( 'List contacts who opened a MailerPress campaign batch', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of contacts who opened at least one email in the given batch. Anonymous opens (contact_id=0) are counted in `anonymous_count` but excluded from the row list. Optional wildcard search on email / name.', 'devxpert-pro' ),
+				'label'               => __( 'List contacts who opened a MailerPress campaign batch', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of contacts who opened at least one email in the given batch. Anonymous opens (contact_id=0) are counted in `anonymous_count` but excluded from the row list. Optional wildcard search on email / name.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

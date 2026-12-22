@@ -32,11 +32,11 @@ final class Manage_Subscriptions extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-subscriptions',
-			'slug_label'     => __( 'BuddyBoss Manage Subscriptions', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Subscriptions', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-subscriptions',
 			'args'           => array(
-				'label'               => __( 'List, add or remove notification subscriptions', 'devxpert-pro' ),
-				'description'         => __( 'Manages what a member is subscribed to — forums, topics and groups whose activity sends them notifications. Subscribing somebody signs them up for email they did not ask for, and unsubscribing stops mail they may be relying on, so user_id names whose subscriptions these are rather than defaulting to the account running this. action=list shows them, subscribe adds one, unsubscribe removes one.', 'devxpert-pro' ),
+				'label'               => __( 'List, add or remove notification subscriptions', 'devxpert-mcp' ),
+				'description'         => __( 'Manages what a member is subscribed to — forums, topics and groups whose activity sends them notifications. Subscribing somebody signs them up for email they did not ask for, and unsubscribing stops mail they may be relying on, so user_id names whose subscriptions these are rather than defaulting to the account running this. action=list shows them, subscribe adds one, unsubscribe removes one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -108,7 +108,7 @@ final class Manage_Subscriptions extends Ability_Definition {
 
 				if ( $user_id <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'list needs user_id — whose subscriptions to read.', 'devxpert-pro' ),
+						__( 'list needs user_id — whose subscriptions to read.', 'devxpert-mcp' ),
 						'devxpert_missing_user_id'
 					);
 				}
@@ -160,7 +160,7 @@ final class Manage_Subscriptions extends Ability_Definition {
 
 				if ( $user_id <= 0 || $item_id <= 0 || '' === $type ) {
 					return BuddyBoss_Guard::failure(
-						__( 'subscribe needs user_id, type and item_id.', 'devxpert-pro' ),
+						__( 'subscribe needs user_id, type and item_id.', 'devxpert-mcp' ),
 						'devxpert_missing_parameters'
 					);
 				}
@@ -191,14 +191,14 @@ final class Manage_Subscriptions extends Ability_Definition {
 						'type'            => $type,
 						'item_id'         => $item_id,
 						'subscription_id' => isset( $raw['id'] ) ? (int) $raw['id'] : null,
-						'note'            => __( 'This member will now receive notifications about that item. They were not asked.', 'devxpert-pro' ),
+						'note'            => __( 'This member will now receive notifications about that item. They were not asked.', 'devxpert-mcp' ),
 					)
 				);
 			}
 
 			if ( 'unsubscribe' !== $action ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be list, subscribe or unsubscribe.', 'devxpert-pro' ),
+					__( 'action must be list, subscribe or unsubscribe.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -207,7 +207,7 @@ final class Manage_Subscriptions extends Ability_Definition {
 
 			if ( $subscription_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'unsubscribe needs subscription_id. Use action=list to find it.', 'devxpert-pro' ),
+					__( 'unsubscribe needs subscription_id. Use action=list to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_subscription_id'
 				);
 			}
@@ -224,7 +224,7 @@ final class Manage_Subscriptions extends Ability_Definition {
 				array(
 					'action'          => 'unsubscribe',
 					'subscription_id' => $subscription_id,
-					'note'            => __( 'That member will no longer be notified about the item. They were not told.', 'devxpert-pro' ),
+					'note'            => __( 'That member will no longer be notified about the item. They were not told.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

@@ -63,11 +63,11 @@ final class Manage_Listing_Field extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-listing-field',
-			'slug_label'     => __( 'GeoDirectory Manage Listing Field', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Manage Listing Field', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/manage-listing-field',
 			'args'           => array(
-				'label'               => __( 'Create, update, or reorder a GeoDirectory listing field', 'devxpert-pro' ),
-				'description'         => __( 'Edit the add-listing form for a listing type. action=create adds a field, action=update edits one by id, action=reorder sets the form field order. Call geodirectory/list-listing-fields first for current ids and sort order. Note that creating or changing a field alters the listing type\'s database table, so this is a schema change, not just a form tweak. Deleting a field is a separate ability.', 'devxpert-pro' ),
+				'label'               => __( 'Create, update, or reorder a GeoDirectory listing field', 'devxpert-mcp' ),
+				'description'         => __( 'Edit the add-listing form for a listing type. action=create adds a field, action=update edits one by id, action=reorder sets the form field order. Call geodirectory/list-listing-fields first for current ids and sort order. Note that creating or changing a field alters the listing type\'s database table, so this is a schema change, not just a form tweak. Deleting a field is a separate ability.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -243,7 +243,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 			if ( 'create' !== $action && 'update' !== $action ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'action must be one of: create, update, reorder.', 'devxpert-pro' ),
+					'message'    => __( 'action must be one of: create, update, reorder.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_action',
 				);
 			}
@@ -273,7 +273,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 		if ( ! $is_create && $id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=update requires the id of an existing field. Call geodirectory/list-listing-fields to find it.', 'devxpert-pro' ),
+				'message'    => __( 'action=update requires the id of an existing field. Call geodirectory/list-listing-fields to find it.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_field_id',
 			);
 		}
@@ -284,7 +284,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 		if ( $is_create && ( '' === $field_type || '' === $htmlvar_name ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=create requires both field_type and htmlvar_name.', 'devxpert-pro' ),
+				'message'    => __( 'action=create requires both field_type and htmlvar_name.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_field_args',
 			);
 		}
@@ -294,7 +294,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 		if ( '' !== $htmlvar_name && ! preg_match( '/^[a-z_][a-z0-9_]*$/i', $htmlvar_name ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'htmlvar_name becomes a database column name, so it must start with a letter or underscore and contain only letters, numbers, and underscores.', 'devxpert-pro' ),
+				'message'    => __( 'htmlvar_name becomes a database column name, so it must start with a letter or underscore and contain only letters, numbers, and underscores.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_invalid_htmlvar_name',
 			);
 		}
@@ -380,7 +380,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 				'id'           => (int) $result,
 				'htmlvar_name' => $htmlvar_name,
 				'field_type'   => $field_type,
-				'note'         => __( 'The listing type\'s detail table was altered to match. Use this htmlvar_name as the key in create-listing / update-listing `fields`.', 'devxpert-pro' ),
+				'note'         => __( 'The listing type\'s detail table was altered to match. Use this htmlvar_name as the key in create-listing / update-listing `fields`.', 'devxpert-mcp' ),
 			),
 		);
 	}
@@ -398,7 +398,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 		if ( ! is_array( $order ) || array() === $order ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=reorder requires a non-empty `order` array.', 'devxpert-pro' ),
+				'message'    => __( 'action=reorder requires a non-empty `order` array.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_order',
 			);
 		}
@@ -414,7 +414,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 			if ( $field_id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Every entry in `order` needs a positive field id.', 'devxpert-pro' ),
+					'message'    => __( 'Every entry in `order` needs a positive field id.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_order_entry',
 				);
 			}

@@ -20,10 +20,10 @@
  * ## Gating
  *
  * The base's `enqueue_assets_if_active()` and `rest_permission_callback()` are
- * `final`, so the licence gate cannot be layered there. It is applied in two
+ * `final`, so the feature gate cannot be layered there. It is applied in two
  * places instead: at the `register()` call site in `Main`, and again inside
  * both state methods below — so instantiating this class directly still cannot
- * read or write embed state on an unlicensed site.
+ * read or write embed state while the feature is off.
  *
  * @package    Devxpert_Pro
  * @subpackage Admin\ServerTabs
@@ -81,7 +81,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	 * {@inheritDoc}
 	 */
 	public function label(): string {
-		return __( 'Embeds', 'devxpert-pro' );
+		return __( 'Embeds', 'devxpert-mcp' );
 	}
 
 	/**
@@ -99,7 +99,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	 * {@inheritDoc}
 	 */
 	public function get_heading(): string {
-		return __( 'Frontend Embeds', 'devxpert-pro' );
+		return __( 'Frontend Embeds', 'devxpert-mcp' );
 	}
 
 	/**
@@ -108,7 +108,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	public function get_description(): string {
 		return __(
 			'Choose which connection methods this server publishes on the front end, through the [devxpert_mcp_embed] shortcode or the MCP Connection Guide block. The master toggle is off by default, and the per-method toggles are additional gates on top of any Access Control rules — a visitor who cannot reach the server never sees the embed.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 
@@ -373,10 +373,10 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	public function summary_rows_from_state( array $state ): array {
 		$rows = array(
 			array(
-				'label' => __( 'Master toggle', 'devxpert-pro' ),
+				'label' => __( 'Master toggle', 'devxpert-mcp' ),
 				'value' => ! empty( $state['master'] )
-					? __( 'Enabled', 'devxpert-pro' )
-					: __( 'Disabled', 'devxpert-pro' ),
+					? __( 'Enabled', 'devxpert-mcp' )
+					: __( 'Disabled', 'devxpert-mcp' ),
 			),
 		);
 
@@ -398,7 +398,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 				'label' => (string) $group['label'],
 				'value' => sprintf(
 					/* translators: %d: number of enabled connection methods */
-					__( '%d method(s) enabled', 'devxpert-pro' ),
+					__( '%d method(s) enabled', 'devxpert-mcp' ),
 					$enabled
 				),
 			);
@@ -413,7 +413,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	public function get_noscript_notice(): string {
 		return __(
 			'This tab needs JavaScript. Enable it to change these settings — the current state is shown below, read-only.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 }

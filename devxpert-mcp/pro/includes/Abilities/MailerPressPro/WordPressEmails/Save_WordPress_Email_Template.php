@@ -27,11 +27,11 @@ final class Save_WordPress_Email_Template extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'save-wordpress-email-template',
-			'slug_label'     => __( 'Save a MailerPress Pro WordPress transactional-email template override', 'devxpert-pro' ),
+			'slug_label'     => __( 'Save a MailerPress Pro WordPress transactional-email template override', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/save-wordpress-email-template',
 			'args'           => array(
-				'label'               => __( 'Save a MailerPress Pro WordPress transactional-email template override', 'devxpert-pro' ),
-				'description'         => __( 'Attach a MailerPress campaign as the template for a specific WP transactional email type (e.g. new-user, password-reset). Set status to `custom` to enable, `default` to fall back to WP\'s own template, `disabled` to suppress the email entirely.', 'devxpert-pro' ),
+				'label'               => __( 'Save a MailerPress Pro WordPress transactional-email template override', 'devxpert-mcp' ),
+				'description'         => __( 'Attach a MailerPress campaign as the template for a specific WP transactional email type (e.g. new-user, password-reset). Set status to `custom` to enable, `default` to fall back to WP\'s own template, `disabled` to suppress the email entirely.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,7 +74,7 @@ final class Save_WordPress_Email_Template extends Ability_Definition {
 			return MailerPress_Pro_Guard::unavailable_envelope();
 		}
 		try {
-			$type = trim( (string) ( $input['type'] ?? '' ) ); if ( '' === $type ) { return array( 'success' => false, 'message' => __( 'A non-empty type slug is required.', 'devxpert-pro' ), 'error_code' => 'invalid_email_type' ); }
+			$type = trim( (string) ( $input['type'] ?? '' ) ); if ( '' === $type ) { return array( 'success' => false, 'message' => __( 'A non-empty type slug is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_email_type' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'POST', 'wordpress-emails/' . $type, array( 'status' => (string) ( $input['status'] ?? '' ), 'campaign_id' => (int) ( $input['campaign_id'] ?? 0 ), 'subject' => (string) ( $input['subject'] ?? '' ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

@@ -41,11 +41,11 @@ final class List_Listing_Fields extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-listing-fields',
-			'slug_label'     => __( 'GeoDirectory List Listing Fields', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Listing Fields', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-listing-fields',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory listing fields', 'devxpert-pro' ),
-				'description'         => __( 'Returns the custom-field definitions for a listing type — the authoritative schema for that type. CALL THIS BEFORE create-listing or update-listing: GeoDirectory fields are site-defined and differ per listing type, so the accepted keys cannot be known in advance. Each row\'s `name` is the key to use in the `fields` object when writing. Also returns the form-layout properties (order, required, placement, placeholder) that control how the add-listing form renders.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory listing fields', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the custom-field definitions for a listing type — the authoritative schema for that type. CALL THIS BEFORE create-listing or update-listing: GeoDirectory fields are site-defined and differ per listing type, so the accepted keys cannot be known in advance. Each row\'s `name` is the key to use in the `fields` object when writing. Also returns the form-layout properties (order, required, placement, placeholder) that control how the add-listing form renders.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

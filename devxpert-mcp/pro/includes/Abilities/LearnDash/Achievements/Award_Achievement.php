@@ -35,11 +35,11 @@ final class Award_Achievement extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'award-achievement',
-			'slug_label'     => __( 'LearnDash Award Achievement', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Award Achievement', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/award-achievement',
 			'args'           => array(
-				'label'               => __( 'Award a LearnDash achievement to a learner', 'devxpert-pro' ),
-				'description'         => __( 'Give a specific badge to a specific learner, bypassing its trigger. Use this to grant an achievement manually; the learner does not have to have met the condition. The badge\'s own points are recorded with the award. Respects the achievement\'s occurrence limit by default — pass ignore_limit=true to award beyond it. Pass the learner as a user id, login or email.', 'devxpert-pro' ),
+				'label'               => __( 'Award a LearnDash achievement to a learner', 'devxpert-mcp' ),
+				'description'         => __( 'Give a specific badge to a specific learner, bypassing its trigger. Use this to grant an achievement manually; the learner does not have to have met the condition. The badge\'s own points are recorded with the award. Respects the achievement\'s occurrence limit by default — pass ignore_limit=true to award beyond it. Pass the learner as a user id, login or email.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -109,7 +109,7 @@ final class Award_Achievement extends Ability_Definition {
 
 			if ( 'publish' !== $post->post_status ) {
 				return LearnDash_Guard::failure(
-					__( 'This achievement is not published. An unpublished badge is excluded from the learner\'s totals, so awarding it would record something that does not count.', 'devxpert-pro' ),
+					__( 'This achievement is not published. An unpublished badge is excluded from the learner\'s totals, so awarding it would record something that does not count.', 'devxpert-mcp' ),
 					'learndash_achievement_unpublished'
 				);
 			}
@@ -121,7 +121,7 @@ final class Award_Achievement extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: times already earned, 2: the achievement's occurrence limit */
-						__( 'This learner has already earned it %1$d time(s) and the limit is %2$d. Pass ignore_limit=true to award anyway. Nothing was changed.', 'devxpert-pro' ),
+						__( 'This learner has already earned it %1$d time(s) and the limit is %2$d. Pass ignore_limit=true to award anyway. Nothing was changed.', 'devxpert-mcp' ),
 						$held,
 						$limit
 					),
@@ -133,7 +133,7 @@ final class Award_Achievement extends Ability_Definition {
 
 			if ( empty( $award_id ) ) {
 				return LearnDash_Guard::failure(
-					__( 'The Achievements add-on refused to record the award. Its awards table may not exist yet — it is only created on activation and on admin_init.', 'devxpert-pro' ),
+					__( 'The Achievements add-on refused to record the award. Its awards table may not exist yet — it is only created on activation and on admin_init.', 'devxpert-mcp' ),
 					'learndash_award_failed'
 				);
 			}

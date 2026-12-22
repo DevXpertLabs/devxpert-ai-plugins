@@ -49,11 +49,11 @@ final class List_Sort_Options extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-sort-options',
-			'slug_label'     => __( 'GeoDirectory List Sort Options', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory List Sort Options', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-sort-options',
 			'args'           => array(
-				'label'               => __( 'List GeoDirectory sort options', 'devxpert-pro' ),
-				'description'         => __( 'Returns the "Sort by" dropdown entries for a listing type, with ids, sort direction, and which one is the default. Call this before adding, reordering, or removing a sort option. Note that each direction is its own record: sorting a field ascending and descending are two separate options with two ids.', 'devxpert-pro' ),
+				'label'               => __( 'List GeoDirectory sort options', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the "Sort by" dropdown entries for a listing type, with ids, sort direction, and which one is the default. Call this before adding, reordering, or removing a sort option. Note that each direction is its own record: sorting a field ascending and descending are two separate options with two ids.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -172,8 +172,8 @@ final class List_Sort_Options extends Ability_Definition {
 					'by_field'       => $by_field,
 					'default_option' => $default,
 					'notes'          => array(
-						__( 'Each sort direction is a separate record with its own id — a field sortable both ways has two.', 'devxpert-pro' ),
-						__( 'Pass orderby_value as the `orderby` argument to geodirectory/list-listings to sort by that option.', 'devxpert-pro' ),
+						__( 'Each sort direction is a separate record with its own id — a field sortable both ways has two.', 'devxpert-mcp' ),
+						__( 'Pass orderby_value as the `orderby` argument to geodirectory/list-listings to sort by that option.', 'devxpert-mcp' ),
 					),
 				),
 			);

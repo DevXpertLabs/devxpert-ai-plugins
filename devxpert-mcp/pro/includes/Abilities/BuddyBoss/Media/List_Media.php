@@ -35,11 +35,11 @@ final class List_Media extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-media',
-			'slug_label'     => __( 'BuddyBoss List Media', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Media', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-media',
 			'args'           => array(
-				'label'               => __( 'List photos, documents or videos', 'devxpert-pro' ),
-				'description'         => __( 'Lists uploaded media of one kind — photo, document or video — with ids, owners, privacy, and the album or folder they sit in. Filter by user_id, group_id, album_id or folder_id. All three kinds depend on the Media component: BuddyBoss keeps documents and videos switched together with photos, so none of them exist on a site with media turned off. Use get-media for one item, manage-media or manage-document to move things, and delete-media to remove them.', 'devxpert-pro' ),
+				'label'               => __( 'List photos, documents or videos', 'devxpert-mcp' ),
+				'description'         => __( 'Lists uploaded media of one kind — photo, document or video — with ids, owners, privacy, and the album or folder they sit in. Filter by user_id, group_id, album_id or folder_id. All three kinds depend on the Media component: BuddyBoss keeps documents and videos switched together with photos, so none of them exist on a site with media turned off. Use get-media for one item, manage-media or manage-document to move things, and delete-media to remove them.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -120,7 +120,7 @@ final class List_Media extends Ability_Definition {
 
 			if ( null === $base ) {
 				return BuddyBoss_Guard::failure(
-					__( 'type must be photo, document or video.', 'devxpert-pro' ),
+					__( 'type must be photo, document or video.', 'devxpert-mcp' ),
 					'devxpert_invalid_type'
 				);
 			}

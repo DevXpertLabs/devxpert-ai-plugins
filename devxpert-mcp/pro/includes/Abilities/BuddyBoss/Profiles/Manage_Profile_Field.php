@@ -38,11 +38,11 @@ final class Manage_Profile_Field extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-profile-field',
-			'slug_label'     => __( 'BuddyBoss Manage Profile Field', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Profile Field', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-profile-field',
 			'args'           => array(
-				'label'               => __( 'Create or update a profile field or field group', 'devxpert-pro' ),
-				'description'         => __( 'Creates and updates xProfile fields and the groups that contain them. Use target=field with group_id to add a field, or target=group to add a group. A field\'s type CANNOT be changed after it is created — BuddyBoss quietly ignores a differing type on update, so this refuses it rather than let you believe a text field became a dropdown while the stored answers stayed in the old format; create a new field instead. Fields with options (selectbox, radio, checkbox, multiselectbox) need the options array. Deleting is handled by delete-profile-field and delete-profile-field-group, which are separate because their consequences differ.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a profile field or field group', 'devxpert-mcp' ),
+				'description'         => __( 'Creates and updates xProfile fields and the groups that contain them. Use target=field with group_id to add a field, or target=group to add a group. A field\'s type CANNOT be changed after it is created — BuddyBoss quietly ignores a differing type on update, so this refuses it rather than let you believe a text field became a dropdown while the stored answers stayed in the old format; create a new field instead. Fields with options (selectbox, radio, checkbox, multiselectbox) need the options array. Deleting is handled by delete-profile-field and delete-profile-field-group, which are separate because their consequences differ.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -123,7 +123,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) || ! in_array( $target, array( 'field', 'group' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be create or update, and target must be field or group.', 'devxpert-pro' ),
+					__( 'action must be create or update, and target must be field or group.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -157,7 +157,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 		if ( 'create' === $action ) {
 			if ( '' === (string) ( $input['name'] ?? '' ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Creating a field group needs a name.', 'devxpert-pro' ),
+					__( 'Creating a field group needs a name.', 'devxpert-mcp' ),
 					'devxpert_missing_name'
 				);
 			}
@@ -170,14 +170,14 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( $group_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Updating a field group needs group_id.', 'devxpert-pro' ),
+					__( 'Updating a field group needs group_id.', 'devxpert-mcp' ),
 					'devxpert_missing_group_id'
 				);
 			}
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass name or description.', 'devxpert-pro' ),
+					__( 'Nothing to update — pass name or description.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}
@@ -237,7 +237,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( $group_id <= 0 || '' === (string) ( $input['name'] ?? '' ) || '' === $type ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Creating a field needs group_id, name and type. Use list-profile-fields for the group ids.', 'devxpert-pro' ),
+					__( 'Creating a field needs group_id, name and type. Use list-profile-fields for the group ids.', 'devxpert-mcp' ),
 					'devxpert_missing_parameters'
 				);
 			}
@@ -253,7 +253,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( $field_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Updating a field needs field_id.', 'devxpert-pro' ),
+					__( 'Updating a field needs field_id.', 'devxpert-mcp' ),
 					'devxpert_missing_field_id'
 				);
 			}
@@ -269,7 +269,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 					return BuddyBoss_Guard::failure(
 						sprintf(
 							/* translators: 1: field id, 2: current type, 3: requested type */
-							__( 'Field %1$d is of type %2$s and its type cannot be changed to %3$s. BuddyBoss ignores a changed type on update rather than rejecting it, so this would appear to succeed while the field and every stored answer stayed as they were. Create a new field of the type you need, migrate the values with manage-profile-data, then delete the old one.', 'devxpert-pro' ),
+							__( 'Field %1$d is of type %2$s and its type cannot be changed to %3$s. BuddyBoss ignores a changed type on update rather than rejecting it, so this would appear to succeed while the field and every stored answer stayed as they were. Create a new field of the type you need, migrate the values with manage-profile-data, then delete the old one.', 'devxpert-mcp' ),
 							$field_id,
 							$current,
 							(string) $input['type']
@@ -285,7 +285,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass name, description, is_required, options or group_id.', 'devxpert-pro' ),
+					__( 'Nothing to update — pass name, description, is_required, options or group_id.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}

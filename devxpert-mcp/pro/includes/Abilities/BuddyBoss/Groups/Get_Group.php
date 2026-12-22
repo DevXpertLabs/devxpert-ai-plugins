@@ -44,11 +44,11 @@ final class Get_Group extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-group',
-			'slug_label'     => __( 'BuddyBoss Get Group', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Group', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-group',
 			'args'           => array(
-				'label'               => __( 'Get one group with its organizers and children', 'devxpert-pro' ),
-				'description'         => __( 'Returns a single group: its name, description, privacy status, type, forum, creation date and member count. Note that member_count follows BuddyBoss and excludes banned members, so it can read lower than the total from list-group-members, which counts them. By default it also folds in the group\'s organizers and moderators, and any child groups, because those are what a decision about the group usually depends on and fetching them separately is three more calls. Child groups matter before deleting: BuddyBoss does not delete children with the parent, it re-parents them, so a group that looks small can be holding a hierarchy together.', 'devxpert-pro' ),
+				'label'               => __( 'Get one group with its organizers and children', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a single group: its name, description, privacy status, type, forum, creation date and member count. Note that member_count follows BuddyBoss and excludes banned members, so it can read lower than the total from list-group-members, which counts them. By default it also folds in the group\'s organizers and moderators, and any child groups, because those are what a decision about the group usually depends on and fetching them separately is three more calls. Child groups matter before deleting: BuddyBoss does not delete children with the parent, it re-parents them, so a group that looks small can be holding a hierarchy together.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -101,7 +101,7 @@ final class Get_Group extends Ability_Definition {
 			$group_id = (int) ( $input['group_id'] ?? 0 );
 			if ( $group_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'group_id is required. Use list-groups to find it.', 'devxpert-pro' ),
+					__( 'group_id is required. Use list-groups to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_group_id'
 				);
 			}
@@ -253,7 +253,7 @@ final class Get_Group extends Ability_Definition {
 			'count'     => count( $rows ),
 			'note'      => empty( $rows )
 				? null
-				: __( 'Deleting this group will ORPHAN these child groups. BuddyBoss neither deletes them with the parent nor re-parents them — they are left with a parent_id pointing at a group that no longer exists. Move or delete them first.', 'devxpert-pro' ),
+				: __( 'Deleting this group will ORPHAN these child groups. BuddyBoss neither deletes them with the parent nor re-parents them — they are left with a parent_id pointing at a group that no longer exists. Move or delete them first.', 'devxpert-mcp' ),
 		);
 	}
 }

@@ -30,11 +30,11 @@ final class Get_Listing extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-listing',
-			'slug_label'     => __( 'GeoDirectory Get Listing', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Get Listing', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/get-listing',
 			'args'           => array(
-				'label'               => __( 'Get a GeoDirectory listing', 'devxpert-pro' ),
-				'description'         => __( 'Fetch one listing by id, including every custom field its listing type defines — address and coordinates, business hours, categories and tags, rating, and any site-defined fields. Pass context "edit" to also return fields marked for-admin-use, which the default view context omits.', 'devxpert-pro' ),
+				'label'               => __( 'Get a GeoDirectory listing', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch one listing by id, including every custom field its listing type defines — address and coordinates, business hours, categories and tags, rating, and any site-defined fields. Pass context "edit" to also return fields marked for-admin-use, which the default view context omits.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -89,7 +89,7 @@ final class Get_Listing extends Ability_Definition {
 			if ( $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive listing id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive listing id is required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_listing_id',
 				);
 			}

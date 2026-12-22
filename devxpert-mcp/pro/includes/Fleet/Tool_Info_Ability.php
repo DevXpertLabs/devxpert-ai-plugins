@@ -76,8 +76,8 @@ final class Tool_Info_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'Read a managed tool\'s input schema', 'devxpert-pro' ),
-				'description'         => __( 'Get one tool\'s full input schema from a managed site, so a call can be built correctly the first time. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools". Use this before "fleet/call-site" or "fleet/ask-sites" rather than guessing at arguments — a malformed call reaches someone else\'s live site. Reads only; changes nothing.', 'devxpert-pro' ),
+				'label'               => __( 'Read a managed tool\'s input schema', 'devxpert-mcp' ),
+				'description'         => __( 'Get one tool\'s full input schema from a managed site, so a call can be built correctly the first time. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools". Use this before "fleet/call-site" or "fleet/ask-sites" rather than guessing at arguments — a malformed call reaches someone else\'s live site. Reads only; changes nothing.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -141,7 +141,7 @@ final class Tool_Info_Ability {
 		if ( '' === $want ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_no_tool',
-				__( 'Name the tool to describe. Call "fleet/site-tools" for the names this site offers.', 'devxpert-pro' ),
+				__( 'Name the tool to describe. Call "fleet/site-tools" for the names this site offers.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -218,10 +218,10 @@ final class Tool_Info_Ability {
 		}
 
 		if ( ! isset( $info['input_schema'] ) ) {
-			$info['note'] = __( 'This site published no input schema for that tool. Build the call from the description, and expect the site itself to reject anything it does not accept.', 'devxpert-pro' );
+			$info['note'] = __( 'This site published no input schema for that tool. Build the call from the description, and expect the site itself to reject anything it does not accept.', 'devxpert-mcp' );
 		}
 
-		$info['hint'] = __( 'Run it with "fleet/call-site" on this site, or "fleet/ask-sites" across several. Anything that changes a site needs confirmed=true on a second call.', 'devxpert-pro' );
+		$info['hint'] = __( 'Run it with "fleet/call-site" on this site, or "fleet/ask-sites" across several. Anything that changes a site needs confirmed=true on a second call.', 'devxpert-mcp' );
 
 		return $info;
 	}
@@ -240,7 +240,7 @@ final class Tool_Info_Ability {
 
 		$message = sprintf(
 			/* translators: 1: tool name asked for, 2: site label. */
-			__( '%1$s does not offer a tool called "%2$s".', 'devxpert-pro' ),
+			__( '%1$s does not offer a tool called "%2$s".', 'devxpert-mcp' ),
 			(string) $site['label'],
 			$want
 		);
@@ -248,13 +248,13 @@ final class Tool_Info_Ability {
 		if ( array() !== $shown ) {
 			$message .= ' ' . sprintf(
 				/* translators: %s: comma-separated tool names. */
-				__( 'It offers: %s.', 'devxpert-pro' ),
+				__( 'It offers: %s.', 'devxpert-mcp' ),
 				implode( ', ', $shown )
 			);
 		}
 
 		if ( count( $names ) > count( $shown ) ) {
-			$message .= ' ' . __( 'That list is cut short — call "fleet/site-tools" for all of them.', 'devxpert-pro' );
+			$message .= ' ' . __( 'That list is cut short — call "fleet/site-tools" for all of them.', 'devxpert-mcp' );
 		}
 
 		return new WP_Error(

@@ -46,11 +46,11 @@ final class List_Group_Members extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-group-members',
-			'slug_label'     => __( 'BuddyBoss List Group Members', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Group Members', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-group-members',
 			'args'           => array(
-				'label'               => __( 'List the members of one group and their roles', 'devxpert-pro' ),
-				'description'         => __( 'Returns who belongs to a group, each with their role — admin (shown in the UI as Organizer), mod, member or banned — plus a count per role. Call this before any membership change: BuddyBoss no-ops rather than errors when a write assumes a state that is not true, so banning a non-member or promoting an existing organizer succeeds while doing nothing. Organizers and banned members are INCLUDED by default here, unlike the underlying BuddyBoss route which hides both; that matters because a hidden banned member is indistinguishable from someone who was never in the group, and re-inviting them would undo a deliberate removal.', 'devxpert-pro' ),
+				'label'               => __( 'List the members of one group and their roles', 'devxpert-mcp' ),
+				'description'         => __( 'Returns who belongs to a group, each with their role — admin (shown in the UI as Organizer), mod, member or banned — plus a count per role. Call this before any membership change: BuddyBoss no-ops rather than errors when a write assumes a state that is not true, so banning a non-member or promoting an existing organizer succeeds while doing nothing. Organizers and banned members are INCLUDED by default here, unlike the underlying BuddyBoss route which hides both; that matters because a hidden banned member is indistinguishable from someone who was never in the group, and re-inviting them would undo a deliberate removal.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -130,7 +130,7 @@ final class List_Group_Members extends Ability_Definition {
 			$group_id = (int) ( $input['group_id'] ?? 0 );
 			if ( $group_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'group_id is required. Use list-groups to find it.', 'devxpert-pro' ),
+					__( 'group_id is required. Use list-groups to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_group_id'
 				);
 			}

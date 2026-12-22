@@ -27,11 +27,11 @@ final class Send_Confirmation_Email extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'send-confirmation-email',
-			'slug_label'     => __( 'Resend MailerPress double-opt-in confirmation', 'devxpert-pro' ),
+			'slug_label'     => __( 'Resend MailerPress double-opt-in confirmation', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/send-confirmation-email',
 			'args'           => array(
-				'label'               => __( 'Resend MailerPress double-opt-in confirmation', 'devxpert-pro' ),
-				'description'         => __( 'Trigger the double-opt-in confirmation email for a pending contact. Flips subscription_status from `pending` to `subscribed` on click. External side-effect: an email is actually sent.', 'devxpert-pro' ),
+				'label'               => __( 'Resend MailerPress double-opt-in confirmation', 'devxpert-mcp' ),
+				'description'         => __( 'Trigger the double-opt-in confirmation email for a pending contact. Flips subscription_status from `pending` to `subscribed` on click. External side-effect: an email is actually sent.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -72,7 +72,7 @@ final class Send_Confirmation_Email extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive contact id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_contact_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive contact id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_contact_id' ); }
 			$params = array();
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'POST', 'contact/' . $id . '/confirm', $params ) );
 		} catch ( \Throwable $e ) {

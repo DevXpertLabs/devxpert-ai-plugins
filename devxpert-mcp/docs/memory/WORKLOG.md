@@ -381,3 +381,15 @@ Removed every AcrossAI mention for the WordPress.org submission, at the owner's 
 their own): the Credits sections in `readme.txt`, `README.md` and `pro/README.txt`; the unused accounts-portal notice
 in `pro/includes/Main.php`; the `.acai-notice*` classes in `lib/main-menu/src/NoticesPageRenderer.php`, renamed to
 `.devxpert-mcp-notice*`. Left alone: a comment in `vendor/wpboilerplate/wpb-access-control` (Composer package).
+
+## 2026-12-22 — F108 Pro module made plainly free
+
+For the WordPress.org submission: the bundled `pro/` module no longer carries any licence code. Removed the
+always-yes licence stub (`pro/includes/freemius-init.php`), every `can_use_premium_code()` / `is_licensed()` check,
+the dead Freemius menu, pricing and re-arm code, and comments that called features "paid". Text domain in `pro/` PHP
+moved from `devxpert-pro` to `devxpert-mcp` with the WPCS `I18nTextDomainFixer` (slugs such as `page=devxpert-pro`
+kept). Visible "Pro" labels now read "Extra modules"; the stored option `devxpert_pro_active` and all addresses are
+unchanged. `pro/README.txt` is left out of the release. Plugin Check errors: 1,898 -> 71.
+Not done: `pro/src` JS still uses `devxpert-pro` (no build setup for `pro/` in the repo, so `pro/build` can't be
+rebuilt to match); `lib/main-menu` still uses the `devxpert` text domain (29 errors).
+Learned: PHPStan's paths skip `pro/`, so check Pro changes at runtime (switch it on in the test copy).

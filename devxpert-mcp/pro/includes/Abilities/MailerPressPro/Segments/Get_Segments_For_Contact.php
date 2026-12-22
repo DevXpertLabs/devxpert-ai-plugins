@@ -27,11 +27,11 @@ final class Get_Segments_For_Contact extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-segments-for-contact',
-			'slug_label'     => __( 'Get MailerPress Pro contacts in a segment', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress Pro contacts in a segment', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/get-segments-for-contact',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress Pro contacts in a segment', 'devxpert-pro' ),
-				'description'         => __( 'List contacts that currently satisfy a named segment\'s conditions. MailerPress route: GET /getContactSegment.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress Pro contacts in a segment', 'devxpert-mcp' ),
+				'description'         => __( 'List contacts that currently satisfy a named segment\'s conditions. MailerPress route: GET /getContactSegment.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

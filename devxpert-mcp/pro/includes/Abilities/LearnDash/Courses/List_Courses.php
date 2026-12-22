@@ -32,11 +32,11 @@ final class List_Courses extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-courses',
-			'slug_label'     => __( 'LearnDash List Courses', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Courses', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-courses',
 			'args'           => array(
-				'label'               => __( 'List LearnDash courses', 'devxpert-pro' ),
-				'description'         => __( 'Search and filter the LearnDash course catalogue. Supports keyword search, post-status and author filters, sorting and pagination. Returns a compact summary per course — id, title, slug, status, author and permalink. Use get-course for a single course\'s full settings, and get-course-structure for its lessons, topics and quizzes.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash courses', 'devxpert-mcp' ),
+				'description'         => __( 'Search and filter the LearnDash course catalogue. Supports keyword search, post-status and author filters, sorting and pagination. Returns a compact summary per course — id, title, slug, status, author and permalink. Use get-course for a single course\'s full settings, and get-course-structure for its lessons, topics and quizzes.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

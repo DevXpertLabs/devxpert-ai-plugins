@@ -32,11 +32,11 @@ final class Delete_Listing_Tab extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-listing-tab',
-			'slug_label'     => __( 'GeoDirectory Delete Listing Tab (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Delete Listing Tab (destructive)', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-listing-tab',
 			'args'           => array(
-				'label'               => __( 'Delete a GeoDirectory listing tab (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently remove a tab from a listing type\'s single-page layout. Requires `confirm_name` matching the tab\'s current name. Deleting a parent tab also deletes its child tabs, so that case additionally requires include_children.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a GeoDirectory listing tab (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently remove a tab from a listing type\'s single-page layout. Requires `confirm_name` matching the tab\'s current name. Deleting a parent tab also deletes its child tabs, so that case additionally requires include_children.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -97,7 +97,7 @@ final class Delete_Listing_Tab extends Ability_Definition {
 			if ( $id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive tab id and a non-empty confirm_name are both required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive tab id and a non-empty confirm_name are both required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_delete_input',
 				);
 			}
@@ -132,7 +132,7 @@ final class Delete_Listing_Tab extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: tab id, 2: listing post type */
-						__( 'Guardrail lookup failed — no tab with id %1$d exists for %2$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail lookup failed — no tab with id %1$d exists for %2$s. Delete aborted.', 'devxpert-mcp' ),
 						$id,
 						$post_type
 					),
@@ -145,7 +145,7 @@ final class Delete_Listing_Tab extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: tab id, 3: actual tab name */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match tab %2$d\'s current name %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match tab %2$d\'s current name %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$id,
 						$actual_name
@@ -159,7 +159,7 @@ final class Delete_Listing_Tab extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: actual tab name, 2: number of child tabs */
-						__( 'Tab %1$s has %2$d child tab(s), and deleting it deletes them too. Pass include_children: true to confirm, or move the children to another parent first.', 'devxpert-pro' ),
+						__( 'Tab %1$s has %2$d child tab(s), and deleting it deletes them too. Pass include_children: true to confirm, or move the children to another parent first.', 'devxpert-mcp' ),
 						$actual_name,
 						$children
 					),

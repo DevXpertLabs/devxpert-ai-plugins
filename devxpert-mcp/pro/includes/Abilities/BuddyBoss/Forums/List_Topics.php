@@ -34,11 +34,11 @@ final class List_Topics extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-topics',
-			'slug_label'     => __( 'BuddyBoss List Topics', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Topics', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-topics',
 			'args'           => array(
-				'label'               => __( 'List discussion topics', 'devxpert-pro' ),
-				'description'         => __( 'Returns forum topics with their ids, titles, forum, author, reply count, status and whether they are sticky, closed or spam — the id is what get-topic, manage-topic, act-on-topic and the reply abilities need. Pass forum_id to list one forum\'s topics, or omit it for the whole site. Hidden and private topics are included, as an administrator would expect. Note that spam and trashed topics are NOT returned by default; pass status to include them.', 'devxpert-pro' ),
+				'label'               => __( 'List discussion topics', 'devxpert-mcp' ),
+				'description'         => __( 'Returns forum topics with their ids, titles, forum, author, reply count, status and whether they are sticky, closed or spam — the id is what get-topic, manage-topic, act-on-topic and the reply abilities need. Pass forum_id to list one forum\'s topics, or omit it for the whole site. Hidden and private topics are included, as an administrator would expect. Note that spam and trashed topics are NOT returned by default; pass status to include them.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

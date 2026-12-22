@@ -45,11 +45,11 @@ final class Delete_Member extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-member',
-			'slug_label'     => __( 'BuddyBoss Delete Member', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Delete Member', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-member',
 			'args'           => array(
-				'label'               => __( 'Permanently delete a member and their account', 'devxpert-pro' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a WordPress user account along with their profile, memberships, activity, messages and uploads. There is no trash and no undo. Requires TWO confirmations checked against the live record: confirm_user_login must equal their user_login exactly — NOT their display name, because display names are not unique and confirming against one could delete the wrong person — and confirm_content_deletion must equal the count of items they have produced, which this reports if you get it wrong. Deleting the account you are signed in as is refused. Consider suspending or removing them from groups instead; deletion is rarely reversible in any sense that matters.', 'devxpert-pro' ),
+				'label'               => __( 'Permanently delete a member and their account', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a WordPress user account along with their profile, memberships, activity, messages and uploads. There is no trash and no undo. Requires TWO confirmations checked against the live record: confirm_user_login must equal their user_login exactly — NOT their display name, because display names are not unique and confirming against one could delete the wrong person — and confirm_content_deletion must equal the count of items they have produced, which this reports if you get it wrong. Deleting the account you are signed in as is refused. Consider suspending or removing them from groups instead; deletion is rarely reversible in any sense that matters.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -101,7 +101,7 @@ final class Delete_Member extends Ability_Definition {
 
 			if ( $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'user_id is required.', 'devxpert-pro' ),
+					__( 'user_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_user_id'
 				);
 			}
@@ -111,7 +111,7 @@ final class Delete_Member extends Ability_Definition {
 			// it — and no confirmation string should be able to authorize that.
 			if ( get_current_user_id() === $user_id ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Refusing to delete the account this request is running as. Deleting your own administrator account would destroy the session performing the deletion and cannot be undone. If this is genuinely intended, do it from wp-admin while signed in as a different administrator.', 'devxpert-pro' ),
+					__( 'Refusing to delete the account this request is running as. Deleting your own administrator account would destroy the session performing the deletion and cannot be undone. If this is genuinely intended, do it from wp-admin while signed in as a different administrator.', 'devxpert-mcp' ),
 					'devxpert_cannot_delete_self'
 				);
 			}
@@ -138,7 +138,7 @@ final class Delete_Member extends Ability_Definition {
 					'display_name'      => $user->display_name,
 					'content_count'     => $content['total'],
 					'content_breakdown' => $content['breakdown'],
-					'note'              => __( 'Confirm against user_login, not the display name — display names are not unique.', 'devxpert-pro' ),
+					'note'              => __( 'Confirm against user_login, not the display name — display names are not unique.', 'devxpert-mcp' ),
 				);
 
 				return $mismatch;
@@ -150,13 +150,13 @@ final class Delete_Member extends Ability_Definition {
 
 			if ( $submitted !== $content['total'] ) {
 				$submitted_text = -1 === $submitted
-					? __( 'not provided', 'devxpert-pro' )
+					? __( 'not provided', 'devxpert-mcp' )
 					: (string) $submitted;
 
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: what was submitted, 2: real count, 3: user login, 4: breakdown */
-						__( 'confirm_content_deletion was %1$s, but "%3$s" has %2$d item(s) that would be destroyed (%4$s). Nothing was changed.', 'devxpert-pro' ),
+						__( 'confirm_content_deletion was %1$s, but "%3$s" has %2$d item(s) that would be destroyed (%4$s). Nothing was changed.', 'devxpert-mcp' ),
 						$submitted_text,
 						$content['total'],
 						$login,
@@ -181,7 +181,7 @@ final class Delete_Member extends Ability_Definition {
 					'user_login'        => $login,
 					'content_destroyed' => $content['total'],
 					'breakdown'         => $content['breakdown'],
-					'note'              => __( 'The account and its content are gone. This cannot be undone.', 'devxpert-pro' ),
+					'note'              => __( 'The account and its content are gone. This cannot be undone.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

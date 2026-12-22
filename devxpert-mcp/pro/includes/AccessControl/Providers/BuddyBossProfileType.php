@@ -43,7 +43,7 @@ class BuddyBossProfileType extends AbstractProvider {
 	 * @since 1.0.0
 	 */
 	public function get_label(): string {
-		return __( 'BuddyBoss Profile Type', 'devxpert-pro' );
+		return __( 'BuddyBoss Profile Type', 'devxpert-mcp' );
 	}
 
 	/**

@@ -27,11 +27,11 @@ final class Delete_Embed_Key extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-embed-key',
-			'slug_label'     => __( 'Delete a MailerPress Pro embed API key (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Delete a MailerPress Pro embed API key (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/delete-embed-key',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress Pro embed API key (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete an embed API key. Any embed form using it stops working immediately. Requires confirm_id matching id.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress Pro embed API key (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete an embed API key. Any embed form using it stops working immediately. Requires confirm_id matching id.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,8 +74,8 @@ final class Delete_Embed_Key extends Ability_Definition {
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
 			$confirm_id = (int) ( $input['confirm_id'] ?? 0 );
-			if ( $id <= 0 || $confirm_id <= 0 ) { return array( 'success' => false, 'message' => __( 'positive id and confirm_id are both required.', 'devxpert-pro' ), 'error_code' => 'invalid_delete_input' ); }
-			if ( $id !== $confirm_id ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_id %d does not equal id %d. Delete aborted.', 'devxpert-pro' ), $confirm_id, $id ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( $id <= 0 || $confirm_id <= 0 ) { return array( 'success' => false, 'message' => __( 'positive id and confirm_id are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
+			if ( $id !== $confirm_id ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_id %d does not equal id %d. Delete aborted.', 'devxpert-mcp' ), $confirm_id, $id ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'embed/keys/' . $id, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

@@ -36,11 +36,11 @@ final class List_Profile_Fields extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-profile-fields',
-			'slug_label'     => __( 'BuddyBoss List Profile Fields', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Profile Fields', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-profile-fields',
 			'args'           => array(
-				'label'               => __( 'List the xProfile field groups and fields', 'devxpert-pro' ),
-				'description'         => __( 'Returns this community\'s profile schema: each field group with its fields nested inside, and for every field the id, type, whether it is required, and the options a value must be chosen from. Call this before writing profile data — the field id is what a write addresses, and the type decides what shape the value has to take. Pass user_id to get one member\'s current values alongside the schema, which is what you want when editing rather than surveying. Field groups matter beyond layout: deleting a group deletes every field inside it.', 'devxpert-pro' ),
+				'label'               => __( 'List the xProfile field groups and fields', 'devxpert-mcp' ),
+				'description'         => __( 'Returns this community\'s profile schema: each field group with its fields nested inside, and for every field the id, type, whether it is required, and the options a value must be chosen from. Call this before writing profile data — the field id is what a write addresses, and the type decides what shape the value has to take. Pass user_id to get one member\'s current values alongside the schema, which is what you want when editing rather than surveying. Field groups matter beyond layout: deleting a group deletes every field inside it.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

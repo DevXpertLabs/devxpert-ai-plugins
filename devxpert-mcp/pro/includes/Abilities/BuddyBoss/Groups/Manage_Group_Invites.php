@@ -38,11 +38,11 @@ final class Manage_Group_Invites extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group-invites',
-			'slug_label'     => __( 'BuddyBoss Manage Group Invites', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Group Invites', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group-invites',
 			'args'           => array(
-				'label'               => __( 'List, send, accept or withdraw group invitations', 'devxpert-pro' ),
-				'description'         => __( 'Manages invitations to a group. action=list shows who has been invited — including DRAFT invitations that were created but never delivered, which BuddyBoss hides by default and which otherwise look identical to nobody having been invited. action=send invites a member; action=accept and action=reject answer an invitation on the invitee\'s behalf; action=withdraw cancels one that was sent. Note that accepting joins the member to the group by consuming a decision that was theirs to make — use manage-group-membership with add if you simply want somebody in the group.', 'devxpert-pro' ),
+				'label'               => __( 'List, send, accept or withdraw group invitations', 'devxpert-mcp' ),
+				'description'         => __( 'Manages invitations to a group. action=list shows who has been invited — including DRAFT invitations that were created but never delivered, which BuddyBoss hides by default and which otherwise look identical to nobody having been invited. action=send invites a member; action=accept and action=reject answer an invitation on the invitee\'s behalf; action=withdraw cancels one that was sent. Note that accepting joins the member to the group by consuming a decision that was theirs to make — use manage-group-membership with add if you simply want somebody in the group.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -127,7 +127,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 			}
 
 			return BuddyBoss_Guard::failure(
-				__( 'action must be list, send, accept, reject or withdraw.', 'devxpert-pro' ),
+				__( 'action must be list, send, accept, reject or withdraw.', 'devxpert-mcp' ),
 				'devxpert_invalid_action'
 			);
 		} catch ( \Throwable $e ) {
@@ -195,7 +195,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 				'draft_count' => $drafts,
 				'invite_sent' => $params['invite_sent'],
 				'note'        => $drafts > 0
-					? __( 'Some of these are drafts: the invitation record exists but was never delivered, so the member has not seen it.', 'devxpert-pro' )
+					? __( 'Some of these are drafts: the invitation record exists but was never delivered, so the member has not seen it.', 'devxpert-mcp' )
 					: null,
 			)
 		);
@@ -213,7 +213,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 
 		if ( $group_id <= 0 || $user_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'send needs group_id and user_id.', 'devxpert-pro' ),
+				__( 'send needs group_id and user_id.', 'devxpert-mcp' ),
 				'devxpert_missing_parameters'
 			);
 		}
@@ -261,7 +261,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 
 		if ( $invite_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'invite_id is required. Use action=list to find it.', 'devxpert-pro' ),
+				__( 'invite_id is required. Use action=list to find it.', 'devxpert-mcp' ),
 				'devxpert_missing_invite_id'
 			);
 		}
@@ -283,8 +283,8 @@ final class Manage_Group_Invites extends Ability_Definition {
 				'action'    => $action,
 				'invite_id' => $invite_id,
 				'note'      => 'accept' === $action
-					? __( 'The invitation was accepted and the member has joined the group.', 'devxpert-pro' )
-					: __( 'The invitation was rejected and removed.', 'devxpert-pro' ),
+					? __( 'The invitation was accepted and the member has joined the group.', 'devxpert-mcp' )
+					: __( 'The invitation was rejected and removed.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -303,7 +303,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 
 		if ( $invite_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'invite_id is required. Use action=list to find it.', 'devxpert-pro' ),
+				__( 'invite_id is required. Use action=list to find it.', 'devxpert-mcp' ),
 				'devxpert_missing_invite_id'
 			);
 		}
@@ -320,7 +320,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 			array(
 				'action'    => 'withdraw',
 				'invite_id' => $invite_id,
-				'note'      => __( 'The invitation was withdrawn.', 'devxpert-pro' ),
+				'note'      => __( 'The invitation was withdrawn.', 'devxpert-mcp' ),
 			)
 		);
 	}

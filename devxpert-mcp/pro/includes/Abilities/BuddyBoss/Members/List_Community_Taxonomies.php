@@ -45,11 +45,11 @@ final class List_Community_Taxonomies extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-community-taxonomies',
-			'slug_label'     => __( 'BuddyBoss List Community Taxonomies', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Community Taxonomies', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-community-taxonomies',
 			'args'           => array(
-				'label'               => __( 'List the profile types, group types and role vocabularies', 'devxpert-pro' ),
-				'description'         => __( 'Returns the slugs other abilities accept as strings: profile (member) types, group types, the group privacy statuses, and the group roles. Call this before passing any of them — an unrecognised type slug is usually ignored rather than rejected, so a filtered list can come back looking correct while having applied no filter at all. Sections whose component is switched off are reported as unavailable rather than returned empty, so an absent vocabulary is never mistaken for an unconfigured one.', 'devxpert-pro' ),
+				'label'               => __( 'List the profile types, group types and role vocabularies', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the slugs other abilities accept as strings: profile (member) types, group types, the group privacy statuses, and the group roles. Call this before passing any of them — an unrecognised type slug is usually ignored rather than rejected, so a filtered list can come back looking correct while having applied no filter at all. Sections whose component is switched off are reported as unavailable rather than returned empty, so an absent vocabulary is never mistaken for an unconfigured one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -148,7 +148,7 @@ final class List_Community_Taxonomies extends Ability_Definition {
 			'types'     => $rows,
 			'count'     => count( $rows ),
 			'note'      => empty( $rows )
-				? __( 'This community defines no profile types. Passing member_type anywhere will match nothing.', 'devxpert-pro' )
+				? __( 'This community defines no profile types. Passing member_type anywhere will match nothing.', 'devxpert-mcp' )
 				: null,
 		);
 	}
@@ -203,7 +203,7 @@ final class List_Community_Taxonomies extends Ability_Definition {
 		return array(
 			'available' => true,
 			'statuses'  => array_values( array_map( 'strval', $statuses ) ),
-			'note'      => __( 'public groups are listed and joinable, private groups are listed but need a request or invite, hidden groups appear only to their members.', 'devxpert-pro' ),
+			'note'      => __( 'public groups are listed and joinable, private groups are listed but need a request or invite, hidden groups appear only to their members.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -246,7 +246,7 @@ final class List_Community_Taxonomies extends Ability_Definition {
 			'available' => false,
 			'reason'    => sprintf(
 				/* translators: %s: the BuddyBoss component slug */
-				__( 'The %s component is not active on this site, so it defines no vocabulary. This is not the same as having none configured.', 'devxpert-pro' ),
+				__( 'The %s component is not active on this site, so it defines no vocabulary. This is not the same as having none configured.', 'devxpert-mcp' ),
 				$component
 			),
 		);

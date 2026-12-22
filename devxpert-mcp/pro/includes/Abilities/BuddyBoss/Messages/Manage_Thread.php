@@ -33,11 +33,11 @@ final class Manage_Thread extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-thread',
-			'slug_label'     => __( 'BuddyBoss Manage Message Thread', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Message Thread', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-thread',
 			'args'           => array(
-				'label'               => __( 'Mark a thread read, unread, starred or archived', 'devxpert-pro' ),
-				'description'         => __( 'Changes a thread\'s state for ONE participant. Read state, starring and archiving are all per-person — a thread is never read in itself, only read by somebody — so user_id says whose view is being changed, and changing another member\'s state alters what their inbox shows them without notifying them. Marking a thread read on someone\'s behalf is a reliable way to make them miss it. Use delete-thread to remove a thread from a participant\'s mailbox entirely.', 'devxpert-pro' ),
+				'label'               => __( 'Mark a thread read, unread, starred or archived', 'devxpert-mcp' ),
+				'description'         => __( 'Changes a thread\'s state for ONE participant. Read state, starring and archiving are all per-person — a thread is never read in itself, only read by somebody — so user_id says whose view is being changed, and changing another member\'s state alters what their inbox shows them without notifying them. Marking a thread read on someone\'s behalf is a reliable way to make them miss it. Use delete-thread to remove a thread from a participant\'s mailbox entirely.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -97,7 +97,7 @@ final class Manage_Thread extends Ability_Definition {
 
 			if ( $thread_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'thread_id is required.', 'devxpert-pro' ),
+					__( 'thread_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_thread_id'
 				);
 			}
@@ -125,7 +125,7 @@ final class Manage_Thread extends Ability_Definition {
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Pass at least one of read, starred or archived.', 'devxpert-pro' ),
+					__( 'Pass at least one of read, starred or archived.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_do'
 				);
 			}
@@ -153,7 +153,7 @@ final class Manage_Thread extends Ability_Definition {
 					// depending on whose inbox it touched.
 					'affected_user_id' => $affected,
 					'note'             => $user_id > 0 && get_current_user_id() !== $user_id
-						? __( 'This changed another member\'s view of the thread. They were not notified.', 'devxpert-pro' )
+						? __( 'This changed another member\'s view of the thread. They were not notified.', 'devxpert-mcp' )
 						: null,
 				)
 			);

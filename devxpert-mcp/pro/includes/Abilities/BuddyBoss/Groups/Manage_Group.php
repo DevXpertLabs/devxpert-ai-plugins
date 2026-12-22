@@ -38,11 +38,11 @@ final class Manage_Group extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group',
-			'slug_label'     => __( 'BuddyBoss Manage Group', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Group', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group',
 			'args'           => array(
-				'label'               => __( 'Create or update a social group', 'devxpert-pro' ),
-				'description'         => __( 'Creates a group or updates an existing one: name, description, privacy status, parent group and group types. Note that `types` REPLACES the group\'s types — use append_types or remove_types to change them one at a time. Group types only exist when the site has enabled them; list-community-taxonomies reports which are available, and an empty list there means the feature is off rather than unconfigured. Use manage-group-settings for what a group can do — its forum, media permissions and who may invite — which lives on a different route. Changing status to hidden removes the group and its activity from every directory and feed, which to members is hard to distinguish from deletion, so change it deliberately. Deleting a group is delete-group, which is gated.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a social group', 'devxpert-mcp' ),
+				'description'         => __( 'Creates a group or updates an existing one: name, description, privacy status, parent group and group types. Note that `types` REPLACES the group\'s types — use append_types or remove_types to change them one at a time. Group types only exist when the site has enabled them; list-community-taxonomies reports which are available, and an empty list there means the feature is off rather than unconfigured. Use manage-group-settings for what a group can do — its forum, media permissions and who may invite — which lives on a different route. Changing status to hidden removes the group and its activity from every directory and feed, which to members is hard to distinguish from deletion, so change it deliberately. Deleting a group is delete-group, which is gated.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -127,7 +127,7 @@ final class Manage_Group extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be create or update. Use delete-group to remove one.', 'devxpert-pro' ),
+					__( 'action must be create or update. Use delete-group to remove one.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -168,7 +168,7 @@ final class Manage_Group extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === (string) ( $input['name'] ?? '' ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'create needs a name.', 'devxpert-pro' ),
+						__( 'create needs a name.', 'devxpert-mcp' ),
 						'devxpert_missing_name'
 					);
 				}
@@ -185,14 +185,14 @@ final class Manage_Group extends Ability_Definition {
 
 				if ( $group_id <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'update needs group_id. Use list-groups to find it.', 'devxpert-pro' ),
+						__( 'update needs group_id. Use list-groups to find it.', 'devxpert-mcp' ),
 						'devxpert_missing_group_id'
 					);
 				}
 
 				if ( empty( $params ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'Nothing to update — pass at least one of name, description, status, parent_id, types, append_types or remove_types.', 'devxpert-pro' ),
+						__( 'Nothing to update — pass at least one of name, description, status, parent_id, types, append_types or remove_types.', 'devxpert-mcp' ),
 						'devxpert_nothing_to_update'
 					);
 				}
@@ -225,7 +225,7 @@ final class Manage_Group extends Ability_Definition {
 
 			if ( 'hidden' === ( $raw['status'] ?? '' ) ) {
 				$data['warnings'] = array(
-					__( 'This group is hidden: it and its activity no longer appear in any directory or feed, and only its members can see it exists.', 'devxpert-pro' ),
+					__( 'This group is hidden: it and its activity no longer appear in any directory or feed, and only its members can see it exists.', 'devxpert-mcp' ),
 				);
 			}
 

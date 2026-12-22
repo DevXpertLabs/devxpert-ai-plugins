@@ -27,11 +27,11 @@ final class Delete_Custom_Field extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-custom-field',
-			'slug_label'     => __( 'Delete a MailerPress Pro custom field (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Delete a MailerPress Pro custom field (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/delete-custom-field',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress Pro custom field (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a contact custom-field definition AND every stored value across all contacts. Requires confirm_field_key matching the field_key as guardrail.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress Pro custom field (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a contact custom-field definition AND every stored value across all contacts. Requires confirm_field_key matching the field_key as guardrail.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,8 +74,8 @@ final class Delete_Custom_Field extends Ability_Definition {
 		try {
 			$field_key = trim( (string) ( $input['field_key'] ?? '' ) );
 			$confirm_field_key = trim( (string) ( $input['confirm_field_key'] ?? '' ) );
-			if ( '' === $field_key || '' === $confirm_field_key ) { return array( 'success' => false, 'message' => __( 'field_key and confirm_field_key are both required.', 'devxpert-pro' ), 'error_code' => 'invalid_delete_input' ); }
-			if ( $field_key !== $confirm_field_key ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_field_key %s does not equal field_key %s. Delete aborted.', 'devxpert-pro' ), $confirm_field_key, $field_key ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( '' === $field_key || '' === $confirm_field_key ) { return array( 'success' => false, 'message' => __( 'field_key and confirm_field_key are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
+			if ( $field_key !== $confirm_field_key ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_field_key %s does not equal field_key %s. Delete aborted.', 'devxpert-mcp' ), $confirm_field_key, $field_key ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'custom-fields/' . $field_key, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

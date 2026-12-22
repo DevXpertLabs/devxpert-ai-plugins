@@ -30,11 +30,11 @@ final class List_Lessons extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-lessons',
-			'slug_label'     => __( 'LearnDash List Lessons', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Lessons', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-lessons',
 			'args'           => array(
-				'label'               => __( 'List LearnDash lessons', 'devxpert-pro' ),
-				'description'         => __( 'Search and filter LearnDash lessons. Pass course_id to list only the lessons belonging to one course, or omit it to search the whole lesson library including lessons not yet attached to any course. Returns a compact summary per lesson. Creating a lesson does not put it in a course — use attach-step for that.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash lessons', 'devxpert-mcp' ),
+				'description'         => __( 'Search and filter LearnDash lessons. Pass course_id to list only the lessons belonging to one course, or omit it to search the whole lesson library including lessons not yet attached to any course. Returns a compact summary per lesson. Creating a lesson does not put it in a course — use attach-step for that.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

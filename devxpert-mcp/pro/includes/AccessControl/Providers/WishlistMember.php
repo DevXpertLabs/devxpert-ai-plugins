@@ -22,7 +22,7 @@ class WishlistMember extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'Wishlist Member Level', 'devxpert-pro' );
+		return __( 'Wishlist Member Level', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -51,7 +51,7 @@ class WishlistMember extends AbstractProvider {
 				if ( '' === $name ) {
 					$name = sprintf(
 						/* translators: %d: Wishlist Member level ID */
-						__( 'Level #%d', 'devxpert-pro' ),
+						__( 'Level #%d', 'devxpert-mcp' ),
 						(int) $level['id']
 					);
 				}

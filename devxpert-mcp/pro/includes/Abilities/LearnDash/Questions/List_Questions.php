@@ -37,11 +37,11 @@ final class List_Questions extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-questions',
-			'slug_label'     => __( 'LearnDash List Questions', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Questions', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-questions',
 			'args'           => array(
-				'label'               => __( 'List the questions in a LearnDash quiz', 'devxpert-pro' ),
-				'description'         => __( 'List every question belonging to one quiz, in quiz order. Returns each question\'s post id, title, type and points, plus its question_pro_id — the linked ProQuiz record where the answers actually live. A question reported with linked=false is a half-created record: the post exists but its ProQuiz row does not, so it will appear in wp-admin yet cannot be answered. Questions only exist inside a quiz, so quiz_id is required.', 'devxpert-pro' ),
+				'label'               => __( 'List the questions in a LearnDash quiz', 'devxpert-mcp' ),
+				'description'         => __( 'List every question belonging to one quiz, in quiz order. Returns each question\'s post id, title, type and points, plus its question_pro_id — the linked ProQuiz record where the answers actually live. A question reported with linked=false is a half-created record: the post exists but its ProQuiz row does not, so it will appear in wp-admin yet cannot be answered. Questions only exist inside a quiz, so quiz_id is required.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -27,11 +27,11 @@ final class Update_Campaign_Settings extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-campaign-settings',
-			'slug_label'     => __( 'Update MailerPress campaign settings', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update MailerPress campaign settings', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-campaign-settings',
 			'args'           => array(
-				'label'               => __( 'Update MailerPress campaign settings', 'devxpert-pro' ),
-				'description'         => __( 'Update just the campaign\'s `emailConfig` blob (sender name/email, subject, email_type, tracking flags). MailerPress deep-merges the payload into the stored config.', 'devxpert-pro' ),
+				'label'               => __( 'Update MailerPress campaign settings', 'devxpert-mcp' ),
+				'description'         => __( 'Update just the campaign\'s `emailConfig` blob (sender name/email, subject, email_type, tracking flags). MailerPress deep-merges the payload into the stored config.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -73,7 +73,7 @@ final class Update_Campaign_Settings extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_campaign_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_campaign_id' ); }
 			$params = array( 'emailConfig' => (array) ( $input['emailConfig'] ?? array() ) );
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'PUT', 'campaign/' . $id . '/settings', $params ) );
 		} catch ( \Throwable $e ) {

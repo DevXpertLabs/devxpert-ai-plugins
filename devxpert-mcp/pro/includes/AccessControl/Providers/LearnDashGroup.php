@@ -24,7 +24,7 @@ class LearnDashGroup extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'LearnDash Group', 'devxpert-pro' );
+		return __( 'LearnDash Group', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -58,7 +58,7 @@ class LearnDashGroup extends AbstractProvider {
 				if ( '' === $title ) {
 					$title = sprintf(
 						/* translators: %d: group post ID */
-						__( 'Group #%d', 'devxpert-pro' ),
+						__( 'Group #%d', 'devxpert-mcp' ),
 						(int) $group->ID
 					);
 				}

@@ -33,11 +33,11 @@ final class Get_Directory_Overview extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-directory-overview',
-			'slug_label'     => __( 'GeoDirectory Overview', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Overview', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/get-directory-overview',
 			'args'           => array(
-				'label'               => __( 'Get a GeoDirectory overview', 'devxpert-pro' ),
-				'description'         => __( 'Start here. Returns every GeoDirectory listing type on this site with its REST base and listing count, plus which add-ons are active. Call this before any other GeoDirectory ability: the listing type is NOT always `gd_place`, and location/proximity parameters only work when Location Manager is active.', 'devxpert-pro' ),
+				'label'               => __( 'Get a GeoDirectory overview', 'devxpert-mcp' ),
+				'description'         => __( 'Start here. Returns every GeoDirectory listing type on this site with its REST base and listing count, plus which add-ons are active. Call this before any other GeoDirectory ability: the listing type is NOT always `gd_place`, and location/proximity parameters only work when Location Manager is active.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -114,8 +114,8 @@ final class Get_Directory_Overview extends Ability_Definition {
 						'paid_listings'       => GeoDirectory_Guard::has_pricing(),
 					),
 					'notes'          => array(
-						__( 'Listing routes use rest_base, not the post type: gd_place is served at /geodir/v2/places.', 'devxpert-pro' ),
-						__( 'Listing fields are dynamic per listing type — call geodirectory/list-listing-fields before writing a listing.', 'devxpert-pro' ),
+						__( 'Listing routes use rest_base, not the post type: gd_place is served at /geodir/v2/places.', 'devxpert-mcp' ),
+						__( 'Listing fields are dynamic per listing type — call geodirectory/list-listing-fields before writing a listing.', 'devxpert-mcp' ),
 					),
 				),
 			);

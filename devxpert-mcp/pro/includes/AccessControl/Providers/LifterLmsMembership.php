@@ -24,7 +24,7 @@ class LifterLmsMembership extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'LifterLMS Membership', 'devxpert-pro' );
+		return __( 'LifterLMS Membership', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -58,7 +58,7 @@ class LifterLmsMembership extends AbstractProvider {
 				if ( '' === $title ) {
 					$title = sprintf(
 						/* translators: %d: membership post ID */
-						__( 'Membership #%d', 'devxpert-pro' ),
+						__( 'Membership #%d', 'devxpert-mcp' ),
 						(int) $membership->ID
 					);
 				}

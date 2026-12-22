@@ -27,11 +27,11 @@ final class Get_Contact_By_Email extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-contact-by-email',
-			'slug_label'     => __( 'MailerPress Get Contact By Email', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Get Contact By Email', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-contact-by-email',
 			'args' => array(
-				'label'               => __( 'Get MailerPress contact by email', 'devxpert-pro' ),
-				'description'         => __( 'Locate a single MailerPress contact by exact email match. Returns the contact record with lists, tags, custom fields, and current status. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress contact by email', 'devxpert-mcp' ),
+				'description'         => __( 'Locate a single MailerPress contact by exact email match. Returns the contact record with lists, tags, custom fields, and current status. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -79,7 +79,7 @@ final class Get_Contact_By_Email extends Ability_Definition {
 		if ( '' === $email || ! is_email( $email ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'A valid email address is required.', 'devxpert-pro' ),
+				'message'    => __( 'A valid email address is required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_email',
 			);
 		}
@@ -119,7 +119,7 @@ final class Get_Contact_By_Email extends Ability_Definition {
 		}
 		return array(
 			'success'    => false,
-			'message'    => sprintf( /* translators: %s: email address */ __( 'No MailerPress contact found with email "%s".', 'devxpert-pro' ), $email ),
+			'message'    => sprintf( /* translators: %s: email address */ __( 'No MailerPress contact found with email "%s".', 'devxpert-mcp' ), $email ),
 			'error_code' => 'contact_not_found',
 		);
 		} catch ( \Throwable $e ) {

@@ -27,11 +27,11 @@ final class Export_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'export-contacts',
-			'slug_label'     => __( 'Export MailerPress contacts to a downloadable ZIP', 'devxpert-pro' ),
+			'slug_label'     => __( 'Export MailerPress contacts to a downloadable ZIP', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/export-contacts',
 			'args'           => array(
-				'label'               => __( 'Export MailerPress contacts to a downloadable ZIP', 'devxpert-pro' ),
-				'description'         => __( 'Kick off an async export job. Returns `export_id` immediately; MailerPress generates the ZIP via Action Scheduler and (if `email` is set) delivers a completion notification email with the download link. Empty `contact_ids` exports every contact.', 'devxpert-pro' ),
+				'label'               => __( 'Export MailerPress contacts to a downloadable ZIP', 'devxpert-mcp' ),
+				'description'         => __( 'Kick off an async export job. Returns `export_id` immediately; MailerPress generates the ZIP via Action Scheduler and (if `email` is set) delivers a completion notification email with the download link. Empty `contact_ids` exports every contact.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

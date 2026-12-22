@@ -35,11 +35,11 @@ final class Manage_Group_Leaders extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group-leaders',
-			'slug_label'     => __( 'LearnDash Manage Group Leaders', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Group Leaders', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group-leaders',
 			'args'           => array(
-				'label'               => __( 'Add or remove LearnDash group leaders', 'devxpert-pro' ),
-				'description'         => __( 'Add or remove the users who lead a group. Pass add and/or remove as arrays of user ids, logins or email addresses — this is incremental, so leaders you do not mention keep their role. Leading a group does not grant the leader the group\'s course access; use manage-group-membership for that. A leader normally needs the group_leader role to use their permissions, and the response warns when someone was added who does not have it.', 'devxpert-pro' ),
+				'label'               => __( 'Add or remove LearnDash group leaders', 'devxpert-mcp' ),
+				'description'         => __( 'Add or remove the users who lead a group. Pass add and/or remove as arrays of user ids, logins or email addresses — this is incremental, so leaders you do not mention keep their role. Leading a group does not grant the leader the group\'s course access; use manage-group-membership for that. A leader normally needs the group_leader role to use their permissions, and the response warns when someone was added who does not have it.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -102,7 +102,7 @@ final class Manage_Group_Leaders extends Ability_Definition {
 
 			if ( empty( $add_refs ) && empty( $remove_refs ) ) {
 				return LearnDash_Guard::failure(
-					__( 'Supply at least one of add or remove. Neither was given, so there was nothing to do.', 'devxpert-pro' ),
+					__( 'Supply at least one of add or remove. Neither was given, so there was nothing to do.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}
@@ -152,7 +152,7 @@ final class Manage_Group_Leaders extends Ability_Definition {
 				$data['unresolved'] = $missing;
 				$warnings[]         = sprintf(
 					/* translators: %s: comma-separated list of unresolved user references */
-					__( 'These did not match any WordPress user and were skipped: %s.', 'devxpert-pro' ),
+					__( 'These did not match any WordPress user and were skipped: %s.', 'devxpert-mcp' ),
 					implode( ', ', $missing )
 				);
 			}
@@ -160,7 +160,7 @@ final class Manage_Group_Leaders extends Ability_Definition {
 			if ( ! empty( $no_cap ) ) {
 				$warnings[] = sprintf(
 					/* translators: %s: comma-separated list of user logins */
-					__( 'These leaders do not hold the group_leader capability, so LearnDash will not grant them leader permissions: %s.', 'devxpert-pro' ),
+					__( 'These leaders do not hold the group_leader capability, so LearnDash will not grant them leader permissions: %s.', 'devxpert-mcp' ),
 					implode( ', ', $no_cap )
 				);
 			}

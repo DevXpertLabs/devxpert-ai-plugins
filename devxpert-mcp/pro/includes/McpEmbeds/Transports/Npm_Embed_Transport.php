@@ -31,7 +31,7 @@ final class Npm_Embed_Transport extends Abstract_Embed_Transport {
 	 * {@inheritDoc}
 	 */
 	public function get_checkbox_label(): string {
-		return __( 'NPM Methods', 'devxpert-pro' );
+		return __( 'NPM Methods', 'devxpert-mcp' );
 	}
 
 	/**

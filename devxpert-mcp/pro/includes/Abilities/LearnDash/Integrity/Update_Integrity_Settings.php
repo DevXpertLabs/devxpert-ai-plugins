@@ -30,11 +30,11 @@ final class Update_Integrity_Settings extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-integrity-settings',
-			'slug_label'     => __( 'LearnDash Update Integrity Settings', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Update Integrity Settings', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/update-integrity-settings',
 			'args'           => array(
-				'label'               => __( 'Update the LearnDash Integrity content-protection settings', 'devxpert-pro' ),
-				'description'         => __( 'Change LearnDash Integrity settings. Only the keys you supply are written; everything else in the option is preserved, so this cannot accidentally disable protections you did not mention. Read the current values with get-integrity-settings first — the add-on does not document a fixed key list, and this ability deliberately does not invent one.', 'devxpert-pro' ),
+				'label'               => __( 'Update the LearnDash Integrity content-protection settings', 'devxpert-mcp' ),
+				'description'         => __( 'Change LearnDash Integrity settings. Only the keys you supply are written; everything else in the option is preserved, so this cannot accidentally disable protections you did not mention. Read the current values with get-integrity-settings first — the add-on does not document a fixed key list, and this ability deliberately does not invent one.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -84,7 +84,7 @@ final class Update_Integrity_Settings extends Ability_Definition {
 
 			if ( ! is_array( $settings ) || empty( $settings ) ) {
 				return LearnDash_Guard::failure(
-					__( 'settings must be a non-empty object of key => value pairs.', 'devxpert-pro' ),
+					__( 'settings must be a non-empty object of key => value pairs.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}

@@ -32,11 +32,11 @@ final class Get_Access_Info extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-access-info',
-			'slug_label'     => __( 'LearnDash Get Access Info', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Access Info', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-access-info',
 			'args'           => array(
-				'label'               => __( 'Explain a learner\'s access to a LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'Report whether a learner can open a course, and why. Returns the overall verdict plus the signals behind it: whether they are directly enrolled, whether access comes from a group instead, when access started, when it expires and whether it already has. Access can be granted three different ways and revoked by expiry, so a bare yes/no would not tell you what to change. Use this before enroll-user or unenroll-user.', 'devxpert-pro' ),
+				'label'               => __( 'Explain a learner\'s access to a LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'Report whether a learner can open a course, and why. Returns the overall verdict plus the signals behind it: whether they are directly enrolled, whether access comes from a group instead, when access started, when it expires and whether it already has. Access can be granted three different ways and revoked by expiry, so a bare yes/no would not tell you what to change. Use this before enroll-user or unenroll-user.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

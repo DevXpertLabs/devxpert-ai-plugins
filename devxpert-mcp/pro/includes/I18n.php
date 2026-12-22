@@ -17,7 +17,7 @@ class I18n {
 	 */
 	public function do_load_textdomain() {
 		load_plugin_textdomain(
-			'devxpert-pro',
+			'devxpert-mcp',
 			false,
 			plugin_basename( dirname( \DEVXPERT_PRO_PLUGIN_FILE ) ) . '/languages/'
 		);
