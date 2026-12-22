@@ -175,10 +175,10 @@ function ActivityLog( { serverId, showServer, config } ) {
 			<div className="devxpert-mcp-activity__card">
 				<Flex justify="space-between" align="flex-end" className="devxpert-mcp-activity__controls" wrap>
 					<FlexItem>
-						<Flex gap={ 2 }>
+						<Flex gap={ 0 } className="devxpert-mcp-activity__switch">
 							<FlexItem>
 								<Button
-									variant={ eventType === 'request' ? 'primary' : 'secondary' }
+									aria-pressed={ eventType === 'request' }
 									size="compact"
 									onClick={ () => setEventType( 'request' ) }
 								>
@@ -189,7 +189,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 								{ /* A filter, not a tab: it is one table, and the
 							distinction is why the parent/child tree works. */ }
 								<Button
-									variant={ eventType === 'ability' ? 'primary' : 'secondary' }
+									aria-pressed={ eventType === 'ability' }
 									size="compact"
 									onClick={ () => setEventType( 'ability' ) }
 								>

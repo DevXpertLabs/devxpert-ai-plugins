@@ -563,11 +563,19 @@ const DEFAULT_TOOL_SLUGS = [
 					id: 'description',
 					label: __( 'Description', 'devxpert-mcp' ),
 					enableGlobalSearch: true,
-					// Constrain the description column so long copy doesn't
-					// push the sortable columns off-screen. CSS below also
-					// wraps and truncates gracefully.
-					width: '20%',
-					maxWidth: '20%',
+					// Three lines at most, so one long description cannot make a
+					// row a screen tall. The whole text is in the tooltip.
+					width: '36%',
+					maxWidth: '36%',
+					render: ( { item } ) =>
+						createElement(
+							'span',
+							{
+								className: 'devxpert-mcp-abilities-desc',
+								title: item.description,
+							},
+							item.description,
+						),
 				},
 				{
 					id: 'is_exposed',

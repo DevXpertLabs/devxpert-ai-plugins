@@ -33,11 +33,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px 12px;
-	margin: 0 4px 12px;
-	padding: 12px 16px;
-	background: $acmcp-inner-bg;
-	border: 1px solid $acmcp-border;
-	border-radius: 4px;
+	margin: 0 0 16px;
 
 	&__label {
 		margin: 0;
@@ -55,24 +51,13 @@
 	// Pushed to the far end while it fits beside the select.
 	&__help {
 		margin: 0;
-		margin-left: auto;
+		flex-basis: 100%;
 		color: $acmcp-text-tertiary;
-		font-size: 12px;
-		font-style: italic;
+		font-size: 13px;
 	}
 
 	// Once it wraps onto its own line, drop the auto margin so it starts at the
 	// left edge. Without this it stays hugging the right while the panel below
-	// wraps ITS actions to the left — two stacked strips wrapping in opposite
-	// directions reads as an accident rather than a layout. 782px is WordPress
-	// admin's own small breakpoint, so this flips at the same width the rest of
-	// the screen reflows at.
-	@media screen and (max-width: 782px) {
-
-		&__help {
-			margin-left: 0;
-		}
-	}
 }
 
 // Two panes: what can be added, and what this server serves.
@@ -98,7 +83,6 @@
 		gap: 8px;
 		padding: 13px 16px;
 		border-bottom: 1px solid $acmcp-border;
-		background: devxpert-token('surface');
 	}
 
 	&__title {
@@ -187,11 +171,8 @@
 	&__slug {
 		display: inline-block;
 		margin-top: 5px;
-		padding: 2px 7px;
-		border-radius: 2px;
-		background: devxpert-token('hairline');
-		color: $acmcp-text-primary;
-		font-size: 12px;
+		color: $acmcp-text-tertiary;
+		font-size: 13px;
 		word-break: break-all;
 	}
 
@@ -216,9 +197,9 @@
 	font-weight: 500;
 
 	&--builtin {
-		border-color: devxpert-token('brand-tint-border');
-		background: devxpert-token('brand-tint');
-		color: devxpert-token('brand-strong');
+		border-color: devxpert-token('control');
+		background: none;
+		color: devxpert-token('ink');
 	}
 }
 

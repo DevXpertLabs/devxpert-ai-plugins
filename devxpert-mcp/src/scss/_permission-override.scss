@@ -14,7 +14,7 @@
 	background: devxpert-token('hairline');
 	color: devxpert-token('ink');
 	font-size: 12px;
-	font-family: Menlo, Consolas, monospace;
+	font-family: Consolas, Monaco, monospace;
 }
 
 // Header (icon tile + h2 + intro paragraph).
@@ -60,11 +60,8 @@
 
 // Main card (form) — white background with rounded border.
 .devxpert-mcp-pom__card {
-	background: devxpert-token('panel');
-	border: 1px solid devxpert-token('border');
-	border-radius: 4px;
-	padding: 22px 24px 20px;
-	margin: 0 0 14px;
+	padding: 0;
+	margin: 0 0 24px;
 }
 
 // Section head — h3 + priority badge.
@@ -84,13 +81,8 @@
 
 .devxpert-mcp-pom__badge {
 	display: inline-block;
-	padding: 2px 10px;
-	border-radius: 2px;
-	background: devxpert-token('warning-bg');
-	color: devxpert-token('warning-text');
-	font-size: 11px;
-	font-weight: 600;
-	font-family: Menlo, Consolas, monospace;
+	color: devxpert-token('subtle');
+	font-size: 13px;
 	line-height: 1.6;
 }
 
@@ -105,11 +97,8 @@
 	display: flex;
 	align-items: center;
 	gap: 14px;
-	padding: 14px 16px;
-	margin: 0 0 14px;
-	background: devxpert-token('surface');
-	border: 1px solid devxpert-token('border');
-	border-radius: 4px;
+	padding: 0;
+	margin: 0 0 16px;
 }
 
 .devxpert-mcp-pom__toggle-row input[type="checkbox"] {
@@ -266,7 +255,7 @@
 	background: transparent;
 	color: inherit;
 	padding: 0;
-	font-family: Menlo, Consolas, monospace;
+	font-family: Consolas, Monaco, monospace;
 }
 
 // Separator between vendor panel and F030 section — kept subtle.

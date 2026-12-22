@@ -41,3 +41,5 @@ Source: the public devxpertlabs.com stylesheet, read 2026-12-21. Values live in 
 - **Many options**: a plain list on the left, the content on the right (`devxpert-picker`). Two columns above the content on a phone.
 - **"Recommended"** is a green word next to the name in lists of options.
 - `src/scss/_connect.scss` holds these rules for both the Connect screen and the wizard.
+- **Results as words**: a check's result is a coloured word in front of its name (Passed, Check this, Failed), never a filled badge or a tinted card.
+- **Two-way switches**: joined buttons, the chosen one filled in ink, with `aria-pressed`. Violet stays for the one action per view.

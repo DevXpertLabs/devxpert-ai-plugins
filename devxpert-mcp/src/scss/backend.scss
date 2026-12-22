@@ -787,22 +787,20 @@ $acmcp-surface: devxpert-token('surface');
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
-	background: devxpert-token('panel');
-	border: 1px solid $acmcp-rule;
+	border-top: 2px solid devxpert-token('ink');
 
 	&__head {
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
-		padding: 20px 24px 18px;
-		border-bottom: 1px solid devxpert-token('hairline');
+		padding: 16px 0 14px;
 
 		&--split {
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
 			gap: 16px;
-			padding: 22px 24px;
+			padding: 16px 0;
 		}
 	}
 
@@ -844,12 +842,11 @@ $acmcp-surface: devxpert-token('surface');
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
-		padding: 20px 24px 22px;
+		padding: 4px 0 24px;
 	}
 
 	&__empty {
-		padding: 22px 24px;
-		border-top: 1px solid devxpert-token('hairline');
+		padding: 4px 0 24px;
 		font-size: 13px;
 		color: $acmcp-muted;
 	}
@@ -858,9 +855,8 @@ $acmcp-surface: devxpert-token('surface');
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		padding: 14px 24px;
+		padding: 12px 0 24px;
 		border-top: 1px solid devxpert-token('hairline');
-		background: $acmcp-surface;
 		font-size: 12.5px;
 		color: devxpert-token('muted');
 	}
@@ -933,7 +929,7 @@ $acmcp-surface: devxpert-token('surface');
 		white-space: nowrap;
 		cursor: pointer;
 
-		&:hover { background: devxpert-token('brand-tint'); }
+		&:hover { background: $acmcp-surface; }
 
 		&:focus-visible {
 			outline: 2px solid $acmcp-accent;
@@ -959,9 +955,7 @@ $acmcp-surface: devxpert-token('surface');
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 2px 8px;
-	border-radius: 2px;
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 600;
 
 	&__dot {
@@ -971,9 +965,9 @@ $acmcp-surface: devxpert-token('surface');
 		background: currentcolor;
 	}
 
-	&--on { background: devxpert-token('success-bg'); color: devxpert-token('success-text'); }
+	&--on { color: devxpert-token('success-text'); }
 
-	&--off { background: devxpert-token('hairline'); color: $acmcp-muted; }
+	&--off { color: $acmcp-muted; }
 }
 
 // A link that looks like a switch. See render_toggle() for why it is not an
@@ -1124,18 +1118,16 @@ $acmcp-surface: devxpert-token('surface');
 		justify-content: center;
 		width: 26px;
 		height: 26px;
+		border: 1px solid devxpert-token('ink');
 		border-radius: 50%;
-		background: $acmcp-accent;
-		color: #fff;
-		font-size: 12.5px;
+		color: devxpert-token('ink');
+		font-size: 13px;
 		font-weight: 600;
 
-		// Step 3 happens on the other site. An outlined mark says it belongs to
-		// the sequence without implying there is something to press here.
+		// Step 3 happens on the other site: a lighter mark, same sequence.
 		&--outline {
-			background: transparent;
-			border: 1.5px solid $acmcp-accent;
-			color: $acmcp-accent;
+			border-color: devxpert-token('control');
+			color: $acmcp-muted;
 		}
 	}
 
@@ -1172,10 +1164,10 @@ $acmcp-surface: devxpert-token('surface');
 // `:has()`; where that is unsupported both panels render, which is cluttered
 // but never hides anything an operator needs.
 .aa-methods {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-	gap: 10px;
-	padding: 20px 24px 4px;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid $acmcp-rule-strong;
+	border-radius: 2px;
 }
 
 .aa-method {
@@ -1183,16 +1175,15 @@ $acmcp-surface: devxpert-token('surface');
 	align-items: flex-start;
 	gap: 12px;
 	padding: 14px 16px;
-	border: 1px solid $acmcp-rule-strong;
-	border-radius: 2px;
-	background: devxpert-token('panel');
 	cursor: pointer;
 
+	+ .aa-method {
+		border-top: 1px solid $acmcp-rule;
+	}
+
+	&:hover,
 	&:has(.aa-method__input:checked) {
-		border-color: $acmcp-accent;
-		// A ring rather than a thicker border, so selecting a card cannot
-		// shift the one beside it by a pixel.
-		box-shadow: 0 0 0 1px $acmcp-accent;
+		background: $acmcp-surface;
 	}
 
 	// The native control is replaced by the drawn dot beside it, but stays in
@@ -1226,9 +1217,9 @@ $acmcp-surface: devxpert-token('surface');
 		background: transparent;
 	}
 
-	&:has(.aa-method__input:checked) &__radio { border-color: $acmcp-accent; }
+	&:has(.aa-method__input:checked) &__radio { border: 5px solid $acmcp-accent; }
 
-	&:has(.aa-method__input:checked) &__dot { background: $acmcp-accent; }
+	&:has(.aa-method__input:checked) &__dot { background: devxpert-token('panel'); }
 
 	&:has(.aa-method__input:focus-visible) {
 		outline: 2px solid $acmcp-accent;
@@ -1255,12 +1246,12 @@ $acmcp-surface: devxpert-token('surface');
 	}
 
 	&__badge {
-		padding: 2px 8px;
-		border-radius: 2px;
-		background: devxpert-token('highlight');
-		color: devxpert-token('highlight-ink');
-		font-size: 12px;
-		font-weight: 600;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		color: devxpert-token('success-text');
+		font-size: 13px;
+		font-weight: 400;
 	}
 
 	&__desc {

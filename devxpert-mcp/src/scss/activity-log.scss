@@ -44,8 +44,6 @@ $bad: devxpert-token('danger-text');
 	// The design wraps the controls, stats, table and footer in one white
 	// card. Without it the stat tiles read as four unrelated widgets.
 	&__card {
-		background: devxpert-token('panel');
-		border: 1px solid $line;
 		display: flex;
 		flex-direction: column;
 	}
@@ -61,14 +59,14 @@ $bad: devxpert-token('danger-text');
 		gap: 20px;
 		flex-wrap: wrap;
 		width: 100%;
-		padding: 20px 28px 16px;
-		border-bottom: 1px solid $hair;
+		padding: 0 0 16px;
 	}
 
 	// ---- stats ----------------------------------------------------------
 	&__stats {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		border-top: 2px solid $ink;
 		border-bottom: 1px solid $line;
 	}
 
@@ -76,7 +74,7 @@ $bad: devxpert-token('danger-text');
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
-		padding: 18px 28px;
+		padding: 14px 20px 14px 0;
 		border-right: 1px solid $hair;
 
 		&:last-child {
@@ -101,7 +99,7 @@ $bad: devxpert-token('danger-text');
 	// whole period rather than being a fifth metric of the same kind.
 	&__context {
 		margin: 0;
-		padding: 12px 28px;
+		padding: 12px 0;
 		border-bottom: 1px solid $hair;
 		font-size: 12.5px;
 		line-height: 1.5;
@@ -110,7 +108,7 @@ $bad: devxpert-token('danger-text');
 
 	&__footnote {
 		margin: 0;
-		padding: 14px 28px;
+		padding: 14px 0;
 		font-size: 12.5px;
 		line-height: 1.5;
 		color: $muted;
@@ -124,7 +122,7 @@ $bad: devxpert-token('danger-text');
 	// other block in this card, and room to breathe above and below.
 	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
 	.dataviews__view-actions {
-		padding: 14px 28px;
+		padding: 14px 0;
 		align-items: center;
 	}
 
@@ -132,7 +130,7 @@ $bad: devxpert-token('danger-text');
 	// so the filter chips sit under the search box rather than a gap away.
 	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
 	.dataviews-filters__container {
-		padding: 0 28px 14px;
+		padding: 0 0 14px;
 	}
 
 	// The default search box is 182px, which reads as a stub against a table
@@ -177,7 +175,6 @@ $bad: devxpert-token('danger-text');
 		}
 
 		thead th {
-			background: $band;
 			border-top: 1px solid $line;
 			border-bottom: 1px solid $line;
 			font-size: 12px;
@@ -199,12 +196,12 @@ $bad: devxpert-token('danger-text');
 
 		th:first-child,
 		td:first-child {
-			padding-left: 28px;
+			padding-left: 0;
 		}
 
 		th:last-child,
 		td:last-child {
-			padding-right: 28px;
+			padding-right: 0;
 		}
 
 		.dataviews-view-table-header-button {
@@ -233,6 +230,29 @@ $bad: devxpert-token('danger-text');
 	}
 
 	// Numeric columns line up on the decimal, and never wrap mid-value.
+	// Requests or abilities: two joined buttons, the chosen one in ink.
+	&__switch {
+		display: inline-flex;
+		border: 1px solid devxpert-token('control');
+		border-radius: 2px;
+
+		.components-button {
+			height: 32px;
+			border-radius: 0;
+			box-shadow: none;
+			color: $ink;
+
+			+ .components-button {
+				border-left: 1px solid devxpert-token('control');
+			}
+
+			&[aria-pressed="true"] {
+				background: $ink;
+				color: #fff;
+			}
+		}
+	}
+
 	&__num {
 		display: inline-block;
 		font-variant-numeric: tabular-nums;
@@ -248,7 +268,7 @@ $bad: devxpert-token('danger-text');
 	}
 
 	&__clock {
-		font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-family: Consolas, Monaco, monospace;
 		font-size: 12.5px;
 		font-variant-numeric: tabular-nums;
 	}
@@ -276,10 +296,7 @@ $bad: devxpert-token('danger-text');
 	}
 
 	&__chip {
-		padding: 1px 6px;
-		border: 1px solid $line;
-		border-radius: 2px;
-		font-size: 11px;
+		font-size: 12px;
 		color: devxpert-token('muted');
 		white-space: nowrap;
 	}

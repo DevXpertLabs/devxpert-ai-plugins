@@ -258,15 +258,22 @@
 			display: none;
 		}
 
-		// Description column width backstop — nth-child counts columns from
+		// Description column width backstop. nth-child counts columns from
 		// the left in their built-in order (checkbox, slug, label, type,
 		// category, description, is_exposed, [hidden actions]).
 		th:nth-child(6),
 		td:nth-child(6) {
-			width: 20%;
-			max-width: 20%;
-			word-wrap: break-word;
+			width: 36%;
+			max-width: 36%;
 			overflow-wrap: anywhere;
+		}
+
+		.devxpert-mcp-abilities-desc {
+			display: -webkit-box;
+			overflow: hidden;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
 		}
 	}
 

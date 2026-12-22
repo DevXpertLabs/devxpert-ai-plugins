@@ -21,7 +21,7 @@ const config = window.devxpertMcpTroubleshoot || {};
  */
 function statusLabels() {
 	return {
-		ok: __( 'Pass', 'devxpert-mcp' ),
+		ok: __( 'Passed', 'devxpert-mcp' ),
 		warning: __( 'Check this', 'devxpert-mcp' ),
 		fail: __( 'Problem', 'devxpert-mcp' ),
 		info: __( 'Information', 'devxpert-mcp' ),

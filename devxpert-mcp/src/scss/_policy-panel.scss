@@ -23,11 +23,10 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px 16px;
-	margin: 0 4px 16px;
-	padding: 12px 16px;
-	background: devxpert-token('surface');
-	border: 1px solid $acmcp-border;
-	border-radius: 4px;
+	margin: 0 0 16px;
+	padding: 12px 0;
+	border-top: 1px solid $acmcp-border;
+	border-bottom: 1px solid $acmcp-border;
 
 	&__status {
 		display: flex;
@@ -41,28 +40,20 @@
 	&__pill {
 		display: inline-block;
 		align-self: flex-start;
-		padding: 2px 10px;
-		border: 1px solid $acmcp-border;
-		border-radius: 2px;
-		background: devxpert-token('hairline');
 		color: $acmcp-text-secondary;
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: 600;
-		line-height: 1.6;
+		line-height: 1.5;
 
-		// "everything on" — green. Both screens store `expose`, so one selector
+		// "everything on": green. Both screens store `expose`, so one selector
 		// serves both; an earlier pass needed an `is-policy-all` alias because
 		// the Tools column used a different vocabulary.
 		&.is-policy-expose {
-			background: devxpert-token('success-bg');
-			border-color: devxpert-token('success-border');
 			color: devxpert-token('success-text');
 		}
 
-		// "everything off" — red.
+		// "everything off": red.
 		&.is-policy-hide {
-			background: devxpert-token('danger-bg');
-			border-color: devxpert-token('danger-border');
 			color: devxpert-token('danger-strong');
 		}
 	}
