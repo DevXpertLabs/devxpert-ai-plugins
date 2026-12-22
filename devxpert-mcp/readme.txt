@@ -209,10 +209,6 @@ The Model Context Protocol is an open standard, introduced by Anthropic and adop
 
 Support: [devxpert.com](https://devxpert.com/).
 
-== Credits ==
-
-Devxpert MCP is based on AcrossAI MCP Manager by AcrossAI (https://github.com/acrossaico/acrossai-mcp-manager), released under the GPL-2.0-or-later licence. This modified version is distributed under the same licence.
-
 == Screenshots ==
 
 1. Overview tab: your WordPress MCP server at a glance, with the live endpoint URL for your AI client and every supported client listed.

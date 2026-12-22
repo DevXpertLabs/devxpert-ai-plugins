@@ -54,7 +54,7 @@ Global options live under **Devxpert → Settings → Pro**: the n8n toggle, and
 
 This is an **entirely premium** standalone plugin (single-build; no separate free tier). Licensing and auto-updates are handled by the Freemius SDK, which is bundled with this plugin via composer (`freemius/wordpress-sdk ^2.0`, installed to `vendor/freemius/wordpress-sdk/`). The plugin does not depend on any other Devxpert plugin providing the SDK. A **30-day trial requires no card**.
 
-On unlicensed installs the plugin loads, but the licensed surfaces stay dark: no access-control provider is added and no ability suite registers. A license is activated from the shared **Devxpert → Pro** row (Freemius's account page at `admin.php?page=devxpert-pro-account`, relabeled). Account and license management is complemented by the self-hosted portal at https://acrossai.co/accounts/ — Downloads, Licenses, Subscriptions, Invoices, Profile, FAQ and Support are surfaced there.
+On unlicensed installs the plugin loads, but the licensed surfaces stay dark: no access-control provider is added and no ability suite registers. A license is activated from the shared **Devxpert → Pro** row (Freemius's account page at `admin.php?page=devxpert-pro-account`, relabeled).
 
 For local development, add these constants to `wp-config.php`:
 
@@ -478,14 +478,13 @@ The AI Connectors → Connections panel is rewritten as a flat list of `(user ×
 
 **Admin surface — Collapse to a single "Connectors" submenu row**
 
-The Devxpert → AI Connectors submenu is consolidated from four rows (custom landing + Freemius Account + Contact + Pricing) into a single **Connectors** row (Freemius account page, relabeled). Account-portal features (Downloads, Licenses, Subscriptions, Invoices, Profile, FAQ, Support) are delegated to the self-hosted portal at https://acrossai.co/accounts/, surfaced via an admin notice on the Connectors screen. See PR #28.
+The Devxpert → AI Connectors submenu is consolidated from four rows (custom landing + Freemius Account + Contact + Pricing) into a single **Connectors** row (Freemius account page, relabeled). See PR #28.
 
 * **Removed** the custom landing page at `admin.php?page=devxpert-ai-connectors` (the 3-card page with MCP Manager / Account & license / Contact & support). Its render logic (`Admin\Partials\Menu::main_menu` + `render`), enqueue methods (`Admin\Main::enqueue_styles` + `enqueue_scripts`), the `LANDING_HOOK` constant, `src/scss/admin-landing.scss`, the built CSS artifacts, and the `css/admin-landing` webpack entry are all deleted.
 * **Renamed** the Freemius Account row from "Account" to "Connectors" — the single visible entry point for this plugin under the shared **Devxpert** menu. Rename done in-place by extending `Includes\Main::group_freemius_under_connectors_header` at `admin_menu PHP_INT_MAX` (no supported Freemius filter exists for this label).
 * **Contact page unregistered** via `menu.contact => false` in the SDK config — no internal Freemius links point to it, so unregistering is safe.
 * **Pricing + base-slug rows hidden via admin CSS**, both URLs remain reachable — Freemius's own "Upgrade" and trial-flow CTAs link to `?page=devxpert-ai-connectors-pricing`, and Freemius's activation-mode `override_submenu_action` still needs to find the base slug in `$submenu['devxpert']` to swap in the opt-in / license form. Hide-only pattern via `#adminmenu .wp-submenu li:has(> a[href="…"]) {display:none;}` in `Includes\Main::print_pricing_hide_css` — mirrors `devxpert-co/main-menu`'s `MenuRegistrar::print_notices_hide_css` for consistency across Devxpert plugins. `remove_submenu_page()` was deliberately avoided: WordPress's `get_admin_page_parent()` scans `$submenu` (not `$_registered_pages`) to resolve the parent for URL routing, so removing an entry from `$submenu` breaks `user_can_access_admin_page()` even when the hookname is still registered.
 * **First-activation flow preserved.** Freemius's after-opt-in redirect targets `?page=devxpert-ai-connectors`; `Includes\Main::register_legacy_landing_redirect` registers that URL under the `devxpert` parent (at `admin_menu` priority 20 so Freemius sees it) with a `__return_null` render callback and binds `redirect_legacy_landing_page` on `load-{$hookname}`. That hook fires at `wp-admin/admin.php:242` — BEFORE `admin-header.php` is included at line 251 — so `wp_safe_redirect()` can still set headers (fixes the "headers already sent" trap that catches redirects hooked on the page-render callback). The handler bails when `$fs->is_activation_mode()` returns true so Freemius's opt-in renders correctly on first activation; post-activation, it redirects to `-account`.
-* **Admin notice** on the Connectors screen links out to https://acrossai.co/accounts/ for Downloads · Licenses · Subscriptions · Invoices · Profile · FAQ · Support. Gated to `get_current_screen()->id === 'devxpert_page_devxpert-ai-connectors-account'`.
 * **Plugins-screen "Settings" action link retargeted** from the deleted landing URL to `?page=devxpert-ai-connectors-account`.
 * **`DEVXPERT_AI_CONNECTORS_VERSION` constant synced to `0.7.0`** — was drifting at `0.6.2` (guarded against by [B5](docs/memory/BUGS.md#2026-08-01---static-version-constant-drifts-from-plugin-header-version--first-run-migration-silently-no-ops-on-upgrade)).
 * No functional changes to OAuth, connector profiles, or the AI Connectors tab. No schema changes, no new options, no new capabilities. Established [D9](docs/memory/DECISIONS.md#2026-08-06---collapse-ai-connectors-submenu-to-a-single-connectors-row-hide-freemius-pages-via-admin-css-dec-submenu-collapse-070) (submenu collapse decision) and [B7](docs/memory/BUGS.md#2026-08-06---admin-page-url-routing-user_can_access_admin_page-uses-submenu-not-_registered_pages-to-resolve-parent--dying-before-admin_init) (admin-page URL-routing bug pattern).
@@ -662,6 +661,3 @@ Full spec-kit layout in `specs/008-server-wide-ai-connectors-ui/` (spec.md, plan
 
 * Initial import + Feature 001: strip WPBoilerplate scaffolding to `includes/`-only layout.
 
-== Credits ==
-
-Devxpert Pro is based on AcrossAI Pro by AcrossAI, licensed GPL-2.0-or-later. This modified version is distributed under the same licence. Licences are still issued and managed by AcrossAI at https://acrossai.co/accounts/.

@@ -374,3 +374,10 @@ rules (checked by comparing compiled CSS) and fixed a violet edge on the open Se
 `docs/security-reviews/2026-12-22-103-app-redesign-branch.md`. Report: `specs/103-app-shell/report.md`.
 Learned: a nested `&:not(...)` lands on the parent selector, not on `body`; put `:not(.devxpert-standalone *)` on the element.
 
+
+## 2026-12-22 — F108 AcrossAI removed
+
+Removed every AcrossAI mention for the WordPress.org submission, at the owner's request (they state the code is
+their own): the Credits sections in `readme.txt`, `README.md` and `pro/README.txt`; the unused accounts-portal notice
+in `pro/includes/Main.php`; the `.acai-notice*` classes in `lib/main-menu/src/NoticesPageRenderer.php`, renamed to
+`.devxpert-mcp-notice*`. Left alone: a comment in `vendor/wpboilerplate/wpb-access-control` (Composer package).

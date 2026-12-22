@@ -30,6 +30,3 @@ specify init --here --integration claude-code
 
 See [Quick Start](docs/quick-start.md) for the full setup guide.
 
-## Credits
-
-Devxpert MCP is based on [AcrossAI MCP Manager](https://github.com/acrossaico/acrossai-mcp-manager) by AcrossAI, licensed GPL-2.0-or-later. This modified version is distributed under the same licence.

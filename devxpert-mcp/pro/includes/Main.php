@@ -402,16 +402,6 @@ final class Main {
 		// Freemius removed: print_pricing_hide_css is no longer wired.
 
 		/**
-		 * Admin notice on the Pro (Freemius account) page pointing users
-		 * to the self-hosted accounts portal at acrossai.co/accounts/ for
-		 * Downloads, Licenses, Subscriptions, Invoices, Profile, FAQ, and
-		 * Support.
-		 *
-		 * @since 0.7.0
-		 */
-		// Freemius removed: render_accounts_portal_notice is no longer wired.
-
-		/**
 		 * Feature 012: blocker notice when the hard dependency
 		 * `devxpert-mcp` is not active on this site or network.
 		 * Gated on Freemius `can_use_premium_code()` so the Freemius
@@ -758,45 +748,6 @@ final class Main {
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=devxpert-pro-account' ) );
 		exit;
-	}
-
-	/**
-	 * Render an admin notice on the Pro (Freemius account) screen
-	 * pointing users to the self-hosted accounts portal at
-	 * https://acrossai.co/accounts/ for Downloads, Licenses, Subscriptions,
-	 * Invoices, Profile, FAQ, and Support.
-	 *
-	 * Gated to the account screen ID
-	 * `devxpert_page_devxpert-pro-account` — hook shape
-	 * `{parent_slug}_page_{menu_slug}`, with `devxpert` as the parent
-	 * (owned by devxpert-mcp) and Freemius appending `-account`
-	 * to `menu.slug`.
-	 *
-	 * @return void
-	 * @since  0.7.0
-	 */
-	public function render_accounts_portal_notice(): void {
-		if ( ! function_exists( 'get_current_screen' ) ) {
-			return;
-		}
-		$screen = get_current_screen();
-		if ( ! $screen || 'devxpert_page_devxpert-pro-account' !== $screen->id ) {
-			return;
-		}
-		?>
-		<div class="notice notice-info">
-			<p>
-				<strong><?php esc_html_e( 'Manage your Devxpert account online.', 'devxpert-pro' ); ?></strong>
-				<?php
-				printf(
-					/* translators: %s: link to the Devxpert accounts portal */
-					esc_html__( 'For Downloads, Licenses, Subscriptions, Invoices, Profile, FAQ, and Support, sign in at %s.', 'devxpert-pro' ),
-					'<a href="https://acrossai.co/accounts/" target="_blank" rel="noopener">acrossai.co/accounts/</a>'
-				);
-				?>
-			</p>
-		</div>
-		<?php
 	}
 
 	/**
