@@ -40,7 +40,6 @@ $bad: devxpert-token('danger-text');
 		font-weight: 600;
 		line-height: 1.5;
 		color: $ink;
-		max-width: 46rem;
 
 		&--ok {
 			border-left-color: $ok;
@@ -58,7 +57,6 @@ $bad: devxpert-token('danger-text');
 	}
 
 	&__row {
-		max-width: 46rem;
 		margin: 0;
 		padding: 16px 0;
 		border-bottom: 1px solid $line;
@@ -103,6 +101,7 @@ $bad: devxpert-token('danger-text');
 	}
 
 	&__message {
+		max-width: 72ch;
 		margin: 6px 0 0 86px;
 		font-size: 13.5px;
 		line-height: 1.6;
@@ -114,6 +113,7 @@ $bad: devxpert-token('danger-text');
 	// the other tells the operator what to do, and running them together as
 	// one paragraph is how a wall of text gets skimmed past.
 	&__remedy {
+		max-width: 72ch;
 		margin: 10px 0 0 86px;
 		padding: 10px 12px;
 		background: $band;

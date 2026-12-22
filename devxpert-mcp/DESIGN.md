@@ -43,3 +43,6 @@ Source: the public devxpertlabs.com stylesheet, read 2026-12-21. Values live in 
 - `src/scss/_connect.scss` holds these rules for both the Connect screen and the wizard.
 - **Results as words**: a check's result is a coloured word in front of its name (Passed, Check this, Failed), never a filled badge or a tinted card.
 - **Two-way switches**: joined buttons, the chosen one filled in ink, with `aria-pressed`. Violet stays for the one action per view.
+- **One page width**: `.devxpert-app__content` is 1120px for every screen; sections fill it and stop at the same edge. Only paragraphs keep a shorter line length.
+- **Tabs line up with the title**: tab links have no side padding; a 24px gap separates them.
+

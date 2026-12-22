@@ -228,7 +228,7 @@
 	ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 4px;
+		gap: 0 24px;
 		margin: 0;
 	}
 
@@ -241,7 +241,7 @@
 		align-items: center;
 		min-height: 44px;
 		margin-bottom: -1px;
-		padding: 0 12px;
+		padding: 0;
 		border-bottom: 3px solid transparent;
 		box-sizing: border-box;
 		color: devxpert-token('ink-soft');
@@ -298,7 +298,6 @@
 }
 
 .devxpert-panel {
-	max-width: 760px;
 	margin: 0 0 40px;
 
 	h2 {
@@ -334,8 +333,8 @@
 
 @media (max-width: 782px) {
 
-	.devxpert-sections .devxpert-sections__link {
-		padding: 0 10px;
+	.devxpert-sections ul {
+		gap: 0 18px;
 	}
 
 	.devxpert-sections--inner .devxpert-sections__link {
@@ -347,7 +346,6 @@
 // Overview tab: status and address first, routing details behind a summary.
 // -------------------------------------------------------------------------
 .devxpert-overview {
-	max-width: 760px;
 	margin: 0 0 32px;
 }
 
@@ -1155,7 +1153,7 @@ $acmcp-surface: devxpert-token('surface');
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	padding: 20px 24px 24px;
+	padding: 20px 0 24px;
 
 	&__title {
 		font-size: 14px;
@@ -1251,3 +1249,15 @@ $acmcp-surface: devxpert-token('surface');
 		@include devxpert-focus-ring;
 	}
 }
+
+// List table headings stay on one line; the sort arrows sit beside them.
+.devxpert-mcp-admin .wp-list-table thead th,
+.devxpert-mcp-admin .wp-list-table tfoot th {
+	white-space: nowrap;
+}
+
+// A number field written inside its label ("Requests, in days [30]").
+.devxpert-mcp-admin .form-table label > input[type="number"] {
+	margin-left: 8px;
+}
+
