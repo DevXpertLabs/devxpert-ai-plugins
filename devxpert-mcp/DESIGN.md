@@ -46,4 +46,5 @@ Source: the public devxpertlabs.com stylesheet, read 2026-12-21. Values live in 
 - **One page width**: `.devxpert-app__content` is 1120px for every screen; sections fill it and stop at the same edge. Only paragraphs keep a shorter line length.
 - **Tabs line up with the title**: tab links have no side padding; a 24px gap separates them.
 - **Loading and saving**: a word ("Loading abilities…", "Saving…") above a thin sliding ink bar, from `src/scss/_loading.scss`. No logo, no pulse; it waits 200ms before showing and stands still for reduced motion.
+- **Setup wizard**: a steps list on the left in the menu's ink (done steps show a tick and what you chose, and can be clicked to go back; the current step has an amber ring), the step in one 704px column, and a button bar fixed to the bottom with Back on the left and the main action on the right. Below 783px the list folds into a top bar with the count and a progress line.
 

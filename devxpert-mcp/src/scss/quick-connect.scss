@@ -109,81 +109,211 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Shell — header + progress bar + content pane + footer
+// Shell. A steps list on the left in the app's ink, the step in one fixed
+// column, and a button bar fixed to the bottom of the screen.
 // ─────────────────────────────────────────────────────────────────────────
 
-.devxpert-mcp-quick-connect-wrap .qs__progress {
-	display: block;
-	width: 100%;
-	height: 3px;
-	background: devxpert-token('border');
+.devxpert-mcp-quick-connect-wrap .qs-frame {
+	display: grid;
+	grid-template-columns: 288px minmax(0, 1fr);
+	min-height: 100vh;
 }
 
-.devxpert-mcp-quick-connect-wrap .qs__progress-fill {
-	display: block;
-	height: 3px;
-	background: devxpert-token('ink');
-	transition: width 0.2s ease;
-
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
-	}
-}
-
-.devxpert-mcp-quick-connect-wrap .qs__header {
+.devxpert-mcp-quick-connect-wrap .qs-rail {
+	position: sticky;
+	top: 0;
 	display: flex;
-	align-items: baseline;
-	gap: 16px;
-	box-sizing: border-box;
-	width: 100%;
-	max-width: 848px;
-	margin: 0 auto;
-	padding: 24px 24px 0;
-}
+	flex-direction: column;
+	height: 100vh;
+	overflow-y: auto;
+	padding: 28px 24px;
+	background: devxpert-token('nav');
+	color: devxpert-token('nav-text');
 
-.devxpert-mcp-quick-connect-wrap .qs__header-title {
-	flex: none;
-	color: $qs-text;
-	font-size: 18px;
-	font-weight: 600;
-}
-
-.devxpert-mcp-quick-connect-wrap .qs__header-count {
-	flex: 1;
-	color: $qs-text-muted;
-	font-size: 13px;
-}
-
-.devxpert-mcp-quick-connect-wrap .qs__header-exit {
-	margin-left: auto;
-	color: $qs-primary;
-	font-size: 13px;
-
-	&:hover {
-		color: $qs-primary-hover;
+	&__top {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
 	}
 
-	&:focus-visible {
-		@include devxpert-focus-ring;
+	&__brand {
+		color: #fff;
+		font-size: 18px;
+		font-weight: 600;
+
+		span {
+			margin-left: 4px;
+			color: devxpert-token('nav-text');
+			font-weight: 400;
+		}
+	}
+
+	&__exit {
+		color: devxpert-token('nav-text');
+		font-size: 13px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover {
+			color: #fff;
+		}
+
+		&:focus-visible {
+			@include devxpert-focus-ring;
+		}
+	}
+
+	&__count {
+		margin: 28px 0 8px;
+		color: devxpert-token('nav-text');
+		font-size: 13px;
+	}
+
+	.qs__progress {
+		display: block;
+		height: 2px;
+		background: rgba(255, 255, 255, 0.18);
+	}
+
+	.qs__progress-fill {
+		display: block;
+		height: 2px;
+		background: #fff;
+		transition: width 0.2s ease;
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	&__steps {
+		margin: 28px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__step {
+		position: relative;
+		margin: 0;
+
+		// The line joining one mark to the next.
+		&:not(:last-child)::after {
+			content: "";
+			position: absolute;
+			top: 34px;
+			bottom: -2px;
+			left: 11px;
+			width: 1px;
+			background: rgba(255, 255, 255, 0.18);
+		}
+	}
+
+	&__jump {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr);
+		gap: 12px;
+		width: 100%;
+		margin: 0;
+		padding: 8px 0 16px;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+	}
+
+	button.qs-rail__jump {
+		cursor: pointer;
+
+		&:hover .qs-rail__label {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+
+		&:focus-visible {
+			@include devxpert-focus-ring;
+		}
+	}
+
+	&__mark {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 50%;
+		background: devxpert-token('nav');
+		font-size: 12px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding-top: 2px;
+		min-width: 0;
+	}
+
+	&__label {
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
+	&__summary {
+		overflow: hidden;
+		color: rgba(255, 255, 255, 0.7);
+		font-size: 12.5px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__step--done {
+		color: #fff;
+
+		.qs-rail__mark {
+			border-color: #fff;
+			background: #fff;
+			color: devxpert-token('nav');
+		}
+	}
+
+	// Amber marks "you are here", as in the app's own menu.
+	&__step--current {
+		color: #fff;
+
+		.qs-rail__mark {
+			border: 2px solid devxpert-token('highlight');
+			color: #fff;
+		}
+
+		.qs-rail__label {
+			font-weight: 600;
+		}
+	}
+
+	&__step--todo {
+		color: rgba(255, 255, 255, 0.62);
 	}
 }
 
-// Header CTA — subtle outline pill promoting the Devxpert consultation
-// booking page. Sits before the Exit link on every step (including the
-// Completion screen, unlike Exit which hides on 'done'). Outline style so
-// it reads as an actionable promotion without competing visually with the
-// step content underneath.
+.devxpert-mcp-quick-connect-wrap .qs-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
 
+// Abilities Manager's wizard stylesheet uses the same unscoped class names
+// and centres these two; the margins and widths below put them back.
 .devxpert-mcp-quick-connect-wrap .qs__content {
 	flex: 1;
 	width: 100%;
-	max-width: 848px;
-	margin: 0 auto;
-	padding: 48px 24px 40px;
-
-	@media (max-width: 640px) {
-		padding-top: 32px;
-	}
+	max-width: 832px;
+	margin: 0;
+	padding: 56px 64px 40px;
 }
 
 .devxpert-mcp-quick-connect-wrap .qs__content h1.qs__step-title {
@@ -192,7 +322,7 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	margin: 0 0 24px;
 	padding: 0;
 	color: $qs-text;
-	font-size: 26px;
+	font-size: 28px;
 	font-weight: 600;
 	line-height: 1.25;
 
@@ -212,18 +342,79 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	line-height: 1.6;
 }
 
+// Stays at the bottom of the screen while the step scrolls under it.
 .devxpert-mcp-quick-connect-wrap .qs__footer {
-	justify-content: flex-start;
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	display: block;
+	width: auto;
 	max-width: none;
+	margin: 0;
+	padding: 14px 64px;
+	border-top: 1px solid devxpert-token('border');
+	background: devxpert-token('panel');
+}
+
+.devxpert-mcp-quick-connect-wrap .qs__footer-inner {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
 	gap: 10px;
-	margin-top: 32px;
-	padding: 20px 0 40px;
-	border-top: 2px solid devxpert-token('ink');
+	max-width: 704px;
 
 	.qs-btn {
 		min-width: 0;
+	}
+
+	.qs__footer-back {
+		margin-right: auto;
+	}
+}
+
+// Phone and small tablet: the steps list folds into a top bar with the
+// count and the progress line.
+@media (max-width: 782px) {
+
+	.devxpert-mcp-quick-connect-wrap .qs-frame {
+		display: block;
+	}
+
+	.devxpert-mcp-quick-connect-wrap .qs-rail {
+		position: static;
+		height: auto;
+		padding: 16px;
+
+		&__count {
+			margin: 12px 0 8px;
+		}
+
+		&__steps {
+			display: none;
+		}
+	}
+
+	.devxpert-mcp-quick-connect-wrap .qs__content {
+		padding: 28px 16px 32px;
+	}
+
+	.devxpert-mcp-quick-connect-wrap .qs__footer {
+		padding: 12px 16px;
+	}
+
+	// One row, as on desktop. The leaked Abilities Manager rule stretches
+	// each button to the full width.
+	.devxpert-mcp-quick-connect-wrap .qs__footer-inner {
+		flex-wrap: nowrap;
+		gap: 8px;
+
+		.qs-btn {
+			flex: 0 1 auto;
+			width: auto;
+			padding-right: 12px;
+			padding-left: 12px;
+		}
 	}
 }
 
@@ -932,25 +1123,6 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	color: $qs-text;
 }
 
-// ─────────────────────────────────────────────────────────────────────────
-// Mobile responsive — stack shell vertically
-// ─────────────────────────────────────────────────────────────────────────
-
-@media (max-width: 640px) {
-	.devxpert-mcp-quick-connect-wrap {
-		margin: 0;
-		border-radius: 0;
-		box-shadow: none;
-	}
-
-	.devxpert-mcp-quick-connect-wrap .qs__content {
-		padding: 24px 16px;
-	}
-
-	.devxpert-mcp-quick-connect-wrap .qs__header {
-		padding: 16px 16px 0;
-	}
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // F081 — Connector walkthrough panels (Step 10).

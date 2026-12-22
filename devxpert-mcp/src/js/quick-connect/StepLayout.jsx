@@ -1,5 +1,8 @@
 /**
- * F069 — Wizard shell (header + progress bar + content pane + footer).
+ * F069 — Wizard shell. A steps list on the left (what is done and what you
+ * chose, the current step, what is left), the step itself in one fixed
+ * column, and a button bar fixed to the bottom: Back on the left, the
+ * step's main action on the right. Below 783px the list folds into a top bar.
  *
  * Feature 069 T028 + T029 — Shared chrome for every step:
  *   - Header: logo + "Connect via Devxpert" title + "Exit setup" link right-aligned.
@@ -42,12 +45,13 @@ const StepLayout = ( {
 	footerAction,
 	hideContinue,
 	belowFooter,
+	railSteps = [],
+	onJump,
 	onBack,
 	onAdvance,
 	onExit,
 	children,
 } ) => {
-	const bootstrap = window.devxpertMcpQuickConnect || {};
 	const contentRef = useRef( null );
 	const liveRef = useRef( null );
 
@@ -137,52 +141,103 @@ const StepLayout = ( {
 				</div>
 			) }
 
-			<div
-				className="qs__progress"
-				role="progressbar"
-				aria-valuenow={ displayIndex }
-				aria-valuemin={ 1 }
-				aria-valuemax={ totalSteps }
-				aria-label={ __( 'Wizard progress', 'devxpert-mcp' ) }
-			>
-				<span
-					className="qs__progress-fill"
-					style={ { width: `${ progressPct }%` } }
-				/>
-			</div>
-
-			<header className="qs__header">
-				<span className="qs__header-title">Devxpert</span>
-				{ ! isDone && (
-					<span className="qs__header-count">
-						{ sprintf(
-							/* translators: 1: current step number, 2: number of steps. */
-							__( 'Step %1$d of %2$d', 'devxpert-mcp' ),
-							displayIndex,
-							totalSteps
+			<div className="qs-frame">
+				<aside className="qs-rail" aria-label={ __( 'Setup steps', 'devxpert-mcp' ) }>
+					<div className="qs-rail__top">
+						<span className="qs-rail__brand">
+							Devxpert <span>{ __( 'Setup', 'devxpert-mcp' ) }</span>
+						</span>
+						{ ! isDone && (
+							<a
+								className="qs-rail__exit qs__header-exit"
+								href="#"
+								onClick={ ( e ) => {
+									e.preventDefault();
+									onExit?.();
+								} }
+							>
+								{ __( 'Exit setup', 'devxpert-mcp' ) }
+							</a>
 						) }
-					</span>
-				) }
-				{ ! isDone && (
-					<a
-						className="qs__header-exit"
-						href="#"
-						onClick={ ( e ) => {
-							e.preventDefault();
-							onExit?.();
-						} }
-					>
-						{ __( 'Exit setup', 'devxpert-mcp' ) }
-					</a>
-				) }
-			</header>
+					</div>
 
-			<div className="qs__content" ref={ contentRef }>
-				{ /* The four method screens carry no heading of their own. */ }
-				{ isLast && (
-					<h1 className="qs__step-title">{ STEP_TITLES[ step ] }</h1>
-				) }
-				{ children }
+					<p className="qs-rail__count qs__header-count">
+						{ isDone
+							? __( 'All steps done', 'devxpert-mcp' )
+							: sprintf(
+								/* translators: 1: current step number, 2: number of steps. */
+								__( 'Step %1$d of %2$d', 'devxpert-mcp' ),
+								displayIndex,
+								totalSteps
+							) }
+					</p>
+					<div
+						className="qs__progress"
+						role="progressbar"
+						aria-valuenow={ displayIndex }
+						aria-valuemin={ 1 }
+						aria-valuemax={ totalSteps }
+						aria-label={ __( 'Setup progress', 'devxpert-mcp' ) }
+					>
+						<span
+							className="qs__progress-fill"
+							style={ { width: `${ isDone ? 100 : progressPct }%` } }
+						/>
+					</div>
+
+					<ol className="qs-rail__steps">
+						{ railSteps.map( ( row ) => {
+							const jumpable =
+								row.state === 'done' && row.jumpable && ! busy && ! isDone;
+							const inner = (
+								<>
+									<span className="qs-rail__mark" aria-hidden="true">
+										{ row.state === 'done' ? '✓' : row.number }
+									</span>
+									<span className="qs-rail__text">
+										<span className="qs-rail__label">{ row.label }</span>
+										{ row.summary && (
+											<span className="qs-rail__summary">{ row.summary }</span>
+										) }
+									</span>
+								</>
+							);
+							return (
+								<li
+									key={ row.id }
+									className={ `qs-rail__step qs-rail__step--${ row.state }` }
+									aria-current={ row.state === 'current' ? 'step' : undefined }
+								>
+									{ jumpable ? (
+										<button
+											type="button"
+											className="qs-rail__jump"
+											onClick={ () => onJump?.( row.id ) }
+										>
+											{ inner }
+										</button>
+									) : (
+										<span className="qs-rail__jump">{ inner }</span>
+									) }
+								</li>
+							);
+						} ) }
+					</ol>
+				</aside>
+
+				<div className="qs-main">
+					<div className="qs__content" ref={ contentRef }>
+						{ /* The four method screens carry no heading of their own. */ }
+						{ isLast && (
+							<h1 className="qs__step-title">{ STEP_TITLES[ step ] }</h1>
+						) }
+						{ children }
+
+						{ /* Reference material a step adds (Step 10's walkthrough).
+						     It sits above the button bar, which stays fixed to the
+						     bottom of the screen. */ }
+						{ ! isDone && belowFooter }
+					</div>
 
 				{ ! isDone && ( () => {
 					// Loading UI is the full-screen overlay above the wrap.
@@ -199,9 +254,10 @@ const StepLayout = ( {
 
 					return (
 						<footer className="qs__footer">
+							<div className="qs__footer-inner">
 							<button
 								type="button"
-								className="qs-btn qs-btn--secondary"
+								className="qs-btn qs-btn--secondary qs__footer-back"
 								disabled={ backLocked }
 								aria-disabled={ backLocked }
 								onClick={ backLocked ? undefined : onBack }
@@ -285,17 +341,11 @@ const StepLayout = ( {
 									</button>
 								);
 							} ) }
+							</div>
 						</footer>
 					);
 				} )() }
-
-				{ /* Optional supplemental content the step wants to render AFTER
-				     the footer — long walkthroughs, reference material. Kept
-				     inside qs__content so it scrolls with the pane and picks up
-				     the standard content padding, but rendered below Back /
-				     Finish so the primary CTA is not pushed below the fold.
-				     Used by Step 10's per-connector "How to connect" panel. */ }
-				{ ! isDone && belowFooter }
+				</div>
 			</div>
 
 			{ /* ARIA live region — visually hidden, screen-reader announces on update */ }
