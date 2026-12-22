@@ -121,24 +121,19 @@ const StepLayout = ( {
 
 	return (
 		<>
-			{ busy && bootstrap.iconUrl && (
+			{ busy && (
 				<div
 					className="qs__initial-loading qs__initial-loading--overlay"
-					role="alert"
-					aria-live="assertive"
+					role="status"
+					aria-live="polite"
 					aria-busy="true"
 				>
-					<img
-						className="qs__initial-loading-icon"
-						src={ bootstrap.iconUrl }
-						alt=""
-						aria-hidden="true"
-					/>
-					<span className="qs__sr-only">
+					<span>
 						{ loadingAction?.label
 							? loadingAction.label
 							: __( 'Saving…', 'devxpert-mcp' ) }
 					</span>
+					<span className="devxpert-loading__bar" aria-hidden="true" />
 				</div>
 			) }
 

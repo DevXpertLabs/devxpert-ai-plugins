@@ -45,4 +45,5 @@ Source: the public devxpertlabs.com stylesheet, read 2026-12-21. Values live in 
 - **Two-way switches**: joined buttons, the chosen one filled in ink, with `aria-pressed`. Violet stays for the one action per view.
 - **One page width**: `.devxpert-app__content` is 1120px for every screen; sections fill it and stop at the same edge. Only paragraphs keep a shorter line length.
 - **Tabs line up with the title**: tab links have no side padding; a 24px gap separates them.
+- **Loading and saving**: a word ("Loading abilities…", "Saving…") above a thin sliding ink bar, from `src/scss/_loading.scss`. No logo, no pulse; it waits 200ms before showing and stands still for reduced motion.
 

@@ -17,6 +17,7 @@
 // ============================================================================
 
 @import 'tokens';
+@import 'loading';
 @import 'policy-panel';
 
 // ============================================================================
@@ -357,48 +358,8 @@
 	}
 }
 
-// ============================================================================
-// F082 — full-screen branded loading overlay. Centered pulsing Devxpert icon
-// over a translucent backdrop, mirroring the Quick Connect wizard's
-// `qs__initial-loading--overlay`. Shown on initial load and during policy
-// transitions (Enable All / Disable All / Reset). Fixed + full-viewport, so
-// it lives outside `.devxpert-mcp-abilities-root`.
-// ============================================================================
-
 .devxpert-mcp-abilities-loading {
-	position: fixed;
-	inset: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background: rgba(255, 255, 255, 0.92);
-	z-index: 999999; // above the WP admin bar (99999) — truly full-screen.
-	// Fade in so it doesn't flash for sub-100ms requests.
-	animation: devxpert-mcp-abilities-loading-fade-in 150ms ease-out;
-}
-
-@keyframes devxpert-mcp-abilities-loading-fade-in {
-	from { opacity: 0; }
-	to   { opacity: 1; }
-}
-
-.devxpert-mcp-abilities-loading__icon {
-	width: 96px;
-	height: 96px;
-	max-width: 25vw; // shrink on narrow viewports without a media query.
-	max-height: 25vh;
-	animation: devxpert-mcp-abilities-loading-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes devxpert-mcp-abilities-loading-pulse {
-	0%, 100% {
-		opacity: 0.65;
-		transform: scale(0.96);
-	}
-	50% {
-		opacity: 1;
-		transform: scale(1);
-	}
+	@include devxpert-loading;
 }
 
 // ============================================================================

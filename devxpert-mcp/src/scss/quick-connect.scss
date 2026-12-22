@@ -1,5 +1,6 @@
 @import 'tokens';
 @import 'connect';
+@import 'loading';
 @import 'connector-setup-panel';
 
 // F069 — MCP Quick Connect via Devxpert wizard styles.
@@ -689,56 +690,14 @@ html.wp-toolbar:has(body.devxpert-mcp-quick-connect-fullpage) {
 	color: devxpert-token('ink');
 }
 
-// Initial hydrate screen — shown between mount and the first successful
-// GET /state. Full-viewport centered brand icon with a soft pulse so it
-// reads as "warming up" rather than "hung". No text (the alt is
-// visually-hidden via .qs__sr-only for screen readers) — brand-forward
-// entry point that matches WooCommerce / Jetpack setup wizard cold starts.
+// Opening and saving: the shared loader (_loading.scss).
 .devxpert-mcp-quick-connect-wrap .qs__initial-loading {
-	position: fixed;
-	inset: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	@include devxpert-loading;
+}
+
+// Opening the wizard: nothing behind it yet, so no see-through backdrop.
+.devxpert-mcp-quick-connect-wrap .qs__initial-loading:not(.qs__initial-loading--overlay) {
 	background: devxpert-token('panel');
-	z-index: 99999;
-}
-
-// Modifier: full-screen overlay variant used mid-flow (Continue/Back saves,
-// footerAction async work like Step 4's install-plugin). Same centered
-// pulsing icon as the initial hydrate, but rendered over a translucent
-// backdrop so the wizard chrome underneath is dimly visible — signals
-// "we're still on this step, just working". Blocks clicks so nothing
-// underneath fires while async work is in flight.
-.devxpert-mcp-quick-connect-wrap .qs__initial-loading--overlay {
-	background: rgba(255, 255, 255, 0.92);
-	z-index: 999999; // above WP admin bar (99999) — truly full-screen.
-	// Fade in so it doesn't flash for sub-100ms requests.
-	animation: qs__initial-loading-fade-in 150ms ease-out;
-}
-
-@keyframes qs__initial-loading-fade-in {
-	from { opacity: 0; }
-	to   { opacity: 1; }
-}
-
-.devxpert-mcp-quick-connect-wrap .qs__initial-loading-icon {
-	width: 96px;
-	height: 96px;
-	max-width: 25vw; // shrink on narrow viewports without needing a media query.
-	max-height: 25vh;
-	animation: qs__initial-loading-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes qs__initial-loading-pulse {
-	0%, 100% {
-		opacity: 0.65;
-		transform: scale(0.96);
-	}
-	50% {
-		opacity: 1;
-		transform: scale(1);
-	}
 }
 
 .devxpert-mcp-quick-connect-wrap .qs__gate-actions {

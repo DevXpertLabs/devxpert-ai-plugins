@@ -39,7 +39,6 @@ import { DataViews, filterSortAndPaginate } from '@wordpress/dataviews';
 import {
 	ToggleControl,
 	Notice,
-	Spinner,
 	SelectControl,
 	SearchControl,
 	CheckboxControl,
@@ -734,33 +733,25 @@ const DEFAULT_TOOL_SLUGS = [
 		);
 
 		if ( loading ) {
-			// Full-screen branded loading overlay — centered pulsing Devxpert
-			// icon, mirroring the Quick Connect wizard's hydrate/busy overlay
-			// (`qs__initial-loading--overlay`). Shown on initial load and
-			// during Enable All / Disable All / Reset policy transitions.
-			// Falls back to the plain Spinner if the icon URL isn't localized.
-			if ( ! config.iconUrl ) {
-				return createElement( Spinner );
-			}
+			// A word and a thin bar over the page (_loading.scss). Shown on
+			// first load and during Enable All / Disable All / Reset.
 			return createElement(
 				'div',
 				{
 					className: 'devxpert-mcp-abilities-loading',
-					role: 'alert',
-					'aria-live': 'assertive',
+					role: 'status',
+					'aria-live': 'polite',
 					'aria-busy': 'true',
 				},
-				createElement( 'img', {
-					className: 'devxpert-mcp-abilities-loading__icon',
-					src: config.iconUrl,
-					alt: '',
-					'aria-hidden': 'true',
-				} ),
 				createElement(
 					'span',
-					{ className: 'screen-reader-text' },
-					__( 'Loading…', 'devxpert-mcp' ),
+					null,
+					__( 'Loading abilities…', 'devxpert-mcp' ),
 				),
+				createElement( 'span', {
+					className: 'devxpert-loading__bar',
+					'aria-hidden': 'true',
+				} ),
 			);
 		}
 		if ( error ) {

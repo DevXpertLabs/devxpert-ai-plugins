@@ -298,14 +298,6 @@ class Main {
 				'adminUrl'     => esc_url_raw( admin_url( 'admin.php?page=devxpert_mcp' ) ),
 				'siteUrl'      => esc_url_raw( untrailingslashit( home_url() ) ),
 				'logoUrl'      => esc_url_raw( \DEVXPERT_MCP_PLUGIN_URL . 'assets/quick-connect/devxpert-logo.png' ),
-				// F069 — square brand icon shown on the initial-hydrate
-				// loading screen. Kept at assets/quick-connect/icon.svg (a
-				// direct copy of .wordpress-org/icon.svg — that dotfile
-				// directory is routinely blocked at the host / Apache level,
-				// so pointing the browser there 404s on real installs).
-				// When updating the icon, replace BOTH files so the WP.org
-				// plugin listing and the wizard stay in sync.
-				'iconUrl'      => esc_url_raw( \DEVXPERT_MCP_PLUGIN_URL . 'assets/quick-connect/icon.svg' ),
 				// Access Control wiring — MUST mirror the values passed to
 				// the per-server-edit tab bootstrap (see the AC-tab enqueue
 				// block above) so the wizard's Step 2 uses the same slug +
@@ -515,9 +507,6 @@ class Main {
 				'restApiRoot'   => esc_url_raw( untrailingslashit( rest_url() ) ),
 				'nonce'         => wp_create_nonce( 'wp_rest' ),
 				'namespace'     => 'devxpert-mcp/v1',
-				// Brand icon for the full-screen loading overlay — same asset
-				// the Quick Connect wizard's hydrate/busy overlay uses.
-				'iconUrl'       => esc_url_raw( \DEVXPERT_MCP_PLUGIN_URL . 'assets/quick-connect/icon.svg' ),
 				// F087 — the tool-level abilities this table DROPS: protocol
 				// plumbing plus whatever companion plugins declare via
 				// `devxpert_mcp_tool_abilities`. PHP is the source of

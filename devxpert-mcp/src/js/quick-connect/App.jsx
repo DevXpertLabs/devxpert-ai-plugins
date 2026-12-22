@@ -347,20 +347,10 @@ const App = () => {
 		state.status === 'idle' ||
 		( state.status === 'loading' && ! hasHydratedOnceRef.current )
 	) {
-		const bootstrap = window.devxpertMcpQuickConnect || {};
 		return (
-			<div className="qs__initial-loading">
-				{ bootstrap.iconUrl ? (
-					<img
-						className="qs__initial-loading-icon"
-						src={ bootstrap.iconUrl }
-						alt=""
-						aria-hidden="true"
-					/>
-				) : null }
-				<span className="qs__sr-only">
-					{ __( 'Loading setup wizard…', 'devxpert-mcp' ) }
-				</span>
+			<div className="qs__initial-loading" role="status" aria-busy="true">
+				<span>{ __( 'Loading setup wizard…', 'devxpert-mcp' ) }</span>
+				<span className="devxpert-loading__bar" aria-hidden="true" />
 			</div>
 		);
 	}
