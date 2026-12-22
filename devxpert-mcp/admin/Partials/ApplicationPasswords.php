@@ -216,7 +216,7 @@ class ApplicationPasswords {
 				'password' => $password,
 				'username' => $current_user->user_login,
 				'app_id'   => $uuid,
-				'message'  => __( 'Application Password created. Store it safely — it is shown only once.', 'devxpert-mcp' ),
+				'message'  => __( 'Application Password created. Store it safely. It is shown only once.', 'devxpert-mcp' ),
 			)
 		);
 

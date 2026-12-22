@@ -1,3 +1,5 @@
+@import 'tokens';
+
 /*
  * MCP Activity Log — screen styling.
  *
@@ -16,15 +18,15 @@
  * drop their divider on the wrapped edge instead of leaving a hanging rule.
  */
 
-$ink: #1e1e1e;
-$muted: #646970;
-$dim: #3c434a;
-$line: #dcdcde;
-$hair: #f0f0f1;
-$band: #f6f7f7;
-$brand: #3858e9;
-$ok: #008a20;
-$bad: #d63638;
+$ink: devxpert-token('ink');
+$muted: devxpert-token('subtle');
+$dim: devxpert-token('ink-soft');
+$line: devxpert-token('border');
+$hair: devxpert-token('hairline');
+$band: devxpert-token('surface');
+$brand: devxpert-token('brand');
+$ok: devxpert-token('success-text');
+$bad: devxpert-token('danger-text');
 
 // The per-server Logs tab prints no heading above the card any more, so the
 // card sat flush against the tab bar's bottom border. The global Activity page
@@ -42,8 +44,6 @@ $bad: #d63638;
 	// The design wraps the controls, stats, table and footer in one white
 	// card. Without it the stat tiles read as four unrelated widgets.
 	&__card {
-		background: #fff;
-		border: 1px solid $line;
 		display: flex;
 		flex-direction: column;
 	}
@@ -59,14 +59,14 @@ $bad: #d63638;
 		gap: 20px;
 		flex-wrap: wrap;
 		width: 100%;
-		padding: 20px 28px 16px;
-		border-bottom: 1px solid $hair;
+		padding: 0 0 16px;
 	}
 
 	// ---- stats ----------------------------------------------------------
 	&__stats {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		border-top: 2px solid $ink;
 		border-bottom: 1px solid $line;
 	}
 
@@ -74,7 +74,7 @@ $bad: #d63638;
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
-		padding: 18px 28px;
+		padding: 14px 20px 14px 0;
 		border-right: 1px solid $hair;
 
 		&:last-child {
@@ -92,7 +92,6 @@ $bad: #d63638;
 		font-size: 26px;
 		font-weight: 600;
 		line-height: 1.15;
-		letter-spacing: -0.3px;
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -100,7 +99,7 @@ $bad: #d63638;
 	// whole period rather than being a fifth metric of the same kind.
 	&__context {
 		margin: 0;
-		padding: 12px 28px;
+		padding: 12px 0;
 		border-bottom: 1px solid $hair;
 		font-size: 12.5px;
 		line-height: 1.5;
@@ -109,7 +108,7 @@ $bad: #d63638;
 
 	&__footnote {
 		margin: 0;
-		padding: 14px 28px;
+		padding: 14px 0;
 		font-size: 12.5px;
 		line-height: 1.5;
 		color: $muted;
@@ -123,7 +122,7 @@ $bad: #d63638;
 	// other block in this card, and room to breathe above and below.
 	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
 	.dataviews__view-actions {
-		padding: 14px 28px;
+		padding: 14px 0;
 		align-items: center;
 	}
 
@@ -131,7 +130,7 @@ $bad: #d63638;
 	// so the filter chips sit under the search box rather than a gap away.
 	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
 	.dataviews-filters__container {
-		padding: 0 28px 14px;
+		padding: 0 0 14px;
 	}
 
 	// The default search box is 182px, which reads as a stub against a table
@@ -144,6 +143,14 @@ $bad: #d63638;
 	// ---- table ----------------------------------------------------------
 	// DataViews owns this markup, so these reach into its classes. Scoped
 	// under the screen's own root so no other DataViews table is touched.
+	// On narrow screens the table scrolls inside its own box. Without this it
+	// pushes the whole admin page sideways once the log has rows.
+	.dataviews-wrapper,
+	.dataviews-layout__container {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
 	.dataviews-view-table {
 		// DataViews leaves the table at its content width. Inside a full-width
 		// card that left ~740px of empty white to the right of the last column,
@@ -168,7 +175,6 @@ $bad: #d63638;
 		}
 
 		thead th {
-			background: $band;
 			border-top: 1px solid $line;
 			border-bottom: 1px solid $line;
 			font-size: 12px;
@@ -190,12 +196,12 @@ $bad: #d63638;
 
 		th:first-child,
 		td:first-child {
-			padding-left: 28px;
+			padding-left: 0;
 		}
 
 		th:last-child,
 		td:last-child {
-			padding-right: 28px;
+			padding-right: 0;
 		}
 
 		.dataviews-view-table-header-button {
@@ -224,6 +230,29 @@ $bad: #d63638;
 	}
 
 	// Numeric columns line up on the decimal, and never wrap mid-value.
+	// Requests or abilities: two joined buttons, the chosen one in ink.
+	&__switch {
+		display: inline-flex;
+		border: 1px solid devxpert-token('control');
+		border-radius: 2px;
+
+		.components-button {
+			height: 32px;
+			border-radius: 0;
+			box-shadow: none;
+			color: $ink;
+
+			+ .components-button {
+				border-left: 1px solid devxpert-token('control');
+			}
+
+			&[aria-pressed="true"] {
+				background: $ink;
+				color: #fff;
+			}
+		}
+	}
+
 	&__num {
 		display: inline-block;
 		font-variant-numeric: tabular-nums;
@@ -239,7 +268,7 @@ $bad: #d63638;
 	}
 
 	&__clock {
-		font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-family: Consolas, Monaco, monospace;
 		font-size: 12.5px;
 		font-variant-numeric: tabular-nums;
 	}
@@ -267,11 +296,8 @@ $bad: #d63638;
 	}
 
 	&__chip {
-		padding: 1px 6px;
-		border: 1px solid $line;
-		border-radius: 2px;
-		font-size: 11px;
-		color: #50575e;
+		font-size: 12px;
+		color: devxpert-token('muted');
 		white-space: nowrap;
 	}
 
@@ -322,11 +348,46 @@ $bad: #d63638;
 	}
 
 	&__dur-fill {
-		background: #8c8f94;
+		background: devxpert-token('control');
 	}
 
 	&__dur-value {
 		min-width: 44px;
 		font-variant-numeric: tabular-nums;
+	}
+
+	&__detail {
+		padding: 8px 0;
+		font-size: 13px;
+	}
+
+	&__detail-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 12px;
+		padding: 2px 0;
+	}
+
+	&__detail-label {
+		min-width: 160px;
+		color: $muted;
+	}
+
+	&__detail-value {
+		word-break: break-word;
+	}
+
+	&__detail-heading {
+		margin: 12px 0 4px;
+		font-weight: 600;
+	}
+
+	&__detail pre {
+		margin: 0;
+		padding: 8px;
+		overflow-x: auto;
+		background: $band;
+		white-space: pre-wrap;
+		word-break: break-word;
 	}
 }

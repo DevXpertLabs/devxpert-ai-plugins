@@ -131,6 +131,12 @@ module.exports = {
 			'src/scss',
 			'frontend.scss',
 		),
+		// Design tokens and brand colours for every plugin admin screen.
+		'css/admin-theme': path.resolve(
+			process.cwd(),
+			'src/scss',
+			'admin-theme.scss',
+		),
 		'css/backend': path.resolve(
 			process.cwd(),
 			'src/scss',

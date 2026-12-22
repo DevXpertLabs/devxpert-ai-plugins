@@ -140,7 +140,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 					{ sprintf(
 						/* translators: %d: consecutive failed writes. */
 						__(
-							'Recording is failing: %d writes have not been saved since the last success. Check the PHP error log — the log may be incomplete.',
+							'Recording is failing: %d writes have not been saved since the last success. Check the PHP error log. The log may be incomplete.',
 							'devxpert-mcp',
 						),
 						config.writeFailures,
@@ -175,10 +175,10 @@ function ActivityLog( { serverId, showServer, config } ) {
 			<div className="devxpert-mcp-activity__card">
 				<Flex justify="space-between" align="flex-end" className="devxpert-mcp-activity__controls" wrap>
 					<FlexItem>
-						<Flex gap={ 2 }>
+						<Flex gap={ 0 } className="devxpert-mcp-activity__switch">
 							<FlexItem>
 								<Button
-									variant={ eventType === 'request' ? 'primary' : 'secondary' }
+									aria-pressed={ eventType === 'request' }
 									size="compact"
 									onClick={ () => setEventType( 'request' ) }
 								>
@@ -189,7 +189,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 								{ /* A filter, not a tab: it is one table, and the
 							distinction is why the parent/child tree works. */ }
 								<Button
-									variant={ eventType === 'ability' ? 'primary' : 'secondary' }
+									aria-pressed={ eventType === 'ability' }
 									size="compact"
 									onClick={ () => setEventType( 'ability' ) }
 								>
@@ -250,7 +250,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 				<p className="description">
 					{ loggingOff
 						? __(
-							'Nothing recorded, because recording is switched off — not because nothing happened.',
+							'Nothing recorded, because recording is switched off, not because nothing happened.',
 							'devxpert-mcp',
 						)
 						: __( 'Nothing happened in this period.', 'devxpert-mcp' ) }
@@ -277,7 +277,7 @@ function ActivityLog( { serverId, showServer, config } ) {
 				>
 					<p>
 						{ __(
-							'Every recorded event is deleted and cannot be recovered. A record of this purge — who, when, and how many — is written afterwards and survives.',
+							'Every recorded event is deleted and cannot be recovered. A record of this purge (who, when and how many) is written afterwards and survives.',
 							'devxpert-mcp',
 						) }
 					</p>

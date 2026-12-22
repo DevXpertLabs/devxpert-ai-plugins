@@ -95,43 +95,41 @@ const Step2_ServerCreate = () => {
 
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'Create a new MCP server', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 			<p className="qs__step-subtitle">
 				{ __(
-					'Fill in a name — the rest is auto-filled. Click Continue when you\'re done.',
+					'Fill in a name. The rest is auto-filled. Click Continue when you\'re done.',
 					'devxpert-mcp'
 				) }
 			</p>
 
-			<div style={ { marginBottom: 16 } }>
+			<div className="qs-field">
 				<label>
 					<strong>{ __( 'Name', 'devxpert-mcp' ) }</strong>
-					<span style={ { color: '#cc1818', marginLeft: 4 } }>*</span>
+					<span className="qs-field__required" aria-hidden="true">*</span>
 					<input
 						type="text"
 						value={ form.server_name }
 						onChange={ ( e ) => handleNameChange( e.target.value ) }
 						required
-						style={ { display: 'block', width: '100%', padding: '8px', marginTop: 4 } }
 					/>
 				</label>
 			</div>
 
-			<div style={ { marginBottom: 16 } }>
+			<div className="qs-field qs-field--code">
 				<label>
 					<strong>{ __( 'Slug', 'devxpert-mcp' ) }</strong>
 					<input
 						type="text"
 						value={ form.server_slug }
 						onChange={ ( e ) => handleSlugChange( e.target.value ) }
-						style={ { display: 'block', width: '100%', padding: '8px', marginTop: 4, fontFamily: 'monospace' } }
 					/>
 				</label>
 			</div>
 
-			<div style={ { marginBottom: 16 } }>
+			<div className="qs-field">
 				<label>
 					<strong>{ __( 'Description', 'devxpert-mcp' ) }</strong>
 					<textarea
@@ -140,13 +138,12 @@ const Step2_ServerCreate = () => {
 							setForm( ( p ) => ( { ...p, description: e.target.value } ) )
 						}
 						rows={ 3 }
-						style={ { display: 'block', width: '100%', padding: '8px', marginTop: 4 } }
 					/>
 				</label>
 			</div>
 
-			<div style={ { display: 'flex', gap: 12, marginBottom: 16 } }>
-				<label style={ { flex: 1 } }>
+			<div className="qs-field-row">
+				<label className="qs-field qs-field--code">
 					<strong>{ __( 'Route namespace', 'devxpert-mcp' ) }</strong>
 					<input
 						type="text"
@@ -157,10 +154,9 @@ const Step2_ServerCreate = () => {
 								server_route_namespace: e.target.value,
 							} ) )
 						}
-						style={ { display: 'block', width: '100%', padding: '8px', marginTop: 4, fontFamily: 'monospace' } }
 					/>
 				</label>
-				<label style={ { flex: 1 } }>
+				<label className="qs-field qs-field--code">
 					<strong>{ __( 'Route', 'devxpert-mcp' ) }</strong>
 					<input
 						type="text"
@@ -169,10 +165,9 @@ const Step2_ServerCreate = () => {
 							setRouteTouched( true );
 							setForm( ( p ) => ( { ...p, server_route: e.target.value } ) );
 						} }
-						style={ { display: 'block', width: '100%', padding: '8px', marginTop: 4, fontFamily: 'monospace' } }
 					/>
 				</label>
-				<label style={ { flex: '0 0 120px' } }>
+				<label className="qs-field qs-field--code qs-field--short">
 					<strong>{ __( 'Version', 'devxpert-mcp' ) }</strong>
 					<input
 						type="text"
@@ -180,13 +175,12 @@ const Step2_ServerCreate = () => {
 						onChange={ ( e ) =>
 							setForm( ( p ) => ( { ...p, server_version: e.target.value } ) )
 						}
-						style={ { display: 'block', width: '100%', padding: '8px', marginTop: 4, fontFamily: 'monospace' } }
 					/>
 				</label>
 			</div>
 
 			{ localError && (
-				<div style={ { color: '#cc1818', marginBottom: 16 } } role="alert">
+				<div className="qs-error" role="alert">
 					{ localError }
 				</div>
 			) }

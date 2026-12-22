@@ -152,6 +152,7 @@ final class TroubleshootPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+		AppShell::instance()->open( AppShell::TROUBLESHOOT );
 		?>
 		<div class="wrap devxpert-mcp-troubleshoot">
 			<h1><?php esc_html_e( 'Troubleshoot the connection', 'devxpert-mcp' ); ?></h1>
@@ -169,10 +170,11 @@ final class TroubleshootPage {
 
 			<noscript>
 				<p class="description">
-					<?php esc_html_e( 'These checks need JavaScript — they run on demand rather than on page load, because each one makes an outbound HTTP request.', 'devxpert-mcp' ); ?>
+					<?php esc_html_e( 'These checks need JavaScript. They run on demand rather than on page load, because each one makes an outbound HTTP request.', 'devxpert-mcp' ); ?>
 				</p>
 			</noscript>
 		</div>
 		<?php
+		AppShell::instance()->close();
 	}
 }

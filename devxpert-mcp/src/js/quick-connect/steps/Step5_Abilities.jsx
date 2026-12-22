@@ -8,7 +8,7 @@
  *
  * Layout:
  *   - Giant "X / Y" count ("enabled for this server / total")
- *   - "Configure abilities one-by-one ↗" secondary link (opens the
+ *   - "Choose abilities one by one" secondary link (opens the
  *     Abilities admin tab in a new browser tab)
  *   - Footer button "Enable all and continue" (registered via
  *     useFooterAction) — runs enable-all POST → refetch → advance in one
@@ -93,23 +93,23 @@ const Step5_Abilities = () => {
 	if ( ! managerActive ) {
 		return (
 			<div>
-				<h2 className="qs__step-title">
+				<h1 className="qs__step-title">
 					{ __( 'What should AI be able to do?', 'devxpert-mcp' ) }
-				</h2>
+				</h1>
 
-				<div style={ { display: 'flex', alignItems: 'flex-end', gap: 16, justifyContent: 'center', margin: '20px 0' } }>
-					<span style={ { fontSize: 60, fontWeight: 700, lineHeight: 0.9 } }>
+				<div className="qs-stat">
+					<span className="qs-stat__value">
 						{ enabledForServer !== null
 							? `${ enabledForServer } / ${ total }`
 							: total }
 					</span>
-					<div style={ { paddingBottom: 8 } }>
-						<div style={ { fontSize: 15, fontWeight: 600 } }>
+					<div>
+						<div className="qs-stat__label">
 							{ enabledForServer !== null
 								? __( 'enabled for this server', 'devxpert-mcp' )
 								: __( 'abilities available', 'devxpert-mcp' ) }
 						</div>
-						<div style={ { fontSize: 13, color: '#757575' } }>
+						<div className="qs-stat__note">
 							{ __(
 								'WordPress ships with only 3 by default.',
 								'devxpert-mcp'
@@ -118,18 +118,10 @@ const Step5_Abilities = () => {
 					</div>
 				</div>
 
-				<ul style={ { listStyle: 'none', padding: 0, marginBottom: 24, border: '1px solid #ddd', borderRadius: 2 } }>
+				<ul className="qs-slug-list">
 					{ CORE_ABILITIES.map( ( slug ) => (
-						<li
-							key={ slug }
-							style={ {
-								padding: '11px 14px',
-								borderBottom: '1px solid #f0f0f0',
-								fontFamily: 'monospace',
-								fontSize: 12,
-							} }
-						>
-							• { slug }
+						<li key={ slug }>
+							{ slug }
 						</li>
 					) ) }
 				</ul>
@@ -149,23 +141,23 @@ const Step5_Abilities = () => {
 	// "Enable all and continue" (see useFooterAction above).
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'What should AI be able to do?', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 
-			<div style={ { display: 'flex', alignItems: 'flex-end', gap: 16, justifyContent: 'center', margin: '20px 0' } }>
-				<span style={ { fontSize: 60, fontWeight: 700, lineHeight: 0.9 } }>
+			<div className="qs-stat">
+				<span className="qs-stat__value">
 					{ enabledForServer !== null
 						? `${ enabledForServer } / ${ total }`
 						: total }
 				</span>
-				<div style={ { paddingBottom: 8 } }>
-					<div style={ { fontSize: 15, fontWeight: 600 } }>
+				<div>
+					<div className="qs-stat__label">
 						{ enabledForServer !== null
 							? __( 'enabled for this server', 'devxpert-mcp' )
 							: __( 'abilities available', 'devxpert-mcp' ) }
 					</div>
-					<div style={ { fontSize: 13, color: '#757575' } }>
+					<div className="qs-stat__note">
 						{ __( 'From Devxpert Abilities Manager.', 'devxpert-mcp' ) }
 					</div>
 				</div>
@@ -174,20 +166,20 @@ const Step5_Abilities = () => {
 			{ allEnabled && (
 				<Notice status="success">
 					{ __(
-						'All abilities enabled for this server ✓',
+						'All abilities are enabled for this server.',
 						'devxpert-mcp'
 					) }
 				</Notice>
 			) }
 
-			<div style={ { display: 'flex', justifyContent: 'center', marginBottom: 20 } }>
+			<div className="qs-done__actions qs-done__actions--spaced">
 				<a
 					className="qs-btn qs-btn--secondary"
 					href={ buildAbilitiesTabUrl() }
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					{ __( 'Configure abilities one-by-one ↗', 'devxpert-mcp' ) }
+					{ __( 'Choose abilities one by one', 'devxpert-mcp' ) }
 				</a>
 			</div>
 

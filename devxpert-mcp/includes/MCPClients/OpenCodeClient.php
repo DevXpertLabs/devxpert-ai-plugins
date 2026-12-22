@@ -68,7 +68,7 @@ final class OpenCodeClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'OpenCode — open-source terminal-first AI coding agent', 'devxpert-mcp' );
+		return __( 'OpenCode. Open-source terminal-first AI coding agent', 'devxpert-mcp' );
 	}
 
 	/**

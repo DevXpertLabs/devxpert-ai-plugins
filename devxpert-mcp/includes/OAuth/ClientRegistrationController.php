@@ -199,7 +199,7 @@ final class ClientRegistrationController {
 		if ( empty( $profile->get_redirect_uri_whitelist() ) ) {
 			return new \WP_Error(
 				'devxpert_mcp_oauth_dcr_only_connector',
-				__( 'This connector supports Dynamic Client Registration only — no manual credentials to generate. Paste the MCP URL into your AI client and it will register itself.', 'devxpert-mcp' ),
+				__( 'This connector supports Dynamic Client Registration only. No manual credentials to generate. Paste the MCP URL into your AI client and it will register itself.', 'devxpert-mcp' ),
 				array( 'status' => 409 )
 			);
 		}

@@ -193,7 +193,7 @@ final class ChatGPTConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Ab
 
 		ob_start();
 		?>
-		<p class="devxpert-ai-setup-lead"><?php esc_html_e( 'These credentials are optional. ChatGPT registers itself against this server if you leave the OAuth fields blank — use the pair below when you would rather issue the client yourself, or when self-registration is blocked on your workspace.', 'devxpert-mcp' ); ?></p>
+		<p class="devxpert-ai-setup-lead"><?php esc_html_e( 'These credentials are optional. ChatGPT registers itself against this server if you leave the OAuth fields blank. Use the pair below when you would rather issue the client yourself, or when self-registration is blocked on your workspace.', 'devxpert-mcp' ); ?></p>
 		<ol class="devxpert-ai-setup-steps">
 			<li><?php esc_html_e( 'Open ChatGPT at https://chatgpt.com in a signed-in browser tab, with Developer mode already enabled (see Step 1 below).', 'devxpert-mcp' ); ?></li>
 			<li><?php esc_html_e( 'Go to Settings → Plugins, click Add, and choose Add custom MCP server.', 'devxpert-mcp' ); ?></li>
@@ -211,7 +211,7 @@ final class ChatGPTConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Ab
 			<li><?php esc_html_e( 'Tick the elevated-risk acknowledgment, then click Create.', 'devxpert-mcp' ); ?></li>
 			<li><?php esc_html_e( 'Approve the consent screen when it opens on this WordPress site.', 'devxpert-mcp' ); ?></li>
 		</ol>
-		<p class="devxpert-ai-setup-footnote"><?php esc_html_e( 'If ChatGPT reports an invalid redirect URI, this site is not being recognised as its own OAuth authorization server — usually because another plugin is answering the discovery address. Remove the credentials from the ChatGPT form and let it register itself instead, then check Devxpert → Notices.', 'devxpert-mcp' ); ?></p>
+		<p class="devxpert-ai-setup-footnote"><?php esc_html_e( 'If ChatGPT reports an invalid redirect URI, this site is not being recognised as its own OAuth authorization server, usually because another plugin is answering the discovery address. Remove the credentials from the ChatGPT form and let it register itself instead, then check Devxpert → Notices.', 'devxpert-mcp' ); ?></p>
 		<?php
 		return (string) ob_get_clean();
 	}
@@ -230,7 +230,7 @@ final class ChatGPTConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Ab
 			'permissions_bullets' => array(
 				__( 'Read and act on the tools exposed on this MCP server', 'devxpert-mcp' ),
 				__( 'Access the WordPress data your user account has permission to see', 'devxpert-mcp' ),
-				__( 'Connect until you revoke access from the Connectors/Integrations tab', 'devxpert-mcp' ),
+				__( 'Connect until you revoke access from this server\'s Connect section', 'devxpert-mcp' ),
 			),
 		);
 	}
@@ -275,13 +275,13 @@ final class ChatGPTConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Ab
 			'steps'      => array(
 				array(
 					'text' => __( 'In ChatGPT, open Settings > Plugins', 'devxpert-mcp' ),
-					'note' => __( 'Custom MCP servers need Developer Mode on — enable it under Settings > Security and login. On Business and Enterprise an admin turns it on for the workspace first.', 'devxpert-mcp' ),
+					'note' => __( 'Custom MCP servers need Developer Mode on. Enable it under Settings > Security and login. On Business and Enterprise an admin turns it on for the workspace first.', 'devxpert-mcp' ),
 				),
 				array( 'text' => __( 'Click Add, then choose Add custom MCP server', 'devxpert-mcp' ) ),
 				array(
 					'text' => __( 'Fill in Name', 'devxpert-mcp' ),
 					'copy' => $this->get_connector_name(),
-					'note' => __( 'Anything works — the name is only so you recognise this server in your list. Icon and Description are optional.', 'devxpert-mcp' ),
+					'note' => __( 'Anything works. The name is only so you recognise this server in your list. Icon and Description are optional.', 'devxpert-mcp' ),
 				),
 				array(
 					'text' => __( 'Leave Connection set to Server URL, not Tunnel, and paste the MCP endpoint URL', 'devxpert-mcp' ),
@@ -289,7 +289,7 @@ final class ChatGPTConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Ab
 				),
 				array(
 					'text' => __( 'Set Authentication to OAuth and leave Advanced OAuth settings alone', 'devxpert-mcp' ),
-					'note' => __( 'ChatGPT discovers the settings and registers itself — no client ID or secret to enter.', 'devxpert-mcp' ),
+					'note' => __( 'ChatGPT discovers the settings and registers itself. No client ID or secret to enter.', 'devxpert-mcp' ),
 				),
 				array(
 					'text' => __( 'Tick "I understand and want to continue", click Create as a plugin, then approve the consent screen', 'devxpert-mcp' ),

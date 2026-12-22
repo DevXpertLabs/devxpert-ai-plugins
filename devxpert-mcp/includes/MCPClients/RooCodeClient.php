@@ -64,7 +64,7 @@ final class RooCodeClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Roo Code — AI coding agent for VS Code', 'devxpert-mcp' );
+		return __( 'Roo Code. AI coding agent for VS Code', 'devxpert-mcp' );
 	}
 
 	/**
@@ -105,7 +105,7 @@ final class RooCodeClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_restart_step_text(): string {
-		return __( 'Roo Code hot-reloads MCP servers — reopen the MCP Servers panel in the Roo Code sidebar to confirm the new server is listed.', 'devxpert-mcp' );
+		return __( 'Roo Code hot-reloads MCP servers. Reopen the MCP Servers panel in the Roo Code sidebar to confirm the new server is listed.', 'devxpert-mcp' );
 	}
 
 	/**

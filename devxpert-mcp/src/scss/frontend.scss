@@ -1,3 +1,5 @@
+@import 'tokens';
+
 /*
  * FrontendAuth branded card styling.
  *
@@ -22,29 +24,23 @@
 // frontend is enqueued as a standalone stylesheet with no shared partials.
 // -----------------------------------------------------------------------
 
-$card-radius:      6px;
-$card-border:      #dcdcde;
-$card-hint:        #646970;
-$card-muted:       #50575e;
+$card-radius:      4px;
+$card-border:      devxpert-token('border');
+$card-hint:        devxpert-token('subtle');
+$card-muted:       devxpert-token('muted');
 
-$accent-blue:      #2271b1;
-$accent-blue-hover: #135e96;
-$accent-blue-bg:   #f0f6fc;
+$accent:      devxpert-token('brand');
+$accent-hover: devxpert-token('brand-strong');
 
-$accent-green:     #00a32a;
-$accent-green-hover: #007a1f;
-$accent-green-bg:  #edfaef;
+$accent-green:     devxpert-token('success-text');
 
-$accent-amber:     #dba617;
-$accent-amber-hover: #b8930f;
-$accent-amber-bg:  #fcf9e8;
+$accent-amber:     devxpert-token('warning-border');
 
-$accent-grey:      #8c8f94;
-$accent-grey-hover: #6c6f74;
-$accent-grey-bg:   #f6f7f7;
+$accent-grey:      devxpert-token('control');
+$accent-grey-bg:   devxpert-token('surface');
 
-$page-bg:          #f0f0f1;
-$text-primary:     #1d2327;
+$page-bg:          devxpert-token('hairline');
+$text-primary:     devxpert-token('ink');
 
 // -----------------------------------------------------------------------
 // Page shell — the render_page_shell body context.
@@ -52,6 +48,10 @@ $text-primary:     #1d2327;
 // centred container. All parent-level layout lives on `body` (see the
 // inline safety-net <style> in render_page_shell for fallback).
 // -----------------------------------------------------------------------
+
+:root {
+	@include devxpert-token-properties;
+}
 
 body {
 	background: $page-bg;
@@ -78,10 +78,9 @@ body {
 }
 
 .devxpert-mcp-frontend__card {
-	background: #fff;
+	background: devxpert-token('panel');
 	border: 1px solid $card-border;
 	border-radius: $card-radius;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 	max-width: 480px;
 	overflow: hidden;
 	position: relative;
@@ -97,7 +96,7 @@ body {
 	height: 4px;
 	width: 100%;
 
-	.devxpert-mcp-frontend--consent & { background: $accent-blue; }
+	.devxpert-mcp-frontend--consent & { background: $accent; }
 	.devxpert-mcp-frontend--success & { background: $accent-green; }
 	.devxpert-mcp-frontend--warning & { background: $accent-amber; }
 	.devxpert-mcp-frontend--info    & { background: $accent-grey; }
@@ -115,8 +114,6 @@ body {
 	color: $card-muted;
 	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
 }
 
 // -----------------------------------------------------------------------
@@ -169,8 +166,8 @@ body {
 }
 
 .devxpert-mcp-frontend__button {
-	background: $accent-blue;
-	border: 1px solid $accent-blue;
+	background: $accent;
+	border: 1px solid $accent;
 	border-radius: 4px;
 	color: #fff;
 	display: inline-block;
@@ -183,40 +180,21 @@ body {
 
 	&:hover,
 	&:focus {
-		background: $accent-blue-hover;
-		border-color: $accent-blue-hover;
+		background: $accent-hover;
+		border-color: $accent-hover;
 		color: #fff;
-		outline: none;
 	}
 
-	&:focus {
-		box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.35);
-	}
-
-	// Variant CTA colors — button follows the card variant's accent.
-	.devxpert-mcp-frontend--success & {
-		background: $accent-green;
-		border-color: $accent-green;
-		&:hover, &:focus { background: $accent-green-hover; border-color: $accent-green-hover; }
-	}
-
-	.devxpert-mcp-frontend--warning & {
-		background: $accent-amber;
-		border-color: $accent-amber;
-		color: $text-primary;
-		&:hover, &:focus { background: $accent-amber-hover; border-color: $accent-amber-hover; color: #fff; }
-	}
-
-	.devxpert-mcp-frontend--info & {
-		background: $accent-grey;
-		border-color: $accent-grey;
-		&:hover, &:focus { background: $accent-grey-hover; border-color: $accent-grey-hover; }
+	&:focus-visible {
+		@include devxpert-focus-ring;
 	}
 }
 
-// -----------------------------------------------------------------------
-// Responsive breakpoint — reduce padding on narrow viewports.
-// -----------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+	.devxpert-mcp-frontend__button {
+		transition: none;
+	}
+}
 
 @media (max-width: 480px) {
 	.devxpert-mcp-frontend {

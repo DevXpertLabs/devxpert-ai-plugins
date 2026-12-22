@@ -122,7 +122,7 @@ final class AbilitiesManagerPromoCard {
 		echo '<p>';
 		printf(
 			/* translators: %s: <code>permission_callback</code>. */
-			esc_html__( 'The Devxpert Abilities Manager plugin lets you edit every registered ability’s %s, category, and access-control rules through the admin UI — no code required.', 'devxpert-mcp' ),
+			esc_html__( 'The Devxpert Abilities Manager plugin lets you edit every registered ability’s %s, category, and access-control rules through the admin UI. No code required.', 'devxpert-mcp' ),
 			'<code>permission_callback</code>'
 		);
 		echo '</p>';
@@ -180,7 +180,7 @@ final class AbilitiesManagerPromoCard {
 		echo '<p>';
 		printf(
 			/* translators: 1: WP core filter name, 2: F030 filter priority. */
-			esc_html__( 'This plugin registers on the WordPress core filter %1$s at priority %2$d. Hook the same filter at a higher priority to override the override for a specific slug, server, or user — no additional plugin required.', 'devxpert-mcp' ),
+			esc_html__( 'This plugin registers on the WordPress core filter %1$s at priority %2$d. Hook the same filter at a higher priority to override the override for a specific slug, server, or user. No additional plugin required.', 'devxpert-mcp' ),
 			'<code>wp_register_ability_args</code>',
 			(int) PermissionOverrideProcessor::PRIORITY
 		);

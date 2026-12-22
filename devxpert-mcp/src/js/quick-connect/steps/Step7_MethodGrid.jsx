@@ -23,7 +23,6 @@
 import { useCallback, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import RadioCard from '../components/RadioCard.jsx';
-import { LinkIcon, PuzzleIcon, TerminalIcon } from '../components/icons.jsx';
 import useWizardState from '../hooks/useWizardState.js';
 import useAdvanceGuard from '../hooks/useAdvanceGuard.js';
 
@@ -31,39 +30,35 @@ import useAdvanceGuard from '../hooks/useAdvanceGuard.js';
 const METHODS = [
 	{
 		key: 'connectors',
-		title: __( 'One-click OAuth (Connectors)', 'devxpert-mcp' ),
+		title: __( 'Paste a link', 'devxpert-mcp' ),
 		description: __(
-			'Paste one URL into Claude, ChatGPT, Grok, or Gemini and approve. No config files.',
+			'For Claude, ChatGPT, Gemini, Grok and Cursor. You approve it on a WordPress screen.',
 			'devxpert-mcp'
 		),
-		icon: LinkIcon,
 	},
 	{
 		key: 'client',
-		title: __( 'MCP Client', 'devxpert-mcp' ),
+		title: __( 'Config file', 'devxpert-mcp' ),
 		description: __(
-			'Paste a JSON config into Claude Desktop, VS Code, Cursor, and more.',
+			'For desktop apps and code editors. Uses an application password.',
 			'devxpert-mcp'
 		),
-		icon: PuzzleIcon,
 	},
 	{
 		key: 'npm',
-		title: __( 'npm (one-line install)', 'devxpert-mcp' ),
+		title: __( 'npm command', 'devxpert-mcp' ),
 		description: __(
-			'Run a single npx command — no config files, no JSON.',
+			'For the terminal. One command does the setup.',
 			'devxpert-mcp'
 		),
-		icon: TerminalIcon,
 	},
 	{
 		key: 'wpcli',
-		title: __( 'WP-CLI (local subprocess)', 'devxpert-mcp' ),
+		title: __( 'WP-CLI', 'devxpert-mcp' ),
 		description: __(
-			'Best for CI or local dev. No network credentials transmitted.',
+			'For a client on the same machine as this site. No password needed.',
 			'devxpert-mcp'
 		),
-		icon: TerminalIcon,
 	},
 ];
 
@@ -98,22 +93,17 @@ const Step7_MethodGrid = () => {
 
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'How do you want to connect?', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 			<p className="qs__step-subtitle">
 				{ __(
-					'Pick a connection method. You can add more later from the server\'s edit page.',
+					'You can add other ways later from the server\'s Connect section.',
 					'devxpert-mcp'
 				) }
 			</p>
 
 			<div
-				style={ {
-					display: 'grid',
-					gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-					gap: 12,
-				} }
 				role="radiogroup"
 				aria-label={ __(
 					'Connection methods',
@@ -121,7 +111,6 @@ const Step7_MethodGrid = () => {
 				) }
 			>
 				{ METHODS.map( ( m ) => {
-					const Icon = m.icon;
 					const isConnectors = m.key === 'connectors';
 					const isPicking = picking === m.key;
 
@@ -136,11 +125,10 @@ const Step7_MethodGrid = () => {
 							}
 							title={
 								<>
-									<Icon size={ 18 } />{ ' ' }
 									{ m.title }
 									{ isConnectors && (
 										<span className="qs-card__badge">
-											{ __( 'RECOMMENDED', 'devxpert-mcp' ) }
+											{ __( 'Recommended', 'devxpert-mcp' ) }
 										</span>
 									) }
 								</>

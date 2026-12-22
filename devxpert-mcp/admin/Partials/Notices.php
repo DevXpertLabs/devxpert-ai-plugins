@@ -200,7 +200,7 @@ class Notices {
 			$notices[] = array(
 				'id'      => 'devxpert_mcp_oauth_https_missing',
 				'title'   => __( 'HTTPS is not configured', 'devxpert-mcp' ),
-				'message' => __( 'OAuth tokens will be issued over plaintext HTTP — passive network attackers can intercept them. Configure SSL / FORCE_SSL_ADMIN before exposing the OAuth endpoints to production traffic.', 'devxpert-mcp' ),
+				'message' => __( 'OAuth tokens will be issued over plaintext HTTP. Passive network attackers can intercept them. Configure SSL / FORCE_SSL_ADMIN before exposing the OAuth endpoints to production traffic.', 'devxpert-mcp' ),
 				'type'    => 'warning',
 				'source'  => __( 'Connectors/Integrations', 'devxpert-mcp' ),
 			);
@@ -220,7 +220,7 @@ class Notices {
 			$notices[] = array(
 				'id'      => 'devxpert_mcp_wp_cron_disabled',
 				'title'   => __( 'WP-Cron is disabled', 'devxpert-mcp' ),
-				'message' => __( 'DISABLE_WP_CRON=true prevents the daily OAuth cleanup from running automatically — expired access tokens and auth codes will accumulate. Either remove the DISABLE_WP_CRON constant, or configure a real cron entry to run <code>wp cron event run devxpert_mcp_oauth_cleanup</code> daily.', 'devxpert-mcp' ),
+				'message' => __( 'DISABLE_WP_CRON=true prevents the daily OAuth cleanup from running automatically. Expired access tokens and auth codes will accumulate. Either remove the DISABLE_WP_CRON constant, or configure a real cron entry to run <code>wp cron event run devxpert_mcp_oauth_cleanup</code> daily.', 'devxpert-mcp' ),
 				'type'    => 'warning',
 				'source'  => __( 'Connectors/Integrations', 'devxpert-mcp' ),
 			);
@@ -255,7 +255,7 @@ class Notices {
 		if ( defined( 'WP_CACHE' ) && true === \WP_CACHE ) {
 			$notices[] = array(
 				'id'      => 'devxpert_mcp_page_cache_exclusions_required',
-				'title'   => __( 'Page cache detected — exclude OAuth + REST URLs', 'devxpert-mcp' ),
+				'title'   => __( 'Page cache detected. Exclude OAuth + REST URLs', 'devxpert-mcp' ),
 				'message' => __( 'A full-page cache is enabled on this site (<code>WP_CACHE=true</code>). MCP and OAuth responses carry per-request state (nonces, client_ids, bearer tokens) and MUST NOT be served from cache. Add <code>/wp-json/*</code> and <code>/.well-known/*</code> to your cache plugin\'s do-not-cache list. Dismiss this notice once configured.', 'devxpert-mcp' ),
 				'type'    => 'warning',
 				'source'  => __( 'Connectors/Integrations', 'devxpert-mcp' ),
@@ -305,7 +305,7 @@ class Notices {
 			$notices[] = array(
 				'id'      => 'devxpert_mcp_firefox_tracking_protection',
 				'title'   => __( 'Firefox tracking protection can block AI assistants from connecting', 'devxpert-mcp' ),
-				'message' => __( 'You are viewing this page in Firefox. Its <strong>Enhanced Tracking Protection</strong> can stop an AI assistant part-way through connecting to this site — the connector is added, sign-in opens, and then nothing completes, usually with no error to explain it.<br><br>If a connection fails: click the <strong>shield icon</strong> to the left of the address bar, then switch <strong>Enhanced Tracking Protection</strong> off for this site and connect again. Firefox remembers the choice per site and it does not affect any other site you visit. You can switch it back on afterwards — the protection only interferes while the connection is being set up, not once it is working.', 'devxpert-mcp' ),
+				'message' => __( 'You are viewing this page in Firefox. Its <strong>Enhanced Tracking Protection</strong> can stop an AI assistant part-way through connecting to this site. The connector is added, sign-in opens, and then nothing completes, usually with no error to explain it.<br><br>If a connection fails: click the <strong>shield icon</strong> to the left of the address bar, then switch <strong>Enhanced Tracking Protection</strong> off for this site and connect again. Firefox remembers the choice per site and it does not affect any other site you visit. You can switch it back on afterwards. The protection only interferes while the connection is being set up, not once it is working.', 'devxpert-mcp' ),
 				'type'    => 'info',
 				'source'  => __( 'Connectors/Integrations', 'devxpert-mcp' ),
 			);

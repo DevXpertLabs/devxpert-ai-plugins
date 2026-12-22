@@ -92,7 +92,7 @@ final class Prompts {
 				self::what_it_grants(),
 				sprintf(
 					/* translators: 1: tool name, 2: the same name with a hyphen, 3: ability name. */
-					__( 'Use your "%1$s" tool — some clients list it as "%2$s". Call it with action set to "execute", ability set to "%3$s", and parameters containing site_url and security_id set to the two values above.', 'devxpert-mcp' ),
+					__( 'Use your "%1$s" tool. Some clients list it as "%2$s". Call it with action set to "execute", ability set to "%3$s", and parameters containing site_url and security_id set to the two values above.', 'devxpert-mcp' ),
 					self::DISPATCH_TOOL,
 					self::hyphenated( self::DISPATCH_TOOL ),
 					self::ADD_ABILITY
@@ -118,7 +118,7 @@ final class Prompts {
 	private static function confirm_step( string $what ): string {
 		return sprintf(
 			/* translators: %s: what the first call reports, e.g. "the name of the site it is about to add". */
-			__( 'Call it first without confirming. It will change nothing and reply with %s — show me that and wait for my yes. Then call it again with the same values plus confirmed set to true INSIDE parameters, next to site_url and security_id — not beside action and ability, where the tool will refuse it.', 'devxpert-mcp' ),
+			__( 'Call it first without confirming. It will change nothing and reply with %s. Show me that and wait for my yes. Then call it again with the same values plus confirmed set to true INSIDE parameters, next to site_url and security_id, not beside action and ability, where the tool will refuse it.', 'devxpert-mcp' ),
 			$what
 		);
 	}

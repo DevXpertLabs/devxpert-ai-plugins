@@ -36,6 +36,7 @@ nocache_headers();
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<title><?php echo esc_html( $message_heading ); ?></title>
+	<?php // Standalone page: it loads no stylesheet, so these repeat src/scss/_tokens.scss. ?>
 	<style>
 		body {
 			font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -51,7 +52,6 @@ nocache_headers();
 			border: 1px solid #dcdcde;
 			border-radius: 4px;
 			padding: 32px;
-			box-shadow: 0 1px 3px rgba( 0, 0, 0, .04 );
 			text-align: center;
 		}
 		.devxpert-mcp-message__icon {
@@ -74,11 +74,10 @@ nocache_headers();
 			font-size: 13px;
 		}
 		.devxpert-mcp-message__home a {
-			color: #2271b1;
-			text-decoration: none;
+			color: #5e17eb;
 		}
 		.devxpert-mcp-message__home a:hover {
-			text-decoration: underline;
+			color: #4a10bf;
 		}
 	</style>
 </head>

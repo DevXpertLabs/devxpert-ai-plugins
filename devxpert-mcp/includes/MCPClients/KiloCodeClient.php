@@ -64,7 +64,7 @@ final class KiloCodeClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Kilo Code — open-source AI coding agent for VS Code', 'devxpert-mcp' );
+		return __( 'Kilo Code. Open-source AI coding agent for VS Code', 'devxpert-mcp' );
 	}
 
 	/**
@@ -105,7 +105,7 @@ final class KiloCodeClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_restart_step_text(): string {
-		return __( 'Kilo Code hot-reloads MCP servers — reopen the MCP Servers panel in the Kilo Code sidebar to confirm the new server is listed.', 'devxpert-mcp' );
+		return __( 'Kilo Code hot-reloads MCP servers. Reopen the MCP Servers panel in the Kilo Code sidebar to confirm the new server is listed.', 'devxpert-mcp' );
 	}
 
 	/**

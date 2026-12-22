@@ -1,8 +1,12 @@
+@import 'tokens';
+@import 'connect';
+@import 'permission-override';
+@import 'connectors-empty';
+@import 'import-export';
+
 // Backend styles — compiled into build/css/backend.css by @wordpress/scripts.
 //
-// Ported verbatim from the reference plugin's assets/admin.css so the visual
-// output matches. Uses the WP admin colour palette (colours degrade cleanly
-// across every admin colour scheme: default, fresh, blue, midnight, etc.).
+// Neutrals follow wp-admin; the accent is the brand token. See DESIGN.md.
 
 // -------------------------------------------------------------------------
 // Tab navigation — flex the icon alongside the label.
@@ -17,9 +21,9 @@
 // Tab content area
 // -------------------------------------------------------------------------
 .tab-content {
-	background: #fff;
+	background: devxpert-token('panel');
 	padding: 20px;
-	border: 1px solid #c3c4c7;
+	border: 1px solid devxpert-token('border-strong');
 	border-top: none;
 	margin-bottom: 20px;
 }
@@ -55,14 +59,20 @@
 	font-family: Consolas, 'Courier New', monospace;
 	font-size: 12px;
 	line-height: 1.6;
-	background: #f6f7f7;
-	border: 1px solid #c3c4c7;
+	background: devxpert-token('surface');
+	border: 1px solid devxpert-token('border-strong');
 	padding: 10px;
 	resize: vertical;
 	box-sizing: border-box;
 }
 
 // Single-line command variant — shrinks to fit one line of content.
+.mcp-config-json textarea.code {
+	color: devxpert-token('ink');
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+}
+
 .mcp-config-json textarea.mcp-cmd {
 	min-height: 0;
 	height: auto;
@@ -86,370 +96,399 @@
 }
 
 // -------------------------------------------------------------------------
-// Status badges (list table + overview tab)
+// Badges (list table + overview tab).
+// Two treatments only: a neutral label, and a status that carries colour. The
+// source of a server is a fact, not a state, so all four sources look alike
+// and the word does the work. Inactive is neutral too: it is not an error.
 // -------------------------------------------------------------------------
-.devxpert-status-badge {
+.devxpert-status-badge,
+.devxpert-source-badge,
+.devxpert-recommended-badge {
 	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
+	padding: 1px 8px;
+	border: 1px solid devxpert-token('border');
+	border-radius: devxpert-token('radius-s');
+	background: devxpert-token('surface');
+	color: devxpert-token('muted');
 	font-size: 12px;
-	font-weight: 600;
-	line-height: 1.8;
+	font-weight: 500;
+	line-height: 1.7;
 	vertical-align: middle;
+}
+
+// Status is a word, not a pill: colour and weight are enough in a list.
+.devxpert-status-badge {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: inherit;
 }
 
 .devxpert-status-active {
-	background: #edfaef;
-	color: #00a32a;
-	border: 1px solid #b8e6bf;
-}
-
-.devxpert-status-inactive {
-	background: #fcf0f1;
-	color: #d63638;
-	border: 1px solid #f7b8b9;
-}
-
-// -------------------------------------------------------------------------
-// Source badges (list table + overview tab)
-// -------------------------------------------------------------------------
-.devxpert-source-badge {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
-	font-size: 12px;
+	color: devxpert-token('success-text');
 	font-weight: 600;
-	line-height: 1.8;
-	vertical-align: middle;
 }
 
-.devxpert-source-plugin {
-	background: #f0f6fc;
-	color: #2271b1;
-	border: 1px solid #b8d5f2;
-}
-
-.devxpert-source-database {
-	background: #f5f0fa;
-	color: #7e5c9e;
-	border: 1px solid #d5c0ea;
-}
-
-// "Recommended" pill on the plugin-managed Devxpert server, shown in the
-// servers list Name column and on that server's Overview tab.
 .devxpert-recommended-badge {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 1.8;
-	vertical-align: middle;
-	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	background: #edfaef;
-	color: #008a20;
-	border: 1px solid #b8e6c0;
+	padding: 0 6px;
+	border-color: devxpert-token('control');
+	background: none;
+	color: devxpert-token('ink-soft');
 }
 
-.devxpert-source-theme {
-	background: #fef8f0;
-	color: #996800;
-	border: 1px solid #f2d675;
+.wrap .button-primary.devxpert-btn-danger {
+	border-color: devxpert-token('danger-text');
+	background: devxpert-token('danger-text');
+	color: #fff;
+
+	&:hover,
+	&:focus {
+		border-color: devxpert-token('danger-strong');
+		background: devxpert-token('danger-strong');
+		color: #fff;
+	}
 }
 
-.devxpert-source-core {
-	background: #f0faf4;
-	color: #007a3d;
-	border: 1px solid #b0e0c5;
-}
-
-// -------------------------------------------------------------------------
-// Back link in the edit-page title
-// -------------------------------------------------------------------------
-.devxpert-back-link {
-	font-size: 13px;
-	font-weight: 400;
-	color: #2271b1;
-	text-decoration: none;
-	margin-right: 8px;
-	vertical-align: middle;
-}
-
-.devxpert-back-link:hover {
-	color: #135e96;
-	text-decoration: underline;
+.devxpert-danger-title,
+.devxpert-danger-text {
+	color: devxpert-token('danger-text');
 }
 
 // -------------------------------------------------------------------------
-// Danger Zone tab link — red tint in the tab nav
+// Server list.
 // -------------------------------------------------------------------------
-.devxpert-tab-danger {
-	color: #d63638 !important;
+.wp-list-table.mcp_servers {
+	.column-status {
+		width: 100px;
+	}
+
+	.column-actions {
+		width: 270px;
+	}
+
+	td {
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+
+	.column-route code {
+		overflow-wrap: anywhere;
+	}
 }
 
-.devxpert-tab-danger:hover,
-.devxpert-tab-danger-active {
-	color: #d63638 !important;
-	border-bottom-color: #d63638 !important;
+.devxpert-server-description {
+	margin: 4px 0 0;
+	color: devxpert-token('muted');
+}
+
+.devxpert-actions-cell {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.devxpert-connect-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 26px;
+	margin-left: 6px;
 }
 
 // -------------------------------------------------------------------------
-// Danger zone — delete section
+// One server: heading, sections and panels.
 // -------------------------------------------------------------------------
-.devxpert-danger-zone {
-	margin-top: 32px;
-	padding: 16px 20px;
-	border: 1px solid #d63638;
-	border-radius: 4px;
-	background: #fff8f8;
-}
-
-.devxpert-danger-zone h3 {
-	margin: 0 0 8px;
-	color: #d63638;
+.devxpert-lede {
+	max-width: 70ch;
+	margin: 4px 0 16px;
+	color: devxpert-token('ink-soft');
 	font-size: 14px;
 }
 
-.devxpert-danger-zone .description {
-	margin: 0 0 12px;
+.devxpert-back {
+	margin: 0 0 4px;
 }
 
-.devxpert-btn-delete {
-	color: #d63638 !important;
-	border-color: #d63638 !important;
-	background: #fff !important;
+.devxpert-server-heading {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	align-items: center;
+
+	h1 {
+		padding: 4px 0;
+		overflow-wrap: anywhere;
+	}
 }
 
-.devxpert-btn-delete:hover {
-	color: #fff !important;
-	background: #d63638 !important;
-	border-color: #d63638 !important;
+.devxpert-sections {
+	margin: 12px 0 20px;
+	border-bottom: 1px solid devxpert-token('border');
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 24px;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	.devxpert-sections__link {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		margin-bottom: -1px;
+		padding: 0;
+		border-bottom: 3px solid transparent;
+		box-sizing: border-box;
+		color: devxpert-token('ink-soft');
+		font-size: 14px;
+		text-decoration: none;
+
+		&:hover {
+			color: devxpert-token('brand');
+		}
+
+		&:focus-visible {
+			box-shadow: none;
+
+			@include devxpert-focus-ring(-2px);
+		}
+
+		&[aria-current="page"] {
+			border-bottom-color: devxpert-token('ink');
+			color: devxpert-token('ink');
+			font-weight: 600;
+		}
+	}
 }
 
-// -------------------------------------------------------------------------
-// Server list — column widths.
-// Status + Registered From only render a single small badge each, so cap
-// their widths tightly. Route + Actions absorb the freed horizontal space.
-// WP-Lists adds `.column-<key>` to every <th>/<td> in .wp-list-table.
-// -------------------------------------------------------------------------
-.wp-list-table.mcp_servers {
-	.column-status,
-	.column-source {
-		width: 120px;
+// A choice between two pages of one section, so it is smaller and boxed.
+.devxpert-sections--inner {
+	margin: 0 0 16px;
+	border-bottom: 0;
+
+	ul {
+		display: inline-flex;
+		gap: 0;
+		border: 1px solid devxpert-token('control');
+		border-radius: devxpert-token('radius-m');
+		background: devxpert-token('panel');
+	}
+
+	li + li {
+		border-left: 1px solid devxpert-token('control');
+	}
+
+	.devxpert-sections__link {
+		min-height: 36px;
+		margin: 0;
+		padding: 0 16px;
+		border-bottom: 0;
+		font-size: 13px;
+
+		&[aria-current="page"] {
+			background: devxpert-token('ink');
+			color: #fff;
+		}
+	}
+}
+
+.devxpert-panel {
+	margin: 0 0 40px;
+
+	h2 {
+		margin: 0 0 4px;
+	}
+
+	.form-table {
+		margin-top: 0;
+	}
+
+	.submit {
+		margin: 0;
+		padding: 16px 0 0;
+	}
+}
+
+.devxpert-panel--danger {
+	padding-top: 14px;
+	border-top: 2px solid devxpert-token('danger-text');
+}
+
+.devxpert-panel__more {
+	padding-top: 12px;
+	border-top: 1px solid devxpert-token('border');
+
+	summary {
+		min-height: 32px;
+		cursor: pointer;
+		font-weight: 600;
+		line-height: 32px;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.devxpert-sections ul {
+		gap: 0 18px;
+	}
+
+	.devxpert-sections--inner .devxpert-sections__link {
+		min-height: 44px;
 	}
 }
 
 // -------------------------------------------------------------------------
-// Server list — Actions column.
-// Two-row layout: primary buttons (Edit, Enable/Disable) on top; per-tab
-// quicklinks below as pill-badges with a dashicon prefix. Pills are lighter
-// than full buttons but more scannable than plain text links — the icon
-// gives an at-a-glance signal for each tab.
+// Overview tab: status and address first, routing details behind a summary.
 // -------------------------------------------------------------------------
-.devxpert-actions-cell {
+.devxpert-overview {
+	margin: 0 0 32px;
+}
+
+.devxpert-overview__row {
+	padding: 14px 0;
+	border-bottom: 1px solid devxpert-token('border');
+}
+
+.devxpert-overview__status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.devxpert-overview__name {
+	margin: 0 auto 0 0;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.devxpert-overview__desc {
+	margin: 0;
+	color: devxpert-token('muted');
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.devxpert-overview__label {
+	display: block;
+	margin: 0 0 6px;
+	font-weight: 600;
+}
+
+.devxpert-overview__url {
+	display: flex;
+	gap: 8px;
+
+	input {
+		flex: 1;
+		min-width: 0;
+		background: devxpert-token('surface');
+		font-family: Consolas, Menlo, monospace;
+		font-size: 13px;
+	}
+}
+
+.devxpert-overview__details {
+	padding: 14px 0;
+
+	> summary {
+		font-weight: 600;
+		cursor: pointer;
+
+		&:focus-visible {
+			@include devxpert-focus-ring;
+		}
+	}
+
+	.form-table {
+		margin-top: 8px;
+
+		th,
+		td {
+			padding: 8px 10px 8px 0;
+		}
+
+		code {
+			overflow-wrap: anywhere;
+		}
+	}
+}
+
+@media (max-width: 480px) {
+	.devxpert-overview__url {
+		flex-direction: column;
+	}
+}
+
+// ---- Connect: the choice of method, then the client list -----------------
+@include devxpert-picker;
+@include devxpert-connect-steps;
+
+.devxpert-connect-title {
+	margin: 28px 0 12px;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.devxpert-connect-methods-nav {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	border: 1px solid devxpert-token('control');
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.devxpert-connect-method {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
-	align-items: flex-start;
-}
-
-.devxpert-actions-primary {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-	align-items: center;
-}
-
-.devxpert-actions-quicklinks {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-	align-items: center;
-}
-
-.devxpert-actions-quicklinks .devxpert-quicklink {
-	align-items: center;
-	background: #f6f7f7;
-	border: 1px solid #dcdcde;
-	border-radius: 12px;
-	color: #50575e;
-	display: inline-flex;
-	font-size: 12px;
-	font-weight: 500;
-	gap: 4px;
-	line-height: 1.5;
-	padding: 2px 10px 2px 8px;
+	gap: 3px;
+	padding: 12px 16px 14px;
+	border-top: 3px solid transparent;
+	// Drawn as shadows so the lines stay single when the row wraps.
+	box-shadow: 1px 0 0 devxpert-token('border'), 0 1px 0 devxpert-token('border');
+	color: devxpert-token('ink');
 	text-decoration: none;
-	transition:
-		background 0.12s ease,
-		border-color 0.12s ease,
-		color 0.12s ease;
+
+	&:hover {
+		background: devxpert-token('surface');
+		color: devxpert-token('ink');
+	}
+
+	&:focus-visible {
+		@include devxpert-focus-ring(-2px);
+	}
+
+	&__name {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__hint {
+		color: devxpert-token('muted');
+		font-size: 13px;
+		line-height: 1.45;
+	}
 }
 
-.devxpert-actions-quicklinks .devxpert-quicklink:hover,
-.devxpert-actions-quicklinks .devxpert-quicklink:focus {
-	background: #f0f6fc;
-	border-color: #2271b1;
-	color: #2271b1;
-	text-decoration: none;
-	outline: none;
+.devxpert-connect-method-active {
+	border-top-color: devxpert-token('ink');
+	background: devxpert-token('surface');
 }
 
-.devxpert-actions-quicklinks .devxpert-quicklink:focus-visible {
-	box-shadow: 0 0 0 2px #a7c9e8;
-}
-
-.devxpert-actions-quicklinks .devxpert-quicklink .dashicons {
-	color: #787c82;
-	font-size: 14px;
-	height: 14px;
-	line-height: 14px;
-	width: 14px;
-	transition: color 0.12s ease;
-}
-
-.devxpert-actions-quicklinks .devxpert-quicklink:hover .dashicons,
-.devxpert-actions-quicklinks .devxpert-quicklink:focus .dashicons {
-	color: #2271b1;
-}
-
-// -------------------------------------------------------------------------
-// Access Control tab — fieldset inset around provider options.
-// -------------------------------------------------------------------------
-.devxpert-ac-options-row fieldset {
-	padding: 8px 12px;
-	border: 1px solid #dcdcde;
-	border-radius: 3px;
-	background: #fafafa;
-}
-
-// -------------------------------------------------------------------------
-// MCP Clients — secondary sub-tab nav (pill row above the client details).
-// -------------------------------------------------------------------------
-/*
- * =========================================================================
- * F084 — the three-tier navigation family (FR-017 / SC-007).
- * =========================================================================
- *
- * All three stacked navigation rows on the per-server Edit screen use ONE
- * shape language — WordPress core's `.nav-tab` idiom: tabs sitting on a shared
- * bottom rule, grey when idle, white with the bottom rule cut away when active
- * so the selected tab merges into the panel beneath it.
- *
- * They are told apart by SCALE and TINT, not by shape:
- *
- *   Level 1  ?tab=      WP core `.nav-tab`, untouched          14px
- *   Level 2  ?method=   core `.nav-tab` + `.devxpert-connect-method`   13px
- *   Level 3  ?client=   `.devxpert-client-tab`, same idiom      12px
- *
- * Why a graded family rather than three unrelated treatments: the earlier
- * design used square segments at level 2 and round filled pills at level 3,
- * which made every row look like a different kind of control. Matching the
- * main menu keeps one learnable affordance and lets position + size carry the
- * hierarchy — which is what SC-007 actually asks an observer to read.
- *
- * Level 2 opts into core's own `.nav-tab` classes (it renders only in
- * wp-admin, from `Admin\Partials\ServerTabs\ConnectTab`), so it inherits core's
- * focus, hover and responsive behaviour for free. Level 3 does NOT: it is
- * emitted by `Public\Renderers\MCPClientsBlock`, which is also reachable from
- * the frontend via `[devxpert_mcp_clients_block]`, and a public renderer must
- * not depend on admin-only core classes. It therefore restates the same idiom
- * under its own class names. (Frontend styling of that block is a pre-existing
- * gap — `backend.scss` has never loaded there — and is unchanged by F084.)
- */
-
-// ---- Level 2: connection methods inside the Connect tab -------------------
-
-// Border-bottom, padding-top and line-height all come from core's
-// `.nav-tab-wrapper` — only the outer rhythm is set here, so a future core
-// change to the tab strip carries down to this row automatically.
-.devxpert-connect-methods-nav {
-	margin: 8px 0 0;
-}
-
-// Scale core's `.nav-tab` down one step: 14px/6px-10px at level 1 becomes
-// 13px/5px-10px here. Core supplies the geometry; this only adjusts size and
-// weight so the row reads as subordinate to the strip above rather than as a
-// second strip of equal rank.
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab {
-	margin-left: 0;
-	margin-right: 4px;
-	padding: 5px 10px;
-	font-size: 13px;
-	font-weight: 400;
-	line-height: 1.5;
-}
-
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active,
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active:hover,
-.devxpert-mcp-wrap .devxpert-connect-methods-nav .nav-tab-active:focus {
-	font-weight: 600;
-	color: #1d2327;
-}
-
-// Single owner of the gap between the method row and whatever the method
-// renders — including a level-3 picker, which therefore sets no top spacing
-// of its own.
 .devxpert-connect-method-panel {
-	margin-top: 20px;
-}
+	margin-top: 28px;
 
-// ---- Level 3: client picker inside the MCP Clients method -----------------
-// Same `.nav-tab` idiom, one step smaller again. Restated rather than
-// inherited — see the note above about the public renderer boundary.
-
-// No top spacing — `.devxpert-connect-method-panel` owns the gap above.
-// 24px below so the selected client's content clears the rule.
-.devxpert-client-tabs-nav {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	padding: 0;
-	margin: 0 0 24px;
-	border-bottom: 1px solid #c3c4c7;
-}
-
-// One step smaller again: 12px/4px-9px.
-.devxpert-client-tab {
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	position: relative;
-	bottom: -1px;
-	margin: 0 4px -1px 0;
-	padding: 4px 9px;
-	border: 1px solid #c3c4c7;
-	border-bottom: 1px solid #c3c4c7;
-	background: #dcdcde;
-	font-size: 12px;
-	font-weight: 400;
-	line-height: 1.5;
-	color: #50575e;
-	text-decoration: none;
-	transition: background 0.1s, color 0.1s;
-}
-
-.devxpert-client-tab:hover,
-.devxpert-client-tab:focus {
-	background: #fff;
-	color: #1d2327;
-	text-decoration: none;
-	box-shadow: none;
-}
-
-.devxpert-client-tab-active,
-.devxpert-client-tab-active:hover,
-.devxpert-client-tab-active:focus {
-	background: #f0f0f1;
-	border-bottom-color: #f0f0f1;
-	color: #1d2327;
-	font-weight: 600;
-}
-
-.devxpert-client-tab-icon {
-	font-size: 13px;
-	line-height: 1;
+	.devxpert-picker__body > h2 + .description {
+		margin: 0 0 24px;
+	}
 }
 
 // -------------------------------------------------------------------------
@@ -466,16 +505,16 @@
 	.devxpert-mcp-meta-label {
 		font-weight: 600;
 		min-width: 160px;
-		color: #1d2327;
+		color: devxpert-token('ink');
 	}
 
 	.devxpert-mcp-meta-value {
-		background: #f6f7f7;
-		border: 1px solid #dcdcde;
+		background: devxpert-token('surface');
+		border: 1px solid devxpert-token('border');
 		padding: 3px 8px;
 		border-radius: 3px;
 		font-family: Consolas, 'Courier New', monospace;
-		color: #1d2327;
+		color: devxpert-token('ink');
 	}
 }
 
@@ -493,96 +532,6 @@
 	}
 }
 
-// F077 — Numbered STEP 1..5 layout on the per-server MCP Clients tab.
-// Same class names + visual as the Quick Connect via Devxpert wizard's step scaffold
-// (see src/scss/quick-connect.scss:681-714). Ported here with explicit
-// color literals so the admin bundle doesn't have to import wizard
-// SCSS variables (see specs/077-admin-tab-step-layout/research.md
-// Decision 1 for the "duplicate over shared partial" tradeoff).
-
-.qs-step {
-	margin-bottom: 20px;
-
-	&:last-of-type {
-		margin-bottom: 0;
-	}
-}
-
-.qs-step-heading {
-	margin: 0 0 10px;
-	font-size: 15px;
-	font-weight: 600;
-	color: #1e1e1e; // resolved from wizard's $qs-text
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	line-height: 1.4;
-}
-
-.qs-step-heading__num {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: #3858e9; // resolved from wizard's $qs-primary
-	padding: 3px 8px;
-	background: #eef1ff; // light tint of $qs-primary
-	border-radius: 3px;
-	flex: 0 0 auto;
-	line-height: 1.4;
-}
-
-.qs-step-body {
-	// Container for whatever the step needs: a button, an input, a textarea.
-	// No forced alignment — the child element controls its own width.
-}
-
-// ─── Per-OS config paths (issue #159) ────────────────────────────────────
-//
-// A two-column definition list: OS label, then the path. Every supported OS is
-// visible at once — an earlier tabbed switcher was rejected on review, and
-// with two short paths there is nothing to gain by hiding one behind a click.
-//
-// Grid rather than float/table so the paths align on a single column edge
-// regardless of label width, and so it collapses to stacked rows on narrow
-// screens without a media query fighting it.
-
-.qs-os-paths {
-	display: grid;
-	grid-template-columns: max-content minmax(0, 1fr);
-	gap: 6px 12px;
-	margin: 0;
-	align-items: baseline;
-}
-
-.qs-os-paths__os {
-	margin: 0;
-	font-size: 13px;
-	font-weight: 600;
-	line-height: 1.5;
-	color: #1e1e1e;
-	white-space: nowrap;
-}
-
-.qs-os-paths__path {
-	margin: 0;
-	min-width: 0;
-
-	code {
-		display: inline-block;
-		max-width: 100%;
-		padding: 2px 8px;
-		background: #f6f7f7;
-		border-radius: 3px;
-		font-size: 12px;
-		line-height: 1.5;
-		color: #1e1e1e;
-		// Paths are long and must stay readable and selectable; wrap rather
-		// than truncate, since a half-shown path is worse than a wrapped one.
-		overflow-wrap: anywhere;
-	}
-}
-
 // ============================================================================
 // F099 — Connect tab: route picker and the two route panels.
 //
@@ -591,122 +540,21 @@
 // only the chosen one renders; previously the prompt and the manual steps
 // stacked, so they read as one long sequence.
 //
-// Colours are WordPress admin's own (#3858e9 accent, #646970 muted, #dcdcde /
-// #c3c4c7 borders, 2px radii) so the panel sits inside wp-admin rather than on
-// top of it.
+// Neutrals are WordPress admin's own, so the panel sits inside wp-admin rather
+// than on top of it. The accent is the brand token (see DESIGN.md).
 // ============================================================================
 
-$acmcp-accent: #3858e9;
-$acmcp-ink: #1e1e1e;
-$acmcp-muted: #646970;
-$acmcp-rule: #dcdcde;
-$acmcp-rule-strong: #c3c4c7;
-$acmcp-surface: #f6f7f7;
-
-.devxpert-mcp-route-picker {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	gap: 12px;
-}
-
-.devxpert-mcp-route-card {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-	padding: 16px 18px;
-	background: #fff;
-	border: 1px solid $acmcp-rule-strong;
-	border-radius: 2px;
-	text-decoration: none;
-	color: $acmcp-ink;
-
-	&:hover,
-	&:focus {
-		border-color: $acmcp-accent;
-		color: $acmcp-ink;
-	}
-
-	&.is-selected {
-		border-color: $acmcp-accent;
-		box-shadow: 0 0 0 1px $acmcp-accent;
-	}
-
-	// The dot is decorative. Selection is carried by aria-current on the link,
-	// so a screen reader is told which route is active without being promised
-	// radio-group keyboard behaviour that links do not have.
-	&__mark {
-		flex: none;
-		width: 18px;
-		height: 18px;
-		margin-top: 1px;
-		border: 1.5px solid #949494;
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	&.is-selected &__mark {
-		border-color: $acmcp-accent;
-
-		&::after {
-			content: "";
-			width: 8px;
-			height: 8px;
-			border-radius: 50%;
-			background: $acmcp-accent;
-		}
-	}
-
-	&__body {
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
-		min-width: 0;
-	}
-
-	&__title {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		flex-wrap: wrap;
-		font-size: 14px;
-		font-weight: 600;
-	}
-
-	&__badge {
-		padding: 2px 8px;
-		border: 1px solid #a7e3b4;
-		border-radius: 10px;
-		background: #edfaef;
-		color: #00450c;
-		font-size: 11px;
-		font-weight: 600;
-	}
-
-	&__desc {
-		font-size: 13px;
-		line-height: 1.55;
-		color: $acmcp-muted;
-		text-wrap: pretty;
-	}
-
-	&__meta {
-		font-size: 12px;
-		font-weight: 500;
-		color: #3c434a;
-	}
-}
+$acmcp-accent: devxpert-token('brand');
+$acmcp-ink: devxpert-token('ink');
+$acmcp-muted: devxpert-token('subtle');
+$acmcp-rule: devxpert-token('border');
+$acmcp-rule-strong: devxpert-token('border-strong');
+$acmcp-surface: devxpert-token('surface');
 
 .devxpert-mcp-route-panel {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	padding: 20px 22px;
-	margin-top: 4px;
-	background: #fff;
-	border: 1px solid $acmcp-rule;
-	border-radius: 2px;
 
 	// REQUIRED, not belt-and-braces. The `hidden` attribute only works through
 	// the UA stylesheet's `[hidden] { display: none }`, which ANY author rule
@@ -736,7 +584,7 @@ $acmcp-surface: #f6f7f7;
 	}
 
 	&__code {
-		font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+		font-family: Consolas, Monaco, monospace;
 		font-size: 12.5px;
 		line-height: 1.6;
 		background: $acmcp-surface;
@@ -756,70 +604,6 @@ $acmcp-surface: #f6f7f7;
 	}
 }
 
-// Lettered sub-steps inside the manual route. Letters, not numbers: these are
-// parts of Step 2, and numbering them 2-5 is what made the screen read as one
-// undifferentiated sequence.
-.devxpert-mcp-substep {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-
-	+ .devxpert-mcp-substep {
-		margin-top: 22px;
-	}
-
-	&__mark {
-		flex: none;
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		background: $acmcp-accent;
-		color: #fff;
-		font-size: 11.5px;
-		font-weight: 700;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	&__body {
-		flex: 1;
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	&__title {
-		font-size: 14px;
-		font-weight: 600;
-	}
-
-	&__inline {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		flex-wrap: wrap;
-	}
-
-	&__hint {
-		font-size: 13px;
-		color: $acmcp-muted;
-	}
-}
-
-.devxpert-mcp-key {
-	display: inline-flex;
-	align-items: center;
-	height: 34px;
-	padding: 0 11px;
-	background: $acmcp-surface;
-	border: 1px solid $acmcp-rule;
-	border-radius: 2px;
-	font-family: "JetBrains Mono", Menlo, Consolas, monospace;
-	font-size: 12.5px;
-}
-
 .devxpert-mcp-paths {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
@@ -837,27 +621,8 @@ $acmcp-surface: #f6f7f7;
 		background: $acmcp-surface;
 		border: 1px solid $acmcp-rule;
 		border-radius: 2px;
-		font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+		font-family: Consolas, Monaco, monospace;
 		font-size: 12.5px;
-	}
-}
-
-// Plugin-owned callout rather than wp-admin's .notice (A22): this renderer is
-// reachable outside wp-admin, where the admin stylesheet never loads and an
-// inherited class silently renders unstyled.
-.devxpert-mcp-callout {
-	padding: 12px 14px;
-	border-radius: 2px;
-
-	p {
-		margin: 0;
-		font-size: 13px;
-		line-height: 1.6;
-	}
-
-	&--warn {
-		background: #fcf9e8;
-		border-left: 4px solid #f0b849;
 	}
 }
 
@@ -894,29 +659,27 @@ $acmcp-surface: #f6f7f7;
 
 	a { color: $acmcp-accent; }
 
-	a:hover { color: #1d35b4; }
+	a:hover { color: devxpert-token('brand-strong'); }
 }
 
 .aa-card {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
-	background: #fff;
-	border: 1px solid $acmcp-rule;
+	border-top: 2px solid devxpert-token('ink');
 
 	&__head {
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
-		padding: 20px 24px 18px;
-		border-bottom: 1px solid #f0f0f1;
+		padding: 16px 0 14px;
 
 		&--split {
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
 			gap: 16px;
-			padding: 22px 24px;
+			padding: 16px 0;
 		}
 	}
 
@@ -958,12 +721,11 @@ $acmcp-surface: #f6f7f7;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
-		padding: 20px 24px 22px;
+		padding: 4px 0 24px;
 	}
 
 	&__empty {
-		padding: 22px 24px;
-		border-top: 1px solid #f0f0f1;
+		padding: 4px 0 24px;
 		font-size: 13px;
 		color: $acmcp-muted;
 	}
@@ -972,19 +734,16 @@ $acmcp-surface: #f6f7f7;
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		padding: 14px 24px;
-		border-top: 1px solid #f0f0f1;
-		background: $acmcp-surface;
+		padding: 12px 0 24px;
+		border-top: 1px solid devxpert-token('hairline');
 		font-size: 12.5px;
-		color: #50575e;
+		color: devxpert-token('muted');
 	}
 }
 
 .aa-label {
 	font-size: 11px;
 	font-weight: 600;
-	letter-spacing: 1px;
-	text-transform: uppercase;
 	color: $acmcp-muted;
 }
 
@@ -1015,13 +774,13 @@ $acmcp-surface: #f6f7f7;
 		white-space: nowrap;
 
 		&--mono {
-			font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+			font-family: Consolas, Monaco, monospace;
 			font-size: 12.5px;
 		}
 
 		&--id {
 			padding: 10px 12px;
-			font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+			font-family: Consolas, Monaco, monospace;
 			font-size: 14px;
 			letter-spacing: 1px;
 		}
@@ -1039,7 +798,7 @@ $acmcp-surface: #f6f7f7;
 		border-left: 1px solid $acmcp-rule-strong;
 		border-radius: 0;
 		appearance: none;
-		background: #fff;
+		background: devxpert-token('panel');
 		font: inherit;
 		font-size: 13px;
 		font-weight: 500;
@@ -1049,7 +808,7 @@ $acmcp-surface: #f6f7f7;
 		white-space: nowrap;
 		cursor: pointer;
 
-		&:hover { background: #f0f4ff; }
+		&:hover { background: $acmcp-surface; }
 
 		&:focus-visible {
 			outline: 2px solid $acmcp-accent;
@@ -1060,11 +819,11 @@ $acmcp-surface: #f6f7f7;
 			background: $acmcp-accent;
 			color: #fff;
 
-			&:hover { background: #1d35b4; color: #fff; }
+			&:hover { background: devxpert-token('brand-strong'); color: #fff; }
 		}
 
 		&--ghost {
-			color: #50575e;
+			color: devxpert-token('muted');
 
 			&:hover { background: $acmcp-surface; color: $acmcp-ink; }
 		}
@@ -1075,9 +834,7 @@ $acmcp-surface: #f6f7f7;
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 2px 8px;
-	border-radius: 2px;
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 600;
 
 	&__dot {
@@ -1087,9 +844,9 @@ $acmcp-surface: #f6f7f7;
 		background: currentcolor;
 	}
 
-	&--on { background: #edfaef; color: #008a20; }
+	&--on { color: devxpert-token('success-text'); }
 
-	&--off { background: #f0f0f1; color: $acmcp-muted; }
+	&--off { color: $acmcp-muted; }
 }
 
 // A link that looks like a switch. See render_toggle() for why it is not an
@@ -1114,7 +871,7 @@ $acmcp-surface: #f6f7f7;
 		width: 16px;
 		height: 16px;
 		border-radius: 50%;
-		background: #fff;
+		background: devxpert-token('panel');
 		transition: left 0.15s;
 	}
 
@@ -1125,7 +882,7 @@ $acmcp-surface: #f6f7f7;
 	}
 
 	&--off {
-		background: #8c8f94;
+		background: devxpert-token('control');
 	}
 
 	&:focus-visible {
@@ -1137,7 +894,7 @@ $acmcp-surface: #f6f7f7;
 .aa-hostlist {
 	display: flex;
 	flex-direction: column;
-	border-top: 1px solid #f0f0f1;
+	border-top: 1px solid devxpert-token('hairline');
 }
 
 .aa-host {
@@ -1145,7 +902,7 @@ $acmcp-surface: #f6f7f7;
 	align-items: center;
 	gap: 14px;
 	padding: 14px 24px;
-	border-bottom: 1px solid #f0f0f1;
+	border-bottom: 1px solid devxpert-token('hairline');
 
 	&:hover { background: $acmcp-surface; }
 
@@ -1157,8 +914,8 @@ $acmcp-surface: #f6f7f7;
 		width: 34px;
 		height: 34px;
 		border-radius: 2px;
-		background: #f0f0f1;
-		color: #50575e;
+		background: devxpert-token('hairline');
+		color: devxpert-token('muted');
 	}
 
 	&__main {
@@ -1198,12 +955,12 @@ $acmcp-surface: #f6f7f7;
 		// paint the one destructive control on this screen in the accent blue.
 		&,
 		&:hover {
-			color: #d63638;
+			color: devxpert-token('danger-text');
 		}
 
 		&:hover {
-			border-color: #d63638;
-			background: #fcf0f1;
+			border-color: devxpert-token('danger-text');
+			background: devxpert-token('danger-bg');
 		}
 	}
 }
@@ -1240,18 +997,16 @@ $acmcp-surface: #f6f7f7;
 		justify-content: center;
 		width: 26px;
 		height: 26px;
+		border: 1px solid devxpert-token('ink');
 		border-radius: 50%;
-		background: $acmcp-accent;
-		color: #fff;
-		font-size: 12.5px;
+		color: devxpert-token('ink');
+		font-size: 13px;
 		font-weight: 600;
 
-		// Step 3 happens on the other site. An outlined mark says it belongs to
-		// the sequence without implying there is something to press here.
+		// Step 3 happens on the other site: a lighter mark, same sequence.
 		&--outline {
-			background: transparent;
-			border: 1.5px solid $acmcp-accent;
-			color: $acmcp-accent;
+			border-color: devxpert-token('control');
+			color: $acmcp-muted;
 		}
 	}
 
@@ -1280,7 +1035,7 @@ $acmcp-surface: #f6f7f7;
 
 	&--on { background: $acmcp-accent; }
 
-	&--off { background: #a7aaad; }
+	&--off { background: devxpert-token('control'); }
 }
 
 // How to pair: two methods, chosen with real radios so the switch works with
@@ -1288,10 +1043,10 @@ $acmcp-surface: #f6f7f7;
 // `:has()`; where that is unsupported both panels render, which is cluttered
 // but never hides anything an operator needs.
 .aa-methods {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-	gap: 10px;
-	padding: 20px 24px 4px;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid $acmcp-rule-strong;
+	border-radius: 2px;
 }
 
 .aa-method {
@@ -1299,16 +1054,15 @@ $acmcp-surface: #f6f7f7;
 	align-items: flex-start;
 	gap: 12px;
 	padding: 14px 16px;
-	border: 1px solid $acmcp-rule-strong;
-	border-radius: 2px;
-	background: #fff;
 	cursor: pointer;
 
+	+ .aa-method {
+		border-top: 1px solid $acmcp-rule;
+	}
+
+	&:hover,
 	&:has(.aa-method__input:checked) {
-		border-color: $acmcp-accent;
-		// A ring rather than a thicker border, so selecting a card cannot
-		// shift the one beside it by a pixel.
-		box-shadow: 0 0 0 1px $acmcp-accent;
+		background: $acmcp-surface;
 	}
 
 	// The native control is replaced by the drawn dot beside it, but stays in
@@ -1331,7 +1085,7 @@ $acmcp-surface: #f6f7f7;
 		width: 18px;
 		height: 18px;
 		margin-top: 1px;
-		border: 1.5px solid #949494;
+		border: 1.5px solid devxpert-token('control');
 		border-radius: 50%;
 	}
 
@@ -1342,9 +1096,9 @@ $acmcp-surface: #f6f7f7;
 		background: transparent;
 	}
 
-	&:has(.aa-method__input:checked) &__radio { border-color: $acmcp-accent; }
+	&:has(.aa-method__input:checked) &__radio { border: 5px solid $acmcp-accent; }
 
-	&:has(.aa-method__input:checked) &__dot { background: $acmcp-accent; }
+	&:has(.aa-method__input:checked) &__dot { background: devxpert-token('panel'); }
 
 	&:has(.aa-method__input:focus-visible) {
 		outline: 2px solid $acmcp-accent;
@@ -1371,13 +1125,12 @@ $acmcp-surface: #f6f7f7;
 	}
 
 	&__badge {
-		padding: 2px 8px;
-		border: 1px solid #a7e3b4;
-		border-radius: 10px;
-		background: #edfaef;
-		color: #00450c;
-		font-size: 11px;
-		font-weight: 600;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		color: devxpert-token('success-text');
+		font-size: 13px;
+		font-weight: 400;
 	}
 
 	&__desc {
@@ -1392,7 +1145,7 @@ $acmcp-surface: #f6f7f7;
 	&__meta {
 		font-size: 12px;
 		font-weight: 500;
-		color: #3c434a;
+		color: devxpert-token('ink-soft');
 	}
 }
 
@@ -1400,7 +1153,7 @@ $acmcp-surface: #f6f7f7;
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	padding: 20px 24px 24px;
+	padding: 20px 0 24px;
 
 	&__title {
 		font-size: 14px;
@@ -1434,9 +1187,9 @@ $acmcp-surface: #f6f7f7;
 .aa-warn {
 	display: flex;
 	padding: 11px 14px;
-	border-left: 4px solid #f0b849;
+	border-left: 4px solid devxpert-token('warning-border');
 	border-radius: 2px;
-	background: #fcf9e8;
+	background: devxpert-token('warning-bg');
 	font-size: 13px;
 	line-height: 1.6;
 	text-wrap: pretty;
@@ -1452,7 +1205,7 @@ $acmcp-surface: #f6f7f7;
 	border: 1px solid $acmcp-rule-strong;
 	border-radius: 2px;
 	background: $acmcp-surface;
-	font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+	font-family: Consolas, Monaco, monospace;
 	font-size: 12.5px;
 	line-height: 1.65;
 	// Prose with indented values: it must wrap rather than scroll sideways, or
@@ -1488,7 +1241,23 @@ $acmcp-surface: #f6f7f7;
 
 	&:hover,
 	&:focus {
-		background: #1d35b4;
+		background: devxpert-token('brand-strong');
 		color: #fff;
 	}
+
+	&:focus-visible {
+		@include devxpert-focus-ring;
+	}
 }
+
+// List table headings stay on one line; the sort arrows sit beside them.
+.devxpert-mcp-admin .wp-list-table thead th,
+.devxpert-mcp-admin .wp-list-table tfoot th {
+	white-space: nowrap;
+}
+
+// A number field written inside its label ("Requests, in days [30]").
+.devxpert-mcp-admin .form-table label > input[type="number"] {
+	margin-left: 8px;
+}
+

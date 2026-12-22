@@ -1,0 +1,66 @@
+// Loading and saving, in the app's own voice: a word and a thin ink bar.
+// No logo, no pulse. Used by the wizard and the server's Abilities list.
+
+@mixin devxpert-loading {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	background: rgba(255, 255, 255, 0.85);
+	color: devxpert-token('ink-soft');
+	font-size: 14px;
+	// Short waits never show it.
+	animation: devxpert-loading-in 150ms ease-out 200ms both;
+
+	.devxpert-loading__bar {
+		position: relative;
+		width: 160px;
+		height: 2px;
+		overflow: hidden;
+		background: devxpert-token('hairline');
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: 40%;
+			background: devxpert-token('ink');
+			animation: devxpert-loading-slide 1.1s ease-in-out infinite;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+
+		.devxpert-loading__bar::after {
+			width: 100%;
+			animation: none;
+		}
+	}
+}
+
+@keyframes devxpert-loading-in {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes devxpert-loading-slide {
+
+	from {
+		transform: translateX(-100%);
+	}
+
+	to {
+		transform: translateX(250%);
+	}
+}

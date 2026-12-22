@@ -3302,3 +3302,68 @@ the code. The done flag is written only when every step succeeded.
   beside the new one and recreate legacy tables.
 
 **Related**: F095 (`OAuthDataMigration`, whose legacy source tables this migration also renames).
+
+### 2026-12-21 — D66 / DEC-BRAND-TOKENS-SCOPED-BY-BODY-CLASS — One token file, applied through a body class
+
+**Status**
+Active
+
+**Why this is durable**
+Colours were literals spread over SCSS, PHP and JS. Any new screen that adds a literal restarts that drift.
+
+**Decision**
+Colours live in `src/scss/_tokens.scss` and are read with `devxpert-token('name')`. `body.devxpert-mcp-admin`
+scopes the custom properties and the wp-admin overrides. It sits on `<body>` because modals render outside the
+page wrapper. `Admin\Main::is_branded_screen()` is the only place that decides which screens get it, and on the
+shared Settings page it matches only this plugin's two tabs.
+
+**Consequences**
+- A new admin page must be added to `is_branded_screen()` and to `BrandScreenTest`.
+- `templates/oauth/*.php` load no stylesheet and repeat the values.
+- CSS duplicated in Devxpert Pro (D51) needs the same change there.
+
+**Related**: D50, D51, A22, B81, `DESIGN.md`, `specs/102-brand-design-tokens/`.
+
+### 2026-12-21 — D67 / DEC-APP-OUTSIDE-WP-ADMIN — The plugin's screens run at /devxpert-ai/, not in wp-admin
+
+**Status**
+Active
+
+**Why this is durable**
+Every new screen has to work in both places, and the Devxpert AI role is easy to mistake for a limited one.
+
+**Decision**
+`Public\Partials\AppPage` runs registered admin page callbacks in its own document. Build links with
+`admin_url( 'admin.php?page=...' )`: it is filtered to the app address while the app renders. A hardcoded
+`wp-admin/admin.php` path or a relative `admin.php` link leaves the app. Add a new page to `AppShell::items()`.
+`AppRole` holds administrator capabilities. Its lock-out from wp-admin is about the interface, not permissions,
+and the role is removed on deactivation for that reason.
+
+### 2026-12-22 — D68 / DEC-SERVER-SECTIONS-OVER-TABS — Six sections are drawn over the server tabs, not in place of them
+
+**Status**
+Active. Replaces D54. Feature 106 replaced the two Connect rows it described.
+
+**Why this is durable**
+It looks natural to rename or merge the tabs themselves, and that breaks screens in two other plugins without an error.
+
+**Decision**
+`ServerTabs\Sections::group()` turns the visible tabs into sections for display. Slugs and `?tab=` addresses stay,
+because this plugin, Devxpert Abilities Manager and Pro decide which assets to load from them. An unknown tab
+becomes its own section at the end, so nothing registered through `devxpert_mcp_server_tabs` can disappear.
+
+### 2026-12-22 — D69 / DEC-FLAT-SCREENS-SHARED-CONNECT — Screens are ruled lists; Connect and the wizard share one stylesheet
+
+**Status**
+Active
+
+**Why this is durable**
+New screens tend to come back as cards with tinted badges, and the wizard tends to drift from Connect.
+
+**Decision**
+Sections are separated by rules, not boxed. Results and states are coloured words, not filled badges. A two-way
+switch is joined buttons with `aria-pressed`, the chosen one in ink. Connect and the wizard both include
+`src/scss/_connect.scss`. Devxpert Abilities Manager's wizard stylesheet uses the same unscoped `.qs-*` names
+and loads on our wizard page, so ours is scoped under `.devxpert-mcp-quick-connect-wrap` and resets what leaks.
+Before removing a style, search every plugin, not just this one: Abilities Manager renders some of our classes.
+

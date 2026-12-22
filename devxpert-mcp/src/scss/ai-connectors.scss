@@ -1,3 +1,4 @@
+@import 'tokens';
 @import 'connector-setup-panel';
 
 /*
@@ -10,19 +11,17 @@
  * Any breaking change requires a memory entry.
  */
 
-$card-radius:      6px;
-$card-border:      #dcdcde;
-$card-hint:        #646970;
-$card-muted:       #50575e;
-$accent:           #2271b1;
-$accent-hover:     #135e96;
-$accent-bg:        #eef4fb;
-$accent-callout:   #f0f6fc;
-$accent-callout-b: #c3d9ed;
+$card-radius:      4px;
+$card-border:      devxpert-token('border');
+$card-hint:        devxpert-token('subtle');
+$card-muted:       devxpert-token('muted');
+$accent:           devxpert-token('brand');
+$accent-hover:     devxpert-token('brand-strong');
+$accent-bg:        devxpert-token('brand-tint');
+$accent-callout:   devxpert-token('brand-tint');
+$accent-callout-b: devxpert-token('brand-tint-border');
 
 .devxpert-mcp-ai-connectors {
-	margin-top: 8px;
-
 	> .description {
 		margin: 0 0 20px;
 		color: $card-muted;
@@ -39,33 +38,6 @@ $accent-callout-b: #c3d9ed;
 .devxpert-mcp-ai-connectors__panel--other,
 .devxpert-mcp-ai-connectors__panel:not(.devxpert-mcp-ai-connectors__panel--connections):not(.devxpert-mcp-ai-connectors__panel--approved-users):not(.devxpert-mcp-ai-connectors__panel--settings) {
 	max-width: 720px;
-}
-
-// ---- Info note (tab intro) --------------------------------------------
-
-.devxpert-mcp-ai-connectors__note {
-	display: flex;
-	align-items: flex-start;
-	gap: 10px;
-	margin: 0 0 20px;
-	padding: 12px 16px;
-	background: $accent-callout;
-	border: 1px solid $accent-callout-b;
-	border-left: 4px solid $accent;
-	border-radius: 4px;
-	color: #1d2327;
-	font-size: 13px;
-	line-height: 1.5;
-}
-
-.devxpert-mcp-ai-connectors__note-icon {
-	flex-shrink: 0;
-	color: $accent;
-	margin-top: 1px;
-}
-
-.devxpert-mcp-ai-connectors__note-text {
-	flex: 1;
 }
 
 .devxpert-mcp-connector {
@@ -96,7 +68,7 @@ $accent-callout-b: #c3d9ed;
 	margin: 0 0 6px;
 	font-size: 13px;
 	font-weight: 500;
-	color: #1d2327;
+	color: devxpert-token('ink');
 }
 
 .devxpert-mcp-connector__hint,
@@ -122,10 +94,10 @@ $accent-callout-b: #c3d9ed;
 	font-family: Consolas, Monaco, "Andale Mono", "DejaVu Sans Mono", monospace;
 	font-size: 13px;
 	line-height: 1.4;
-	background: #f6f7f7;
+	background: devxpert-token('surface');
 	border: 1px solid $card-border;
 	border-radius: 4px;
-	color: #1d2327;
+	color: devxpert-token('ink');
 
 	&:focus {
 		outline: 2px solid $accent;
@@ -139,8 +111,8 @@ $accent-callout-b: #c3d9ed;
 	min-width: 64px;
 
 	&--copied {
-		background: #00a32a !important;
-		border-color: #007a1f !important;
+		background: devxpert-token('success-text') !important;
+		border-color: devxpert-token('success-text') !important;
 		color: #fff !important;
 	}
 }
@@ -199,9 +171,9 @@ $accent-callout-b: #c3d9ed;
 }
 
 .devxpert-mcp-connector__result[data-status="error"] .devxpert-mcp-connector__result-message {
-	color: #a00;
-	background: #fcf0f1;
-	border-left: 4px solid #a00;
+	color: devxpert-token('danger-text');
+	background: devxpert-token('danger-bg');
+	border-left: 4px solid devxpert-token('danger-text');
 	padding: 10px 12px;
 	border-radius: 3px;
 }
@@ -210,7 +182,7 @@ $accent-callout-b: #c3d9ed;
 	margin: 12px 0;
 	font-size: 14px;
 	font-weight: 600;
-	color: #007a1f;
+	color: devxpert-token('success-text');
 }
 
 // ---- Setup instructions (returned by generate/regenerate) -------------
@@ -218,7 +190,7 @@ $accent-callout-b: #c3d9ed;
 .devxpert-mcp-connector__setup {
 	margin-top: 16px;
 	padding: 16px;
-	background: #f6f7f7;
+	background: devxpert-token('surface');
 	border-left: 4px solid $accent;
 	border-radius: 3px;
 }
@@ -227,7 +199,7 @@ $accent-callout-b: #c3d9ed;
 	margin: 0 0 10px;
 	font-size: 13px;
 	font-weight: 600;
-	color: #1d2327;
+	color: devxpert-token('ink');
 }
 
 // Companions may nest their own <ol> / <ul> / <code> — style neutrally.
@@ -236,7 +208,7 @@ $accent-callout-b: #c3d9ed;
 .devxpert-mcp-connector__setup ul {
 	margin: 0;
 	padding-left: 22px;
-	color: #1d2327;
+	color: devxpert-token('ink');
 	font-size: 13px;
 	line-height: 1.55;
 }
@@ -254,26 +226,13 @@ $accent-callout-b: #c3d9ed;
 
 // ---- Top-level tab bar (unified, with per-connector vs cross-connector groups) --
 
-.devxpert-mcp-ai-connectors__tabs {
-	margin: 0 0 16px;
-	padding-top: 8px;
-	display: flex;
-	align-items: flex-end;
-	flex-wrap: wrap;
-	gap: 0;
-}
+
 
 // Visual separator between the connector tabs (ChatGPT | Claude | Grok | Others)
 // and the cross-connector tabs (Connections | Approved Users | Settings).
 // Sits inline within the .nav-tab-wrapper — no floats, no positioning tricks —
 // so it wraps cleanly with the tabs on narrow screens.
-.devxpert-mcp-ai-connectors__tab-sep {
-	display: inline-block;
-	width: 1px;
-	align-self: stretch;
-	margin: 4px 12px 0;
-	background: $card-border;
-}
+
 
 .devxpert-mcp-ai-connectors__panel {
 	background: transparent;
@@ -284,73 +243,14 @@ $accent-callout-b: #c3d9ed;
 }
 
 .devxpert-mcp-connector-panel {
-	background: #fff;
-	border: 1px solid $card-border;
-	border-radius: $card-radius;
-	padding: 24px 28px;
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	padding: 0;
 }
 
 .devxpert-mcp-connector-panel__title {
 	margin: 0 0 20px;
 	font-size: 16px;
 	font-weight: 600;
-	color: #1d2327;
-}
-
-.devxpert-mcp-connector-panel__label {
-	margin: 0 0 8px;
-	font-size: 13px;
-	font-weight: 500;
-	color: #1d2327;
-}
-
-// The blue-callout styling of `.devxpert-mcp-connector-panel__setup` that
-// stood here was a leftover from before F095 T078 moved the panel into
-// `_connector-setup-panel.scss`. Because that partial is imported at the top
-// of this file, the later rule here won the cascade and silently replaced the
-// shared white card with a tinted callout — on THIS surface only.
-//
-// Quick Connect imports the same partial without an override, so the two
-// surfaces rendered the same component differently, which is precisely what
-// the shared partial exists to prevent. Deleting the override restores one
-// look in both places; the element-level rules below still apply.
-// Nothing styles `.devxpert-mcp-connector-panel__setup` here any more.
-//
-// The element rules that stood here — a `code` background and paragraph
-// margins — came from the pre-F095 callout and outlived it. Because this
-// file imports the shared partial at the top, they won the cascade and
-// silently repainted the panel's own URL and command blocks: a #eef4fb
-// tint over the intended #f6f7f7, and 1px 6px padding fighting a fixed
-// 40px height. The panel now owns every element inside it.
-
-.devxpert-mcp-connector-panel__advanced {
-	margin-top: 24px;
-	border-top: 1px solid $card-border;
-	padding-top: 16px;
-}
-
-.devxpert-mcp-connector-panel__advanced > summary {
-	cursor: pointer;
-	font-size: 13px;
-	color: $accent;
-	margin-bottom: 12px;
-
-	&:hover { color: $accent-hover; }
-}
-
-.devxpert-mcp-connector-panel__advanced-body {
-	padding-top: 12px;
-
-	.description {
-		font-size: 12px;
-		color: $card-hint;
-		background: #f6f7f7;
-		border-left: 3px solid #dcdcde;
-		padding: 8px 12px;
-		border-radius: 3px;
-		margin: 0 0 16px;
-	}
+	color: devxpert-token('ink');
 }
 
 .devxpert-mcp-connector-panel__table {
@@ -366,11 +266,7 @@ $accent-callout-b: #c3d9ed;
 }
 
 .devxpert-mcp-connector-panel__empty {
-	padding: 20px;
-	text-align: center;
-	background: #f6f7f7;
-	border: 1px dashed #dcdcde;
-	border-radius: 4px;
+	margin: 0 0 24px;
 }
 
 .devxpert-mcp-connector-panel__settings-form {
@@ -387,31 +283,19 @@ $accent-callout-b: #c3d9ed;
 	}
 }
 
-.devxpert-mcp-connector-panel__pending-list {
-	margin: 0 0 20px;
-	padding: 0 0 0 20px;
-
-	li {
-		margin-bottom: 6px;
-	}
-}
-
 .devxpert-mcp-connector-panel__nuclear-btn {
-	color: #a00 !important;
-	border-color: #a00 !important;
+	color: devxpert-token('danger-text') !important;
+	border-color: devxpert-token('danger-text') !important;
 }
 
 .devxpert-mcp-connector-panel__nuclear-btn:hover {
-	background: #a00 !important;
+	background: devxpert-token('danger-text') !important;
 	color: #fff !important;
 }
 
 // ---- Responsive collapse ----------------------------------------------
 
 @media (max-width: 560px) {
-	.devxpert-mcp-connector {
-		padding: 20px 18px;
-	}
 	.devxpert-mcp-connector__copy-row {
 		flex-direction: column;
 	}

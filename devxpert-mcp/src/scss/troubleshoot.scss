@@ -1,3 +1,5 @@
+@import 'tokens';
+
 /*
  * Connection troubleshooter — screen styling.
  *
@@ -10,15 +12,14 @@
  * words in the badge.
  */
 
-$ink: #1e1e1e;
-$muted: #646970;
-$line: #dcdcde;
-$hair: #f0f0f1;
-$band: #f6f7f7;
-$ok: #008a20;
-$warn: #bd8600;
-$bad: #d63638;
-$info: #2271b1;
+$ink: devxpert-token('ink');
+$muted: devxpert-token('subtle');
+$line: devxpert-token('border');
+$hair: devxpert-token('hairline');
+$band: devxpert-token('surface');
+$ok: devxpert-token('success-text');
+$warn: devxpert-token('warning-text');
+$bad: devxpert-token('danger-text');
 
 .devxpert-mcp-troubleshoot {
 
@@ -32,16 +33,13 @@ $info: #2271b1;
 
 
 	&__summary {
-		margin: 0 0 16px;
-		padding: 12px 16px;
-		border: 1px solid $line;
-		border-left-width: 4px;
-		border-radius: 3px;
-		background: #fff;
-		font-size: 13.5px;
+		margin: 24px 0 0;
+		padding: 0 0 14px;
+		border-bottom: 2px solid $ink;
+		font-size: 15px;
+		font-weight: 600;
 		line-height: 1.5;
 		color: $ink;
-		max-width: 46rem;
 
 		&--ok {
 			border-left-color: $ok;
@@ -59,34 +57,9 @@ $info: #2271b1;
 	}
 
 	&__row {
-		margin: 0 0 10px;
-		padding: 14px 18px;
-		background: #fff;
-		border: 1px solid $line;
-		border-left-width: 4px;
-		border-radius: 3px;
-		max-width: 46rem;
-
-		&--ok {
-			border-left-color: $ok;
-		}
-
-		&--warning {
-			border-left-color: $warn;
-		}
-
-		&--fail {
-			border-left-color: $bad;
-		}
-
-		&--info {
-			border-left-color: $info;
-		}
-
-		&--skipped {
-			border-left-color: $line;
-			background: $band;
-		}
+		margin: 0;
+		padding: 16px 0;
+		border-bottom: 1px solid $line;
 	}
 
 	&__head {
@@ -96,15 +69,12 @@ $info: #2271b1;
 		flex-wrap: wrap;
 	}
 
+	// A coloured word in front of the check's name, not a box.
 	&__badge {
 		flex: none;
-		padding: 1px 7px;
-		border: 1px solid currentcolor;
-		border-radius: 2px;
-		font-size: 11px;
+		min-width: 76px;
+		font-size: 13px;
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.3px;
 
 		&--ok {
 			color: $ok;
@@ -118,10 +88,7 @@ $info: #2271b1;
 			color: $bad;
 		}
 
-		&--info {
-			color: $info;
-		}
-
+		&--info,
 		&--skipped {
 			color: $muted;
 		}
@@ -134,7 +101,8 @@ $info: #2271b1;
 	}
 
 	&__message {
-		margin: 8px 0 0;
+		max-width: 72ch;
+		margin: 6px 0 0 86px;
 		font-size: 13.5px;
 		line-height: 1.6;
 		color: $ink;
@@ -145,7 +113,8 @@ $info: #2271b1;
 	// the other tells the operator what to do, and running them together as
 	// one paragraph is how a wall of text gets skimmed past.
 	&__remedy {
-		margin: 10px 0 0;
+		max-width: 72ch;
+		margin: 10px 0 0 86px;
 		padding: 10px 12px;
 		background: $band;
 		border-radius: 3px;
@@ -156,7 +125,7 @@ $info: #2271b1;
 	}
 
 	&__copy {
-		margin: 12px 0 0;
+		margin: 12px 0 0 86px;
 		border: 1px solid $line;
 		border-radius: 3px;
 		overflow: hidden;
@@ -185,7 +154,16 @@ $info: #2271b1;
 		font-size: 12px;
 		line-height: 1.55;
 		color: $ink;
-		background: #fff;
+		background: devxpert-token('panel');
 		resize: vertical;
+	}
+
+	@media (max-width: 600px) {
+
+		&__message,
+		&__remedy,
+		&__copy {
+			margin-left: 0;
+		}
 	}
 }

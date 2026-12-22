@@ -65,7 +65,7 @@ final class ClineClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Cline — autonomous coding agent for VS Code', 'devxpert-mcp' );
+		return __( 'Cline. Autonomous coding agent for VS Code', 'devxpert-mcp' );
 	}
 
 	/**
@@ -107,7 +107,7 @@ final class ClineClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_restart_step_text(): string {
-		return __( 'Cline hot-reloads MCP servers — reopen the MCP Servers panel in the Cline sidebar to confirm the new server is listed.', 'devxpert-mcp' );
+		return __( 'Cline hot-reloads MCP servers. Reopen the MCP Servers panel in the Cline sidebar to confirm the new server is listed.', 'devxpert-mcp' );
 	}
 
 	/**

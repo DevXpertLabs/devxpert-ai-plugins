@@ -102,7 +102,7 @@ final class UserAgentProbeCheck implements Check {
 				$this->label(),
 				sprintf(
 					/* translators: %s: comma-separated user agents with their status codes */
-					__( 'Something on this site rejects requests purely because of their user agent: %s. Claude connects as python-httpx, so a rule like this refuses it before WordPress runs — and the site looks healthy from every other angle.', 'devxpert-mcp' ),
+					__( 'Something on this site rejects requests purely because of their user agent: %s. Claude connects as python-httpx, so a rule like this refuses it before WordPress runs, and the site looks healthy from every other angle.', 'devxpert-mcp' ),
 					implode( ', ', $blocked )
 				),
 				__( 'Look for a "block Python", "block bots" or "block empty/suspicious user agents" rule in your security plugin or WAF, and allow the OAuth and MCP paths below. Several firewall plugins enable such a rule by default and attach an IP ban to the first match.', 'devxpert-mcp' ),
@@ -113,7 +113,7 @@ final class UserAgentProbeCheck implements Check {
 		return Result::warning(
 			$this->id(),
 			$this->label(),
-			__( 'All four non-browser user agents were served normally. Read this as "no user-agent rule was found", not as "the site is reachable": this probe runs from the server to itself, so it carries this server\'s own IP address and cannot see a block keyed on the caller\'s address — a datacenter-IP rule, a country block or a CDN bot filter would reject a real AI client while passing this check.', 'devxpert-mcp' ),
+			__( 'All four non-browser user agents were served normally. Read this as "no user-agent rule was found", not as "the site is reachable": this probe runs from the server to itself, so it carries this server\'s own IP address and cannot see a block keyed on the caller\'s address. A datacenter-IP rule, a country block or a CDN bot filter would reject a real AI client while passing this check.', 'devxpert-mcp' ),
 			__( 'If a client still cannot connect with everything on this page green, the block is almost certainly IP-based and visible only from outside. Ask your host or CDN for the block log covering the time of the attempt, and allowlist the addresses below.', 'devxpert-mcp' ),
 			Remedies::paths_for_support()
 		);

@@ -359,7 +359,7 @@ abstract class AbstractServerTab {
 		printf(
 			'<div class="notice notice-warning inline"><p><strong>%1$s</strong> %2$s</p></div>',
 			esc_html__( 'Server is disabled.', 'devxpert-mcp' ),
-			esc_html__( 'Enable the server on the Overview tab. You can still edit this tab — your changes take effect the moment the server is enabled.', 'devxpert-mcp' )
+			esc_html__( 'Enable the server on the Overview tab. You can still edit this tab. Your changes take effect the moment the server is enabled.', 'devxpert-mcp' )
 		);
 	}
 
@@ -518,7 +518,7 @@ abstract class AbstractServerTab {
 	 */
 	protected function client_label_pair( string $client_name, string $vendor ): void {
 		printf(
-			'<p><strong>%1$s</strong> — %2$s</p>',
+			'<p><strong>%1$s</strong>: %2$s</p>',
 			esc_html( $client_name ),
 			esc_html( $vendor )
 		);

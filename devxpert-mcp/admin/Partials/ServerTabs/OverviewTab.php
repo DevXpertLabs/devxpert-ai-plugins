@@ -109,33 +109,51 @@ final class OverviewTab extends AbstractServerTab {
 	}
 
 	/**
-	 * Renders the 9-row server info table (Name / Description / Source /
-	 * Slug / Status / MCP API URL / Route Namespace / Route / Version).
+	 * Renders the server card: name and status, the MCP URL with a copy button,
+	 * then the routing fields behind a disclosure.
+	 *
+	 * The URL is what an operator comes here to fetch and the status is what
+	 * decides whether it works, so both lead. Source, slug, namespace, route
+	 * and version are only needed when something is being debugged.
 	 *
 	 * @since 0.0.6
 	 * @param array $server Server row data.
 	 * @return void
 	 */
 	private function render_info_table( array $server ): void {
-		echo '<table class="form-table" role="presentation">';
-
-		// Surface the Recommended pill next to the managed Devxpert row.
-		$recommended = ProtectedServers::is_recommended( (string) $server['server_slug'] )
-			? ' ' . ProtectedServers::recommended_badge()
-			: '';
-
-		$this->render_row(
-			__( 'Server Name', 'devxpert-mcp' ),
-			sprintf( '<strong>%s</strong>%s', esc_html( (string) $server['server_name'] ), $recommended )
+		$mcp_api_url = rest_url(
+			trailingslashit( (string) $server['server_route_namespace'] ) . (string) $server['server_route']
 		);
 
-		// Match reference — description row hidden when empty.
+		echo '<div class="devxpert-overview">';
+
+		printf(
+			'<div class="devxpert-overview__row devxpert-overview__status"><p class="devxpert-overview__name">%1$s</p>%2$s</div>',
+			! empty( $server['is_enabled'] )
+				? esc_html__( 'This server is on. AI clients can use it.', 'devxpert-mcp' )
+				: esc_html__( 'This server is off. AI clients cannot use it.', 'devxpert-mcp' ),
+			wp_kses_post( $this->render_status_control( $server ) )
+		);
+
 		if ( ! empty( $server['description'] ) ) {
-			$this->render_row(
-				__( 'Description', 'devxpert-mcp' ),
+			printf(
+				'<div class="devxpert-overview__row"><p class="devxpert-overview__desc">%s</p></div>',
 				esc_html( (string) $server['description'] )
 			);
 		}
+
+		// `.copy-to-clipboard` + `data-field` is the shared handler in backend.js.
+		printf(
+			'<div class="devxpert-overview__row"><label class="devxpert-overview__label" for="devxpert-mcp-server-url">%1$s</label><div class="devxpert-overview__url"><input type="text" id="devxpert-mcp-server-url" value="%2$s" readonly /><button type="button" class="button copy-to-clipboard" data-field="devxpert-mcp-server-url">%3$s</button></div></div>',
+			esc_html__( 'Server address', 'devxpert-mcp' ),
+			esc_url( $mcp_api_url ),
+			esc_html__( 'Copy URL', 'devxpert-mcp' )
+		);
+
+		printf(
+			'<details class="devxpert-overview__details"><summary>%s</summary><table class="form-table" role="presentation">',
+			esc_html__( 'Technical details', 'devxpert-mcp' )
+		);
 
 		$this->render_row(
 			__( 'Source', 'devxpert-mcp' ),
@@ -145,19 +163,6 @@ final class OverviewTab extends AbstractServerTab {
 		$this->render_row(
 			__( 'Slug', 'devxpert-mcp' ),
 			sprintf( '<code>%s</code>', esc_html( (string) $server['server_slug'] ) )
-		);
-
-		$this->render_row(
-			__( 'Status', 'devxpert-mcp' ),
-			$this->render_status_control( $server )
-		);
-
-		$mcp_api_url = rest_url(
-			trailingslashit( (string) $server['server_route_namespace'] ) . (string) $server['server_route']
-		);
-		$this->render_row(
-			__( 'MCP API URL', 'devxpert-mcp' ),
-			sprintf( '<code>%s</code>', esc_html( $mcp_api_url ) )
 		);
 
 		$this->render_row(
@@ -175,7 +180,7 @@ final class OverviewTab extends AbstractServerTab {
 			sprintf( '<code>%s</code>', esc_html( (string) $server['server_version'] ) )
 		);
 
-		echo '</table>';
+		echo '</table></details></div>';
 	}
 
 	/**
@@ -227,12 +232,6 @@ final class OverviewTab extends AbstractServerTab {
 	private function render_status_control( array $server ): string {
 		$is_enabled = ! empty( $server['is_enabled'] );
 
-		$badge = sprintf(
-			'<span class="devxpert-status-badge %1$s">%2$s</span>',
-			$is_enabled ? 'devxpert-status-active' : 'devxpert-status-inactive',
-			esc_html( $is_enabled ? __( 'Active', 'devxpert-mcp' ) : __( 'Inactive', 'devxpert-mcp' ) )
-		);
-
 		// redirect_to=edit tells Settings::handle_actions() to send the
 		// user back to this edit page after the toggle, instead of the
 		// server list — the toggle button is embedded on the edit page.
@@ -250,16 +249,16 @@ final class OverviewTab extends AbstractServerTab {
 		);
 
 		$toggle_label = $is_enabled ? __( 'Disable', 'devxpert-mcp' ) : __( 'Enable', 'devxpert-mcp' );
-		$button_class = $is_enabled ? 'button button-small' : 'button button-primary button-small';
+		$button_class = $is_enabled ? 'button' : 'button button-primary';
 
 		$toggle_link = sprintf(
-			' &nbsp;<a href="%1$s" class="%2$s">%3$s</a>',
+			' <a href="%1$s" class="%2$s">%3$s</a>',
 			esc_url( $toggle_url ),
 			esc_attr( $button_class ),
 			esc_html( $toggle_label )
 		);
 
-		return $badge . $toggle_link;
+		return $toggle_link;
 	}
 
 	/**
@@ -336,14 +335,14 @@ final class OverviewTab extends AbstractServerTab {
 			'<p><label><input type="radio" name="instructions_mode" value="default" %1$s> <strong>%2$s</strong> %3$s</label></p>',
 			checked( $custom, false, false ),
 			esc_html__( 'System default', 'devxpert-mcp' ),
-			esc_html__( '— kept up to date by the plugin. Recommended.', 'devxpert-mcp' )
+			esc_html__( '(recommended). Kept up to date by the plugin.', 'devxpert-mcp' )
 		);
 
 		printf(
 			'<p><label><input type="radio" name="instructions_mode" value="custom" %1$s> <strong>%2$s</strong> %3$s</label></p>',
 			checked( $custom, true, false ),
 			esc_html__( 'Custom', 'devxpert-mcp' ),
-			esc_html__( '— write your own. It replaces the message below, not your description.', 'devxpert-mcp' )
+			esc_html__( 'message of your own. It replaces the default, not your description.', 'devxpert-mcp' )
 		);
 
 		// Wrapped, and hidden server-side when System default is selected, so

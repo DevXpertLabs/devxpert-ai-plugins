@@ -188,6 +188,7 @@ final class ClientsPage {
 
 		self::maybe_handle_action();
 
+		AppShell::instance()->open( AppShell::CLIENTS );
 		echo '<div class="wrap">';
 		echo '<h1>' . esc_html__( 'MCP Clients', 'devxpert-mcp' ) . '</h1>';
 		echo '<p class="description">'
@@ -197,6 +198,7 @@ final class ClientsPage {
 		self::render_table( 0 );
 
 		echo '</div>';
+		AppShell::instance()->close();
 	}
 
 	/**

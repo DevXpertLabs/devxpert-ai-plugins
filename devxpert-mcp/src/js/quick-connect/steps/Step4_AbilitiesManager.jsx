@@ -211,7 +211,7 @@ const Step4_AbilitiesManager = () => {
 						aria-hidden="true"
 					/>
 				) }
-				<h2 className="qs__step-title">{ heading }</h2>
+				<h1 className="qs__step-title">{ heading }</h1>
 
 				<div className="qs__gate-categories">
 					<p className="qs__gate-categories-label">
@@ -239,7 +239,7 @@ const Step4_AbilitiesManager = () => {
 			<div style={ { marginTop: 24 } }>
 				<Notice status="info">
 					{ __(
-						'You can Continue without installing — the wizard will fall back to the 3 abilities WordPress ships with. Or install the plugin now to unlock the full 350+ set. You can broaden per-ability access in the next step.',
+						'You can Continue without installing. The wizard will fall back to the 3 abilities WordPress ships with. Or install the plugin now to unlock the full 350+ set. You can broaden per-ability access in the next step.',
 						'devxpert-mcp'
 					) }
 				</Notice>

@@ -195,6 +195,9 @@ class Activator {
 		// the runtime behaviour "enabled by default".
 		add_option( 'devxpert_mcp_npm_login_enabled', 1 );
 
+		// F104: the Devxpert AI role.
+		\Devxpert_MCP\Includes\Utilities\AppRole::ensure();
+
 		flush_rewrite_rules();
 	}
 }

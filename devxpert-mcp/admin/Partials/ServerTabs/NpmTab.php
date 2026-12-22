@@ -44,7 +44,7 @@ final class NpmTab extends AbstractServerTab {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'npm', 'devxpert-mcp' );
+		return __( 'npm command', 'devxpert-mcp' );
 	}
 
 	/**

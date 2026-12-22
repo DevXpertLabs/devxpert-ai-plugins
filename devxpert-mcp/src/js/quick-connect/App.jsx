@@ -227,24 +227,34 @@ const App = () => {
 	// Table of every step + the flag that hides it. Keeps totalSteps and
 	// displayIndex in lock-step — one source of truth so adding future
 	// steps only means adding a row here.
+	//
+	// Creating or enabling a server makes its own step skippable afterwards. A
+	// step the user has been through stays in the count, or the number shown in
+	// the header would repeat.
+	const visitedRef = useRef( new Set() );
+	visitedRef.current.add( router.step );
 	const stepVisibilityTable = useMemo( () => [
 		{ id: 1, skip: false },
-		{ id: 2, skip: skips.skipCreate },
+		{ id: 2, skip: skips.skipCreate && ! visitedRef.current.has( '2' ) },
 		{ id: 3, skip: false },
 		{ id: 4, skip: skips.skipAbilitiesGate },
-		{ id: 5, skip: skips.skipAbilities },
-		{ id: 6, skip: skips.skipEnable },
+		{ id: 5, skip: skips.skipAbilities && ! visitedRef.current.has( '5' ) },
+		{ id: 6, skip: skips.skipEnable && ! visitedRef.current.has( '6' ) },
 		{ id: 7, skip: false },
 		{ id: 10, skip: skips.skipConnectorsDetail },
 		{ id: 11, skip: skips.skipClient },
 		{ id: 12, skip: skips.skipNpm },
 		{ id: 13, skip: skips.skipWpcli },
-	], [ skips ] );
+	], [ skips, router.step ] );
 
 	// Dynamic total step count — sum of non-skipped rows.
 	const totalSteps = useMemo(
-		() => stepVisibilityTable.filter( ( row ) => ! row.skip ).length,
-		[ stepVisibilityTable ]
+		() =>
+			stepVisibilityTable.filter( ( row ) => ! row.skip ).length +
+			// Every method leads to one more screen, so count it before the
+			// choice is made. Otherwise "Step 4 of 4" is followed by step 5.
+			( method ? 0 : 1 ),
+		[ stepVisibilityTable, method ]
 	);
 
 	// Dynamic display index — count non-skipped rows up to and including
@@ -263,6 +273,79 @@ const App = () => {
 		}
 		return idx;
 	}, [ router.step, totalSteps, stepVisibilityTable ] );
+
+	// The steps list on the left: every step still in this run, what was chosen
+	// in the ones behind you, and which of those you can go back to.
+	const railSteps = useMemo( () => {
+		const methodNames = {
+			connectors: __( 'Paste a link', 'devxpert-mcp' ),
+			client: __( 'Config file', 'devxpert-mcp' ),
+			npm: __( 'npm command', 'devxpert-mcp' ),
+			wpcli: __( 'WP-CLI', 'devxpert-mcp' ),
+		};
+		const labels = {
+			1: __( 'Choose a server', 'devxpert-mcp' ),
+			2: __( 'Create the server', 'devxpert-mcp' ),
+			3: __( 'Who can reach it', 'devxpert-mcp' ),
+			4: __( 'Abilities Manager', 'devxpert-mcp' ),
+			5: __( 'What AI can do', 'devxpert-mcp' ),
+			6: __( 'Turn it on', 'devxpert-mcp' ),
+			7: __( 'How to connect', 'devxpert-mcp' ),
+			10: __( 'Paste the link', 'devxpert-mcp' ),
+			11: __( 'Add the config', 'devxpert-mcp' ),
+			12: __( 'Run the command', 'devxpert-mcp' ),
+			13: __( 'Connect with WP-CLI', 'devxpert-mcp' ),
+		};
+		const enabled = state.abilities.enabledForServer;
+		const summaries = {
+			1: selectedServer ? selectedServer.name : '',
+			2: selectedServer ? selectedServer.name : '',
+			3: state.wizardState.access_saved
+				? __( 'Rule saved', 'devxpert-mcp' )
+				: __( 'Administrators only', 'devxpert-mcp' ),
+			5:
+				enabled !== null
+					? /* translators: 1: enabled ability count, 2: total available */
+					  __( '%1$d of %2$d on', 'devxpert-mcp' )
+							.replace( '%1$d', String( enabled ) )
+							.replace( '%2$d', String( state.abilities.total ) )
+					: '',
+			6: __( 'On', 'devxpert-mcp' ),
+			7: methodNames[ method ] || '',
+		};
+		const rows = stepVisibilityTable
+			.filter( ( row ) => ! row.skip )
+			.map( ( row ) => ( { id: String( row.id ), label: labels[ row.id ] } ) );
+		if ( ! method ) {
+			rows.push( { id: 'method', label: __( 'Connect your client', 'devxpert-mcp' ) } );
+		}
+		return rows.map( ( row, index ) => {
+			const number = index + 1;
+			let rowState = 'todo';
+			if ( router.step === 'done' || number < displayIndex ) {
+				rowState = 'done';
+			} else if ( number === displayIndex ) {
+				rowState = 'current';
+			}
+			return {
+				...row,
+				number,
+				state: rowState,
+				summary: 'done' === rowState ? summaries[ row.id ] || '' : '',
+				// Creating or enabling again would repeat the action.
+				jumpable: [ '1', '3', '5', '7' ].includes( row.id ),
+			};
+		} );
+	}, [
+		stepVisibilityTable,
+		method,
+		displayIndex,
+		router.step,
+		selectedServer,
+		state.wizardState.access_saved,
+		state.abilities.enabledForServer,
+		state.abilities.total,
+	] );
 
 	// ⚠️  All hooks MUST be declared unconditionally before ANY early return —
 	// Rules of Hooks. Order + count must be identical across every render.
@@ -337,20 +420,10 @@ const App = () => {
 		state.status === 'idle' ||
 		( state.status === 'loading' && ! hasHydratedOnceRef.current )
 	) {
-		const bootstrap = window.devxpertMcpQuickConnect || {};
 		return (
-			<div className="qs__initial-loading">
-				{ bootstrap.iconUrl ? (
-					<img
-						className="qs__initial-loading-icon"
-						src={ bootstrap.iconUrl }
-						alt=""
-						aria-hidden="true"
-					/>
-				) : null }
-				<span className="qs__sr-only">
-					{ __( 'Loading setup wizard…', 'devxpert-mcp' ) }
-				</span>
+			<div className="qs__initial-loading" role="status" aria-busy="true">
+				<span>{ __( 'Loading setup wizard…', 'devxpert-mcp' ) }</span>
+				<span className="devxpert-loading__bar" aria-hidden="true" />
 			</div>
 		);
 	}
@@ -366,6 +439,8 @@ const App = () => {
 				footerAction={ footerAction }
 				hideContinue={ hideContinue }
 				belowFooter={ belowFooter }
+				railSteps={ railSteps }
+				onJump={ ( id ) => router.goTo( id ) }
 				onBack={ () => router.back( { skips } ) }
 				onAdvance={ handleContinue }
 				onExit={ router.exit }

@@ -68,7 +68,7 @@ final class ZedClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Zed — high-performance code editor', 'devxpert-mcp' );
+		return __( 'Zed. High-performance code editor', 'devxpert-mcp' );
 	}
 
 	/**

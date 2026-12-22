@@ -62,7 +62,7 @@ final class ActivityLogPage {
 	public function register_menu(): void {
 		add_submenu_page(
 			SettingsPage::PARENT_SLUG,
-			__( 'MCP Logs', 'devxpert-mcp' ),
+			__( 'MCP Activity', 'devxpert-mcp' ),
 			__( 'Logs', 'devxpert-mcp' ),
 			'manage_options',
 			self::PAGE_SLUG,
@@ -178,14 +178,16 @@ final class ActivityLogPage {
 			wp_die( esc_html__( 'You do not have permission to view the MCP activity log.', 'devxpert-mcp' ) );
 		}
 
+		AppShell::instance()->open( AppShell::ACTIVITY );
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'MCP Logs', 'devxpert-mcp' ); ?></h1>
+			<h1><?php esc_html_e( 'Activity', 'devxpert-mcp' ); ?></h1>
 			<p class="description">
 				<?php esc_html_e( 'Every request your MCP servers answered, and what ran behind it.', 'devxpert-mcp' ); ?>
 			</p>
 			<div id="<?php echo esc_attr( self::ROOT_ID ); ?>"></div>
 		</div>
 		<?php
+		AppShell::instance()->close();
 	}
 }

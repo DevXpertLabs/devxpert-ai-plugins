@@ -1,0 +1,269 @@
+// The Connect screen and the wizard show the same things: a list of clients,
+// numbered steps, and a choice between two ways to add the configuration.
+// Both bundles include this once, so the two screens cannot drift apart.
+
+// ---- List of clients beside the instructions for the chosen one -----------
+@mixin devxpert-picker {
+	.devxpert-picker {
+		display: grid;
+		grid-template-columns: 168px minmax(0, 1fr);
+		gap: 0 36px;
+		align-items: start;
+	}
+
+	.devxpert-picker__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+	}
+
+	.devxpert-picker__link {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		margin: 0;
+		padding: 7px 10px;
+		border: 0;
+		border-left: 3px solid devxpert-token('border');
+		border-radius: 0;
+		background: none;
+		color: devxpert-token('muted');
+		font: inherit;
+		font-size: 13px;
+		line-height: 20px;
+		text-align: left;
+		text-decoration: none;
+		cursor: pointer;
+
+		&:hover {
+			border-left-color: devxpert-token('control');
+			color: devxpert-token('ink');
+		}
+
+		&:focus-visible {
+			@include devxpert-focus-ring(-2px);
+		}
+
+		&[aria-current="page"],
+		&[aria-selected="true"] {
+			border-left-color: devxpert-token('ink');
+			color: devxpert-token('ink');
+			font-weight: 600;
+		}
+	}
+
+	.devxpert-picker__group {
+		margin: 20px 0 6px;
+		padding-left: 13px;
+		color: devxpert-token('subtle');
+		font-size: 12px;
+	}
+
+	.devxpert-picker__body {
+		min-width: 0;
+
+		> :first-child,
+		> .mcp-tab-panel > :first-child {
+			margin-top: 0;
+		}
+	}
+
+	@media (max-width: 782px) {
+		.devxpert-picker {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
+		}
+
+		.devxpert-picker__list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+			gap: 0 12px;
+		}
+
+		.devxpert-picker__link {
+			padding-block: 12px;
+		}
+
+		.devxpert-picker__group {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+// ---- Steps, the two routes, and the parts of the manual route -------------
+@mixin devxpert-connect-steps {
+	.qs-step {
+		margin-bottom: 28px;
+	}
+
+	.qs-step-heading {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		margin: 0 0 10px;
+		color: devxpert-token('ink');
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.qs-step-heading__num {
+		flex: none;
+		padding: 0;
+		background: none;
+		color: devxpert-token('subtle');
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	.devxpert-mcp-route-picker {
+		border: 1px solid devxpert-token('control');
+		border-radius: 2px;
+	}
+
+	.devxpert-mcp-route-card {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 14px 16px;
+		border: 0;
+		background: none;
+		color: devxpert-token('ink');
+		font: inherit;
+		text-align: left;
+		text-decoration: none;
+		cursor: pointer;
+
+		+ .devxpert-mcp-route-card {
+			border-top: 1px solid devxpert-token('border');
+		}
+
+		&:hover,
+		&.is-selected {
+			background: devxpert-token('surface');
+			color: devxpert-token('ink');
+		}
+
+		&:focus-visible {
+			@include devxpert-focus-ring(-2px);
+		}
+
+		// Decorative. The link carries aria-current, the button aria-checked.
+		&__mark {
+			flex: none;
+			box-sizing: border-box;
+			width: 16px;
+			height: 16px;
+			margin-top: 2px;
+			border: 1px solid devxpert-token('control');
+			border-radius: 50%;
+			background: devxpert-token('panel');
+		}
+
+		&.is-selected &__mark {
+			border: 5px solid devxpert-token('brand');
+		}
+
+		&__body {
+			display: flex;
+			flex-direction: column;
+			gap: 3px;
+			min-width: 0;
+		}
+
+		&__title {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 4px 8px;
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		&__badge {
+			color: devxpert-token('success-text');
+			font-size: 13px;
+			font-weight: 400;
+		}
+
+		&__desc,
+		&__meta {
+			color: devxpert-token('muted');
+			font-size: 13px;
+			line-height: 1.5;
+		}
+	}
+
+	.devxpert-mcp-substep {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+
+		+ .devxpert-mcp-substep {
+			margin-top: 24px;
+		}
+
+		&__mark {
+			flex: none;
+			width: 14px;
+			color: devxpert-token('subtle');
+			font-size: 14px;
+			line-height: 1.4;
+		}
+
+		&__body {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			min-width: 0;
+		}
+
+		&__title {
+			font-size: 14px;
+			font-weight: 600;
+			line-height: 1.4;
+		}
+
+		&__inline {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 10px;
+		}
+
+		&__hint {
+			color: devxpert-token('subtle');
+			font-size: 13px;
+		}
+	}
+
+	.devxpert-mcp-key {
+		padding: 6px 10px;
+		border: 1px solid devxpert-token('border');
+		border-radius: 2px;
+		background: devxpert-token('surface');
+		font-family: Consolas, Monaco, monospace;
+		font-size: 13px;
+	}
+
+	// Not wp-admin's .notice: this markup is also printed outside wp-admin.
+	.devxpert-mcp-callout {
+		padding: 12px 14px;
+
+		p {
+			margin: 0;
+			font-size: 13px;
+			line-height: 1.6;
+		}
+
+		&--warn {
+			border-left: 3px solid devxpert-token('warning-border');
+			background: devxpert-token('warning-bg');
+		}
+	}
+}

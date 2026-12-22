@@ -359,7 +359,7 @@ final class FrontendAuth {
 	 */
 	private function handle_approved(): void {
 		$body  = '<p class="devxpert-mcp-frontend__lede">'
-			. esc_html__( 'You can now return to your CLI tool — it will detect the approval shortly.', 'devxpert-mcp' )
+			. esc_html__( 'You can now return to your CLI tool. It will detect the approval shortly.', 'devxpert-mcp' )
 			. '</p>';
 		$body .= '<p class="devxpert-mcp-frontend__hint">'
 			. esc_html__( 'This page can be closed.', 'devxpert-mcp' )

@@ -101,7 +101,7 @@ final class ConnectorProfileRegistry {
 						'devxpert_mcp_connector_profiles',
 						sprintf(
 							/* translators: %s: rejected slug */
-							esc_html__( 'Profile slug %s does not match /[a-z0-9-]{1,64}/ — discarded.', 'devxpert-mcp' ),
+							esc_html__( 'Profile slug %s does not match /[a-z0-9-]{1,64}/. Discarded.', 'devxpert-mcp' ),
 							esc_html( $slug )
 						),
 						'0.1.0'
@@ -115,7 +115,7 @@ final class ConnectorProfileRegistry {
 					'devxpert_mcp_connector_profiles',
 					sprintf(
 						/* translators: %s: duplicate slug */
-						esc_html__( 'Duplicate connector profile slug %s — later contribution wins.', 'devxpert-mcp' ),
+						esc_html__( 'Duplicate connector profile slug %s. Later contribution wins.', 'devxpert-mcp' ),
 						esc_html( $slug )
 					),
 					'0.1.0'

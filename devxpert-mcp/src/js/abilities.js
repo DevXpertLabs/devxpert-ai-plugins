@@ -39,7 +39,6 @@ import { DataViews, filterSortAndPaginate } from '@wordpress/dataviews';
 import {
 	ToggleControl,
 	Notice,
-	Spinner,
 	SelectControl,
 	SearchControl,
 	CheckboxControl,
@@ -95,7 +94,7 @@ const DEFAULT_TOOL_SLUGS = [
 	const config = window.devxpertMcpAbilities || {};
 	if ( ! config.serverId || ! config.namespace ) {
 		mount.textContent = __(
-			'Abilities app cannot boot — missing serverId or namespace.',
+			'Abilities app cannot boot. Missing serverId or namespace.',
 			'devxpert-mcp',
 		);
 		return;
@@ -538,30 +537,9 @@ const DEFAULT_TOOL_SLUGS = [
 						const value = ( item.type || 'tool' ).toLowerCase();
 						const label =
 							value.charAt( 0 ).toUpperCase() + value.slice( 1 );
-						// Palette per ability kind — inline so DataViews'
-						// cell-level styles can't fight us on specificity.
-						// Matches the 1A mockup palette.
-						const palette = {
-							tool: { bg: '#dbeafe', fg: '#1e40af' },
-							prompt: { bg: '#f3e8ff', fg: '#6b21a8' },
-							resource: { bg: '#dcfce7', fg: '#166534' },
-						};
-						const c = palette[ value ] || palette.tool;
 						return createElement(
 							'span',
-							{
-								style: {
-									display: 'inline-block',
-									padding: '3px 10px',
-									borderRadius: '4px',
-									background: c.bg,
-									color: c.fg,
-									fontSize: '12px',
-									fontWeight: 600,
-									lineHeight: 1.4,
-									letterSpacing: '0.01em',
-								},
-							},
+							{ className: 'devxpert-mcp-abilities-tag' },
 							label,
 						);
 					},
@@ -575,24 +553,7 @@ const DEFAULT_TOOL_SLUGS = [
 						item.category
 							? createElement(
 								'span',
-								{
-									style: {
-										display: 'inline-block',
-										padding: '2px 8px',
-										border: '1px solid #dcdcde',
-										borderRadius: '3px',
-										background: '#f0f0f1',
-										color: '#50575e',
-										fontFamily:
-												'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
-										fontSize: '12px',
-										lineHeight: 1.4,
-										maxWidth: '100%',
-										overflow: 'hidden',
-										textOverflow: 'ellipsis',
-										verticalAlign: 'middle',
-									},
-								},
+								{ className: 'devxpert-mcp-abilities-tag' },
 								item.category,
 							)
 							: null,
@@ -601,11 +562,19 @@ const DEFAULT_TOOL_SLUGS = [
 					id: 'description',
 					label: __( 'Description', 'devxpert-mcp' ),
 					enableGlobalSearch: true,
-					// Constrain the description column so long copy doesn't
-					// push the sortable columns off-screen. CSS below also
-					// wraps and truncates gracefully.
-					width: '20%',
-					maxWidth: '20%',
+					// Three lines at most, so one long description cannot make a
+					// row a screen tall. The whole text is in the tooltip.
+					width: '36%',
+					maxWidth: '36%',
+					render: ( { item } ) =>
+						createElement(
+							'span',
+							{
+								className: 'devxpert-mcp-abilities-desc',
+								title: item.description,
+							},
+							item.description,
+						),
 				},
 				{
 					id: 'is_exposed',
@@ -764,33 +733,25 @@ const DEFAULT_TOOL_SLUGS = [
 		);
 
 		if ( loading ) {
-			// Full-screen branded loading overlay — centered pulsing Devxpert
-			// icon, mirroring the Quick Connect wizard's hydrate/busy overlay
-			// (`qs__initial-loading--overlay`). Shown on initial load and
-			// during Enable All / Disable All / Reset policy transitions.
-			// Falls back to the plain Spinner if the icon URL isn't localized.
-			if ( ! config.iconUrl ) {
-				return createElement( Spinner );
-			}
+			// A word and a thin bar over the page (_loading.scss). Shown on
+			// first load and during Enable All / Disable All / Reset.
 			return createElement(
 				'div',
 				{
 					className: 'devxpert-mcp-abilities-loading',
-					role: 'alert',
-					'aria-live': 'assertive',
+					role: 'status',
+					'aria-live': 'polite',
 					'aria-busy': 'true',
 				},
-				createElement( 'img', {
-					className: 'devxpert-mcp-abilities-loading__icon',
-					src: config.iconUrl,
-					alt: '',
-					'aria-hidden': 'true',
-				} ),
 				createElement(
 					'span',
-					{ className: 'screen-reader-text' },
-					__( 'Loading…', 'devxpert-mcp' ),
+					null,
+					__( 'Loading abilities…', 'devxpert-mcp' ),
 				),
+				createElement( 'span', {
+					className: 'devxpert-loading__bar',
+					'aria-hidden': 'true',
+				} ),
 			);
 		}
 		if ( error ) {
@@ -849,8 +810,8 @@ const DEFAULT_TOOL_SLUGS = [
 			counterCopy = sprintf(
 				/* translators: 1: total ability count, 2: override count */
 				_n(
-					'All %1$d exposed — default policy: expose. %2$d override.',
-					'All %1$d exposed — default policy: expose. %2$d overrides.',
+					'All %1$d exposed. Default policy: expose. %2$d override.',
+					'All %1$d exposed. Default policy: expose. %2$d overrides.',
 					overrideCount,
 					'devxpert-mcp',
 				),
@@ -861,8 +822,8 @@ const DEFAULT_TOOL_SLUGS = [
 			counterCopy = sprintf(
 				/* translators: %d: override count */
 				_n(
-					'All hidden — default policy: hide. %d override.',
-					'All hidden — default policy: hide. %d overrides.',
+					'All hidden. Default policy: hide. %d override.',
+					'All hidden. Default policy: hide. %d overrides.',
 					overrideCount,
 					'devxpert-mcp',
 				),

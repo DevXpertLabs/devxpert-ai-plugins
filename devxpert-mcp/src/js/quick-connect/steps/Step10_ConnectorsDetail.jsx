@@ -131,10 +131,11 @@ const Step10_ConnectorsDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
+			<div className="devxpert-picker">
 			<div
 				role="tablist"
 				aria-label={ __( 'Connector providers', 'devxpert-mcp' ) }
-				style={ { display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' } }
+				className="devxpert-picker__list"
 			>
 				{ connectors.map( ( c ) => {
 					const isActive = c.slug === activeSlug;
@@ -145,7 +146,7 @@ const Step10_ConnectorsDetail = () => {
 							role="tab"
 							aria-selected={ isActive }
 							onClick={ () => setActiveSlug( c.slug ) }
-							className={ isActive ? 'qs-btn' : 'qs-btn qs-btn--secondary' }
+							className="devxpert-picker__link"
 						>
 							{ c.name || c.slug }
 						</button>
@@ -154,11 +155,11 @@ const Step10_ConnectorsDetail = () => {
 			</div>
 
 			{ activeConnector && (
-				<div>
-					<h3 style={ { margin: '0 0 12px', fontSize: 16 } }>
+				<div className="devxpert-picker__body">
+					<h3 className="qs-panel-title">
 						{ activeConnector.name || activeConnector.slug }
 					</h3>
-					<p style={ { fontSize: 13, color: '#757575', marginBottom: 8 } }>
+					<p className="qs-hint">
 						{ __(
 							'MCP URL to paste into your AI client:',
 							'devxpert-mcp'
@@ -176,13 +177,14 @@ const Step10_ConnectorsDetail = () => {
 					{ ! walkthroughHtml && (
 						<Notice status="info">
 							{ __(
-								'This connector supports Dynamic Client Registration only — paste the MCP URL above into your AI client and it will register itself. No manual credentials to generate.',
+								'This connector supports Dynamic Client Registration only. Paste the MCP URL above into your AI client and it will register itself. No manual credentials to generate.',
 								'devxpert-mcp'
 							) }
 						</Notice>
 					) }
 				</div>
 			) }
+			</div>
 		</div>
 	);
 };

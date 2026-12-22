@@ -262,24 +262,11 @@ const Step11_ClientDetail = () => {
 	return (
 		<div>
 			<SetupRequiredGate />
-			<div style={ { marginBottom: 12 } }>
-				<span
-					style={ {
-						fontSize: 11,
-						fontWeight: 600,
-						letterSpacing: '0.06em',
-						textTransform: 'uppercase',
-						color: '#757575',
-					} }
-				>
-					{ __( 'Choose your client', 'devxpert-mcp' ) }
-				</span>
-			</div>
-
+			<div className="devxpert-picker">
 			<div
 				role="tablist"
 				aria-label={ __( 'MCP clients', 'devxpert-mcp' ) }
-				style={ { display: 'flex', gap: 7, flexWrap: 'wrap', marginBottom: 16 } }
+				className="devxpert-picker__list"
 			>
 				{ clients.map( ( c ) => {
 					const isActive = c.slug === activeSlug;
@@ -290,7 +277,7 @@ const Step11_ClientDetail = () => {
 							role="tab"
 							aria-selected={ isActive }
 							onClick={ () => setActiveSlug( c.slug ) }
-							className={ isActive ? 'qs-btn' : 'qs-btn qs-btn--secondary' }
+							className="devxpert-picker__link"
 						>
 							{ /* F076 — picker button body is client name only; the
 							     get_icon() DTO value is intentionally not rendered
@@ -302,6 +289,7 @@ const Step11_ClientDetail = () => {
 				} ) }
 			</div>
 
+			<div className="devxpert-picker__body">
 			{ /* F073 — 4 numbered steps: Generate → Config File → Top-Level Key
 			     → Copy config. The visual walkthrough replaces the earlier
 			     free-form Instructions paragraph; the Access Control notice
@@ -330,7 +318,7 @@ const Step11_ClientDetail = () => {
 					</button>
 					<p className="qs-generate-section__desc">
 						{ __(
-							'Creates a one-time password via WordPress Application Passwords. Shown only once — store it safely.',
+							'Creates a one-time password via WordPress Application Passwords. Shown only once. Store it safely.',
 							'devxpert-mcp'
 						) }
 					</p>
@@ -358,7 +346,7 @@ const Step11_ClientDetail = () => {
 							</div>
 							<p className="qs-generate-section__reveal-warning">
 								{ __(
-									'Shown once. The config below now includes this password — copy that to grab both at once.',
+									'Shown once. The config below now includes this password. Copy that to grab both at once.',
 									'devxpert-mcp'
 								) }
 							</p>
@@ -443,7 +431,7 @@ const Step11_ClientDetail = () => {
 						{ sprintf(
 							/* translators: %s: MCP client display name. */
 							__(
-								'Paste this into %s. It will edit its own config file — you do not need to find or open anything.',
+								'Paste this into %s. It will edit its own config file. You do not need to find or open anything.',
 								'devxpert-mcp'
 							),
 							clientName
@@ -622,6 +610,8 @@ const Step11_ClientDetail = () => {
 						'devxpert-mcp'
 					) }
 				</Notice>
+			</div>
+			</div>
 			</div>
 		</div>
 	);

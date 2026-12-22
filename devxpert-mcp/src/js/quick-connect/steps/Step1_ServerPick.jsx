@@ -109,9 +109,9 @@ const Step1_ServerPick = () => {
 
 	return (
 		<div>
-			<h2 className="qs__step-title">
+			<h1 className="qs__step-title">
 				{ __( 'Which server should AI connect to?', 'devxpert-mcp' ) }
-			</h2>
+			</h1>
 			<p className="qs__step-subtitle">
 				{ __(
 					'Pick an existing MCP server, or create a new one for this setup.',

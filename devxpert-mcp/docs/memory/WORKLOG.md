@@ -366,3 +366,11 @@ This is a changelog entry, not a durable lesson. It records what happened, not w
     - `docs/planings-tasks/077-admin-tab-step-layout.md` — plain-English planning doc.
     - `src/scss/backend.scss` (bottom section, F077 banner) — the ported CSS rules to keep in sync with `src/scss/quick-setup.scss:681–714`.
     - `public/Renderers/MCPClientsBlock.php::render_client_details()` — reference implementation of the numbered STEP scaffold in PHP; mirror for future admin surfaces.
+
+## 2026-12-22 — F103 to F107 app redesign finished
+
+Stages 3 to 5: Connect and wizard (F106), screen content (F107), final pass. The final pass removed 29 unused class
+rules (checked by comparing compiled CSS) and fixed a violet edge on the open Settings tab. Security review:
+`docs/security-reviews/2026-12-22-103-app-redesign-branch.md`. Report: `specs/103-app-shell/report.md`.
+Learned: a nested `&:not(...)` lands on the parent selector, not on `body`; put `:not(.devxpert-standalone *)` on the element.
+

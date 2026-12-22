@@ -1,0 +1,69 @@
+// AI Connectors tab: shown when no connector profile is registered.
+
+@import 'tokens';
+
+.devxpert-mcp-empty {
+	display: flex;
+	justify-content: center;
+	padding: 40px 20px;
+}
+
+.devxpert-mcp-empty__card {
+	box-sizing: border-box;
+	max-width: 620px;
+	width: 100%;
+	background: devxpert-token('panel');
+	border: 1px solid devxpert-token('border');
+	border-radius: 4px;
+	padding: 40px 32px 32px;
+	text-align: center;
+}
+
+.devxpert-mcp-empty__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	background: devxpert-token('brand-tint');
+	border-radius: 50%;
+	color: devxpert-token('brand');
+	margin: 0 auto 20px;
+}
+
+.devxpert-mcp-empty__heading {
+	margin: 0 0 12px;
+	font-size: 20px;
+	font-weight: 600;
+	color: devxpert-token('ink');
+}
+
+.devxpert-mcp-empty__body {
+	margin: 0 auto 24px;
+	max-width: 460px;
+	color: devxpert-token('muted');
+	line-height: 1.55;
+}
+
+.devxpert-mcp-empty__divider {
+	border: none;
+	border-top: 1px dashed devxpert-token('border');
+	margin: 28px 0 20px;
+}
+
+.devxpert-mcp-empty__tip {
+	margin: 0;
+	font-size: 13px;
+	color: devxpert-token('subtle');
+	line-height: 1.5;
+}
+
+.devxpert-mcp-empty__tip a {
+	color: devxpert-token('brand');
+	text-decoration: none;
+}
+
+.devxpert-mcp-empty__tip a:hover,
+.devxpert-mcp-empty__tip a:focus {
+	text-decoration: underline;
+}

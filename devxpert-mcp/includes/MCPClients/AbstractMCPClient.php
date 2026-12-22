@@ -447,7 +447,7 @@ abstract class AbstractMCPClient {
 						'Devxpert_MCP\\Includes\\MCPClients\\AbstractMCPClient::get_all_registered_clients',
 						sprintf(
 							/* translators: %s: rejected slug from a third-party MCP client subclass */
-							esc_html__( 'Client slug %s does not match /[a-z0-9-]{1,64}/ — subclass discarded.', 'devxpert-mcp' ),
+							esc_html__( 'Client slug %s does not match /[a-z0-9-]{1,64}/. Subclass discarded.', 'devxpert-mcp' ),
 							esc_html( $slug )
 						),
 						'0.1.7'
@@ -460,7 +460,7 @@ abstract class AbstractMCPClient {
 					'Devxpert_MCP\\Includes\\MCPClients\\AbstractMCPClient::get_all_registered_clients',
 					sprintf(
 						/* translators: %s: duplicate slug from a third-party MCP client subclass */
-						esc_html__( 'Duplicate client slug %s — later contribution wins.', 'devxpert-mcp' ),
+						esc_html__( 'Duplicate client slug %s. Later contribution wins.', 'devxpert-mcp' ),
 						esc_html( $slug )
 					),
 					'0.1.7'

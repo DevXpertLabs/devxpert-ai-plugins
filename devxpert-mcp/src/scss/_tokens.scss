@@ -1,17 +1,95 @@
 /**
- * Shared design tokens.
+ * Shared design tokens: the only place in the plugin that names a colour.
  *
- * Extracted from `abilities.scss` at their second use (Constitution §VI) — the
- * Tools tab's policy panel needs the identical palette, and a second copy is how
- * two screens that must look alike drift apart.
+ * `devxpert-token( name )` returns `var( --devxpert-mcp-<name>, <value> )`. The
+ * literal fallback matters: these class names also render on screens that do
+ * not load the custom properties (the shared Settings page, a companion
+ * plugin's tab), and an undefined variable there would drop the declaration.
+ *
+ * This partial emits no CSS, so any stylesheet can import it freely. Direction
+ * and the reason behind each value: DESIGN.md.
  *
  * @since 0.1.0
  * @package Devxpert_MCP
  */
 
-$acmcp-border:        #c3c4c7;
-$acmcp-inner-bg:      #fff;
-$acmcp-text-primary:  #1d2327;
-$acmcp-text-secondary:#50575e;
-$acmcp-text-tertiary: #646970;
-$acmcp-accent:        #2271b1;
+@use 'sass:map';
+
+$devxpert-tokens: (
+	// Brand. Taken from the devxpertlabs.com stylesheet.
+	'brand': #5e17eb,
+	'brand-strong': #4a10bf,
+	'brand-tint': #f4effe,
+	'brand-tint-border': #d3bff9,
+	'highlight': #fabf28,
+	'highlight-ink': #0b0c0f,
+
+	// The app's side menu: the website's ink, with amber marking the open page.
+	'nav': #0b0c0f,
+	'nav-hover': #24262b,
+	'nav-text': #e4e5e7,
+	'nav-muted': #a7aab0,
+
+	// Neutrals. WordPress admin's own greys, so the panels sit inside wp-admin.
+	'ink': #1d2327,
+	'ink-soft': #3c434a,
+	'muted': #50575e,
+	'subtle': #646970,
+	'control': #8c8f94,
+	'border-strong': #c3c4c7,
+	'border': #dcdcde,
+	'hairline': #f0f0f1,
+	'surface': #f6f7f7,
+	'page': #f0f0f1,
+	'panel': #fff,
+	'code-dark': #1d2327,
+	'code-dark-text': #f0f0f1,
+
+	// Status. Each `-text` value clears 4.5:1 on white and on its own `-bg`.
+	'success-text': #00661a,
+	'success-bg': #edfaef,
+	'success-border': #a7e3b4,
+	'warning-text': #7a4a00,
+	'warning-bg': #fcf9e8,
+	'warning-border': #dba617,
+	'danger-text': #b32d2e,
+	'danger-strong': #8a2424,
+	'danger-bg': #fcf0f1,
+	'danger-border': #f0a9ab,
+
+	// Shape.
+	'radius-s': 2px,
+	'radius-m': 4px,
+	'focus-width': 2px,
+);
+
+@function devxpert-token($name) {
+
+	@if not map.has-key($devxpert-tokens, $name) {
+
+		@error 'Unknown design token "#{$name}". Add it to _tokens.scss.';
+	}
+
+	@return var(--devxpert-mcp-#{$name}, #{map.get($devxpert-tokens, $name)});
+}
+
+// Declares every token as a custom property on the current selector.
+@mixin devxpert-token-properties {
+
+	@each $name, $value in $devxpert-tokens {
+		--devxpert-mcp-#{$name}: #{$value};
+	}
+}
+
+// One focus indicator for every control the plugin draws itself.
+@mixin devxpert-focus-ring($offset: 2px) {
+	outline: devxpert-token('focus-width') solid devxpert-token('brand');
+	outline-offset: $offset;
+}
+
+$acmcp-border: devxpert-token('border-strong');
+$acmcp-inner-bg: devxpert-token('panel');
+$acmcp-text-primary: devxpert-token('ink');
+$acmcp-text-secondary: devxpert-token('muted');
+$acmcp-text-tertiary: devxpert-token('subtle');
+$acmcp-accent: devxpert-token('brand');

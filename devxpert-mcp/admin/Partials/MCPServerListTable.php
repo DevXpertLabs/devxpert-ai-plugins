@@ -8,7 +8,6 @@
 
 namespace Devxpert_MCP\Admin\Partials;
 
-use Devxpert_MCP\Admin\Partials\ServerTabs\ConnectTab;
 use Devxpert_MCP\Includes\Database\MCPServer\ServerTypes;
 use Devxpert_MCP\Includes\Database\MCPServer\ProtectedServers;
 use Devxpert_MCP\Includes\Database\MCPServer\Query;
@@ -45,27 +44,26 @@ class MCPServerListTable extends \WP_List_Table {
 	}
 
 	/**
-	 * Columns: Name, Status, Registered From, Route, Actions.
-	 * Plus a `cb` checkbox column to enable bulk actions.
+	 * Columns, with `cb` for bulk actions.
 	 *
-	 * Slug column removed — the URL/route columns already carry the same
-	 * identity signal and the slug is exposed inline on the Name column edit
-	 * link. `route_namespace` + `route` merged into a single `Route` column
-	 * displayed as `<namespace>/<route>`. `version` column removed —
-	 * uncommonly referenced from the list view; still surfaced on the edit
-	 * page. Actions column bundles Edit + Enable/Disable toggle + quick-
-	 * access links into the per-server-edit tabs (Connectors, Access Control,
-	 * Abilities, MCP Clients).
+	 * Where a server was registered from is on its Overview, under Technical
+	 * details. The list only carries what tells servers apart.
 	 */
 	public function get_columns(): array {
 		return array(
 			'cb'      => '<input type="checkbox" />',
 			'name'    => esc_html__( 'Name', 'devxpert-mcp' ),
 			'status'  => esc_html__( 'Status', 'devxpert-mcp' ),
-			'source'  => esc_html__( 'Registered From', 'devxpert-mcp' ),
-			'route'   => esc_html__( 'Route', 'devxpert-mcp' ),
+			'route'   => esc_html__( 'Address', 'devxpert-mcp' ),
 			'actions' => esc_html__( 'Actions', 'devxpert-mcp' ),
 		);
+	}
+
+	/**
+	 * Text shown when there are no servers.
+	 */
+	public function no_items(): void {
+		esc_html_e( 'There are no servers yet. Add one to let an AI client connect.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -161,15 +159,15 @@ class MCPServerListTable extends \WP_List_Table {
 				$namespace = trim( (string) $item['server_route_namespace'], '/' );
 				$route     = ltrim( (string) $item['server_route'], '/' );
 				$combined  = '' === $namespace ? $route : $namespace . '/' . $route;
-				return esc_html( $combined );
+				return '<code>/' . esc_html( $combined ) . '</code>';
 			default:
 				return '';
 		}
 	}
 
 	/**
-	 * Name column with row actions (Edit + conditional Delete) and the
-	 * Recommended badge.
+	 * Name column with the Recommended badge, the description and, where the
+	 * server can be deleted, a Delete row action.
 	 *
 	 * Source-repo behavior preserved: Delete row action only appears for
 	 * 'database'-source rows (the seeded default-plugin row is not deletable
@@ -188,13 +186,7 @@ class MCPServerListTable extends \WP_List_Table {
 			admin_url( 'admin.php' )
 		);
 
-		$row_actions = array(
-			'edit' => sprintf(
-				'<a href="%s">%s</a>',
-				esc_url( $edit_url ),
-				esc_html__( 'Edit', 'devxpert-mcp' )
-			),
-		);
+		$row_actions = array();
 
 		if ( 'database' === $item['registered_from'] && ! ProtectedServers::is_protected_server( $item ) ) {
 			$delete_url            = wp_nonce_url(
@@ -221,33 +213,15 @@ class MCPServerListTable extends \WP_List_Table {
 			: '';
 
 		return sprintf(
-			'<strong><a class="row-title" href="%s">%s</a></strong>%s%s',
+			'<strong><a class="row-title" href="%s">%s</a></strong>%s%s%s',
 			esc_url( $edit_url ),
 			esc_html( $item['name'] ),
 			$badge,
+			! empty( $item['description'] )
+				? '<p class="devxpert-server-description">' . esc_html( wp_trim_words( (string) $item['description'], 24 ) ) . '</p>'
+				: '',
 			$this->row_actions( $row_actions )
 		);
-	}
-
-	/**
-	 * Source badge: plugin / database / theme / core.
-	 *
-	 * @param array<string, mixed> $item Row data.
-	 */
-	public function column_source( $item ): string {
-		$source = $item['registered_from'];
-
-		$labels = array(
-			'plugin'   => __( 'Plugin', 'devxpert-mcp' ),
-			'database' => __( 'Database', 'devxpert-mcp' ),
-			'theme'    => __( 'Theme', 'devxpert-mcp' ),
-			'core'     => __( 'Core', 'devxpert-mcp' ),
-		);
-
-		$label = $labels[ $source ] ?? $source;
-		$class = 'devxpert-source-badge devxpert-source-' . sanitize_html_class( $source );
-
-		return sprintf( '<span class="%s">%s</span>', esc_attr( $class ), esc_html( $label ) );
 	}
 
 	/**
@@ -267,9 +241,8 @@ class MCPServerListTable extends \WP_List_Table {
 	}
 
 	/**
-	 * Actions column: Edit + Enable/Disable toggle + quick-access links that
-	 * jump directly to the corresponding tab on the server-edit page. The
-	 * toggle carries a per-row nonce; Edit and quick-links are plain nav.
+	 * Actions column: Manage, Enable or Disable (with a per-row nonce), and
+	 * Connect, which opens the setup wizard with this server selected.
 	 *
 	 * @param array<string, mixed> $item Row data.
 	 */
@@ -284,9 +257,9 @@ class MCPServerListTable extends \WP_List_Table {
 		);
 
 		$edit_html = sprintf(
-			'<a href="%s" class="button button-small button-primary devxpert-btn-edit">%s</a>',
+			'<a href="%s" class="button button-small devxpert-btn-edit">%s</a>',
 			esc_url( $edit_url ),
-			esc_html__( 'Edit', 'devxpert-mcp' )
+			esc_html__( 'Manage', 'devxpert-mcp' )
 		);
 
 		$toggle_url = wp_nonce_url(
@@ -338,104 +311,27 @@ class MCPServerListTable extends \WP_List_Table {
 			}
 		}
 
-		// F084 — 'Connectors' and 'MCP Clients' are no longer top-level tabs;
-		// they are level-2 methods inside the Connect tab. `is_method` selects
-		// the level-2 URL builder below. The other three shortcuts are
-		// unchanged: same five pills, same labels, same icons, same order.
-		$quick_links = array(
-			'ai-connectors'  => array(
-				'label'     => __( 'Connectors', 'devxpert-mcp' ),
-				'icon'      => 'admin-plugins',
-				'is_method' => true,
-			),
-			'access-control' => array(
-				'label' => __( 'Access Control', 'devxpert-mcp' ),
-				'icon'  => 'shield',
-			),
-			'abilities'      => array(
-				'label' => __( 'Abilities', 'devxpert-mcp' ),
-				'icon'  => 'superhero-alt',
-			),
-			'clients'        => array(
-				'label'     => __( 'MCP Clients', 'devxpert-mcp' ),
-				'icon'      => 'admin-users',
-				'is_method' => true,
-			),
-		);
-
 		// A Fleet server is reached by paired WordPress sites, never by an AI
-		// client, so it has no Connect tab. Both `is_method` shortcuts point
-		// INTO that tab — left in place they would be two pills linking to a
-		// screen that does not render for this row. Access Control and
-		// Abilities stay: those are real tabs here, and they are what decides
-		// what a paired hub may do.
-		$is_fleet = ServerTypes::FLEET === (string) ( $item['server_type'] ?? '' );
-
-		if ( $is_fleet ) {
-			$quick_links = array_filter(
-				$quick_links,
-				static function ( array $meta ): bool {
-					return empty( $meta['is_method'] );
-				}
-			);
-		}
-
-		$links_html = '';
-		foreach ( $quick_links as $tab_slug => $meta ) {
-			// F084 — `method_url()` returns a RAW url by contract; it is
-			// esc_url()'d at the output site immediately below, same as the
-			// top-level branch. See the output-site inventory in
-			// specs/084-connect-tab-merge/contracts/connect-method-registration.md.
-			$tab_url     = empty( $meta['is_method'] )
-				? add_query_arg(
-					array(
-						'page'   => AdminPageSlugs::PARENT,
-						'action' => 'edit',
-						'server' => (int) $item['id'],
-						'tab'    => $tab_slug,
-					),
-					admin_url( 'admin.php' )
-				)
-				: ConnectTab::method_url( $item, $tab_slug );
-			$links_html .= sprintf(
-				'<a href="%s" class="devxpert-quicklink"><span class="dashicons dashicons-%s" aria-hidden="true"></span><span class="devxpert-quicklink-label">%s</span></a>',
-				esc_url( $tab_url ),
-				esc_attr( $meta['icon'] ),
-				esc_html( $meta['label'] )
-			);
-		}
-
-		// F072 FR-005 — per-row Quick Connect via Devxpert pill, emitted outside the loop
-		// because Quick Connect via Devxpert is not a tab (no ?tab= param). Server id is
-		// deep-linked so Step 1 opens with this row preselected.
-		//
-		// Skipped for a Fleet server on the same grounds as the two pills
-		// above: the wizard walks an operator through pointing an AI client at
-		// a server, and this is the one kind of server no AI client connects
-		// to. Offering it here would send them down a flow whose last step
-		// cannot succeed.
-		if ( ! $is_fleet ) {
-			$quick_connect_url = add_query_arg(
-				array(
-					'page'          => AdminPageSlugs::PARENT,
-					'quick-connect' => '1',
-					'step'          => '1',
-					'server'        => (int) $item['id'],
+		// client, so the wizard could not finish for it.
+		$connect_html = '';
+		if ( ServerTypes::FLEET !== (string) ( $item['server_type'] ?? '' ) ) {
+			$connect_html = sprintf(
+				'<a href="%s" class="devxpert-connect-link">%s</a>',
+				esc_url(
+					add_query_arg(
+						array(
+							'page'          => AdminPageSlugs::PARENT,
+							'quick-connect' => '1',
+							'step'          => '1',
+							'server'        => (int) $item['id'],
+						),
+						admin_url( 'admin.php' )
+					)
 				),
-				admin_url( 'admin.php' )
-			);
-			$links_html       .= sprintf(
-				'<a href="%s" class="devxpert-quicklink"><span class="dashicons dashicons-admin-tools" aria-hidden="true"></span><span class="devxpert-quicklink-label">%s</span></a>',
-				esc_url( $quick_connect_url ),
-				esc_html__( 'Connect via Devxpert', 'devxpert-mcp' )
+				esc_html__( 'Connect a client', 'devxpert-mcp' )
 			);
 		}
 
-		return sprintf(
-			'<div class="devxpert-actions-cell"><div class="devxpert-actions-primary">%s%s</div><div class="devxpert-actions-quicklinks">%s</div></div>',
-			$edit_html,
-			$toggle_html,
-			$links_html
-		);
+		return '<div class="devxpert-actions-cell">' . $edit_html . $toggle_html . $connect_html . '</div>';
 	}
 }

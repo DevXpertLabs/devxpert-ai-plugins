@@ -184,7 +184,7 @@ final class ClaudeConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 			'permissions_bullets' => array(
 				__( 'Read and act on the tools exposed on this MCP server', 'devxpert-mcp' ),
 				__( 'Access the WordPress data your user account has permission to see', 'devxpert-mcp' ),
-				__( 'Connect until you revoke access from the Connectors/Integrations tab', 'devxpert-mcp' ),
+				__( 'Connect until you revoke access from this server\'s Connect section', 'devxpert-mcp' ),
 			),
 		);
 	}
@@ -281,7 +281,7 @@ final class ClaudeConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 
 		$spec = array(
 			'name'            => 'Claude',
-			'lead'            => __( 'Claude reaches your site over OAuth. You approve once on a WordPress consent screen — no token to copy.', 'devxpert-mcp' ),
+			'lead'            => __( 'Claude reaches your site over OAuth. You approve once on a WordPress consent screen. No token to copy.', 'devxpert-mcp' ),
 			'one_click_url'   => $this->get_one_click_connect_url( $mcp_url ),
 			'one_click_label' => __( 'Connect to Claude (1-click)', 'devxpert-mcp' ),
 			'one_click_help'  => __( 'Opens claude.ai with this server pre-filled. Confirm there to add and connect.', 'devxpert-mcp' ),
@@ -298,7 +298,7 @@ final class ClaudeConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 				array(
 					'text' => __( 'Give the connector a name', 'devxpert-mcp' ),
 					'copy' => $this->get_connector_name(),
-					'note' => __( 'Anything works — the name is only so you recognise this connector in your list. This one matches the site.', 'devxpert-mcp' ),
+					'note' => __( 'Anything works. The name is only so you recognise this connector in your list. This one matches the site.', 'devxpert-mcp' ),
 				),
 				array(
 					'text' => __( 'Paste the MCP endpoint URL as the server URL', 'devxpert-mcp' ),

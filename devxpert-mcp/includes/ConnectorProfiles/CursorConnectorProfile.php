@@ -211,7 +211,7 @@ final class CursorConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 			<li><?php esc_html_e( 'Click "Reveal" next to the client secret above and paste the real value over PASTE_CLIENT_SECRET_HERE, then save the file.', 'devxpert-mcp' ); ?></li>
 			<li><?php esc_html_e( 'In Cursor, open the Customize page, find this server in the MCP list, and start the sign-in.', 'devxpert-mcp' ); ?></li>
 			<li><?php esc_html_e( 'Approve the consent screen when it opens on this WordPress site.', 'devxpert-mcp' ); ?></li>
-			<li><?php esc_html_e( 'Troubleshooting: the Cursor desktop sign-in listens on a fixed port 8787. If the browser returns to a blank page or a 404 and the connection never completes, another process is holding that port — free it and retry.', 'devxpert-mcp' ); ?></li>
+			<li><?php esc_html_e( 'Troubleshooting: the Cursor desktop sign-in listens on a fixed port 8787. If the browser returns to a blank page or a 404 and the connection never completes, another process is holding that port. Free it and retry.', 'devxpert-mcp' ); ?></li>
 		</ol>
 		<?php
 		return (string) ob_get_clean();
@@ -231,7 +231,7 @@ final class CursorConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 			'permissions_bullets' => array(
 				__( 'Read and act on the tools exposed on this MCP server', 'devxpert-mcp' ),
 				__( 'Access the WordPress data your user account has permission to see', 'devxpert-mcp' ),
-				__( 'Connect until you revoke access from the Connectors/Integrations tab', 'devxpert-mcp' ),
+				__( 'Connect until you revoke access from this server\'s Connect section', 'devxpert-mcp' ),
 			),
 		);
 	}
@@ -336,7 +336,7 @@ final class CursorConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 				array(
 					'text' => __( 'Fill in Name', 'devxpert-mcp' ),
 					'copy' => $this->get_connector_name(),
-					'note' => __( 'Anything works — the name is only so you recognise this server in your list. This one matches the site.', 'devxpert-mcp' ),
+					'note' => __( 'Anything works. The name is only so you recognise this server in your list. This one matches the site.', 'devxpert-mcp' ),
 				),
 				array( 'text' => __( 'Leave Type set to URL, not Command', 'devxpert-mcp' ) ),
 				array(
@@ -345,11 +345,11 @@ final class CursorConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 				),
 				array(
 					'text' => __( 'Leave Headers empty, click Add MCP, then approve the consent screen', 'devxpert-mcp' ),
-					'note' => __( 'No headers are needed — Cursor registers itself and signs in through your browser.', 'devxpert-mcp' ),
+					'note' => __( 'No headers are needed. Cursor registers itself and signs in through your browser.', 'devxpert-mcp' ),
 					'open' => true,
 				),
 			),
-			'plan'       => __( 'Custom MCP servers need a paid Cursor plan — the free Hobby plan does not include them.', 'devxpert-mcp' ),
+			'plan'       => __( 'Custom MCP servers need a paid Cursor plan. The free Hobby plan does not include them.', 'devxpert-mcp' ),
 			'docs_url'   => '',
 		);
 

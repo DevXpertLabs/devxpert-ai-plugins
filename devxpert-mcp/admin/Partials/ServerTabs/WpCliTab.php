@@ -94,16 +94,10 @@ final class WpCliTab extends AbstractServerTab {
 
 		echo '<div class="mcp-tab-panel">';
 
-		printf( '<h2>%s</h2>', esc_html__( 'WP-CLI (STDIO Transport)', 'devxpert-mcp' ) );
+		printf( '<h2>%s</h2>', esc_html__( 'WP-CLI', 'devxpert-mcp' ) );
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'MCP clients can connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. This is ideal for local WordPress installs — no credentials are transmitted over the network.', 'devxpert-mcp' )
-		);
-
-		printf( '<h3>%s</h3>', esc_html__( 'STDIO Transport (Local / Subprocess Mode)', 'devxpert-mcp' ) );
-		printf(
-			'<p class="description">%s</p>',
-			esc_html__( 'MCP clients can also connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. This is ideal for local WordPress installs — no credentials are transmitted over the network.', 'devxpert-mcp' )
+			esc_html__( 'MCP clients can connect by launching WP-CLI as a subprocess instead of calling the HTTP endpoint. This is ideal for local WordPress installs. No credentials are transmitted over the network.', 'devxpert-mcp' )
 		);
 
 		$this->render_command_block(
@@ -186,7 +180,7 @@ final class WpCliTab extends AbstractServerTab {
 	 * @return void
 	 */
 	private function render_transport_notice(): void {
-		echo '<div class="notice notice-warning inline" style="margin-top:16px;">';
+		echo '<div class="notice notice-info inline" style="margin-top:16px;">';
 		printf(
 			'<p><strong>%s</strong></p>',
 			esc_html__( 'STDIO vs HTTP transport', 'devxpert-mcp' )
@@ -194,11 +188,11 @@ final class WpCliTab extends AbstractServerTab {
 		echo '<ul style="list-style:disc;margin-left:18px;">';
 		printf(
 			'<li>%s</li>',
-			esc_html__( 'STDIO — MCP client spawns wp as a subprocess. Best for local development; no network exposure.', 'devxpert-mcp' )
+			esc_html__( 'STDIO: the client runs wp on this machine. Best for local development, with no network exposure.', 'devxpert-mcp' )
 		);
 		printf(
 			'<li>%s</li>',
-			esc_html__( 'HTTP (npx) — MCP client connects to the REST endpoint over the network. Best for remote or shared servers.', 'devxpert-mcp' )
+			esc_html__( 'HTTP (npx): the client connects to the REST endpoint over the network. Best for remote or shared servers.', 'devxpert-mcp' )
 		);
 		echo '</ul>';
 		printf(

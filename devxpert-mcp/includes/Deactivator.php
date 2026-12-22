@@ -49,5 +49,8 @@ class Deactivator {
 		// contract is the string, and deactivation must not depend on that class
 		// being loadable.
 		wp_clear_scheduled_hook( 'devxpert_mcp_activity_cleanup' );
+
+		// F104: without the plugin the role would be a plain administrator.
+		\Devxpert_MCP\Includes\Utilities\AppRole::remove();
 	}
 }

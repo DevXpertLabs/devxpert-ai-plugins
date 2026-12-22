@@ -251,9 +251,17 @@ namespace Devxpert_MCP\Tests\Unit\OAuth {
 		public function test_tab_strip_is_not_filtered_by_enablement(): void {
 			$src = $this->source( 'admin/Partials/ServerTabs/AIConnectorsTab.php' );
 
-			self::assertMatchesRegularExpression(
-				'/private function render_top_tabs\([^)]*\): void \{\s*echo \'<nav/',
-				$src,
+			// Every profile goes into the list. Read the method's own body, so a
+			// filter anywhere inside it is caught.
+			self::assertSame(
+				1,
+				preg_match( '/private function render_top_tabs\(.*?\n\t\}\n/s', $src, $method ),
+				'render_top_tabs() must exist.'
+			);
+			self::assertStringContainsString( 'foreach ( $profiles as $profile )', $method[0] );
+			self::assertDoesNotMatchRegularExpression(
+				'/enabled|continue|array_filter/',
+				$method[0],
 				'render_top_tabs() must not gain an enablement filter.'
 			);
 			self::assertStringNotContainsString(

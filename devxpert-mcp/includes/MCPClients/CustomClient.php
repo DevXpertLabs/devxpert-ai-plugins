@@ -100,7 +100,7 @@ final class CustomClient extends AbstractMCPClient {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return __( 'Use the JSON below as a starting point — most MCP clients accept the same command / args / env shape. Consult your client\'s docs for the exact config file path and top-level key.', 'devxpert-mcp' );
+		return __( 'Use the JSON below as a starting point. Most MCP clients accept the same command / args / env shape. Consult your client\'s docs for the exact config file path and top-level key.', 'devxpert-mcp' );
 	}
 
 	/**

@@ -111,7 +111,7 @@ final class CacheStalenessCheck implements Check {
 					$this->label(),
 					sprintf(
 						/* translators: 1: URL, 2: comma-separated field names */
-						__( '%1$s returns different values from what this site generates, and it differs for signed-in requests too: %2$s. A cache that bypasses credentials would not do that, so this is not a cache — something is rewriting or intercepting this path before WordPress answers.', 'devxpert-mcp' ),
+						__( '%1$s returns different values from what this site generates, and it differs for signed-in requests too: %2$s. A cache that bypasses credentials would not do that, so this is not a cache. Something is rewriting or intercepting this path before WordPress answers.', 'devxpert-mcp' ),
 						$url,
 						implode( ', ', $auth_differs )
 					),
@@ -124,7 +124,7 @@ final class CacheStalenessCheck implements Check {
 				$this->label(),
 				sprintf(
 					/* translators: 1: URL, 2: comma-separated field names */
-					__( 'A cache is serving a stale copy of %1$s to anonymous visitors. The same URL returns the current document when the request carries credentials, and the wrong one when it does not — which is exactly what an AI client receives. Stale fields: %2$s', 'devxpert-mcp' ),
+					__( 'A cache is serving a stale copy of %1$s to anonymous visitors. The same URL returns the current document when the request carries credentials, and the wrong one when it does not, which is exactly what an AI client receives. Stale fields: %2$s', 'devxpert-mcp' ),
 					$url,
 					implode( ', ', $anon_differs )
 				),

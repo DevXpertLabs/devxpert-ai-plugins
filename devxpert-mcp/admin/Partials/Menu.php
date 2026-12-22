@@ -63,53 +63,30 @@ class Menu {
 	}
 
 	/**
-	 * Register submenus under the shared `devxpert` parent menu (FR-018 / FR-020).
+	 * Register the server list under the shared `devxpert` parent menu.
 	 *
-	 * Positions per FR-020 (avoiding collision with devxpert-abilities-manager's
-	 * position 1 for Abilities):
-	 *   - Position 2 — MCP Manager main (Servers listing)
-	 *   - Position 4 — Access Control (conditional on vendor package presence)
+	 * AppShell::hide_framed_submenus() later takes it out of the visible menu:
+	 * HomePage is the plugin's one entry, and the frame's own navigation links
+	 * here. It is still registered because WordPress only opens pages it finds
+	 * in the menu.
 	 *
-	 * Render callbacks delegate to Settings::instance() so that Settings
-	 * owns all page rendering and stays the single source of truth for
-	 * admin HTML (Constitution Admin Partials Rule).
+	 * Rendering is delegated to Settings::instance(), which owns the list,
+	 * create and edit screens and the wizard. The parent menu itself comes from
+	 * \Devxpert_Main_Menu\SettingsPage (FR-029 / D15 / DEV4).
 	 *
-	 * The shared parent menu itself is bootstrapped by \Devxpert_Main_Menu\SettingsPage
-	 * in devxpert-mcp.php on plugins_loaded priority 0 (FR-029 / D15 / DEV4).
+	 * @return void
 	 */
 	public function register_submenu(): void {
 		$settings = Settings::instance();
 
-		// 1) MCP main page — position 2 under `devxpert` parent (FR-020).
 		add_submenu_page(
 			SettingsPage::PARENT_SLUG,
-			__( 'MCP', 'devxpert-mcp' ),
-			__( 'MCP', 'devxpert-mcp' ),
+			__( 'MCP Servers', 'devxpert-mcp' ),
+			__( 'MCP Servers', 'devxpert-mcp' ),
 			'manage_options',
 			AdminPageSlugs::PARENT,
 			array( $settings, 'render_list_page' ),
 			2
-		);
-
-		// 2) Connect via Devxpert — position 3, right after MCP (F072 FR-003).
-		// URL-literal menu_slug + empty render callback = WP renders this
-		// submenu item as a direct link to the wizard URL; no dedicated
-		// page is created because ?quick-connect=1 is handled by the MCP
-		// page's own dispatcher (Settings::render_list_page).
-		add_submenu_page(
-			SettingsPage::PARENT_SLUG,
-			// Submenu label is deliberately the short form — the sidebar
-			// entry lives under the Devxpert parent, so the "via Devxpert"
-			// tail is redundant. Every other surface (plugins.php action
-			// link, servers-list button, per-row pill, Settings sub-nav,
-			// admin-bar chip) keeps the full "Connect via Devxpert"
-			// so the wizard is discoverable outside the sidebar too.
-			__( 'Connect', 'devxpert-mcp' ),
-			__( 'Connect', 'devxpert-mcp' ),
-			'manage_options',
-			'admin.php?page=' . AdminPageSlugs::PARENT . '&quick-connect=1&step=1',
-			'',
-			3
 		);
 	}
 

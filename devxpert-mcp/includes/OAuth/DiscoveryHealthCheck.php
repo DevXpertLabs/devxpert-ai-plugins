@@ -247,15 +247,15 @@ final class DiscoveryHealthCheck {
 					'<p>%s</p>',
 					sprintf(
 						/* translators: %s: comma-separated list of failing discovery documents. */
-						esc_html__( 'The following .well-known discovery document(s) returned a bare 404 with no WordPress-originated response header: %s. This matches the fingerprint of a physical .well-known/acme-challenge/ directory (provisioned by the host for Let\'s Encrypt auto-SSL) intercepting the request before WordPress runs — likely the cause here, but should be confirmed against the on-disk .well-known/ layout before concluding root cause.', 'devxpert-mcp' ),
+						esc_html__( 'The following .well-known discovery document(s) returned a bare 404 with no WordPress-originated response header: %s. This matches the fingerprint of a physical .well-known/acme-challenge/ directory (provisioned by the host for Let\'s Encrypt auto-SSL) intercepting the request before WordPress runs. Likely the cause here, but should be confirmed against the on-disk .well-known/ layout before concluding root cause.', 'devxpert-mcp' ),
 						esc_html( $document_list )
 					)
 				);
 
 				$actions = sprintf(
 					'<p>%s</p><p>%s</p><p>%s</p>',
-					esc_html__( 'The fix is a server-config change: exclude these two specific paths from the .well-known/ interception (Apache: <code>Alias</code> or <code>&lt;Location&gt;</code>; Nginx: a more-specific <code>location</code> block for acme-challenge/ only). No WordPress-level fix exists — this is Trac #37201, wontfix.', 'devxpert-mcp' ),
-					esc_html__( 'If a CDN or page cache is in front of the site, purge it after applying the fix — a stale cached 404 can otherwise persist for hours.', 'devxpert-mcp' ),
+					esc_html__( 'The fix is a server-config change: exclude these two specific paths from the .well-known/ interception (Apache: <code>Alias</code> or <code>&lt;Location&gt;</code>; Nginx: a more-specific <code>location</code> block for acme-challenge/ only). No WordPress-level fix exists. This is Trac #37201, wontfix.', 'devxpert-mcp' ),
+					esc_html__( 'If a CDN or page cache is in front of the site, purge it after applying the fix. A stale cached 404 can otherwise persist for hours.', 'devxpert-mcp' ),
 					$loopback_caveat
 				);
 			} else {

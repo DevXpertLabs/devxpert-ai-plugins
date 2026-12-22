@@ -478,6 +478,7 @@ final class Main {
 		// body class the SCSS keys off to hide WP admin chrome, and suppresses
 		// core / plugin admin notices for the wizard render.
 		$this->loader->add_filter( 'admin_body_class', $plugin_admin, 'full_page_body_class' );
+		$this->loader->add_filter( 'admin_body_class', $plugin_admin, 'brand_body_class' );
 		$this->loader->add_action( 'in_admin_header', $plugin_admin, 'suppress_admin_notices_on_quick_connect', 1000 );
 
 		/**
@@ -501,6 +502,28 @@ final class Main {
 
 		$menu = \Devxpert_MCP\Admin\Partials\Menu::instance();
 		$this->loader->add_action( 'admin_menu', $menu, 'register_submenu' );
+
+		// F103: Home is the plugin's one visible menu entry. The other pages
+		// stay registered and are hidden on admin_head, after WordPress has
+		// checked access to them, so every existing URL keeps working.
+		$app_shell = \Devxpert_MCP\Admin\Partials\AppShell::instance();
+		$this->loader->add_action( 'admin_menu', \Devxpert_MCP\Admin\Partials\HomePage::instance(), 'register_menu' );
+		$this->loader->add_action( 'admin_head', $app_shell, 'hide_framed_submenus' );
+		$this->loader->add_filter( 'submenu_file', $app_shell, 'highlight_submenu' );
+		$this->loader->add_filter( 'devxpert_menu_order', $app_shell, 'order_menu' );
+
+		// F104: the app at /devxpert-ai/ and the Devxpert AI role. `wp_loaded`
+		// is after every plugin has registered its hooks and before the main
+		// query. The redirect runs first on admin_init, so an old wp-admin
+		// link carries its action to the app instead of running it here.
+		$app_page = \Devxpert_MCP\Public\Partials\AppPage::instance();
+		$this->loader->add_action( 'init', \Devxpert_MCP\Includes\Utilities\AppRole::class, 'ensure' );
+		$this->loader->add_action( 'wp_loaded', $app_page, 'maybe_render', 100 );
+		$this->loader->add_action( 'admin_init', $app_page, 'redirect_from_wp_admin', 0 );
+		$this->loader->add_action( 'admin_head', $app_page, 'clear_wp_admin_menu' );
+		$this->loader->add_action( 'admin_bar_menu', $app_page, 'reduce_toolbar', 9999 );
+		$this->loader->add_filter( 'admin_url', $app_page, 'filter_admin_url', 10, 2 );
+		$this->loader->add_filter( 'show_admin_bar', $app_page, 'filter_show_admin_bar' );
 		$this->loader->add_filter(
 			'plugin_action_links_' . DEVXPERT_MCP_PLUGIN_BASENAME,
 			$menu,
