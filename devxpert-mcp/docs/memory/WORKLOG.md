@@ -412,3 +412,15 @@ top (no comment words lost). n8n tab: translator comments moved onto the transla
 MailerPress delete messages: numbered placeholders + translator comments. Fleet description joined into one literal.
 Gemini OAuth callback hostnames marked as a Plugin Check false positive (they are matched, not loaded).
 Learned: Plugin Check's direct-access check only scans about the first 51 lines of a file.
+
+## 2026-12-23 — F108 External services, fonts, readme warnings
+
+Readme gains `== External services ==`: the AI clients you connect, the client description document fetched when a
+client connects (CimdResolver; links to Anthropic, OpenAI and Google terms/privacy), Fleet pairing and requests,
+and self-checks against the own site. The FAQ "third party" answer points there. Removed the Google Fonts
+`@import` from `lib/main-menu/src/NoticesPageRenderer.php` (page now uses the bundled IBM Plex Sans). Upgrade
+notices cut to under 300 characters; `DESIGN.md` left out of the release. Plugin Check: 0 errors, 154 warnings.
+Kept on purpose: `load_plugin_textdomain()` (only a warning; removing it would stop any translations bundled in
+`languages/`, which I could not inspect).
+Learned: with Devxpert Abilities Manager active, its own copy of `lib/main-menu` renders the Notices page and still
+loads Google Fonts; that has to be fixed in that plugin.

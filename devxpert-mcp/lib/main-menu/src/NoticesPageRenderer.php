@@ -6,7 +6,7 @@ namespace Devxpert_Main_Menu;
  * Renderer for the "Notices" submenu page under the Devxpert parent.
  *
  * Reads normalized notice records from Notices::all() and renders them as
- * styled cards matching the dashboard aesthetic (Space Grotesk + IBM Plex
+ * styled cards matching the dashboard aesthetic (IBM Plex
  * Sans, dotted radial background, per-type accent stripe).
  *
  * This page is the always-visible collector: even if the user dismissed the
@@ -38,8 +38,6 @@ class NoticesPageRenderer {
 	private function print_styles(): void {
 		?>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-
 .devxpert-mcp-notices, .devxpert-mcp-notices *, .devxpert-mcp-notices *::before, .devxpert-mcp-notices *::after { box-sizing: border-box; }
 .devxpert-mcp-notices {
 	--accent: #5538EE;
@@ -76,7 +74,7 @@ class NoticesPageRenderer {
 }
 .devxpert-mcp-notices__pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .devxpert-mcp-notices__head h1 {
-	font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+	font-family: 'IBM Plex Sans', system-ui, sans-serif; font-weight: 700;
 	font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.02em;
 	max-width: 640px; margin: 0 auto 14px; text-wrap: balance;
 }
@@ -111,7 +109,7 @@ class NoticesPageRenderer {
 
 .devxpert-mcp-notice__body { min-width: 0; }
 .devxpert-mcp-notice__title {
-	font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16.5px;
+	font-family: 'IBM Plex Sans', system-ui, sans-serif; font-weight: 600; font-size: 16.5px;
 	color: #15161B; margin: 0 0 4px; letter-spacing: -0.005em;
 }
 .devxpert-mcp-notice__message { font-size: 14.5px; line-height: 1.6; color: #565B68; text-wrap: pretty; }
@@ -139,7 +137,7 @@ class NoticesPageRenderer {
 	padding: 48px 24px; text-align: center; color: #6B6F7B;
 	font-size: 15px; line-height: 1.6;
 }
-.devxpert-mcp-notices__empty strong { display: block; color: #15161B; font-size: 17px; margin-bottom: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.devxpert-mcp-notices__empty strong { display: block; color: #15161B; font-size: 17px; margin-bottom: 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-weight: 600; }
 
 @media (max-width: 600px) {
 	.devxpert-mcp-notice { grid-template-columns: 40px 1fr; }

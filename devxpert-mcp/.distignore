@@ -84,3 +84,6 @@ phpstan-bootstrap.php
 
 # Developer notes for the bundled modules; the plugin readme is readme.txt
 /pro/README.txt
+
+# Design notes for contributors
+/DESIGN.md

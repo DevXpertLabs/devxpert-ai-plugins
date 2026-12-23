@@ -159,7 +159,7 @@ No. MCP Adapter is included. If you already run the standalone MCP Adapter plugi
 
 = Does my content go to a third party? =
 
-No. There is no relay or proxy. Your AI client talks to a route on your own site.
+No. There is no relay or proxy. Your AI client talks to a route on your own site. What the AI client reads is then handled by that AI provider under its own terms; see External services.
 
 = Do I need an AI subscription? =
 
@@ -205,6 +205,30 @@ Revoke it from the connections dashboard, delete its Application Password, or di
 
 The Model Context Protocol is an open standard, introduced by Anthropic and adopted across the AI industry, that lets AI assistants discover and call tools on a service.
 
+== External services ==
+
+Devxpert MCP does not send your data anywhere on its own and has no tracking. It connects to outside services only in the cases below.
+
+= The AI clients you connect =
+
+When you connect an AI client (for example Claude, ChatGPT, Gemini, Grok or Cursor), that client reads and changes your site through the abilities you allow, using the access you approved. What it reads is then handled by that AI provider under its own terms. You choose which clients connect, and you can revoke any of them from the Clients screen.
+
+= AI client description documents =
+
+Some AI clients identify themselves with a web address instead of a registered ID. When such a client starts connecting, your site downloads the small JSON document at that address to read the client's name and allowed sign-in addresses. Only a plain web request is sent: no content, users or settings from your site. The address belongs to the provider of the client you are connecting, for example:
+
+* Anthropic (Claude): [terms](https://www.anthropic.com/legal/consumer-terms), [privacy policy](https://www.anthropic.com/legal/privacy)
+* OpenAI (ChatGPT): [terms](https://openai.com/policies/terms-of-use), [privacy policy](https://openai.com/policies/privacy-policy)
+* Google (Gemini): [terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy)
+
+= Fleet (advanced features, off by default) =
+
+When you pair another WordPress site with Fleet, this site sends that site its own address, its site name, a public key and the pairing code you entered. After pairing, it sends the requests you or your AI make to the sites you paired, and nothing else. Those sites are run by you or by the people you pair with; no third-party service is involved.
+
+= Checks on your own site =
+
+The Troubleshoot screen and the Site Health check send test requests to your own site's addresses only.
+
 == Development ==
 
 The JavaScript and CSS in `build/` and `pro/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `pro/src/`.
@@ -236,16 +260,16 @@ Support: [devxpert.com](https://devxpert.com/).
 == Upgrade Notice ==
 
 = 0.4.9 =
-Adds an Import / Export tab under Settings that copies a server's configuration to another site as a file. This release does not change the database, and nothing changes on your site until you import a file yourself — servers, connections and abilities are untouched and no reconnecting is needed. Exported files carry settings only and never a credential, so clients re-authorise against an imported server; imported servers also stay switched off unless you ask the file to enable them, and your previous setup is saved as a restorable snapshot before every import.
+Adds an Import / Export tab for copying a server's settings to another site. No database change, and nothing changes until you import a file. Files never contain credentials, imported servers stay off unless the file enables them, and a restorable snapshot is saved first.
 
 = 0.4.8 =
-Adds a Clients screen listing every assistant that has connected to your site, kept after the activity log has been pruned. This release does change the database: a new table is created to hold those records and is seeded from your existing log and connector list, applied automatically on update. Everything else is safe — servers, connections and abilities are untouched and no reconnecting is needed. Also adds fleet pairing by pasting a prompt, rebuilds the Fleet tab, lets an assistant read your activity log, and fixes the Claude 1-click button being disabled on sites where it works.
+Adds a Clients screen listing every assistant that has connected. Adds one database table, filled from your existing log on update. Servers, connections and abilities are untouched; no reconnecting needed. Also fixes the Claude 1-click button being disabled where it works.
 
 = 0.4.7 =
-Adds Fleet, which lets an agency's WordPress site manage yours. It is switched off by default and does nothing until you pair it yourself, and your existing AI access is untouched — no reconnecting is needed. This release does change the database: the activity log gains a column recording which managing site made a request, applied automatically on update.
+Adds Fleet, which lets another WordPress site you pair manage this one. It is off by default and does nothing until you pair it. The activity log gains one column, added automatically on update. No reconnecting needed.
 
 = 0.4.6 =
-Removes the `[devxpert_mcp_servers]` shortcode and the embeds block — both moved to the advanced features. If you use that shortcode on a page, turn on the advanced features from the Devxpert dashboard after updating, or the page will show nothing in its place. Everything else is safe to update: servers, connections and abilities are untouched, no reconnecting is needed and there is no database change. Adds a Troubleshoot screen, and fixes connection details being cached for an hour and OAuth addresses 404ing until Permalinks were re-saved.
+Removes the `[devxpert_mcp_servers]` shortcode and embeds block; they moved to the advanced features. If a page uses the shortcode, turn on the advanced features after updating. No database change and no reconnecting needed. Adds a Troubleshoot screen.
 
 = 0.4.3 =
 Adds a Firefox-only note explaining why a connection can fail silently there, and stops an uninstall leaving one settings row behind. No settings change and no reconnecting needed.
