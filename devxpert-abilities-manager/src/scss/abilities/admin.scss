@@ -17,178 +17,177 @@
 @use 'toolset-tabs';
 
 // ---------------------------------------------------------------------------
-// Source badges (semantic role-fixed colors — NOT theme-adaptive)
-// ---------------------------------------------------------------------------
-.src {
-	display:       inline-block;
-	font-size:     11px;
-	font-weight:   600;
-	padding:       2px 8px;
-	border-radius: 3px;
-	white-space:   nowrap;
-}
-
-.src-c { background: #e0f0ff; color: var(--wp-admin-theme-color); }
-.src-p { background: #f0e8ff; color: #5a00aa; }
-.src-k { background: #e8f0e8; color: #1a5c1a; }
-.src-t { background: #fff4e0; color: #7a4000; }
-
-// ---------------------------------------------------------------------------
-// WP list table (.wptable)
+// Abilities table
+//
+// White header with an ink rule under it, no zebra fill, and every status as a
+// word: green when it is on, grey when it is not, red when it is blocked.
 // ---------------------------------------------------------------------------
 .wptable {
 	width:           100%;
 	border-collapse: collapse;
-	border:          1px solid $border-dk;
+	border:          0;
 	background:      #fff;
 	clear:           both;
 	font-size:       13px;
 	color:           $txt;
 
 	th {
-		background:    $row;
-		border-bottom: 1px solid $border-dk;
-		padding:       8px 10px;
+		background:    #fff;
+		border-bottom: 1px solid $ink;
+		padding:       10px 12px 8px;
 		text-align:    left;
-		font-size:     13px;
+		font-size:     12px;
 		font-weight:   600;
+		color:         $muted;
 		white-space:   nowrap;
 
-		&.sorted { color: var(--wp-admin-theme-color); }
-		&.chk-col { width: 32px; padding: 8px 0 8px 10px; }
+		&.sorted { color: $txt; }
+		&.chk-col { width: 32px; padding: 10px 0 8px 4px; }
 	}
 
 	td {
-		padding:        9px 10px;
-		border-bottom:  1px solid #f0f0f1;
-		vertical-align: middle;
+		padding:        12px;
+		border-bottom:  1px solid $border;
+		vertical-align: top;
 
-		&.chk-col { width: 32px; padding: 8px 0 8px 10px; }
+		&.chk-col { width: 32px; padding: 14px 0 12px 4px; }
 	}
 
-	tr:hover td            { background: #f9f9f9; }
-	tr.inh-row td          { background: #fafafa; }
-	tr.inh-row:hover td    { background: #f3f5f7; }
-	tbody tr:last-child td { border-bottom: none; }
+	tr:hover td            { background: $bg; }
+	tr.inh-row td          { background: #fff; }
+	tr.inh-row:hover td    { background: $bg; }
+}
+
+.sort-button {
+	padding:     0;
+	border:      0;
+	background:  none;
+	color:       inherit;
+	font:        inherit;
+	cursor:      pointer;
+
+	&:hover { color: $accent; }
+
+	&:focus-visible {
+		outline:        2px solid $accent;
+		outline-offset: 2px;
+	}
 }
 
 // Column widths
-.col-slug { width: 24%; }
-.col-lbl  { width: 17%; }
-.col-cat  { width: 9%; }
-.col-src  { width: 8%; }
-.col-sta  { width: 10%; }
-.col-typ  { width: 12%; }
-.col-mcp  { width: 7%; }
-.col-act  { width: auto; }
+.col-ability { width: 30%; }
+.col-cat     { width: 12%; }
+.col-tls     { width: 14%; }
+.col-src     { width: 8%; }
+.col-sta     { width: 9%; }
+.col-typ     { width: 11%; }
+.col-mcp     { width: 6%; }
+.col-act     { width: auto; }
 
-// Slug cell
+// Ability: name, then slug, then provider.
+.ability-cell {
+	display:        flex;
+	flex-direction: column;
+	gap:            2px;
+}
+
+.ability-cell__name {
+	color:       $txt;
+	font-size:   14px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.ability-cell__by {
+	color:     $muted;
+	font-size: 12px;
+}
+
 .slug-cell {
 	font-family: "SFMono-Regular", Consolas, monospace;
-	font-size:   11px;
-	line-height: 1.5;
-}
-
-.slug-dim  { color: #bbb; }
-.slug-name { color: $txt; font-weight: 600; }
-
-// Label "by provider" subtext
-.lbl-by {
-	display:    block;
-	font-size:  11px;
-	color:      $muted;
-	margin-top: 1px;
-}
-
-// Category pill
-.cpill {
-	display:       inline-block;
-	background:    #f0f0f0;
-	border:        1px solid #e0e0e0;
-	border-radius: 10px;
-	font-size:     11px;
-	padding:       1px 7px;
-	color:         $muted;
-	white-space:   nowrap;
-}
-
-// Status indicators — custom rows (dot + text layout)
-.sta {
-	display:     inline-flex;
-	align-items: center;
-	gap:         5px;
 	font-size:   12px;
+	line-height: 1.5;
+	color:       $muted;
+	word-break:  break-all;
+}
+
+.slug-dim  { color: $soft; }
+.slug-name { color: inherit; }
+
+// Identifiers (category, toolset, callback type): plain code text.
+.cell-code {
+	padding:     0;
+	background:  none;
+	font-family: "SFMono-Regular", Consolas, monospace;
+	font-size:   12px;
+	color:       $muted;
+	word-break:  break-all;
+}
+
+// Status, REST and MCP visibility: a word, never a filled badge.
+.state {
+	font-size:   13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.state--on      { color: $on-text; }
+.state--blocked { color: $blocked-text; }
+.state--off,
+.state--default { color: $muted; font-weight: 400; }
+
+// Where an ability comes from. Custom ones (made on this site) stand out.
+.source-word {
+	font-size:   13px;
+	color:       $muted;
+	white-space: nowrap;
+}
+
+.source-word--db {
+	color:       $txt;
 	font-weight: 600;
 }
 
-.sta-dot {
-	width:         8px;
-	height:        8px;
-	border-radius: 50%;
-	flex-shrink:   0;
+// Description: two lines, then the tooltip has the rest.
+.ability-desc {
+	display:            -webkit-box;
+	overflow:           hidden;
+	color:              $muted;
+	line-height:        1.5;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp:         2;
 }
 
-.sta-on  { color: #007017; }
-.sta-on  .sta-dot { background: $green; }
-.sta-off { color: $muted; }
-.sta-off .sta-dot { background: transparent; border: 1.5px solid $muted; }
-
-// Inherited status badges
-.ibadge {
-	display:       inline-block;
-	font-size:     11px;
-	font-weight:   600;
-	padding:       2px 8px;
-	border-radius: 3px;
-}
-
-.ib-a { background: #edfaef; color: #007017; border: 1px solid #b5e6bc; }
-.ib-d { background: $row;    color: $muted;  border: 1px solid $border-dk; }
-.ib-b { background: #fceaea; color: #8a0000; border: 1px solid #f0b0b0; }
-
-// Type badges
-.tbadge {
-	display:       inline-block;
-	font-family:   "SFMono-Regular", Consolas, monospace;
-	font-size:     10.5px;
-	font-weight:   600;
-	padding:       3px 9px;
-	border-radius: 4px;
-	white-space:   nowrap;
-}
-
-.tb-n { background: #f0f0f0;  color: $muted;   border: 1px solid $border-dk; }
-.tb-f { background: #e8eeff;  color: #2038a0;  border: 1px solid #b0c0f0; }
-.tb-r { background: #fff3e0;  color: #7a3500;  border: 1px solid #f0c080; }
-.tb-p { background: #fff0e0;  color: #803000;  border: 1px solid #f0b080; }
-
-// MCP visibility
-.mcp-y { color: #007017; font-weight: 600; }
-.mcp-n { color: $border-dk; }
-
-// Row actions
+// Row actions: spaced links, no pipe separators.
 .racts {
 	display:     flex;
 	align-items: center;
-	gap:         2px;
+	gap:         14px;
 	white-space: nowrap;
 }
 
 .ra {
-	font-size:       13px;
-	color:           var(--wp-admin-theme-color);
-	cursor:          pointer;
-	padding:         0 3px;
-	background:      none;
-	border:          none;
-	font-family:     inherit;
-	text-decoration: none;
+	font-size:             13px;
+	color:                 $accent;
+	cursor:                pointer;
+	padding:               0;
+	background:            none;
+	border:                none;
+	font-family:           inherit;
+	text-decoration:       underline;
+	text-underline-offset: 2px;
 
-	&:hover { text-decoration: underline; }
-	&.del   { color: $red; }
+	&:hover { text-decoration-thickness: 2px; }
+	&.del   { color: $blocked-text; }
+
+	&:focus-visible {
+		outline:        2px solid $accent;
+		outline-offset: 2px;
+	}
 }
 
-.ra-sep { color: #ddd; font-size: 11px; }
+.ra-sep { display: none; }
 
 // Inline status dropdown
 .sdd {
@@ -214,10 +213,11 @@
 .tablenav {
 	clear:       both;
 	display:     flex;
+	flex-wrap:   wrap;
 	align-items: center;
-	gap:         7px;
-	height:      30px;
-	margin:      4px 0 8px;
+	gap:         8px;
+	height:      auto; // WordPress list-tables.css fixes it at 30px.
+	margin:      0 0 12px;
 
 	select,
 	input[type="text"] {
@@ -348,17 +348,29 @@
 	border:        1px solid $border-dk;
 	border-radius: 3px;
 	background:    #fff;
-	height:        28px;
-	padding:       0 8px;
-	gap:           5px;
-	flex:          0 0 240px;
+	// Search comes first and takes a full row; filters and paging sit under it.
+	order:         -1;
+	box-sizing:    border-box;
+	height:        36px;
+	padding:       0 10px;
+	gap:           8px;
+	flex:          1 1 100%;
 
 	.search-icon { color: $muted; font-size: 13px; }
 
-	input {
+	&:focus-within {
+		border-color: $ink;
+		box-shadow:   0 0 0 1px $ink;
+	}
+
+	input,
+	input[type="text"] {
+		height:      34px;
+		padding:     0;
 		border:      none;
+		box-shadow:  none;
 		font-family: inherit;
-		font-size:   13px;
+		font-size:   14px;
 		color:       $txt;
 		outline:     none;
 		flex:        1;
@@ -544,8 +556,8 @@
 // ---------------------------------------------------------------------------
 .form-layout {
 	display:               grid;
-	grid-template-columns: 1fr 260px;
-	gap:                   20px;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap:                   40px;
 	align-items:           start;
 	padding-top:           14px;
 }
@@ -562,20 +574,13 @@
 // Wireframe: .panel > .sect > .sect-hdr + form rows
 // ---------------------------------------------------------------------------
 .panel {
-	background:    #fff;
-	border:        1px solid $border;
-	border-radius: 6px;
-	overflow:      hidden;
-	box-shadow:    0 1px 2px rgba(0, 0, 0, 0.04);
 	margin-bottom: 20px;
 }
 
-// Each section in the unified panel
+// Each section: a heading under the heavy ink rule, no surrounding box.
 .sect {
-	border-bottom: 1px solid #f0f0f1;
-	padding:       24px 28px;
-
-	&:last-child { border-bottom: none; }
+	padding:    20px 0 28px;
+	border-top: 2px solid $ink;
 }
 
 
@@ -1028,11 +1033,9 @@
 }
 
 .ecfg-title {
-	font-size:      12px;
-	font-weight:    700;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
-	color:          var(--wp-admin-theme-color);
+	font-size:   13px;
+	font-weight: 600;
+	color:       $txt;
 }
 
 // ---------------------------------------------------------------------------
@@ -1051,11 +1054,9 @@
 }
 
 .cluster-l {
-	font-size:      11.5px;
-	font-weight:    600;
-	color:          $muted;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
+	font-size:   12px;
+	font-weight: 600;
+	color:       $muted;
 }
 
 // ---------------------------------------------------------------------------
@@ -1261,11 +1262,9 @@
 }
 
 .lk {
-	font-size:      10px;
-	color:          $soft;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	font-weight:    600;
+	font-size:   12px;
+	color:       $muted;
+	font-weight: 400;
 }
 
 .lv {
@@ -1280,42 +1279,21 @@
 // Wireframe: border-radius 6px, box-shadow
 // ---------------------------------------------------------------------------
 .sbox {
-	background:    #fff;
-	border:        1px solid $border;
-	border-radius: 6px;
-	margin-bottom: 14px;
-	overflow:      hidden;
-	box-shadow:    0 1px 2px rgba(0, 0, 0, 0.04);
+	margin-bottom: 24px;
+	border-top:    2px solid $ink;
 }
 
+// Sentence-case headings, no icon and no tinted header bar.
 .sbhdr {
-	padding:        12px 16px;
-	font-size:      11px;
-	font-weight:    700;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	color:          $muted;
-	border-bottom:  1px solid $border;
-	background:     $row;
-	display:        flex;
-	align-items:    center;
-	gap:            6px;
+	padding:     12px 0 6px;
+	color:       $txt;
+	font-size:   14px;
+	font-weight: 600;
 }
 
-.sbhdr-ic {
-	width:            14px;
-	height:           14px;
-	border-radius:    50%;
-	background:       #e8f4fb;
-	color:            var(--wp-admin-theme-color);
-	display:          flex;
-	align-items:      center;
-	justify-content:  center;
-	font-size:        10px;
-	font-weight:      700;
-}
+.sbhdr-ic { display: none; }
 
-.sbbody { padding: 14px 16px; }
+.sbbody { padding: 0 0 4px; }
 
 // Preview grid inside sidebar
 .prev-grid {
@@ -1331,12 +1309,9 @@
 }
 
 .prk {
-	font-size:      10px;
-	text-transform: uppercase;
-	letter-spacing: 0.07em;
-	color:          $soft;
-	font-weight:    600;
-	margin-bottom:  3px;
+	font-size:     12px;
+	color:         $muted;
+	margin-bottom: 2px;
 }
 
 .prv {

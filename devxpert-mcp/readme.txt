@@ -241,21 +241,18 @@ Support: [devxpert.com](https://devxpert.com/).
 
 == Screenshots ==
 
-1. Overview tab: your WordPress MCP server at a glance, with the live endpoint URL for your AI client and every supported client listed.
-2. CLI connections: connect Claude Code or another terminal client with one command, approve in the browser, and review every attempt in the audit log.
-3. Clients tab: pick your AI client, generate an Application Password in one click, and copy JSON with the right file path and key.
-4. AI Connectors: paste one URL into Claude, ChatGPT, Gemini, Grok or Cursor and approve the consent screen on your own site.
-5. WP-CLI STDIO: the client launches WP-CLI as a subprocess, so no credential crosses the network.
-6. Tools tab: choose exactly which abilities this MCP server advertises.
-7. Abilities tab: switch individual abilities on or off per server, with search, filters and bulk actions.
-8. Access control: decide who may reach each server by user, role or capability. New servers are administrator-only.
-9. Multiple MCP servers on one site, each with its own route, tools and rules.
-10. Global settings, including CLI connections and a non-destructive uninstall.
-11. The abilities table: every registered ability, searchable and sortable.
-12. The edit drawer: Yes / No / Inherit override controls for each ability field.
-13. Bulk actions to allow, disallow or reset many abilities at once.
-14. The Ability Library: enable or disable whole ability groups.
-16. Abilities settings: abilities per page and allowed upload file types.
+1. Home: whether AI clients can reach the site, the next step, your servers and the latest requests.
+2. Servers: every MCP server on the site, with its status and address.
+3. Connect: pick how to connect (paste a link, config file, npm command or WP-CLI), then follow the steps for your AI client.
+4. Capabilities: choose which tools a server offers.
+5. Abilities per server: switch individual abilities on or off, with search and filters.
+6. Access: decide who may reach a server by user, role or capability. New servers are administrator-only.
+7. Abilities: every ability on the site, grouped by toolset in the list on the left.
+8. Edit an ability: override its permission, MCP exposure and annotations without touching the plugin that registered it.
+9. Settings: activity log, CLI connections and other site-wide options.
+10. Activity: what AI clients asked for, which client asked, and whether it worked.
+11. Setup wizard: choose a server, decide who can reach it and what AI can do, then connect a client.
+12. Troubleshoot: checks that probe the site the way an AI client does and say what to fix.
 
 == Upgrade Notice ==
 

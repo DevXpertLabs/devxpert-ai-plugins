@@ -1,16 +1,18 @@
 /**
- * Source badge cell — maps source value to a styled span.
+ * Source cell: where an ability comes from, as a plain word.
  *
- * CSS classes: .src-c (Custom/db), .src-p (Plugin), .src-k (Core), .src-t (Theme)
+ * Custom abilities (made on this site) are set in ink so they stand out; abilities a plugin, theme
+ * or core registers are grey. No filled background: status and origin are words here.
  *
  * @since 0.2.0
  */
+import { __ } from '@wordpress/i18n';
 
-const SOURCE_MAP = {
-	db: { cls: 'src-c', label: 'Custom' },
-	plugin: { cls: 'src-p', label: 'Plugin' },
-	core: { cls: 'src-k', label: 'Core' },
-	theme: { cls: 'src-t', label: 'Theme' },
+const SOURCE_LABELS = {
+	db: __('Custom', 'devxpert-abilities-manager'),
+	plugin: __('Plugin', 'devxpert-abilities-manager'),
+	core: __('Core', 'devxpert-abilities-manager'),
+	theme: __('Theme', 'devxpert-abilities-manager'),
 };
 
 /**
@@ -21,6 +23,10 @@ const SOURCE_MAP = {
  * @return {JSX.Element}
  */
 export default function SourceBadge({ source }) {
-	const { cls, label } = SOURCE_MAP[source] ?? SOURCE_MAP.db;
-	return <span className={`src ${cls}`}>{label}</span>;
+	const key = source in SOURCE_LABELS ? source : 'db';
+	return (
+		<span className={`source-word source-word--${key}`}>
+			{SOURCE_LABELS[key]}
+		</span>
+	);
 }

@@ -122,8 +122,11 @@ export default function AbilitiesList() {
 		});
 	}
 
-	const visibleCount = Object.values(visibleColumns).filter(Boolean).length;
-	const tableColSpan = visibleCount + 3; // +1 checkbox, +1 Slug, +1 Actions
+	// `label` is not a column of its own: it shows the name inside the Ability cell.
+	const visibleCount = Object.entries(visibleColumns).filter(
+		([key, on]) => on && 'label' !== key
+	).length;
+	const tableColSpan = visibleCount + 3; // +1 checkbox, +1 Ability, +1 Actions
 
 	// The search box names what it will search, so it is obvious the term is scoped to the toolset.
 	const searchPlaceholder =
@@ -394,14 +397,21 @@ export default function AbilitiesList() {
 				</li>
 			</ul>
 
-			{/* Tablenav */}
-			<GroupTabs
-				counts={toolsetCounts}
-				labels={toolsetLabels}
-				activeTab={activeTab}
-				total={toolsetTotal}
-				onSelect={(key) => dispatch.setActiveTab(key)}
-			/>
+			{/* Toolsets on the left, the table on the right (DESIGN.md: many options). */}
+			<div className="abilities-layout">
+				<aside className="abilities-layout__rail">
+					<h2 className="abilities-layout__rail-title">
+						{__('Toolsets', 'devxpert-abilities-manager')}
+					</h2>
+					<GroupTabs
+						counts={toolsetCounts}
+						labels={toolsetLabels}
+						activeTab={activeTab}
+						total={toolsetTotal}
+						onSelect={(key) => dispatch.setActiveTab(key)}
+					/>
+				</aside>
+				<div className="abilities-layout__main">
 
 			<AbilitiesToolbar
 				bulkAction={bulkAction}
@@ -446,6 +456,8 @@ export default function AbilitiesList() {
 				total={total}
 				totalPages={totalPages}
 			/>
+				</div>
+			</div>
 			{userAccessModalOpen && (
 				<UserAccessBulkModal
 					slugs={[...selected]}

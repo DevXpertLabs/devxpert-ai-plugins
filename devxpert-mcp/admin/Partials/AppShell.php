@@ -194,12 +194,15 @@ final class AppShell {
 		if ( ++$this->depth > 1 ) {
 			return;
 		}
+		// The section modifier lets a screen style what only it renders, such
+		// as the Settings page's Settings API forms.
 		printf(
-			'<div class="devxpert-app"><header class="devxpert-app__side"><div class="devxpert-app__brand"><a class="devxpert-app__name" href="%1$s">%2$s</a><a class="devxpert-app__site" href="%3$s">%4$s</a></div>',
+			'<div class="devxpert-app devxpert-app--%5$s"><header class="devxpert-app__side"><div class="devxpert-app__brand"><a class="devxpert-app__name" href="%1$s">%2$s</a><a class="devxpert-app__site" href="%3$s">%4$s</a></div>',
 			esc_url( self::url( self::HOME ) ),
 			esc_html__( 'Devxpert', 'devxpert-mcp' ),
 			esc_url( home_url( '/' ) ),
-			esc_html( get_bloginfo( 'name' ) )
+			esc_html( get_bloginfo( 'name' ) ),
+			esc_attr( sanitize_html_class( $current ) )
 		);
 		printf(
 			'<button type="button" class="devxpert-app__toggle" aria-expanded="false" aria-controls="devxpert-app-nav">%1$s</button><nav id="devxpert-app-nav" class="devxpert-app__nav" aria-label="%2$s"><ul>',

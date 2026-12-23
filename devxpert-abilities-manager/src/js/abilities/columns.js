@@ -9,20 +9,22 @@
  */
 import { __ } from '@wordpress/i18n';
 
+// Category, toolset and type start hidden: the toolset list beside the table already groups the
+// rows, and fewer columns leave room for the description. All three stay under "Columns".
 export const COLUMN_DEFAULTS = {
 	label: true,
-	category: true,
-	toolset: true,
+	category: false,
+	toolset: false,
 	source: true,
 	status: true,
-	type: true,
+	type: false,
 	description: true,
 	show_in_rest: true,
 	mcp: true,
 };
 
 export const COLUMN_LABELS = {
-	label: __('Label', 'devxpert-abilities-manager'),
+	label: __('Name and provider', 'devxpert-abilities-manager'),
 	category: __('Category', 'devxpert-abilities-manager'),
 	toolset: __('Toolset', 'devxpert-abilities-manager'),
 	source: __('Source', 'devxpert-abilities-manager'),
@@ -33,7 +35,8 @@ export const COLUMN_LABELS = {
 	mcp: __('MCP', 'devxpert-abilities-manager'),
 };
 
-export const LS_KEY = 'devxpert_abilities_columns';
+// v2: the table's columns changed, so preferences saved for the old layout are not reused.
+export const LS_KEY = 'devxpert_abilities_columns_v2';
 
 export function loadColumnPrefs() {
 	try {
