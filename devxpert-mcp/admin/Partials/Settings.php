@@ -782,13 +782,12 @@ class Settings {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in handle_actions() dispatcher via check_admin_referer().
 		$mode = isset( $_POST['instructions_mode'] ) ? sanitize_key( wp_unslash( $_POST['instructions_mode'] ) ) : 'default';
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
-		$custom = isset( $_POST['instructions_custom'] ) ? trim( (string) wp_unslash( $_POST['instructions_custom'] ) ) : '';
-
 		// `sanitize_textarea_field` and not `wp_kses_post`: this is sent to an
 		// AI client as plain text, never rendered as HTML, so markup would be
-		// noise at best and instructions smuggled into a model at worst.
-		$custom = sanitize_textarea_field( $custom );
+		// noise at best and instructions smuggled into a model at worst. It
+		// also trims surrounding whitespace.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+		$custom = isset( $_POST['instructions_custom'] ) ? sanitize_textarea_field( wp_unslash( $_POST['instructions_custom'] ) ) : '';
 
 		if ( 'custom' === $mode && '' !== $custom ) {
 			MCPServerMetaQuery::update_meta( $server_id, MCPController::INSTRUCTIONS_META_KEY, $custom );
@@ -841,7 +840,7 @@ class Settings {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_GET['quick-connect'] ) && '1' === (string) $_GET['quick-connect'] ) {
+		if ( isset( $_GET['quick-connect'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['quick-connect'] ) ) ) {
 			QuickConnect\QuickConnectPage::instance()->render();
 			return;
 		}

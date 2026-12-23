@@ -260,7 +260,7 @@ class Main {
 	 */
 	private function maybe_enqueue_quick_connect_app(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
-		if ( empty( $_GET['quick-connect'] ) || '1' !== (string) $_GET['quick-connect'] ) {
+		if ( ! isset( $_GET['quick-connect'] ) || '1' !== sanitize_text_field( wp_unslash( $_GET['quick-connect'] ) ) ) {
 			return;
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
@@ -336,7 +336,7 @@ class Main {
 	 */
 	public function full_page_body_class( $classes ): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
-		if ( empty( $_GET['quick-connect'] ) || '1' !== (string) $_GET['quick-connect'] ) {
+		if ( ! isset( $_GET['quick-connect'] ) || '1' !== sanitize_text_field( wp_unslash( $_GET['quick-connect'] ) ) ) {
 			return (string) $classes;
 		}
 		return trim( $classes . ' devxpert-mcp-quick-connect-fullpage' );
@@ -354,7 +354,7 @@ class Main {
 	 */
 	public function suppress_admin_notices_on_quick_connect(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
-		if ( empty( $_GET['quick-connect'] ) || '1' !== (string) $_GET['quick-connect'] ) {
+		if ( ! isset( $_GET['quick-connect'] ) || '1' !== sanitize_text_field( wp_unslash( $_GET['quick-connect'] ) ) ) {
 			return;
 		}
 		remove_all_actions( 'admin_notices' );

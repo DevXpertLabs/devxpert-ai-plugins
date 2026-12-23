@@ -693,7 +693,7 @@ final class AuthorizationController {
 	 * @return string
 	 */
 	private static function current_authorize_url(): string {
-		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/authorize';
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/authorize';
 		return home_url( $path );
 	}
 

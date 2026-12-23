@@ -161,6 +161,7 @@ abstract class Tabs {
 	 * different place — block attribute, POST body, session, etc.
 	 */
 	protected function get_requested_slug(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: picks which tab to show; nothing is saved.
 		return isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 	}
 

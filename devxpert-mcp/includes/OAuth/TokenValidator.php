@@ -166,10 +166,10 @@ final class TokenValidator {
 		$candidates = array();
 
 		if ( isset( $_SERVER['HTTP_AUTHORIZATION'] ) ) {
-			$candidates[] = (string) $_SERVER['HTTP_AUTHORIZATION'];
+			$candidates[] = sanitize_text_field( wp_unslash( $_SERVER['HTTP_AUTHORIZATION'] ) );
 		}
 		if ( isset( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) ) {
-			$candidates[] = (string) $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+			$candidates[] = sanitize_text_field( wp_unslash( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) );
 		}
 		if ( function_exists( 'apache_request_headers' ) ) {
 			$apache = apache_request_headers();
@@ -273,7 +273,7 @@ final class TokenValidator {
 			return '';
 		}
 
-		$request_uri = (string) $_SERVER['REQUEST_URI'];
+		$request_uri = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 
 		// Build against the site URL. home_url() honours the site's canonical scheme.
 		return home_url( $request_uri );

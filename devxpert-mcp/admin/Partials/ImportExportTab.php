@@ -587,7 +587,7 @@ final class ImportExportTab {
 	 * @return string|\WP_Error
 	 */
 	private function uploaded_contents() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_referer() ran in the caller.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- check_admin_referer() ran in the caller; each field is cast and the path is checked with is_uploaded_file() below.
 		$file = isset( $_FILES['import_file'] ) && is_array( $_FILES['import_file'] ) ? $_FILES['import_file'] : array();
 
 		$error = isset( $file['error'] ) ? (int) $file['error'] : UPLOAD_ERR_NO_FILE;
@@ -843,9 +843,9 @@ final class ImportExportTab {
 	 * @return array<int, array<int, string>>
 	 */
 	private function selection_from_request(): array {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_referer() ran in the caller.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- check_admin_referer() ran in the caller; each id is cast to int and checked below.
 		$ids = isset( $_POST['servers'] ) && is_array( $_POST['servers'] ) ? wp_unslash( $_POST['servers'] ) : array();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- As above.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- As above; each value goes through sanitize_key() and an allowlist below.
 		$blocks = isset( $_POST['blocks'] ) && is_array( $_POST['blocks'] ) ? wp_unslash( $_POST['blocks'] ) : array();
 
 		$selection = array();

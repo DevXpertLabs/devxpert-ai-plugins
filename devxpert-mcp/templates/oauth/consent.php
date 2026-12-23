@@ -147,16 +147,16 @@ nocache_headers();
 		<?php if ( ! empty( $branding['permissions_bullets'] ) ) : ?>
 			<p><strong><?php esc_html_e( 'This will allow:', 'devxpert-mcp' ); ?></strong></p>
 			<ul class="devxpert-mcp-consent__bullets">
-				<?php foreach ( $branding['permissions_bullets'] as $bullet ) : ?>
-					<li><?php echo esc_html( $bullet ); ?></li>
+				<?php foreach ( $branding['permissions_bullets'] as $devxpert_mcp_bullet ) : ?>
+					<li><?php echo esc_html( $devxpert_mcp_bullet ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
 
 		<form method="post" action="<?php echo esc_url( $post_url ); ?>">
 			<?php wp_nonce_field( 'devxpert_mcp_oauth_authorize' ); ?>
-			<?php foreach ( $params as $key => $value ) : ?>
-				<input type="hidden" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( $value ); ?>">
+			<?php foreach ( $params as $devxpert_mcp_key => $devxpert_mcp_value ) : ?>
+				<input type="hidden" name="<?php echo esc_attr( $devxpert_mcp_key ); ?>" value="<?php echo esc_attr( $devxpert_mcp_value ); ?>">
 			<?php endforeach; ?>
 
 			<div class="devxpert-mcp-consent__buttons">

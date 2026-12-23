@@ -348,9 +348,9 @@ final class TokenController {
 	private static function read_client_credentials_from_header(): array {
 		$auth_header = '';
 		if ( isset( $_SERVER['HTTP_AUTHORIZATION'] ) ) {
-			$auth_header = (string) $_SERVER['HTTP_AUTHORIZATION'];
+			$auth_header = sanitize_text_field( wp_unslash( $_SERVER['HTTP_AUTHORIZATION'] ) );
 		} elseif ( isset( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) ) {
-			$auth_header = (string) $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+			$auth_header = sanitize_text_field( wp_unslash( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) );
 		}
 
 		if ( 0 !== stripos( $auth_header, 'Basic ' ) ) {
@@ -373,7 +373,7 @@ final class TokenController {
 	 * @return array<string, string>
 	 */
 	private static function read_body(): array {
-		$content_type = isset( $_SERVER['CONTENT_TYPE'] ) ? strtolower( (string) $_SERVER['CONTENT_TYPE'] ) : '';
+		$content_type = isset( $_SERVER['CONTENT_TYPE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['CONTENT_TYPE'] ) ) ) : '';
 
 		if ( 0 === strpos( $content_type, 'application/json' ) ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Streaming request body from php://input.

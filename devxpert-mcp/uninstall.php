@@ -47,9 +47,9 @@ global $wpdb;
 // invalidates its cache for the namespace. class_exists guards against the
 // "vendor package uninstalled before this plugin" edge case (US5 scenario 3).
 if ( class_exists( '\WPBoilerplate\AccessControl\Database\Rule\RuleQuery' ) ) {
-	$rule_query = new \WPBoilerplate\AccessControl\Database\Rule\RuleQuery( 'mcp' );
-	if ( method_exists( $rule_query, 'purge_namespace' ) ) {
-		$rule_query->purge_namespace( 'devxpert-mcp' );
+	$devxpert_mcp_rule_query = new \WPBoilerplate\AccessControl\Database\Rule\RuleQuery( 'mcp' );
+	if ( method_exists( $devxpert_mcp_rule_query, 'purge_namespace' ) ) {
+		$devxpert_mcp_rule_query->purge_namespace( 'devxpert-mcp' );
 	}
 }
 
@@ -76,7 +76,7 @@ if ( class_exists( '\WPBoilerplate\AccessControl\Database\Rule\RuleQuery' ) ) {
 // The companion's OAuth stack has now been stripped (devxpertco/devxpert-pro#113),
 // so it owns no `devxpert_mcp_connector_%` options and the LIKE-sweep exclusion
 // that protected them is gone — see the note on the sweep below.
-$tables = array(
+$devxpert_mcp_tables = array(
 	$wpdb->prefix . 'devxpert_mcp_servers',
 	$wpdb->prefix . 'devxpert_mcp_cli_auth_logs',
 	$wpdb->prefix . 'mcp_access_control',            // F015 AC rule table (TABLE_SLUG = 'mcp').
@@ -91,9 +91,9 @@ $tables = array(
 	$wpdb->prefix . 'devxpert_mcp_oauth_auth_codes',
 	$wpdb->prefix . 'devxpert_mcp_connector_approved_users',
 );
-foreach ( $tables as $table ) {
+foreach ( $devxpert_mcp_tables as $devxpert_mcp_table ) {
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) );
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $devxpert_mcp_table ) );
 }
 
 // Feature 015 — delete the vendor-owned schema version option. The
@@ -112,15 +112,15 @@ delete_option( 'wpb_ac_mcp_db_version' );
 // key for a table THIS plugin creates (see the DROP list above). Leaving it
 // behind is the B44 failure mode — a table's companion option surviving an
 // uninstall that dropped the table.
-$options = $wpdb->get_col(
+$devxpert_mcp_options = $wpdb->get_col(
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$wpdb->prepare(
 		"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
 		'devxpert_mcp_%'
 	)
 );
-if ( is_array( $options ) ) {
-	foreach ( $options as $option_name ) {
-		delete_option( $option_name );
+if ( is_array( $devxpert_mcp_options ) ) {
+	foreach ( $devxpert_mcp_options as $devxpert_mcp_option_name ) {
+		delete_option( $devxpert_mcp_option_name );
 	}
 }

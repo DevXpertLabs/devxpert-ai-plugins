@@ -291,7 +291,7 @@ final class OAuthRouter {
 	 */
 	private static function request_method(): string {
 		return isset( $_SERVER['REQUEST_METHOD'] )
-			? strtoupper( (string) $_SERVER['REQUEST_METHOD'] )
+			? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) )
 			: 'GET';
 	}
 }
