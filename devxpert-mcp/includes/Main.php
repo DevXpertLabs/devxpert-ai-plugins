@@ -183,7 +183,7 @@ final class Main {
 		$this->define( 'DEVXPERT_MCP_PLUGIN_URL', plugin_dir_url( \DEVXPERT_MCP_PLUGIN_FILE ) );
 		$this->define( 'DEVXPERT_MCP_PLUGIN_NAME_SLUG', 'devxpert-mcp' );
 		$this->define( 'DEVXPERT_MCP_PLUGIN_NAME', 'Devxpert MCP' );
-		$this->define( 'DEVXPERT_MCP_VERSION', '0.4.9' );
+		$this->define( 'DEVXPERT_MCP_VERSION', '0.5.0' );
 	}
 
 	/**

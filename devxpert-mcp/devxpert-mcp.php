@@ -23,7 +23,7 @@ namespace Devxpert_MCP;
  * Plugin Name: Devxpert MCP
  * Plugin URI: https://devxpert.com/
  * Description: WordPress MCP server and admin for MCP Adapter: multiple servers, access control and one-click connectors for Claude, ChatGPT, Gemini, Grok and Cursor.
- * Version: 0.4.9
+ * Version: 0.5.0
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Author: Devxpert

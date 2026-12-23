@@ -4,7 +4,7 @@ Tags: mcp, ai, mcp-adapter, claude, chatgpt
 Requires at least: 6.9
 Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 0.4.9
+Stable tag: 0.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -259,6 +259,9 @@ Support: [devxpert.com](https://devxpert.com/).
 
 == Upgrade Notice ==
 
+= 0.5.0 =
+A new look with a side menu, and the Devxpert screens now open at their own address; old links still work. The advanced features are now free and need no license. No database change and no reconnecting needed.
+
 = 0.4.9 =
 Adds an Import / Export tab for copying a server's settings to another site. No database change, and nothing changes until you import a file. Files never contain credentials, imported servers stay off unless the file enables them, and a restorable snapshot is saved first.
 
@@ -287,6 +290,17 @@ One-click connectors are now free and built in. Load any wp-admin page once afte
 The Devxpert server is recommended again and preselected in Quick Connect. Existing servers are untouched and there is no database change.
 
 == Changelog ==
+
+= 0.5.0 =
+* **New look.** Every Devxpert screen now uses one layout: a side menu, a Home screen and server settings grouped into six sections. Screens share one width, and the setup wizard shows its steps in a list with the buttons fixed at the bottom.
+* **The Devxpert screens have their own address.** They open at `/devxpert-ai/` without the WordPress dashboard around them. All the old admin links still work.
+* **New Devxpert AI role.** It is for people who run your AI connections and should not get the rest of wp-admin. Nobody is given it automatically.
+* **The advanced features are free for everyone.** The license check has been removed. Turn them on or off from the Devxpert screen; their settings are kept while they are off.
+* **No more Google Fonts.** The Notices screen used to load fonts from Google. It now uses fonts already on your computer, so it makes no outside requests.
+* **Safer request handling.** Values read from the request and from server headers are now unslashed and sanitized everywhere.
+* The readme now lists every external service the plugin can contact, and the plugin name is shortened to Devxpert MCP.
+* **Fixed: the setup wizard on sites with plain permalinks.** It showed a "No route was found" error on its first screen, and the link it gave to paste into an AI client opened the home page instead of the server.
+* **Fixed: "Delete all data on uninstall" left temporary data behind.** It now also removes the plugin's transients.
 
 = 0.4.9 =
 * **New: copy a server's setup to another site.** Setting a server up is a dozen small decisions — which tools it serves, which connectors may reach it, whether abilities are all exposed or picked one at a time. Making those decisions twice, once on a staging site and again on the live one, was work done by hand. **Devxpert → Settings → Import / Export** now writes the servers you pick to a `.json` file and reads one back.

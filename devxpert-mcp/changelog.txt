@@ -8,6 +8,17 @@ Releases are also published at:
 https://github.com/devxpertco/devxpert-mcp/releases
 
 
+= 0.5.0 =
+* **New look.** Every Devxpert screen now uses one layout: a side menu, a Home screen and server settings grouped into six sections. Screens share one width, and the setup wizard shows its steps in a list with the buttons fixed at the bottom.
+* **The Devxpert screens have their own address.** They open at `/devxpert-ai/` without the WordPress dashboard around them. All the old admin links still work.
+* **New Devxpert AI role.** It is for people who run your AI connections and should not get the rest of wp-admin. Nobody is given it automatically.
+* **The advanced features are free for everyone.** The license check has been removed. Turn them on or off from the Devxpert screen; their settings are kept while they are off.
+* **No more Google Fonts.** The Notices screen used to load fonts from Google. It now uses fonts already on your computer, so it makes no outside requests.
+* **Safer request handling.** Values read from the request and from server headers are now unslashed and sanitized everywhere.
+* The readme now lists every external service the plugin can contact, and the plugin name is shortened to Devxpert MCP.
+* **Fixed: the setup wizard on sites with plain permalinks.** It showed a "No route was found" error on its first screen, and the link it gave to paste into an AI client opened the home page instead of the server.
+* **Fixed: "Delete all data on uninstall" left temporary data behind.** It now also removes the plugin's transients.
+
 = 0.4.9 =
 * **New: copy a server's setup to another site.** Setting a server up is a dozen small decisions — which tools it serves, which connectors may reach it, whether abilities are all exposed or picked one at a time. Making those decisions twice, once on a staging site and again on the live one, was work done by hand. **Devxpert → Settings → Import / Export** now writes the servers you pick to a `.json` file and reads one back.
 * **Each server chooses what travels.** Every server in the file has its own tick list — Status, Default server message, Tools, Abilities, Access control and Connectors — so you can carry a server's tool selection to another site without touching the access rules already set there. The choice is per server rather than one list for the whole file, which is what keeps "this setting was not exported" different from "this setting was exported as empty". Without that distinction an import would quietly empty the groups you left behind.
