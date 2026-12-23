@@ -53,7 +53,7 @@ final class Category_Registrar {
 			GeoDirectory_Guard::CATEGORY,
 			array(
 				'label'       => GeoDirectory_Guard::CATEGORY_LABEL,
-				'description' => __( 'Abilities for managing a GeoDirectory business directory: listings and their custom fields, categories and tags, reviews and ratings, locations and proximity search, and the pages, tabs and form layout that make up the directory UI. Gated on the GeoDirectory plugin being active.', 'devxpert-pro' ),
+				'description' => __( 'Abilities for managing a GeoDirectory business directory: listings and their custom fields, categories and tags, reviews and ratings, locations and proximity search, and the pages, tabs and form layout that make up the directory UI. Gated on the GeoDirectory plugin being active.', 'devxpert-mcp' ),
 			)
 		);
 	}

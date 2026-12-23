@@ -22,7 +22,7 @@ class PaidMembershipsPro extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'Paid Memberships Pro', 'devxpert-pro' );
+		return __( 'Paid Memberships Pro', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -47,7 +47,7 @@ class PaidMembershipsPro extends AbstractProvider {
 				if ( '' === $name ) {
 					$name = sprintf(
 						/* translators: %d: PMPro level ID */
-						__( 'Level #%d', 'devxpert-pro' ),
+						__( 'Level #%d', 'devxpert-mcp' ),
 						(int) $level->id
 					);
 				}

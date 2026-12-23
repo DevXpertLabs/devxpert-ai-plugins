@@ -48,7 +48,7 @@ final class MailerPress_Pro_Guard {
 	public static function unavailable_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'MailerPress Pro is not active on this site. Install and activate MailerPress Pro to use this ability.', 'devxpert-pro' ),
+			'message'    => __( 'MailerPress Pro is not active on this site. Install and activate MailerPress Pro to use this ability.', 'devxpert-mcp' ),
 			'error_code' => 'mailerpress_pro_unavailable',
 		);
 	}
@@ -72,7 +72,7 @@ final class MailerPress_Pro_Guard {
 
 		return array(
 			'success'    => false,
-			'message'    => __( 'MailerPress Pro ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-pro' ),
+			'message'    => __( 'MailerPress Pro ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-mcp' ),
 			'error_code' => 'mailerpress_pro_ability_exception',
 		);
 	}

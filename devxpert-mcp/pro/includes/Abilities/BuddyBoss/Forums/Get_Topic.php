@@ -31,11 +31,11 @@ final class Get_Topic extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-topic',
-			'slug_label'     => __( 'BuddyBoss Get Topic', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Topic', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-topic',
 			'args'           => array(
-				'label'               => __( 'Get one topic with its replies', 'devxpert-pro' ),
-				'description'         => __( 'Returns a single discussion topic — title, body, forum, author, status, sticky and closed flags — together with its replies in order. The replies carry the ids that manage-reply and the reply moderation actions need, and their count is what restructure-topic reports before a merge, since merging re-parents every reply and cannot be undone. Set include_replies false for the topic alone.', 'devxpert-pro' ),
+				'label'               => __( 'Get one topic with its replies', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a single discussion topic — title, body, forum, author, status, sticky and closed flags — together with its replies in order. The replies carry the ids that manage-reply and the reply moderation actions need, and their count is what restructure-topic reports before a merge, since merging re-parents every reply and cannot be undone. Set include_replies false for the topic alone.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -90,7 +90,7 @@ final class Get_Topic extends Ability_Definition {
 			$topic_id = (int) ( $input['topic_id'] ?? 0 );
 			if ( $topic_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'topic_id is required. Use list-topics to find it.', 'devxpert-pro' ),
+					__( 'topic_id is required. Use list-topics to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_topic_id'
 				);
 			}
@@ -170,7 +170,7 @@ final class Get_Topic extends Ability_Definition {
 			$out['truncated'] = true;
 			$out['warning']   = sprintf(
 				/* translators: 1: replies shown, 2: replies that exist */
-				__( 'Showing %1$d of %2$d replies. Raise reply_limit or page through the reply route to see the rest.', 'devxpert-pro' ),
+				__( 'Showing %1$d of %2$d replies. Raise reply_limit or page through the reply route to see the rest.', 'devxpert-mcp' ),
 				count( $rows ),
 				$total
 			);

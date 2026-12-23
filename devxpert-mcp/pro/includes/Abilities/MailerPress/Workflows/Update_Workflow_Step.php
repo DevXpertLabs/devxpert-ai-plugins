@@ -2,6 +2,24 @@
 /**
  * Ability: mailerpress/update-workflow-step
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes/Abilities/MailerPress/Workflows
+ * @since      0.9.12
+ */
+
+declare( strict_types=1 );
+
+namespace Devxpert_Pro\Includes\Abilities\MailerPress\Workflows;
+
+use Devxpert_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use Devxpert_Pro\Includes\Abilities\MailerPress\MailerPress_Guard;
+use Devxpert_Pro\Includes\Abilities\Support\Workflow_Audience_Refs;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Ability: mailerpress/update-workflow-step
+ *
  * Edits ONE node of a live automation in place — its `settings`,
  * `next_step_id`, `alternative_step_id`, or canvas `position` — touching
  * nothing else.
@@ -36,22 +54,7 @@
  * Scope is deliberately narrow: it cannot add or remove nodes, and cannot
  * change a node's `type` or `key`. Those reshape the graph, and reshaping the
  * graph is exactly when you want the explicitness of `update-workflow`.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes/Abilities/MailerPress/Workflows
- * @since      0.9.12
  */
-
-declare( strict_types=1 );
-
-namespace Devxpert_Pro\Includes\Abilities\MailerPress\Workflows;
-
-use Devxpert_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
-use Devxpert_Pro\Includes\Abilities\MailerPress\MailerPress_Guard;
-use Devxpert_Pro\Includes\Abilities\Support\Workflow_Audience_Refs;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Update_Workflow_Step extends Ability_Definition {
 
 	/**
@@ -65,11 +68,11 @@ final class Update_Workflow_Step extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-workflow-step',
-			'slug_label'     => __( 'Update one MailerPress workflow step', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update one MailerPress workflow step', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-workflow-step',
 			'args'           => array(
-				'label'               => __( 'Update one MailerPress workflow step', 'devxpert-pro' ),
-				'description'         => __( 'Edit a single node of an existing automation in place — its settings, next_step_id, alternative_step_id, or canvas position — leaving every other node untouched. Use this for a wrong delay, a wrong template id, or a mis-wired branch. Unlike a full workflow update it cannot disturb other steps, rebuild branches, or delete automation campaigns, and it preserves subscribers\' in-flight progress. It cannot add or remove nodes, or change a node\'s type or key; use update-workflow for structural changes.', 'devxpert-pro' ),
+				'label'               => __( 'Update one MailerPress workflow step', 'devxpert-mcp' ),
+				'description'         => __( 'Edit a single node of an existing automation in place — its settings, next_step_id, alternative_step_id, or canvas position — leaving every other node untouched. Use this for a wrong delay, a wrong template id, or a mis-wired branch. Unlike a full workflow update it cannot disturb other steps, rebuild branches, or delete automation campaigns, and it preserves subscribers\' in-flight progress. It cannot add or remove nodes, or change a node\'s type or key; use update-workflow for structural changes.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -141,7 +144,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 			if ( $id <= 0 || '' === $step_id ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive workflow id and a non-empty step_id are both required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive workflow id and a non-empty step_id are both required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_step_input',
 				);
 			}
@@ -157,7 +160,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 			if ( ! $has_change ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Nothing to change — supply at least one of settings, next_step_id, alternative_step_id, or position.', 'devxpert-pro' ),
+					'message'    => __( 'Nothing to change — supply at least one of settings, next_step_id, alternative_step_id, or position.', 'devxpert-mcp' ),
 					'error_code' => 'empty_step_patch',
 				);
 			}
@@ -168,7 +171,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %s: fully-qualified class name */
-						__( 'MailerPress is active but %s is not available, so this ability cannot run. The installed MailerPress version may not provide it.', 'devxpert-pro' ),
+						__( 'MailerPress is active but %s is not available, so this ability cannot run. The installed MailerPress version may not provide it.', 'devxpert-mcp' ),
 						$repository
 					),
 					'error_code' => 'mailerpress_api_missing',
@@ -188,7 +191,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: workflow id */
-						__( 'Workflow %d has no steps, or does not exist. Nothing was changed.', 'devxpert-pro' ),
+						__( 'Workflow %d has no steps, or does not exist. Nothing was changed.', 'devxpert-mcp' ),
 						$id
 					),
 					'error_code' => 'workflow_has_no_steps',
@@ -213,7 +216,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: requested step_id, 2: workflow id, 3: comma-separated list of valid step ids */
-						__( 'No step with step_id %1$s exists in workflow %2$d, so nothing was changed. This workflow\'s steps are: %3$s', 'devxpert-pro' ),
+						__( 'No step with step_id %1$s exists in workflow %2$d, so nothing was changed. This workflow\'s steps are: %3$s', 'devxpert-mcp' ),
 						$step_id,
 						$id,
 						implode( ', ', array_filter( $known ) )
@@ -285,7 +288,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: step id, 2: workflow id */
-						__( 'MailerPress reported no rows updated for step %1$s in workflow %2$d. Nothing was changed.', 'devxpert-pro' ),
+						__( 'MailerPress reported no rows updated for step %1$s in workflow %2$d. Nothing was changed.', 'devxpert-mcp' ),
 						$step_id,
 						$id
 					),
@@ -305,7 +308,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'row_id'       => $row_id,
 					'changed_keys' => array_keys( $data ),
 					'steps_total'  => count( $known ),
-					'note'         => __( 'Updated in place — no other step was rewritten, no branch rebuilt, and no campaign affected.', 'devxpert-pro' ),
+					'note'         => __( 'Updated in place — no other step was rewritten, no branch rebuilt, and no campaign affected.', 'devxpert-mcp' ),
 					'normalized'   => $normalized_note,
 				),
 			);
@@ -344,7 +347,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: branch key, 2: step id */
-						__( '%1$s points step %2$s at itself, which would loop forever. Nothing was changed.', 'devxpert-pro' ),
+						__( '%1$s points step %2$s at itself, which would loop forever. Nothing was changed.', 'devxpert-mcp' ),
 						$key,
 						$step_id
 					),
@@ -357,7 +360,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: branch key, 2: target step id, 3: comma-separated valid step ids */
-						__( '%1$s points at %2$s, which is not a step in this workflow. MailerPress would accept this and strand any subscriber who reaches it, so nothing was changed. Valid steps: %3$s', 'devxpert-pro' ),
+						__( '%1$s points at %2$s, which is not a step in this workflow. MailerPress would accept this and strand any subscriber who reaches it, so nothing was changed. Valid steps: %3$s', 'devxpert-mcp' ),
 						$key,
 						$target,
 						implode( ', ', array_filter( $known ) )

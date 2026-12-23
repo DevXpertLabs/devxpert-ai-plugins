@@ -30,11 +30,11 @@ final class Get_User_Points extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-user-achievement-points',
-			'slug_label'     => __( 'LearnDash Get User Points', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get User Points', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-user-achievement-points',
 			'args'           => array(
-				'label'               => __( 'Get a learner\'s LearnDash achievement points', 'devxpert-pro' ),
-				'description'         => __( 'Return a learner\'s achievement points total. This is not just the sum of their badges: the add-on adds any manually granted bonus points and subtracts points already spent buying courses, and this reports the same figure the learner sees. Pass the learner as a user id, login or email.', 'devxpert-pro' ),
+				'label'               => __( 'Get a learner\'s LearnDash achievement points', 'devxpert-mcp' ),
+				'description'         => __( 'Return a learner\'s achievement points total. This is not just the sum of their badges: the add-on adds any manually granted bonus points and subtracts points already spent buying courses, and this reports the same figure the learner sees. Pass the learner as a user id, login or email.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

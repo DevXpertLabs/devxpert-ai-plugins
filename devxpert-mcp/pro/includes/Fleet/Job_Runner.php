@@ -190,7 +190,7 @@ final class Job_Runner {
 			if ( null === $site ) {
 				$job->abandon(
 					$row,
-					__( 'This site was disconnected from the fleet while the job was running, so the rest of it was not applied here.', 'devxpert-pro' )
+					__( 'This site was disconnected from the fleet while the job was running, so the rest of it was not applied here.', 'devxpert-mcp' )
 				);
 
 				continue;
@@ -243,7 +243,7 @@ final class Job_Runner {
 		// show a clean result where there is an unusable one.
 		$note = empty( $result['unreadable'] )
 			? ''
-			: __( 'The site answered and the answer could not be read — usually a PHP notice or database error printed into the response.', 'devxpert-pro' );
+			: __( 'The site answered and the answer could not be read — usually a PHP notice or database error printed into the response.', 'devxpert-mcp' );
 
 		$job->record( $row, Job::SITE_DONE, $result['result'] ?? null, $note );
 	}
@@ -294,7 +294,7 @@ final class Job_Runner {
 			// assistant looking in the wrong place.
 			$out['note'] = sprintf(
 				/* translators: 1: sites done so far, 2: total sites, 3: sites left, 4: the attempt cap. */
-				__( '%1$d of %2$d sites are done, %3$d still to do. Call again with the "resume" arguments exactly as given. A site that is already done is never contacted again, and one that failed gets up to %4$d attempts in total — so carrying on cannot apply anything twice.', 'devxpert-pro' ),
+				__( '%1$d of %2$d sites are done, %3$d still to do. Call again with the "resume" arguments exactly as given. A site that is already done is never contacted again, and one that failed gets up to %4$d attempts in total — so carrying on cannot apply anything twice.', 'devxpert-mcp' ),
 				$progress['done'],
 				$progress['total'],
 				$progress['remaining'],
@@ -307,7 +307,7 @@ final class Job_Runner {
 		if ( $progress['stalled'] > 0 ) {
 			$out['note'] = sprintf(
 				/* translators: 1: how many sites, 2: the attempt cap. */
-				__( '%1$d sites were tried %2$d times without success, so the job stopped there. Each is listed with its own error — they need looking at rather than asking again.', 'devxpert-pro' ),
+				__( '%1$d sites were tried %2$d times without success, so the job stopped there. Each is listed with its own error — they need looking at rather than asking again.', 'devxpert-mcp' ),
 				$progress['stalled'],
 				Job::MAX_ATTEMPTS
 			);

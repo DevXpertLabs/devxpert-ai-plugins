@@ -27,11 +27,11 @@ final class Update_Embed_Key extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-embed-key',
-			'slug_label'     => __( 'Update a MailerPress Pro embed API key', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update a MailerPress Pro embed API key', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/update-embed-key',
 			'args'           => array(
-				'label'               => __( 'Update a MailerPress Pro embed API key', 'devxpert-pro' ),
-				'description'         => __( 'Update the metadata of an existing embed API key. Cannot re-issue the raw key value.', 'devxpert-pro' ),
+				'label'               => __( 'Update a MailerPress Pro embed API key', 'devxpert-mcp' ),
+				'description'         => __( 'Update the metadata of an existing embed API key. Cannot re-issue the raw key value.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -76,7 +76,7 @@ final class Update_Embed_Key extends Ability_Definition {
 			return MailerPress_Pro_Guard::unavailable_envelope();
 		}
 		try {
-			$id = (int) ( $input['id'] ?? 0 ); if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive embed key id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_embed_key_id' ); }
+			$id = (int) ( $input['id'] ?? 0 ); if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive embed key id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_embed_key_id' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'PUT', 'embed/keys/' . $id, array( 'name' => (string) ( $input['name'] ?? '' ), 'allowed_domain' => (string) ( $input['allowed_domain'] ?? '' ), 'rate_limit_requests' => (int) ( $input['rate_limit_requests'] ?? 5 ), 'rate_limit_window' => (int) ( $input['rate_limit_window'] ?? 60 ), 'notes' => (string) ( $input['notes'] ?? '' ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

@@ -36,11 +36,11 @@ final class Create_Campaign extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-campaign',
-			'slug_label'     => __( 'MailerPress Create Campaign', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Create Campaign', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-campaign',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress campaign', 'devxpert-pro' ),
-				'description'         => __( 'Create a new MailerPress campaign (starts in `draft` status). `title` is required. Optional `campaign_type` chooses the campaign kind (newsletter / automated / wp_email / wc_email / confirm_email). Rich content goes under `meta.json` (block tree) and `meta.emailConfig` (subject, email_type). To later render content into the campaign, follow up with mailerpress/save-campaign-content once shipped.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress campaign', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new MailerPress campaign (starts in `draft` status). `title` is required. Optional `campaign_type` chooses the campaign kind (newsletter / automated / wp_email / wc_email / confirm_email). Rich content goes under `meta.json` (block tree) and `meta.emailConfig` (subject, email_type). To later render content into the campaign, follow up with mailerpress/save-campaign-content once shipped.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -107,7 +107,7 @@ final class Create_Campaign extends Ability_Definition {
 			if ( '' === $title ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A non-empty campaign title is required.', 'devxpert-pro' ),
+					'message'    => __( 'A non-empty campaign title is required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_campaign_title',
 				);
 			}

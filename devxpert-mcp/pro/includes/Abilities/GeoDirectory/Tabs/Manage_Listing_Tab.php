@@ -37,11 +37,11 @@ final class Manage_Listing_Tab extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-listing-tab',
-			'slug_label'     => __( 'GeoDirectory Manage Listing Tab', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Manage Listing Tab', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/manage-listing-tab',
 			'args'           => array(
-				'label'               => __( 'Create, update, or reorder a GeoDirectory listing tab', 'devxpert-pro' ),
-				'description'         => __( 'Manage the tabs on a single listing page. action=create adds a tab, action=update edits one by id, action=reorder sets the display order of all tabs at once. Call geodirectory/list-listing-tabs first to get current ids and ordering. Deleting a tab is a separate ability.', 'devxpert-pro' ),
+				'label'               => __( 'Create, update, or reorder a GeoDirectory listing tab', 'devxpert-mcp' ),
+				'description'         => __( 'Manage the tabs on a single listing page. action=create adds a tab, action=update edits one by id, action=reorder sets the display order of all tabs at once. Call geodirectory/list-listing-tabs first to get current ids and ordering. Deleting a tab is a separate ability.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -164,7 +164,7 @@ final class Manage_Listing_Tab extends Ability_Definition {
 
 			return array(
 				'success'    => false,
-				'message'    => __( 'action must be one of: create, update, reorder.', 'devxpert-pro' ),
+				'message'    => __( 'action must be one of: create, update, reorder.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_invalid_action',
 			);
 		} catch ( \Throwable $e ) {
@@ -187,7 +187,7 @@ final class Manage_Listing_Tab extends Ability_Definition {
 		if ( ! $is_create && $id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=update requires the id of an existing tab. Call geodirectory/list-listing-tabs to find it.', 'devxpert-pro' ),
+				'message'    => __( 'action=update requires the id of an existing tab. Call geodirectory/list-listing-tabs to find it.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_tab_id',
 			);
 		}
@@ -198,7 +198,7 @@ final class Manage_Listing_Tab extends Ability_Definition {
 		if ( $is_create && ( '' === $tab_type || '' === $tab_name ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=create requires both tab_name and tab_type.', 'devxpert-pro' ),
+				'message'    => __( 'action=create requires both tab_name and tab_type.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_tab_fields',
 			);
 		}
@@ -273,7 +273,7 @@ final class Manage_Listing_Tab extends Ability_Definition {
 		if ( ! is_array( $order ) || array() === $order ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'action=reorder requires a non-empty `order` array.', 'devxpert-pro' ),
+				'message'    => __( 'action=reorder requires a non-empty `order` array.', 'devxpert-mcp' ),
 				'error_code' => 'geodirectory_missing_order',
 			);
 		}
@@ -289,7 +289,7 @@ final class Manage_Listing_Tab extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: 1: number of tabs supplied, 2: number of tabs that exist */
-					__( 'Reorder needs the complete tab list: %1$d supplied but this listing type has %2$d tabs. Position in the array becomes the new sort order, so omitting a tab would silently move it. Call geodirectory/list-listing-tabs and send them all.', 'devxpert-pro' ),
+					__( 'Reorder needs the complete tab list: %1$d supplied but this listing type has %2$d tabs. Position in the array becomes the new sort order, so omitting a tab would silently move it. Call geodirectory/list-listing-tabs and send them all.', 'devxpert-mcp' ),
 					count( $order ),
 					$expected
 				),
@@ -304,7 +304,7 @@ final class Manage_Listing_Tab extends Ability_Definition {
 			if ( $tab_id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Every entry in `order` needs a positive tab id.', 'devxpert-pro' ),
+					'message'    => __( 'Every entry in `order` needs a positive tab id.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_order_entry',
 				);
 			}

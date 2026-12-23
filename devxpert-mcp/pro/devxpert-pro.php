@@ -23,9 +23,6 @@ if ( defined( 'DEVXPERT_PRO_PLUGIN_FILE' ) ) {
 	return;
 }
 
-// Licence stub (`devxpert_pro()`): every feature is enabled.
-require_once __DIR__ . '/includes/freemius-init.php';
-
 define( 'DEVXPERT_PRO_PLUGIN_FILE', __FILE__ );
 
 /**

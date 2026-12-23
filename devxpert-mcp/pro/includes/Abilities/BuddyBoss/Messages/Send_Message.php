@@ -37,11 +37,11 @@ final class Send_Message extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'send-message',
-			'slug_label'     => __( 'BuddyBoss Send Message', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Send Message', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/send-message',
 			'args'           => array(
-				'label'               => __( 'Send a private message or reply to a thread', 'devxpert-pro' ),
-				'description'         => __( 'Sends a private message. Pass recipients to start a new thread, or thread_id to reply to an existing one. THIS CANNOT BE UNDONE: the message lands in real inboxes and usually sends email, and deleting the thread later removes it from the sender\'s view but not from the recipients\'. sender_id makes the message appear to come from that member with nothing to indicate an administrator wrote it — use it deliberately, and note the response always reports who it was attributed to. Use search-recipients to resolve names to ids before sending.', 'devxpert-pro' ),
+				'label'               => __( 'Send a private message or reply to a thread', 'devxpert-mcp' ),
+				'description'         => __( 'Sends a private message. Pass recipients to start a new thread, or thread_id to reply to an existing one. THIS CANNOT BE UNDONE: the message lands in real inboxes and usually sends email, and deleting the thread later removes it from the sender\'s view but not from the recipients\'. sender_id makes the message appear to come from that member with nothing to indicate an administrator wrote it — use it deliberately, and note the response always reports who it was attributed to. Use search-recipients to resolve names to ids before sending.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -102,7 +102,7 @@ final class Send_Message extends Ability_Definition {
 
 			if ( '' === trim( $message ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'message is required and cannot be empty.', 'devxpert-pro' ),
+					__( 'message is required and cannot be empty.', 'devxpert-mcp' ),
 					'devxpert_missing_message'
 				);
 			}
@@ -112,7 +112,7 @@ final class Send_Message extends Ability_Definition {
 
 			if ( $thread_id <= 0 && empty( $recipients ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Pass recipients to start a new thread, or thread_id to reply to one.', 'devxpert-pro' ),
+					__( 'Pass recipients to start a new thread, or thread_id to reply to one.', 'devxpert-mcp' ),
 					'devxpert_missing_target'
 				);
 			}
@@ -159,8 +159,8 @@ final class Send_Message extends Ability_Definition {
 					// single most consequential thing about this call.
 					'attributed_to' => $attributed,
 					'note'          => $sender_id > 0
-						? __( 'This message was attributed to another member. Recipients see it as coming from them, with nothing indicating it was sent by an administrator.', 'devxpert-pro' )
-						: __( 'Delivered. It cannot be unsent; deleting the thread later will not remove it from the recipients\' inboxes or their email.', 'devxpert-pro' ),
+						? __( 'This message was attributed to another member. Recipients see it as coming from them, with nothing indicating it was sent by an administrator.', 'devxpert-mcp' )
+						: __( 'Delivered. It cannot be unsent; deleting the thread later will not remove it from the recipients\' inboxes or their email.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

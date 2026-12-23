@@ -28,11 +28,11 @@ final class Get_Dashboard_Campaigns extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-dashboard-campaigns',
-			'slug_label'     => __( 'Get MailerPress dashboard campaign-count series', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress dashboard campaign-count series', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-dashboard-campaigns',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress dashboard campaign-count series', 'devxpert-pro' ),
-				'description'         => __( 'Campaign-count time-series for the past `interval` days (default 30). Powers the campaigns-per-day chart on the MailerPress admin dashboard. Returns a per-day bucketed list.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress dashboard campaign-count series', 'devxpert-mcp' ),
+				'description'         => __( 'Campaign-count time-series for the past `interval` days (default 30). Powers the campaigns-per-day chart on the MailerPress admin dashboard. Returns a per-day bucketed list.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

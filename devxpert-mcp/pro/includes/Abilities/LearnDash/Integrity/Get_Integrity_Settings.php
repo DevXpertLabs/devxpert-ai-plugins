@@ -31,11 +31,11 @@ final class Get_Integrity_Settings extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-integrity-settings',
-			'slug_label'     => __( 'LearnDash Get Integrity Settings', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Integrity Settings', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-integrity-settings',
 			'args'           => array(
-				'label'               => __( 'Get the LearnDash Integrity content-protection settings', 'devxpert-pro' ),
-				'description'         => __( 'Read the LearnDash Integrity settings — the content-theft protections such as disabling right-click, text selection, copy and print on course content. Keys absent from the response are simply unset and fall back to the add-on\'s own defaults; they are not reported as disabled, because those are different things.', 'devxpert-pro' ),
+				'label'               => __( 'Get the LearnDash Integrity content-protection settings', 'devxpert-mcp' ),
+				'description'         => __( 'Read the LearnDash Integrity settings — the content-theft protections such as disabling right-click, text selection, copy and print on course content. Keys absent from the response are simply unset and fall back to the add-on\'s own defaults; they are not reported as disabled, because those are different things.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -79,7 +79,7 @@ final class Get_Integrity_Settings extends Ability_Definition {
 				array(
 					'option'   => LearnDash_Guard::INTEGRITY_OPTION,
 					'settings' => is_array( $settings ) ? $settings : array(),
-					'note'     => __( 'Keys not present are unset and use the add-on\'s defaults, which is not the same as being switched off.', 'devxpert-pro' ),
+					'note'     => __( 'Keys not present are unset and use the add-on\'s defaults, which is not the same as being switched off.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

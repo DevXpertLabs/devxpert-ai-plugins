@@ -2,6 +2,24 @@
 /**
  * Data-only base for the user-accessible MCP servers primitive.
  *
+ * @package      Devxpert_Pro
+ * @subpackage   Includes\McpEmbeds\UserServers
+ * @since        0.11.0
+ * @experimental May change without notice before 1.0.0.
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Pro\Includes\McpEmbeds\UserServers;
+
+use Devxpert_Pro\Includes\McpEmbeds\Dto_Source;
+use Devxpert_Pro\Includes\McpEmbeds\Transports\Abstract_Embed_Transport;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Data-only base for the user-accessible MCP servers primitive.
+ *
  * Answers one question: which MCP servers can this user actually reach, and
  * which connection methods are published on each? It enumerates every server
  * the user passes mcp-manager's access-control gate for, whose Embeds master
@@ -62,22 +80,7 @@
  * `final abstract` is a contradiction. The `final class` guidance for public
  * `@experimental` classes targets consumed renderers, not extension bases —
  * same precedent the host used for its own abstract renderer base.
- *
- * @package      Devxpert_Pro
- * @subpackage   Includes\McpEmbeds\UserServers
- * @since        0.11.0
- * @experimental May change without notice before 1.0.0.
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Pro\Includes\McpEmbeds\UserServers;
-
-use Devxpert_Pro\Includes\McpEmbeds\Dto_Source;
-use Devxpert_Pro\Includes\McpEmbeds\Transports\Abstract_Embed_Transport;
-
-defined( 'ABSPATH' ) || exit;
-
 abstract class Abstract_User_Servers_Renderer {
 
 	/**

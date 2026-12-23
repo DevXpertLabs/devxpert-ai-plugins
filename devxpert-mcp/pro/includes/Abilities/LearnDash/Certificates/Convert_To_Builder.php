@@ -34,11 +34,11 @@ final class Convert_To_Builder extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'convert-certificate-to-builder',
-			'slug_label'     => __( 'LearnDash Convert To Builder', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Convert To Builder', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/convert-certificate-to-builder',
 			'args'           => array(
-				'label'               => __( 'Convert a legacy LearnDash certificate to the builder (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Convert a legacy certificate template to a Certificate Builder one. DESTRUCTIVE: the entire legacy body is replaced by an empty builder template. The old content is backed up to the ld_certificate_builder_old_content meta first, which is the only way to recover it, so requires confirm_title to match the template. A background image is needed for the result to be viewable — pass background_attachment_id, or set one afterwards with manage-certificate-template. Already-converted templates are refused rather than re-emptied.', 'devxpert-pro' ),
+				'label'               => __( 'Convert a legacy LearnDash certificate to the builder (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Convert a legacy certificate template to a Certificate Builder one. DESTRUCTIVE: the entire legacy body is replaced by an empty builder template. The old content is backed up to the ld_certificate_builder_old_content meta first, which is the only way to recover it, so requires confirm_title to match the template. A background image is needed for the result to be viewable — pass background_attachment_id, or set one afterwards with manage-certificate-template. Already-converted templates are refused rather than re-emptied.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -111,7 +111,7 @@ final class Convert_To_Builder extends Ability_Definition {
 
 			if ( LearnDash_Guard::is_builder_certificate( $post ) ) {
 				return LearnDash_Guard::failure(
-					__( 'This template is already a Certificate Builder template. Converting again would replace its current body with an empty one. Nothing was changed.', 'devxpert-pro' ),
+					__( 'This template is already a Certificate Builder template. Converting again would replace its current body with an empty one. Nothing was changed.', 'devxpert-mcp' ),
 					'learndash_already_builder'
 				);
 			}
@@ -130,7 +130,7 @@ final class Convert_To_Builder extends Ability_Definition {
 					return LearnDash_Guard::failure(
 						sprintf(
 							/* translators: %d: submitted attachment id */
-							__( '%d is not a media library attachment. Nothing was changed.', 'devxpert-pro' ),
+							__( '%d is not a media library attachment. Nothing was changed.', 'devxpert-mcp' ),
 							$attachment_id
 						),
 						'learndash_invalid_attachment'
@@ -170,7 +170,7 @@ final class Convert_To_Builder extends Ability_Definition {
 
 			if ( $attachment_id <= 0 ) {
 				$data['warnings'] = array(
-					__( 'No background image was set, so this template cannot be viewed until one is added with manage-certificate-template.', 'devxpert-pro' ),
+					__( 'No background image was set, so this template cannot be viewed until one is added with manage-certificate-template.', 'devxpert-mcp' ),
 				);
 			}
 

@@ -36,11 +36,11 @@ final class Get_User_Certificate_Links extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-user-certificate-links',
-			'slug_label'     => __( 'LearnDash Get User Certificate Links', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get User Certificate Links', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-user-certificate-links',
 			'args'           => array(
-				'label'               => __( 'List the certificates a LearnDash learner has earned', 'devxpert-pro' ),
-				'description'         => __( 'List the certificate links a learner has earned across their courses, quizzes and groups. LearnDash does not store issued certificates anywhere — each is generated on demand from a signed link that only exists once the learner has completed the work — so this computes them. Note the links are signed for the CURRENT user, so a link generated on someone else\'s behalf may not validate when they open it; use it to confirm a certificate exists rather than as a URL to hand out.', 'devxpert-pro' ),
+				'label'               => __( 'List the certificates a LearnDash learner has earned', 'devxpert-mcp' ),
+				'description'         => __( 'List the certificate links a learner has earned across their courses, quizzes and groups. LearnDash does not store issued certificates anywhere — each is generated on demand from a signed link that only exists once the learner has completed the work — so this computes them. Note the links are signed for the CURRENT user, so a link generated on someone else\'s behalf may not validate when they open it; use it to confirm a certificate exists rather than as a URL to hand out.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -152,7 +152,7 @@ final class Get_User_Certificate_Links extends Ability_Definition {
 					'user'         => LearnDash_Guard::summarize_user( $user ),
 					'certificates' => $rows,
 					'total'        => count( $rows ),
-					'note'         => __( 'Links are signed for the current user. Treat them as confirmation that a certificate exists rather than as URLs to send to the learner.', 'devxpert-pro' ),
+					'note'         => __( 'Links are signed for the current user. Treat them as confirmation that a certificate exists rather than as URLs to send to the learner.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

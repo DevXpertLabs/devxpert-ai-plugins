@@ -3,7 +3,7 @@
  * QuickSetupPage — full-screen "Install Devxpert MCP" wizard.
  *
  * Feature 012: when the operator lands on `?page=devxpert-pro-setup` (via the
- * post-license redirect in ActivationRedirect), this class:
+ * one-shot redirect in ActivationRedirect), this class:
  *
  *   1. Registers a hidden admin page under the Devxpert parent (no submenu
  *      row rendered — the page is reachable only via the redirect or a
@@ -21,7 +21,7 @@
  * routes through `maybe_handle_dismiss()`, setting
  * `devxpert_pro_setup_wizard_dismissed` and redirecting to plugins.php.
  *
- * If mcp-manager is already active or the license is not active, we render a
+ * If mcp-manager is already active, we render a
  * short "you're done" panel instead of the install card — the user got here by
  * a stale bookmark or a race, and we don't want to prompt them for a
  * dependency they already have.
@@ -77,8 +77,8 @@ final class QuickSetupPage {
 	public function register_page(): void {
 		add_submenu_page(
 			'', // Hidden — no parent slug means no menu row.
-			esc_html__( 'Devxpert Pro — Quick Connect', 'devxpert-pro' ),
-			esc_html__( 'Devxpert Pro — Quick Connect', 'devxpert-pro' ),
+			esc_html__( 'Devxpert — Quick Connect', 'devxpert-mcp' ),
+			esc_html__( 'Devxpert — Quick Connect', 'devxpert-mcp' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render' )
@@ -149,7 +149,7 @@ final class QuickSetupPage {
 	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to access this page.', 'devxpert-pro' ) );
+			wp_die( esc_html__( 'You are not allowed to access this page.', 'devxpert-mcp' ) );
 		}
 
 		// The wizard is being delivered right now — this, not the redirect
@@ -188,7 +188,7 @@ final class QuickSetupPage {
 
 		?>
 		<div class="devxpert-pro-quick-setup-wrap">
-			<div class="qs__progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="1" aria-label="<?php esc_attr_e( 'Wizard progress', 'devxpert-pro' ); ?>">
+			<div class="qs__progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="1" aria-label="<?php esc_attr_e( 'Wizard progress', 'devxpert-mcp' ); ?>">
 				<span class="qs__progress-fill" style="width: 100%;"></span>
 			</div>
 
@@ -199,12 +199,12 @@ final class QuickSetupPage {
 						src="<?php echo esc_url( plugins_url( 'admin/Partials/QuickSetup/icon.svg', \DEVXPERT_PRO_PLUGIN_FILE ) ); ?>"
 						width="32"
 						height="32"
-						alt="<?php esc_attr_e( 'Devxpert', 'devxpert-pro' ); ?>"
+						alt="<?php esc_attr_e( 'Devxpert', 'devxpert-mcp' ); ?>"
 					/>
 				</span>
-				<span class="qs__header-title"><?php esc_html_e( 'Quick Connect', 'devxpert-pro' ); ?></span>
+				<span class="qs__header-title"><?php esc_html_e( 'Quick Connect', 'devxpert-mcp' ); ?></span>
 				<a class="qs__header-exit" href="<?php echo esc_url( $dismiss_url ); ?>">
-					<?php esc_html_e( 'Exit setup', 'devxpert-pro' ); ?>
+					<?php esc_html_e( 'Exit setup', 'devxpert-mcp' ); ?>
 				</a>
 			</header>
 
@@ -212,14 +212,14 @@ final class QuickSetupPage {
 				<?php if ( $is_active ) : ?>
 					<div class="qs__gate-card">
 						<h2 class="qs__step-title">
-							<?php esc_html_e( 'You’re all set.', 'devxpert-pro' ); ?>
+							<?php esc_html_e( 'You’re all set.', 'devxpert-mcp' ); ?>
 						</h2>
 						<p class="qs__gate-copy">
-							<?php esc_html_e( 'Devxpert MCP is active. Head to the Plugins list to continue.', 'devxpert-pro' ); ?>
+							<?php esc_html_e( 'Devxpert MCP is active. Head to the Plugins list to continue.', 'devxpert-mcp' ); ?>
 						</p>
 						<div class="qs__gate-actions">
 							<a class="qs-btn" href="<?php echo esc_url( $plugins_url ); ?>">
-								<?php esc_html_e( 'Go to Plugins', 'devxpert-pro' ); ?>
+								<?php esc_html_e( 'Go to Plugins', 'devxpert-mcp' ); ?>
 							</a>
 						</div>
 					</div>
@@ -237,7 +237,7 @@ final class QuickSetupPage {
 							<?php
 							printf(
 								/* translators: %s: Devxpert wordmark rendered inline. */
-								esc_html__( 'Install %s MCP Manager', 'devxpert-pro' ),
+								esc_html__( 'Install %s MCP Manager', 'devxpert-mcp' ),
 								'<span class="qs__brand-mark qs__brand-mark--inline"><span class="qs__brand-mark__across">Across</span><span class="qs__brand-mark__ai">AI</span></span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup, no user input.
 							);
 							?>
@@ -245,40 +245,40 @@ final class QuickSetupPage {
 
 						<div class="qs__gate-categories">
 							<ul class="qs__gate-bullets qs__gate-bullets--grid">
-								<li><?php esc_html_e( 'Claude', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'ChatGPT', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'Cursor', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'Gemini', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'Grok', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'OAuth 2.1 server', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'DCR + CIMD clients', 'devxpert-pro' ); ?></li>
-								<li><?php esc_html_e( 'Approved-user gating', 'devxpert-pro' ); ?></li>
+								<li><?php esc_html_e( 'Claude', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'ChatGPT', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'Cursor', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'Gemini', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'Grok', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'OAuth 2.1 server', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'DCR + CIMD clients', 'devxpert-mcp' ); ?></li>
+								<li><?php esc_html_e( 'Approved-user gating', 'devxpert-mcp' ); ?></li>
 							</ul>
 						</div>
 
 						<div class="qs__gate-actions">
 							<a class="qs-btn qs-btn--secondary" href="<?php echo esc_url( self::MCPM_WP_ORG_URL ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php esc_html_e( 'View on WordPress.org ↗', 'devxpert-pro' ); ?>
+								<?php esc_html_e( 'View on WordPress.org ↗', 'devxpert-mcp' ); ?>
 							</a>
 						</div>
 					</div>
 
 					<div class="qs__notice qs__notice--info">
-						<?php esc_html_e( 'Devxpert Pro needs Devxpert MCP to work. Pro adds the connectors listed above to MCP Manager. Install MCP Manager to start using them.', 'devxpert-pro' ); ?>
+						<?php esc_html_e( 'The advanced features need Devxpert MCP to work. They add the connectors listed above. Install Devxpert MCP to start using them.', 'devxpert-mcp' ); ?>
 					</div>
 
 					<div class="qs__footer">
 						<?php if ( $installed && $can_activate ) : ?>
 							<a class="qs-btn" href="<?php echo esc_url( $activate_url ); ?>">
-								<?php esc_html_e( 'Activate & Continue', 'devxpert-pro' ); ?>
+								<?php esc_html_e( 'Activate & Continue', 'devxpert-mcp' ); ?>
 							</a>
 						<?php elseif ( ! $installed && $can_install ) : ?>
 							<a class="qs-btn" href="<?php echo esc_url( $install_url ); ?>">
-								<?php esc_html_e( 'Install & Continue', 'devxpert-pro' ); ?>
+								<?php esc_html_e( 'Install & Continue', 'devxpert-mcp' ); ?>
 							</a>
 						<?php else : ?>
 							<span class="qs-btn qs-btn--disabled" aria-disabled="true">
-								<?php esc_html_e( 'Ask a site administrator', 'devxpert-pro' ); ?>
+								<?php esc_html_e( 'Ask a site administrator', 'devxpert-mcp' ); ?>
 							</span>
 						<?php endif; ?>
 					</div>
@@ -294,9 +294,8 @@ final class QuickSetupPage {
 	 * The wizard is a full-page takeover, but the CSS only hides WP's own
 	 * chrome (adminbar, menu, footer) — notices render inside `#wpbody-content`
 	 * and land on top of the card. In this flow that is not a rare collision:
-	 * the wizard fires on the first page view after the licence goes active,
-	 * so Freemius's sticky "your account was successfully activated" banner is
-	 * always there, and any other plugin's notices pile on behind it.
+	 * the wizard fires on the first page view after activation, so other
+	 * plugins' notices pile on behind it.
 	 *
 	 * `in_admin_header` runs after WordPress has built the notice queue and
 	 * before it renders, which is the one point where clearing it works.

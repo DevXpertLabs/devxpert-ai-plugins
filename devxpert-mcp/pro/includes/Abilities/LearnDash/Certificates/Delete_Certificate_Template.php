@@ -31,11 +31,11 @@ final class Delete_Certificate_Template extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-certificate-template',
-			'slug_label'     => __( 'LearnDash Delete Certificate Template', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Delete Certificate Template', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-certificate-template',
 			'args'           => array(
-				'label'               => __( 'Delete a LearnDash certificate template (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete a certificate template. DESTRUCTIVE. Requires confirm_title to exactly match the template\'s current title. If any course, quiz or group still uses it, they are left with a dangling reference and their learners silently stop getting certificates — LearnDash neither cleans this up nor warns — so that case additionally requires confirm_orphan_references=true, and the response lists exactly what was affected. Prefer force=false, which trashes the template and is reversible.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a LearnDash certificate template (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a certificate template. DESTRUCTIVE. Requires confirm_title to exactly match the template\'s current title. If any course, quiz or group still uses it, they are left with a dangling reference and their learners silently stop getting certificates — LearnDash neither cleans this up nor warns — so that case additionally requires confirm_orphan_references=true, and the response lists exactly what was affected. Prefer force=false, which trashes the template and is reversible.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -118,7 +118,7 @@ final class Delete_Certificate_Template extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: %d: number of courses, quizzes and groups referencing the template */
-						__( 'This template is still assigned to %d course(s), quiz(zes) or group(s). Deleting it leaves them pointing at nothing and their learners silently stop receiving certificates. Pass confirm_orphan_references=true to proceed. Nothing was deleted.', 'devxpert-pro' ),
+						__( 'This template is still assigned to %d course(s), quiz(zes) or group(s). Deleting it leaves them pointing at nothing and their learners silently stop receiving certificates. Pass confirm_orphan_references=true to proceed. Nothing was deleted.', 'devxpert-mcp' ),
 						$count
 					),
 					'learndash_orphan_references_unconfirmed'
@@ -132,7 +132,7 @@ final class Delete_Certificate_Template extends Ability_Definition {
 
 			if ( ! $deleted ) {
 				return LearnDash_Guard::failure(
-					__( 'WordPress refused to delete the certificate template. It may already be gone, or a plugin blocked the deletion.', 'devxpert-pro' ),
+					__( 'WordPress refused to delete the certificate template. It may already be gone, or a plugin blocked the deletion.', 'devxpert-mcp' ),
 					'learndash_delete_failed'
 				);
 			}

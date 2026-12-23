@@ -29,11 +29,11 @@ final class Get_Notification extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-notification',
-			'slug_label'     => __( 'LearnDash Get Notification', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Notification', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-notification',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash notification email', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single notification: its subject, raw email body including any LearnDash merge shortcodes, the trigger that fires it, recipient, scope and send delay. The body is returned unrendered so the shortcodes are visible and can be preserved when editing.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash notification email', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single notification: its subject, raw email body including any LearnDash merge shortcodes, the trigger that fires it, recipient, scope and send delay. The body is returned unrendered so the shortcodes are visible and can be preserved when editing.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

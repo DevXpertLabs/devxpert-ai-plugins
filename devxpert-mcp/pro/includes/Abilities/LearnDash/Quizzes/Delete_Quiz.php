@@ -33,11 +33,11 @@ final class Delete_Quiz extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-quiz',
-			'slug_label'     => __( 'LearnDash Delete Quiz (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Delete Quiz (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-quiz',
 			'args'           => array(
-				'label'               => __( 'Delete a LearnDash quiz (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete or trash a quiz. DESTRUCTIVE. Requires confirm_title to exactly match the quiz\'s current title. Its questions and any recorded attempts are NOT deleted by this — LearnDash stores them against the linked ProQuiz record — and the quiz is removed from every course outline that contained it; the response lists the affected course ids. Prefer force=false, which trashes the quiz and is reversible. To remove a quiz from one course without deleting it, use detach-step instead.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a LearnDash quiz (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete or trash a quiz. DESTRUCTIVE. Requires confirm_title to exactly match the quiz\'s current title. Its questions and any recorded attempts are NOT deleted by this — LearnDash stores them against the linked ProQuiz record — and the quiz is removed from every course outline that contained it; the response lists the affected course ids. Prefer force=false, which trashes the quiz and is reversible. To remove a quiz from one course without deleting it, use detach-step instead.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

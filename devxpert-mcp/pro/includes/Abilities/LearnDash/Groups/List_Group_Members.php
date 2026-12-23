@@ -29,11 +29,11 @@ final class List_Group_Members extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-group-members',
-			'slug_label'     => __( 'LearnDash List Group Members', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Group Members', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-group-members',
 			'args'           => array(
-				'label'               => __( 'List the members of a LearnDash group', 'devxpert-pro' ),
-				'description'         => __( 'List the learners who belong to a group. Membership is what makes a group\'s courses reachable, so these are the people who would lose access if the group were deleted or its courses changed. Use list-group-leaders for the people who manage it instead.', 'devxpert-pro' ),
+				'label'               => __( 'List the members of a LearnDash group', 'devxpert-mcp' ),
+				'description'         => __( 'List the learners who belong to a group. Membership is what makes a group\'s courses reachable, so these are the people who would lose access if the group were deleted or its courses changed. Use list-group-leaders for the people who manage it instead.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -52,11 +52,11 @@ final class Update_Listing extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-listing',
-			'slug_label'     => __( 'GeoDirectory Update Listing', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Update Listing', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/update-listing',
 			'args'           => array(
-				'label'               => __( 'Update a GeoDirectory listing', 'devxpert-pro' ),
-				'description'         => __( 'Update an existing listing. Only the keys you supply are changed; omitted fields are left as-is. Pass site-defined custom fields in the `fields` object keyed by each field\'s `name` (htmlvar_name) — call geodirectory/list-listing-fields to see them. Note that images are write-as-string, read-as-object, so you cannot feed a get-listing response straight back in.', 'devxpert-pro' ),
+				'label'               => __( 'Update a GeoDirectory listing', 'devxpert-mcp' ),
+				'description'         => __( 'Update an existing listing. Only the keys you supply are changed; omitted fields are left as-is. Pass site-defined custom fields in the `fields` object keyed by each field\'s `name` (htmlvar_name) — call geodirectory/list-listing-fields to see them. Note that images are write-as-string, read-as-object, so you cannot feed a get-listing response straight back in.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -172,7 +172,7 @@ final class Update_Listing extends Ability_Definition {
 			if ( $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive listing id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive listing id is required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_listing_id',
 				);
 			}
@@ -225,7 +225,7 @@ final class Update_Listing extends Ability_Definition {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: %s: parameter name */
-							__( '%s must be numeric.', 'devxpert-pro' ),
+							__( '%s must be numeric.', 'devxpert-mcp' ),
 							$coord
 						),
 						'error_code' => 'geodirectory_invalid_coordinate',
@@ -251,7 +251,7 @@ final class Update_Listing extends Ability_Definition {
 			if ( empty( $params ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Nothing to update — supply at least one field to change.', 'devxpert-pro' ),
+					'message'    => __( 'Nothing to update — supply at least one field to change.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_empty_payload',
 				);
 			}
@@ -306,7 +306,7 @@ final class Update_Listing extends Ability_Definition {
 
 		return array(
 			'success'    => false,
-			'message'    => __( 'An empty `post_images` value deletes every image on this listing rather than leaving them unchanged. Omit post_images to keep the existing images, or pass clear_images: true to confirm you intend to delete them all.', 'devxpert-pro' ),
+			'message'    => __( 'An empty `post_images` value deletes every image on this listing rather than leaving them unchanged. Omit post_images to keep the existing images, or pass clear_images: true to confirm you intend to delete them all.', 'devxpert-mcp' ),
 			'error_code' => 'geodirectory_image_wipe_unconfirmed',
 		);
 	}

@@ -34,11 +34,11 @@ final class Revoke_Achievement extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'revoke-achievement',
-			'slug_label'     => __( 'LearnDash Revoke Achievement', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Revoke Achievement', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/revoke-achievement',
 			'args'           => array(
-				'label'               => __( 'Revoke earned LearnDash achievements from a learner (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Remove badges a learner has earned. DESTRUCTIVE and irreversible — the award records are deleted outright and the learner\'s points total drops. Takes award_ids, which are the per-award row ids returned by list-user-achievements, not achievement post ids; a learner can hold the same badge more than once and each earn is separate. Requires confirm_user_email to match the learner. Deleting the achievement definition itself is a different and much wider operation — see delete-achievement.', 'devxpert-pro' ),
+				'label'               => __( 'Revoke earned LearnDash achievements from a learner (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Remove badges a learner has earned. DESTRUCTIVE and irreversible — the award records are deleted outright and the learner\'s points total drops. Takes award_ids, which are the per-award row ids returned by list-user-achievements, not achievement post ids; a learner can hold the same badge more than once and each earn is separate. Requires confirm_user_email to match the learner. Deleting the achievement definition itself is a different and much wider operation — see delete-achievement.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -111,7 +111,7 @@ final class Revoke_Achievement extends Ability_Definition {
 
 			if ( empty( $ids ) ) {
 				return LearnDash_Guard::failure(
-					__( 'award_ids must contain at least one award row id. See list-user-achievements.', 'devxpert-pro' ),
+					__( 'award_ids must contain at least one award row id. See list-user-achievements.', 'devxpert-mcp' ),
 					'invalid_delete_input'
 				);
 			}
@@ -134,7 +134,7 @@ final class Revoke_Achievement extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: %s: comma-separated list of award row ids */
-						__( 'These award ids do not belong to that learner: %s. Nothing was revoked.', 'devxpert-pro' ),
+						__( 'These award ids do not belong to that learner: %s. Nothing was revoked.', 'devxpert-mcp' ),
 						implode( ', ', $foreign )
 					),
 					'learndash_award_not_owned'

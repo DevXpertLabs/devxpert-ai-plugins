@@ -22,7 +22,7 @@ class RestrictContentPro extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'Restrict Content Pro', 'devxpert-pro' );
+		return __( 'Restrict Content Pro', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -49,7 +49,7 @@ class RestrictContentPro extends AbstractProvider {
 				if ( '' === $name ) {
 					$name = sprintf(
 						/* translators: %d: RCP subscription level ID */
-						__( 'Level #%d', 'devxpert-pro' ),
+						__( 'Level #%d', 'devxpert-mcp' ),
 						(int) $level->id
 					);
 				}

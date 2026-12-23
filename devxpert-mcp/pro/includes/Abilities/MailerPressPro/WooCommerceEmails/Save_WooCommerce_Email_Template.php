@@ -27,11 +27,11 @@ final class Save_WooCommerce_Email_Template extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'save-woocommerce-email-template',
-			'slug_label'     => __( 'Save a MailerPress Pro WooCommerce transactional-email override', 'devxpert-pro' ),
+			'slug_label'     => __( 'Save a MailerPress Pro WooCommerce transactional-email override', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/save-woocommerce-email-template',
 			'args'           => array(
-				'label'               => __( 'Save a MailerPress Pro WooCommerce transactional-email override', 'devxpert-pro' ),
-				'description'         => __( 'Attach a MailerPress campaign as the template for a specific WooCommerce transactional email type. Requires WooCommerce to be active.', 'devxpert-pro' ),
+				'label'               => __( 'Save a MailerPress Pro WooCommerce transactional-email override', 'devxpert-mcp' ),
+				'description'         => __( 'Attach a MailerPress campaign as the template for a specific WooCommerce transactional email type. Requires WooCommerce to be active.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -76,12 +76,12 @@ final class Save_WooCommerce_Email_Template extends Ability_Definition {
 		if ( ! MailerPress_Pro_Guard::has_woocommerce() ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'WooCommerce is not active on this site. This ability requires both MailerPress Pro AND WooCommerce.', 'devxpert-pro' ),
+				'message'    => __( 'WooCommerce is not active on this site. This ability requires both MailerPress Pro AND WooCommerce.', 'devxpert-mcp' ),
 				'error_code' => 'woocommerce_unavailable',
 			);
 		}
 		try {
-			$type = trim( (string) ( $input['type'] ?? '' ) ); if ( '' === $type ) { return array( 'success' => false, 'message' => __( 'A non-empty type slug is required.', 'devxpert-pro' ), 'error_code' => 'invalid_email_type' ); }
+			$type = trim( (string) ( $input['type'] ?? '' ) ); if ( '' === $type ) { return array( 'success' => false, 'message' => __( 'A non-empty type slug is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_email_type' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'POST', 'woocommerce-emails/' . $type, array( 'status' => (string) ( $input['status'] ?? '' ), 'campaign_id' => (int) ( $input['campaign_id'] ?? 0 ), 'subject' => (string) ( $input['subject'] ?? '' ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

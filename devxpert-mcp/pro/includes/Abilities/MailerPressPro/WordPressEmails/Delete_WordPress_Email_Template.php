@@ -27,11 +27,11 @@ final class Delete_WordPress_Email_Template extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-wordpress-email-template',
-			'slug_label'     => __( 'Delete a MailerPress Pro WordPress transactional-email override (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Delete a MailerPress Pro WordPress transactional-email override (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/delete-wordpress-email-template',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress Pro WordPress transactional-email override (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Remove the MailerPress override for a WP email type so WordPress falls back to its own default template. Requires confirm_type matching type as guardrail.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress Pro WordPress transactional-email override (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Remove the MailerPress override for a WP email type so WordPress falls back to its own default template. Requires confirm_type matching type as guardrail.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,8 +74,8 @@ final class Delete_WordPress_Email_Template extends Ability_Definition {
 		try {
 			$type = trim( (string) ( $input['type'] ?? '' ) );
 			$confirm_type = trim( (string) ( $input['confirm_type'] ?? '' ) );
-			if ( '' === $type || '' === $confirm_type ) { return array( 'success' => false, 'message' => __( 'type and confirm_type are both required.', 'devxpert-pro' ), 'error_code' => 'invalid_delete_input' ); }
-			if ( $type !== $confirm_type ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_type %s does not equal type %s. Delete aborted.', 'devxpert-pro' ), $confirm_type, $type ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( '' === $type || '' === $confirm_type ) { return array( 'success' => false, 'message' => __( 'type and confirm_type are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
+			if ( $type !== $confirm_type ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_type value, 2: type value */ __( 'Guardrail mismatch: confirm_type %1$s does not equal type %2$s. Delete aborted.', 'devxpert-mcp' ), $confirm_type, $type ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'wordpress-emails/' . $type, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

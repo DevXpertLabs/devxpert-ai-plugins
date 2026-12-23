@@ -35,11 +35,11 @@ final class Get_Thread extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-thread',
-			'slug_label'     => __( 'BuddyBoss Get Message Thread', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Message Thread', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-thread',
 			'args'           => array(
-				'label'               => __( 'Read one private message thread', 'devxpert-pro' ),
-				'description'         => __( 'Returns a message thread with its messages in chronological order, oldest first — BuddyBoss returns them newest-first, which reads a conversation backwards. This is private correspondence between members, readable here only because administrators hold the moderate capability, and the response names every participant so it is clear whose messages were opened. Use list-threads to find thread ids.', 'devxpert-pro' ),
+				'label'               => __( 'Read one private message thread', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a message thread with its messages in chronological order, oldest first — BuddyBoss returns them newest-first, which reads a conversation backwards. This is private correspondence between members, readable here only because administrators hold the moderate capability, and the response names every participant so it is clear whose messages were opened. Use list-threads to find thread ids.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -94,7 +94,7 @@ final class Get_Thread extends Ability_Definition {
 
 			if ( $thread_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'thread_id is required. Use list-threads to find it.', 'devxpert-pro' ),
+					__( 'thread_id is required. Use list-threads to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_thread_id'
 				);
 			}
@@ -171,7 +171,7 @@ final class Get_Thread extends Ability_Definition {
 					'returned'      => count( $messages ),
 					'messages'      => $messages,
 					'order'         => 'oldest_first',
-					'note'          => __( 'Private correspondence. This was readable only because the account running this holds the moderate capability.', 'devxpert-pro' ),
+					'note'          => __( 'Private correspondence. This was readable only because the account running this holds the moderate capability.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

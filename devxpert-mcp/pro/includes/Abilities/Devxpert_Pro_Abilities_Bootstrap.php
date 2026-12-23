@@ -148,7 +148,7 @@ final class Devxpert_Pro_Abilities_Bootstrap {
 			// lives in the sibling plugin.
 			//
 			// This mirrors D12 (dependency-notice-not-die pattern): the plugin
-			// activates cleanly and no-ops its premium features rather than
+			// activates cleanly and no-ops its extra features rather than
 			// blocking activation via wp_die. `render_abilities_manager_missing_notice()`
 			// on Main.php surfaces an install/activate CTA.
 			//

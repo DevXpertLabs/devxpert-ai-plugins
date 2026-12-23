@@ -27,11 +27,11 @@ final class Update_Custom_Field extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-custom-field',
-			'slug_label'     => __( 'Update a MailerPress Pro contact custom field', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update a MailerPress Pro contact custom field', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/update-custom-field',
 			'args'           => array(
-				'label'               => __( 'Update a MailerPress Pro contact custom field', 'devxpert-pro' ),
-				'description'         => __( 'Update an existing custom-field definition. Identified by `field_key`; MailerPress also accepts an `id` in the body for extra safety.', 'devxpert-pro' ),
+				'label'               => __( 'Update a MailerPress Pro contact custom field', 'devxpert-mcp' ),
+				'description'         => __( 'Update an existing custom-field definition. Identified by `field_key`; MailerPress also accepts an `id` in the body for extra safety.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -76,7 +76,7 @@ final class Update_Custom_Field extends Ability_Definition {
 			return MailerPress_Pro_Guard::unavailable_envelope();
 		}
 		try {
-			$field_key = trim( (string) ( $input['field_key'] ?? '' ) ); if ( '' === $field_key ) { return array( 'success' => false, 'message' => __( 'field_key is required.', 'devxpert-pro' ), 'error_code' => 'invalid_field_key' ); }
+			$field_key = trim( (string) ( $input['field_key'] ?? '' ) ); if ( '' === $field_key ) { return array( 'success' => false, 'message' => __( 'field_key is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_field_key' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'PUT', 'custom-fields/' . $field_key, array( 'id' => (int) ( $input['id'] ?? 0 ), 'label' => (string) ( $input['label'] ?? '' ), 'type' => (string) ( $input['type'] ?? '' ), 'options' => (array) ( $input['options'] ?? array() ), 'required' => (bool) ( $input['required'] ?? false ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

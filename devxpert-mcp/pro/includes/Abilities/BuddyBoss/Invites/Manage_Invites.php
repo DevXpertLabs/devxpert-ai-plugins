@@ -34,11 +34,11 @@ final class Manage_Invites extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-invites',
-			'slug_label'     => __( 'BuddyBoss Manage Email Invites', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Email Invites', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-invites',
 			'args'           => array(
-				'label'               => __( 'List, send or cancel email invitations to join the site', 'devxpert-pro' ),
-				'description'         => __( 'Invites people who are NOT yet members, by email address. This is different from manage-group-invites, which moves existing members into a group — this one sends mail to strangers. Sending cannot be undone: cancelling an invitation afterwards removes the record but not the email that already arrived, and there is no recall. action=list shows outstanding invitations, send issues them, cancel removes a pending one.', 'devxpert-pro' ),
+				'label'               => __( 'List, send or cancel email invitations to join the site', 'devxpert-mcp' ),
+				'description'         => __( 'Invites people who are NOT yet members, by email address. This is different from manage-group-invites, which moves existing members into a group — this one sends mail to strangers. Sending cannot be undone: cancelling an invitation afterwards removes the record but not the email that already arrived, and there is no recall. action=list shows outstanding invitations, send issues them, cancel removes a pending one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -154,7 +154,7 @@ final class Manage_Invites extends Ability_Definition {
 
 				if ( $invite_id <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'cancel needs invite_id. Use action=list to find it.', 'devxpert-pro' ),
+						__( 'cancel needs invite_id. Use action=list to find it.', 'devxpert-mcp' ),
 						'devxpert_missing_invite_id'
 					);
 				}
@@ -171,14 +171,14 @@ final class Manage_Invites extends Ability_Definition {
 					array(
 						'action'    => 'cancel',
 						'invite_id' => $invite_id,
-						'note'      => __( 'The invitation record was removed. Any email already sent has still been delivered and cannot be recalled.', 'devxpert-pro' ),
+						'note'      => __( 'The invitation record was removed. Any email already sent has still been delivered and cannot be recalled.', 'devxpert-mcp' ),
 					)
 				);
 			}
 
 			if ( 'send' !== $action ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be list, send or cancel.', 'devxpert-pro' ),
+					__( 'action must be list, send or cancel.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -187,7 +187,7 @@ final class Manage_Invites extends Ability_Definition {
 
 			if ( empty( $invites ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'send needs an invites array of {email, name} objects.', 'devxpert-pro' ),
+					__( 'send needs an invites array of {email, name} objects.', 'devxpert-mcp' ),
 					'devxpert_missing_invites'
 				);
 			}
@@ -206,7 +206,7 @@ final class Manage_Invites extends Ability_Definition {
 					return BuddyBoss_Guard::failure(
 						sprintf(
 							/* translators: %s: the invalid address */
-							__( '"%s" is not a valid email address. Nothing was sent — fix it and re-send the whole batch.', 'devxpert-pro' ),
+							__( '"%s" is not a valid email address. Nothing was sent — fix it and re-send the whole batch.', 'devxpert-mcp' ),
 							$email
 						),
 						'devxpert_invalid_email'
@@ -242,7 +242,7 @@ final class Manage_Invites extends Ability_Definition {
 					'action'     => 'send',
 					'sent_to'    => $emails,
 					'sent_count' => count( $emails ),
-					'note'       => __( 'Invitation emails have been sent and cannot be recalled.', 'devxpert-pro' ),
+					'note'       => __( 'Invitation emails have been sent and cannot be recalled.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

@@ -22,7 +22,7 @@ class S2Member extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 's2Member Level', 'devxpert-pro' );
+		return __( 's2Member Level', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -48,7 +48,7 @@ class S2Member extends AbstractProvider {
 			if ( '' === $label ) {
 				$label = sprintf(
 					/* translators: %d: s2Member level number */
-					__( 'Level %d', 'devxpert-pro' ),
+					__( 'Level %d', 'devxpert-mcp' ),
 					$n
 				);
 			}

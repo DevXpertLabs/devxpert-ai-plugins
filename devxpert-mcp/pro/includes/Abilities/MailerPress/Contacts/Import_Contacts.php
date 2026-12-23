@@ -39,11 +39,11 @@ final class Import_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'import-contacts',
-			'slug_label'     => __( 'Import MailerPress contacts (batch)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Import MailerPress contacts (batch)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/import-contacts',
 			'args'           => array(
-				'label'               => __( 'Import MailerPress contacts (batch)', 'devxpert-pro' ),
-				'description'         => __( 'Batch-import contacts. `data` is forwarded verbatim: `{tags: [{id}], lists: [{id}], status: <string>, mapping: <rows>}`. `mapping` holds the contact rows and is REQUIRED — MailerPress counts it unguarded, so omitting it is a fatal rather than a validation error. Send tags and lists as `{id: N}` objects, not bare ids. Dispatched via Action Scheduler — poll progress with track-import-progress.', 'devxpert-pro' ),
+				'label'               => __( 'Import MailerPress contacts (batch)', 'devxpert-mcp' ),
+				'description'         => __( 'Batch-import contacts. `data` is forwarded verbatim: `{tags: [{id}], lists: [{id}], status: <string>, mapping: <rows>}`. `mapping` holds the contact rows and is REQUIRED — MailerPress counts it unguarded, so omitting it is a fatal rather than a validation error. Send tags and lists as `{id: N}` objects, not bare ids. Dispatched via Action Scheduler — poll progress with track-import-progress.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

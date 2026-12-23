@@ -33,11 +33,11 @@ final class Delete_Lesson extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-lesson',
-			'slug_label'     => __( 'LearnDash Delete Lesson (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Delete Lesson (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-lesson',
 			'args'           => array(
-				'label'               => __( 'Delete a LearnDash lesson (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete or trash a lesson. DESTRUCTIVE. Requires confirm_title to exactly match the lesson\'s current title. Any topics and quizzes nested under it are NOT deleted — they survive as orphans — and the lesson is removed from every course outline that contained it; the response lists the affected course ids. Prefer force=false, which trashes the lesson and is reversible. To remove a lesson from one course without deleting it, use detach-step instead.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a LearnDash lesson (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete or trash a lesson. DESTRUCTIVE. Requires confirm_title to exactly match the lesson\'s current title. Any topics and quizzes nested under it are NOT deleted — they survive as orphans — and the lesson is removed from every course outline that contained it; the response lists the affected course ids. Prefer force=false, which trashes the lesson and is reversible. To remove a lesson from one course without deleting it, use detach-step instead.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

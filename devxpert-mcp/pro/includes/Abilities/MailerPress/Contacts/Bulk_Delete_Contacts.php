@@ -27,11 +27,11 @@ final class Bulk_Delete_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'bulk-delete-contacts',
-			'slug_label'     => __( 'Bulk delete MailerPress contacts (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Bulk delete MailerPress contacts (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/bulk-delete-contacts',
 			'args'           => array(
-				'label'               => __( 'Bulk delete MailerPress contacts (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete multiple MailerPress contacts in one call. Fires the delete webhook per contact. Requires `confirm_count` matching `count(ids)` as the guardrail against accidental mass deletion — mirrors Bulk_Update_Contacts (F014).', 'devxpert-pro' ),
+				'label'               => __( 'Bulk delete MailerPress contacts (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete multiple MailerPress contacts in one call. Fires the delete webhook per contact. Requires `confirm_count` matching `count(ids)` as the guardrail against accidental mass deletion — mirrors Bulk_Update_Contacts (F014).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,8 +74,8 @@ final class Bulk_Delete_Contacts extends Ability_Definition {
 		try {
 			$ids           = array_values( array_filter( array_map( 'intval', (array) ( $input['ids'] ?? array() ) ), static fn( $i ) => $i > 0 ) );
 			$confirm_count = (int) ( $input['confirm_count'] ?? 0 );
-			if ( empty( $ids ) ) { return array( 'success' => false, 'message' => __( 'At least one positive contact id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_ids' ); }
-			if ( $confirm_count !== count( $ids ) ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_count, 2: actual */ __( 'confirm_count (%1$d) must equal count(ids) (%2$d). Bulk delete aborted.', 'devxpert-pro' ), $confirm_count, count( $ids ) ), 'error_code' => 'confirm_count_mismatch' ); }
+			if ( empty( $ids ) ) { return array( 'success' => false, 'message' => __( 'At least one positive contact id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_ids' ); }
+			if ( $confirm_count !== count( $ids ) ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_count, 2: actual */ __( 'confirm_count (%1$d) must equal count(ids) (%2$d). Bulk delete aborted.', 'devxpert-mcp' ), $confirm_count, count( $ids ) ), 'error_code' => 'confirm_count_mismatch' ); }
 			$params = array( 'ids' => $ids );
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'DELETE', 'contact', $params ) );
 		} catch ( \Throwable $e ) {

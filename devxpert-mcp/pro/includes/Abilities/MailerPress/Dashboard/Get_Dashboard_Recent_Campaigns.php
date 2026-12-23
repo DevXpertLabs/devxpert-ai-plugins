@@ -28,11 +28,11 @@ final class Get_Dashboard_Recent_Campaigns extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-dashboard-recent-campaigns',
-			'slug_label'     => __( 'Get MailerPress dashboard recent-campaigns list', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress dashboard recent-campaigns list', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-dashboard-recent-campaigns',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress dashboard recent-campaigns list', 'devxpert-pro' ),
-				'description'         => __( 'Top-N most-recent campaigns with their headline stats. Default `limit` is 5 to match the MailerPress admin dashboard widget.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress dashboard recent-campaigns list', 'devxpert-mcp' ),
+				'description'         => __( 'Top-N most-recent campaigns with their headline stats. Default `limit` is 5 to match the MailerPress admin dashboard widget.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

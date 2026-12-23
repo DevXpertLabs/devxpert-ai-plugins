@@ -2,6 +2,21 @@
 /**
  * MCP HTTP transport default-capability filter callback (F042).
  *
+ * @package Devxpert_MCP
+ * @since   0.2.5
+ */
+
+namespace Devxpert_MCP\Includes\AccessControl;
+
+use Devxpert_MCP\Includes\Database\MCPServer\Query as MCPServerQuery;
+use WP\MCP\Transport\Infrastructure\HttpRequestContext;
+use WPBoilerplate\AccessControl\Database\Rule\RuleQuery;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Callback for `mcp_adapter_default_transport_permission_user_capability`.
+ *
  * This class is filter #1 of the plugin's TWO-FILTER, PER-SERVER MCP
  * permission stack. The two filters run side-by-side, wired adjacently in
  * `includes/Main.php::define_public_hooks()`:
@@ -61,21 +76,6 @@
  *     12 composed tests exercising BOTH filters end-to-end across 6 user roles
  *     × 4 rule shapes × ≥4 servers per test, including a 5×4 truth-table
  *     matrix that directly proves per-server independence.
- *
- * @package Devxpert_MCP
- * @since   0.2.5
- */
-
-namespace Devxpert_MCP\Includes\AccessControl;
-
-use Devxpert_MCP\Includes\Database\MCPServer\Query as MCPServerQuery;
-use WP\MCP\Transport\Infrastructure\HttpRequestContext;
-use WPBoilerplate\AccessControl\Database\Rule\RuleQuery;
-
-defined( 'ABSPATH' ) || exit;
-
-/**
- * Callback for `mcp_adapter_default_transport_permission_user_capability`.
  *
  * @since 0.2.5
  */

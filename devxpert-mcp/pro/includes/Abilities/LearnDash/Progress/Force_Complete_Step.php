@@ -37,11 +37,11 @@ final class Force_Complete_Step extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'force-complete-step',
-			'slug_label'     => __( 'LearnDash Force Complete Step (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Force Complete Step (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/force-complete-step',
 			'args'           => array(
-				'label'               => __( 'Force a LearnDash step complete, bypassing requirements (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Mark a step complete for a learner while skipping every requirement LearnDash would normally enforce: prerequisites, required quizzes, assignment approval and video progression. DESTRUCTIVE — it records a completion the learner did not earn, and completing the last step this way can issue a certificate. Requires confirm_bypass_requirements=true. Try mark-step-complete first; it reports plainly when a requirement is blocking, and that reason is usually worth knowing before overriding it.', 'devxpert-pro' ),
+				'label'               => __( 'Force a LearnDash step complete, bypassing requirements (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Mark a step complete for a learner while skipping every requirement LearnDash would normally enforce: prerequisites, required quizzes, assignment approval and video progression. DESTRUCTIVE — it records a completion the learner did not earn, and completing the last step this way can issue a certificate. Requires confirm_bypass_requirements=true. Try mark-step-complete first; it reports plainly when a requirement is blocking, and that reason is usually worth knowing before overriding it.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -97,7 +97,7 @@ final class Force_Complete_Step extends Ability_Definition {
 		try {
 			if ( empty( $input['confirm_bypass_requirements'] ) ) {
 				return LearnDash_Guard::failure(
-					__( 'confirm_bypass_requirements must be true. This ability skips prerequisites, quiz requirements, assignment approval and video progression, so the bypass has to be acknowledged. Nothing was changed.', 'devxpert-pro' ),
+					__( 'confirm_bypass_requirements must be true. This ability skips prerequisites, quiz requirements, assignment approval and video progression, so the bypass has to be acknowledged. Nothing was changed.', 'devxpert-mcp' ),
 					'learndash_bypass_unconfirmed'
 				);
 			}
@@ -121,7 +121,7 @@ final class Force_Complete_Step extends Ability_Definition {
 
 			if ( $course_id <= 0 ) {
 				return LearnDash_Guard::failure(
-					__( 'Could not work out which course that step belongs to. Pass course_id explicitly.', 'devxpert-pro' ),
+					__( 'Could not work out which course that step belongs to. Pass course_id explicitly.', 'devxpert-mcp' ),
 					'learndash_course_unresolved'
 				);
 			}

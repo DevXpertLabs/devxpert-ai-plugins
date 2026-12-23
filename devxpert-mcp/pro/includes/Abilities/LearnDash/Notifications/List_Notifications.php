@@ -29,11 +29,11 @@ final class List_Notifications extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-notifications',
-			'slug_label'     => __( 'LearnDash List Notifications', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Notifications', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-notifications',
 			'args'           => array(
-				'label'               => __( 'List LearnDash notification emails', 'devxpert-pro' ),
-				'description'         => __( 'List the notification emails configured on this site, each with the event that fires it, who receives it, any course/lesson/topic/quiz it is scoped to, and its send delay. Filter by trigger to see everything firing on one event. A notification only sends while published, and the status is reported for that reason.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash notification emails', 'devxpert-mcp' ),
+				'description'         => __( 'List the notification emails configured on this site, each with the event that fires it, who receives it, any course/lesson/topic/quiz it is scoped to, and its send delay. Filter by trigger to see everything firing on one event. A notification only sends while published, and the status is reported for that reason.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

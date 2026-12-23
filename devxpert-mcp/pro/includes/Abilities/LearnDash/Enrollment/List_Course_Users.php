@@ -35,11 +35,11 @@ final class List_Course_Users extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-course-users',
-			'slug_label'     => __( 'LearnDash List Course Users', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Course Users', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-course-users',
 			'args'           => array(
-				'label'               => __( 'List the learners enrolled in a LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'List everyone enrolled in a course, including learners whose access comes from a group rather than direct enrolment. Administrators are excluded by default because they can open every course and would inflate the count; pass include_admins=true to include them. Returns each learner with their enrolment date and course status. Use get-user-progress for one learner\'s detail.', 'devxpert-pro' ),
+				'label'               => __( 'List the learners enrolled in a LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'List everyone enrolled in a course, including learners whose access comes from a group rather than direct enrolment. Administrators are excluded by default because they can open every course and would inflate the count; pass include_admins=true to include them. Returns each learner with their enrolment date and course status. Use get-user-progress for one learner\'s detail.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

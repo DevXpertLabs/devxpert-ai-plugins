@@ -37,11 +37,11 @@ final class Manage_Notification extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-notification',
-			'slug_label'     => __( 'BuddyBoss Manage Notification', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Notification', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-notification',
 			'args'           => array(
-				'label'               => __( 'Mark notifications read or unread, or delete them', 'devxpert-pro' ),
-				'description'         => __( 'Changes the state of a member\'s notifications. action=read and action=unread take a notification_id, or bulk=true with a user_id to apply to all of that member\'s notifications at once. action=delete removes a notification — it points at content rather than containing any, so the thing it refers to survives. Marking notifications read on somebody\'s behalf clears the badge that would have brought them back to a mention or a message, and they are not told; the bulk form does it to an entire account in one call.', 'devxpert-pro' ),
+				'label'               => __( 'Mark notifications read or unread, or delete them', 'devxpert-mcp' ),
+				'description'         => __( 'Changes the state of a member\'s notifications. action=read and action=unread take a notification_id, or bulk=true with a user_id to apply to all of that member\'s notifications at once. action=delete removes a notification — it points at content rather than containing any, so the thing it refers to survives. Marking notifications read on somebody\'s behalf clears the badge that would have brought them back to a mention or a message, and they are not told; the bulk form does it to an entire account in one call.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -100,14 +100,14 @@ final class Manage_Notification extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'read', 'unread', 'delete' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be read, unread or delete.', 'devxpert-pro' ),
+					__( 'action must be read, unread or delete.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
 
 			if ( $bulk && 'delete' === $action ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Bulk delete is not offered. Deleting every notification at once removes the trail of what a member was told without changing anything it pointed at, and there is no way to put it back — mark them read in bulk instead.', 'devxpert-pro' ),
+					__( 'Bulk delete is not offered. Deleting every notification at once removes the trail of what a member was told without changing anything it pointed at, and there is no way to put it back — mark them read in bulk instead.', 'devxpert-mcp' ),
 					'devxpert_bulk_delete_refused'
 				);
 			}
@@ -120,7 +120,7 @@ final class Manage_Notification extends Ability_Definition {
 
 			if ( $notification_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'notification_id is required unless bulk is true. Use list-notifications to find it.', 'devxpert-pro' ),
+					__( 'notification_id is required unless bulk is true. Use list-notifications to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_notification_id'
 				);
 			}
@@ -173,7 +173,7 @@ final class Manage_Notification extends Ability_Definition {
 
 		if ( $user_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'bulk needs user_id — whose notifications to change.', 'devxpert-pro' ),
+				__( 'bulk needs user_id — whose notifications to change.', 'devxpert-mcp' ),
 				'devxpert_missing_user_id'
 			);
 		}
@@ -231,7 +231,7 @@ final class Manage_Notification extends Ability_Definition {
 				'changed' => $changed,
 				'failed'  => $failed,
 				'note'    => 100 === $changed + $failed
-					? __( 'One page of 100 was processed. Run again to continue if the member had more.', 'devxpert-pro' )
+					? __( 'One page of 100 was processed. Run again to continue if the member had more.', 'devxpert-mcp' )
 					: null,
 			)
 		);

@@ -2,6 +2,22 @@
 /**
  * `toolset/fleet` — the one tool a client sees, over the seven Fleet abilities.
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes\Fleet
+ * @since      0.12.0
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Pro\Includes\Fleet;
+
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * `toolset/fleet` — the one tool a client sees, over the seven Fleet abilities.
+ *
  * ## Why a Toolset and not seven tools
  *
  * The seven abilities are right: each carries its own annotations, its own
@@ -38,20 +54,7 @@
  * `execute` calls the member ability's own `execute()`, so the confirmation
  * gate on {@see Call_Site_Ability}, the capability check and the enablement
  * gate all still run where they are defined. This routes; it does not decide.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes\Fleet
- * @since      0.12.0
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Pro\Includes\Fleet;
-
-use WP_Error;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Toolset_Fleet_Ability {
 
 	/**
@@ -76,7 +79,7 @@ final class Toolset_Fleet_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'Fleet', 'devxpert-pro' ),
+				'label'               => __( 'Fleet', 'devxpert-mcp' ),
 				'description'         => self::description(),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => self::input_schema(),
@@ -121,11 +124,8 @@ final class Toolset_Fleet_Ability {
 	 */
 	private static function description(): string {
 		return __(
-			'Manage OTHER WordPress sites from this one. This site is the hub; the sites it manages are paired separately and keep their own plugins, themes and users. Three actions, the same as every other toolset: action=discover lists what Fleet can do, action=info returns one ability\'s input schema, action=execute runs it.'
-				. ' Work in this order: "fleet/list-sites" for the site keys, then "fleet/site-tools" to see what a given site offers, then "fleet/tool-info" for that tool\'s arguments, then "fleet/call-site" to run it on one site or "fleet/ask-sites" to run it across several and get one answer.'
-				. ' This hub does not know what any managed site can do and the tools differ between sites, so do not guess a tool name — ask the site.'
-				. ' Anything that changes a managed site is refused on the first call and answered with what would run and where; show that to the person and repeat with confirmed=true only once they agree.',
-			'devxpert-pro'
+			'Manage OTHER WordPress sites from this one. This site is the hub; the sites it manages are paired separately and keep their own plugins, themes and users. Three actions, the same as every other toolset: action=discover lists what Fleet can do, action=info returns one ability\'s input schema, action=execute runs it. Work in this order: "fleet/list-sites" for the site keys, then "fleet/site-tools" to see what a given site offers, then "fleet/tool-info" for that tool\'s arguments, then "fleet/call-site" to run it on one site or "fleet/ask-sites" to run it across several and get one answer. This hub does not know what any managed site can do and the tools differ between sites, so do not guess a tool name — ask the site. Anything that changes a managed site is refused on the first call and answered with what would run and where; show that to the person and repeat with confirmed=true only once they agree.',
+			'devxpert-mcp'
 		);
 	}
 
@@ -184,7 +184,7 @@ final class Toolset_Fleet_Ability {
 	 * Route a call, with the enablement gate already passed.
 	 *
 	 * Split from {@see self::execute()} the same way the members are, so the
-	 * routing can be tested without a licence and a host plugin that a bare
+	 * routing can be tested without a host plugin that a bare
 	 * test site has no way to provide.
 	 *
 	 * @since 0.12.0
@@ -211,7 +211,7 @@ final class Toolset_Fleet_Ability {
 
 		return new WP_Error(
 			'devxpert_pro_fleet_bad_action',
-			__( 'Unknown action. Use "discover" to list Fleet\'s abilities, "info" for one ability\'s input schema, or "execute" to run one.', 'devxpert-pro' ),
+			__( 'Unknown action. Use "discover" to list Fleet\'s abilities, "info" for one ability\'s input schema, or "execute" to run one.', 'devxpert-mcp' ),
 			array( 'status' => 400 )
 		);
 	}
@@ -264,7 +264,7 @@ final class Toolset_Fleet_Ability {
 			'group'     => Ability_Support::TAB_GROUP,
 			'count'     => count( $abilities ),
 			'abilities' => $abilities,
-			'hint'      => __( 'Start with "fleet/list-sites". Call action=info with one of these names for its input schema, then action=execute with that name and its parameters.', 'devxpert-pro' ),
+			'hint'      => __( 'Start with "fleet/list-sites". Call action=info with one of these names for its input schema, then action=execute with that name and its parameters.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -338,7 +338,7 @@ final class Toolset_Fleet_Ability {
 				'devxpert_pro_fleet_no_ability',
 				sprintf(
 					/* translators: %s: comma-separated ability names. */
-					__( 'Name the ability. Fleet offers: %s', 'devxpert-pro' ),
+					__( 'Name the ability. Fleet offers: %s', 'devxpert-mcp' ),
 					implode( ', ', Ability_Support::SLUGS )
 				),
 				array( 'status' => 400 )
@@ -350,7 +350,7 @@ final class Toolset_Fleet_Ability {
 				'devxpert_pro_fleet_unknown_ability',
 				sprintf(
 					/* translators: 1: the name asked for, 2: comma-separated ability names. */
-					__( 'Fleet has no ability called "%1$s". It offers: %2$s', 'devxpert-pro' ),
+					__( 'Fleet has no ability called "%1$s". It offers: %2$s', 'devxpert-mcp' ),
 					$name,
 					implode( ', ', Ability_Support::SLUGS )
 				),
@@ -365,7 +365,7 @@ final class Toolset_Fleet_Ability {
 				'devxpert_pro_fleet_unknown_ability',
 				sprintf(
 					/* translators: %s: ability name. */
-					__( '"%s" is part of Fleet but is not registered on this site.', 'devxpert-pro' ),
+					__( '"%s" is part of Fleet but is not registered on this site.', 'devxpert-mcp' ),
 					$name
 				),
 				array( 'status' => 500 )

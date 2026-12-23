@@ -27,11 +27,11 @@ final class Send_Test_Email extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'send-test-email',
-			'slug_label'     => __( 'Send a test MailerPress campaign email', 'devxpert-pro' ),
+			'slug_label'     => __( 'Send a test MailerPress campaign email', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/send-test-email',
 			'args'           => array(
-				'label'               => __( 'Send a test MailerPress campaign email', 'devxpert-pro' ),
-				'description'         => __( 'Dispatch a test rendering of a campaign to a list of email addresses. External side-effect — an email is actually sent. `contacts` is the list of destinations; `htmlContent` is the rendered HTML; `subject` is the subject line.', 'devxpert-pro' ),
+				'label'               => __( 'Send a test MailerPress campaign email', 'devxpert-mcp' ),
+				'description'         => __( 'Dispatch a test rendering of a campaign to a list of email addresses. External side-effect — an email is actually sent. `contacts` is the list of destinations; `htmlContent` is the rendered HTML; `subject` is the subject line.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

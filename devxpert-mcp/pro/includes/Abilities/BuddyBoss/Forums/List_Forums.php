@@ -54,11 +54,11 @@ final class List_Forums extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-forums',
-			'slug_label'     => __( 'BuddyBoss List Forums', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Forums', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-forums',
 			'args'           => array(
-				'label'               => __( 'List the discussion forums, including sub-forums', 'devxpert-pro' ),
-				'description'         => __( 'Returns the forums on this site with their ids, titles, parents, depth, status and topic counts — the id is what list-topics and every forum write needs. Sub-forums ARE included by default: the underlying BuddyBoss route can only return the children of one parent and treats a missing parent as top-level, so a plain request would list the root forums and silently omit everything nested under them. Hidden forums are included too. Pass parent to list one branch, or set include_subforums false for the root level alone. Forums attached to a group are marked, since those are administered through the group rather than on their own.', 'devxpert-pro' ),
+				'label'               => __( 'List the discussion forums, including sub-forums', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the forums on this site with their ids, titles, parents, depth, status and topic counts — the id is what list-topics and every forum write needs. Sub-forums ARE included by default: the underlying BuddyBoss route can only return the children of one parent and treats a missing parent as top-level, so a plain request would list the root forums and silently omit everything nested under them. Hidden forums are included too. Pass parent to list one branch, or set include_subforums false for the root level alone. Forums attached to a group are marked, since those are administered through the group rather than on their own.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -235,7 +235,7 @@ final class List_Forums extends Ability_Definition {
 				$data['warnings']             = array(
 					sprintf(
 						/* translators: 1: the depth limit reached, 2: comma-separated forum ids */
-						__( 'The walk stopped at %1$d levels. Forum(s) %2$s are known to contain sub-forums that are NOT in this list. Re-run with a higher max_depth, or pass parent set to one of those ids.', 'devxpert-pro' ),
+						__( 'The walk stopped at %1$d levels. Forum(s) %2$s are known to contain sub-forums that are NOT in this list. Re-run with a higher max_depth, or pass parent set to one of those ids.', 'devxpert-mcp' ),
 						$max_depth,
 						implode( ', ', $unexplored )
 					),
@@ -244,7 +244,7 @@ final class List_Forums extends Ability_Definition {
 
 			if ( ! $recurse ) {
 				$data['warnings'] = array(
-					__( 'Only the top level was read because include_subforums was false. Any nested forums are missing from this list.', 'devxpert-pro' ),
+					__( 'Only the top level was read because include_subforums was false. Any nested forums are missing from this list.', 'devxpert-mcp' ),
 				);
 			}
 

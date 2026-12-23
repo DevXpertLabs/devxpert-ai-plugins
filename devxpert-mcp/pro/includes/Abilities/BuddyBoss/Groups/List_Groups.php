@@ -40,11 +40,11 @@ final class List_Groups extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-groups',
-			'slug_label'     => __( 'BuddyBoss List Groups', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Groups', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-groups',
 			'args'           => array(
-				'label'               => __( 'List the social groups in this community', 'devxpert-pro' ),
-				'description'         => __( 'Search and page the group directory, returning each group\'s id, name, privacy status, member count and parent — the id is what every other group ability needs. Hidden groups ARE included by default, because hidden means hidden from members rather than from administrators, and the response reports how many were included. Filter by status (public, private, hidden), by group_type, or by user_id to get just the groups one member belongs to. As with members, the default ordering is alphabetical rather than by activity: activity-based scopes can return nothing on a quiet community even when groups exist.', 'devxpert-pro' ),
+				'label'               => __( 'List the social groups in this community', 'devxpert-mcp' ),
+				'description'         => __( 'Search and page the group directory, returning each group\'s id, name, privacy status, member count and parent — the id is what every other group ability needs. Hidden groups ARE included by default, because hidden means hidden from members rather than from administrators, and the response reports how many were included. Filter by status (public, private, hidden), by group_type, or by user_id to get just the groups one member belongs to. As with members, the default ordering is alphabetical rather than by activity: activity-based scopes can return nothing on a quiet community even when groups exist.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -215,7 +215,7 @@ final class List_Groups extends Ability_Definition {
 					$data['warnings']         = array(
 						sprintf(
 							/* translators: 1: the directory scope used, 2: total groups on the site */
-							__( 'The %1$s scope returned nothing, but this site has %2$d group(s). Re-run with type=alphabetical or type=newest, and check any status or group_type filter you passed.', 'devxpert-pro' ),
+							__( 'The %1$s scope returned nothing, but this site has %2$d group(s). Re-run with type=alphabetical or type=newest, and check any status or group_type filter you passed.', 'devxpert-mcp' ),
 							$params['type'],
 							$site_total
 						),

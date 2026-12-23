@@ -31,11 +31,11 @@ final class Update_Workflow_Status extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-workflow-status',
-			'slug_label'     => __( 'Update MailerPress workflow status (bulk)', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update MailerPress workflow status (bulk)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-workflow-status',
 			'args'           => array(
-				'label'               => __( 'Update MailerPress workflow status (bulk)', 'devxpert-pro' ),
-				'description'         => __( 'Bulk-flip workflow status. Provide `ids` (array of workflow ids) OR the literal string `all` to hit every workflow. `status` is DRAFT | ENABLED | DISABLED. When flipping to ENABLED, custom-trigger hooks re-register; DISABLED tears them down.', 'devxpert-pro' ),
+				'label'               => __( 'Update MailerPress workflow status (bulk)', 'devxpert-mcp' ),
+				'description'         => __( 'Bulk-flip workflow status. Provide `ids` (array of workflow ids) OR the literal string `all` to hit every workflow. `status` is DRAFT | ENABLED | DISABLED. When flipping to ENABLED, custom-trigger hooks re-register; DISABLED tears them down.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

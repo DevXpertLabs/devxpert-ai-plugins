@@ -24,7 +24,7 @@ class WooCommerceMembership extends AbstractProvider {
 	}
 
 	public function get_label(): string {
-		return __( 'WooCommerce Membership', 'devxpert-pro' );
+		return __( 'WooCommerce Membership', 'devxpert-mcp' );
 	}
 
 	public function is_available(): bool {
@@ -58,7 +58,7 @@ class WooCommerceMembership extends AbstractProvider {
 				if ( '' === $title ) {
 					$title = sprintf(
 						/* translators: %d: WooCommerce Membership plan ID */
-						__( 'Plan #%d', 'devxpert-pro' ),
+						__( 'Plan #%d', 'devxpert-mcp' ),
 						(int) $plan->ID
 					);
 				}

@@ -30,11 +30,11 @@ final class Send_Raw_Email extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'send-raw-email',
-			'slug_label'     => __( 'MailerPress Send Raw Email', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Send Raw Email', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/send-raw-email',
 			'args'           => array(
-				'label'               => __( 'Send a raw email via MailerPress', 'devxpert-pro' ),
-				'description'         => __( 'Send a one-off transactional email via MailerPress\'s currently-active provider. Bypasses campaigns entirely — just delivers `html` to `to` with the given subject. External side-effect: an email is actually dispatched. Optional `key` selects a specific provider by service key (defaults to active provider).', 'devxpert-pro' ),
+				'label'               => __( 'Send a raw email via MailerPress', 'devxpert-mcp' ),
+				'description'         => __( 'Send a one-off transactional email via MailerPress\'s currently-active provider. Bypasses campaigns entirely — just delivers `html` to `to` with the given subject. External side-effect: an email is actually dispatched. Optional `key` selects a specific provider by service key (defaults to active provider).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -102,7 +102,7 @@ final class Send_Raw_Email extends Ability_Definition {
 			if ( '' === $to || ! is_email( $to ) || '' === $subject || '' === $html ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'to (valid email), subject (non-empty), and html (non-empty) are all required.', 'devxpert-pro' ),
+					'message'    => __( 'to (valid email), subject (non-empty), and html (non-empty) are all required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_send_input',
 				);
 			}

@@ -29,11 +29,11 @@ final class List_Achievements extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-achievements',
-			'slug_label'     => __( 'LearnDash List Achievements', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Achievements', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-achievements',
 			'args'           => array(
-				'label'               => __( 'List LearnDash achievements', 'devxpert-pro' ),
-				'description'         => __( 'List the achievement definitions on this site — the badges learners can earn. Each returns its trigger (what earns it), points, occurrence limit, scope and how many times it has been awarded. Requires the LearnDash Achievements add-on. Use list-triggers to see the valid trigger keys.', 'devxpert-pro' ),
+				'label'               => __( 'List LearnDash achievements', 'devxpert-mcp' ),
+				'description'         => __( 'List the achievement definitions on this site — the badges learners can earn. Each returns its trigger (what earns it), points, occurrence limit, scope and how many times it has been awarded. Requires the LearnDash Achievements add-on. Use list-triggers to see the valid trigger keys.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

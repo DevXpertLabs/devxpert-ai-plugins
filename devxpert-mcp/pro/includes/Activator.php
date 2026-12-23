@@ -32,8 +32,8 @@ class Activator {
 	 * Feature 012 (FR-001): activation no longer hard-fails when
 	 * devxpert-mcp is missing. The dependency is surfaced via
 	 * an admin notice with an install/activate CTA (see
-	 * Main::render_mcp_manager_missing_notice). Premium features stay
-	 * gated by the existing class_exists guards in Main.php.
+	 * Main::render_mcp_manager_missing_notice). Features stay
+	 * guarded by the existing class_exists checks in Main.php.
 	 *
 	 * @return void
 	 * @since 0.0.1

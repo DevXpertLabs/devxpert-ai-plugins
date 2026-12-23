@@ -27,11 +27,11 @@ final class Update_Campaign extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-campaign',
-			'slug_label'     => __( 'Update a MailerPress campaign', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update a MailerPress campaign', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-campaign',
 			'args'           => array(
-				'label'               => __( 'Update a MailerPress campaign', 'devxpert-pro' ),
-				'description'         => __( 'Update an existing MailerPress campaign\'s title and/or nested meta payload (emailConfig subject/email_type, status, json content). Locks are refreshed by MailerPress side.', 'devxpert-pro' ),
+				'label'               => __( 'Update a MailerPress campaign', 'devxpert-mcp' ),
+				'description'         => __( 'Update an existing MailerPress campaign\'s title and/or nested meta payload (emailConfig subject/email_type, status, json content). Locks are refreshed by MailerPress side.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -75,7 +75,7 @@ final class Update_Campaign extends Ability_Definition {
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
 			if ( $id <= 0 ) {
-				return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_campaign_id' );
+				return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_campaign_id' );
 			}
 
 			// -----------------------------------------------------------------
@@ -109,7 +109,7 @@ final class Update_Campaign extends Ability_Definition {
 			if ( empty( $current['success'] ) || empty( $current['data'] ) || ! is_array( $current['data'] ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Could not fetch current campaign state — refusing to proceed. Confirm the campaign id exists.', 'devxpert-pro' ),
+					'message'    => __( 'Could not fetch current campaign state — refusing to proceed. Confirm the campaign id exists.', 'devxpert-mcp' ),
 					'error_code' => 'update_precondition_lookup_failed',
 				);
 			}
@@ -173,7 +173,7 @@ final class Update_Campaign extends Ability_Definition {
 				// and tells the caller how to proceed deliberately.
 				return array(
 					'success'    => false,
-					'message'    => __( 'This campaign\'s stored content could not be read as JSON, so updating it would corrupt the content by double-encoding it. Pass meta.json explicitly to set the content deliberately, or repair the campaign in the editor first.', 'devxpert-pro' ),
+					'message'    => __( 'This campaign\'s stored content could not be read as JSON, so updating it would corrupt the content by double-encoding it. Pass meta.json explicitly to set the content deliberately, or repair the campaign in the editor first.', 'devxpert-mcp' ),
 					'error_code' => 'campaign_content_unreadable',
 				);
 			}

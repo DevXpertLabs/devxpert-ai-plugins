@@ -37,11 +37,11 @@ final class Get_Community_Report extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-community-report',
-			'slug_label'     => __( 'BuddyBoss Get Community Report', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Get Community Report', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-community-report',
 			'args'           => array(
-				'label'               => __( 'Report on community size, engagement and groups', 'devxpert-pro' ),
-				'description'         => __( 'Returns aggregate figures: how many members, how many are active, how many groups and of what privacy, how much activity and of what kind. Everything is computed live from the same tables the directories read — BuddyBoss stores no analytics history, so these are current figures and there is no way to ask what they were previously. Read the caveats attached to each section: "active members" depends on recorded activity, so a site with activity feeds switched off will report very few active members while being perfectly healthy.', 'devxpert-pro' ),
+				'label'               => __( 'Report on community size, engagement and groups', 'devxpert-mcp' ),
+				'description'         => __( 'Returns aggregate figures: how many members, how many are active, how many groups and of what privacy, how much activity and of what kind. Everything is computed live from the same tables the directories read — BuddyBoss stores no analytics history, so these are current figures and there is no way to ask what they were previously. Read the caveats attached to each section: "active members" depends on recorded activity, so a site with activity feeds switched off will report very few active members while being perfectly healthy.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -106,7 +106,7 @@ final class Get_Community_Report extends Ability_Definition {
 				$data['content'] = $this->content();
 			}
 
-			$data['caveat'] = __( 'All figures are computed live. BuddyBoss keeps no analytics history, so these cannot be compared against a previous period from within this suite.', 'devxpert-pro' );
+			$data['caveat'] = __( 'All figures are computed live. BuddyBoss keeps no analytics history, so these cannot be compared against a previous period from within this suite.', 'devxpert-mcp' );
 
 			return BuddyBoss_Guard::success( $data );
 		} catch ( \Throwable $e ) {
@@ -160,7 +160,7 @@ final class Get_Community_Report extends Ability_Definition {
 			'active' => $active,
 			// The gap between these two is the figure people actually want, and
 			// it is the one most often misattributed to churn.
-			'note'   => __( '"Active" counts members with recorded last-activity. Members who joined and have not visited since are counted in total but not in active — that is not the same as having left.', 'devxpert-pro' ),
+			'note'   => __( '"Active" counts members with recorded last-activity. Members who joined and have not visited since are counted in total but not in active — that is not the same as having left.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -173,7 +173,7 @@ final class Get_Community_Report extends Ability_Definition {
 		if ( ! BuddyBoss_Guard::component_active( 'groups' ) ) {
 			return array(
 				'available' => false,
-				'reason'    => __( 'The groups component is not active.', 'devxpert-pro' ),
+				'reason'    => __( 'The groups component is not active.', 'devxpert-mcp' ),
 			);
 		}
 
@@ -214,7 +214,7 @@ final class Get_Community_Report extends Ability_Definition {
 		if ( ! BuddyBoss_Guard::component_active( 'activity' ) ) {
 			return array(
 				'available' => false,
-				'reason'    => __( 'The activity component is not active, so there is no engagement data to report. This does not mean the community is inactive.', 'devxpert-pro' ),
+				'reason'    => __( 'The activity component is not active, so there is no engagement data to report. This does not mean the community is inactive.', 'devxpert-mcp' ),
 			);
 		}
 
@@ -253,7 +253,7 @@ final class Get_Community_Report extends Ability_Definition {
 			'available'      => true,
 			'activity_items' => $total,
 			'spam_items'     => $spam,
-			'note'           => __( 'Activity items include system records such as group joins, not only things members wrote.', 'devxpert-pro' ),
+			'note'           => __( 'Activity items include system records such as group joins, not only things members wrote.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -299,7 +299,7 @@ final class Get_Community_Report extends Ability_Definition {
 		if ( empty( $content ) ) {
 			return array(
 				'available' => false,
-				'reason'    => __( 'Neither the forums nor the media component is active.', 'devxpert-pro' ),
+				'reason'    => __( 'Neither the forums nor the media component is active.', 'devxpert-mcp' ),
 			);
 		}
 
@@ -309,7 +309,7 @@ final class Get_Community_Report extends Ability_Definition {
 			// A forum count with top-level forums only would understate the site;
 			// these come from the routes' own totals, which are not scoped that
 			// way, but it is worth saying what was counted.
-			'note'      => __( 'Counts are of items visible to this administrator across the whole site, including private and hidden ones.', 'devxpert-pro' ),
+			'note'      => __( 'Counts are of items visible to this administrator across the whole site, including private and hidden ones.', 'devxpert-mcp' ),
 		);
 	}
 }

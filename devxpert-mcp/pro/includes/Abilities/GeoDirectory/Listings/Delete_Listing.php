@@ -37,11 +37,11 @@ final class Delete_Listing extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-listing',
-			'slug_label'     => __( 'GeoDirectory Delete Listing (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Delete Listing (destructive)', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-listing',
 			'args'           => array(
-				'label'               => __( 'Delete a GeoDirectory listing (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Trash or permanently delete a directory listing. Requires `confirm_name` matching the listing\'s current title on this site as the guardrail against id-only deletion. Defaults to trashing (recoverable); pass force: true to bypass the trash and delete permanently, which also removes the listing\'s custom-field row and images.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a GeoDirectory listing (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Trash or permanently delete a directory listing. Requires `confirm_name` matching the listing\'s current title on this site as the guardrail against id-only deletion. Defaults to trashing (recoverable); pass force: true to bypass the trash and delete permanently, which also removes the listing\'s custom-field row and images.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -103,7 +103,7 @@ final class Delete_Listing extends Ability_Definition {
 			if ( $id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive listing id and a non-empty confirm_name are both required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive listing id and a non-empty confirm_name are both required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_delete_input',
 				);
 			}
@@ -114,7 +114,7 @@ final class Delete_Listing extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: listing id */
-						__( 'Guardrail lookup failed — no post with id %d exists. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail lookup failed — no post with id %d exists. Delete aborted.', 'devxpert-mcp' ),
 						$id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',
@@ -128,7 +128,7 @@ final class Delete_Listing extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: listing id, 2: the post's actual post type */
-						__( 'Post %1$d is of type %2$s, which is not a GeoDirectory listing type. Delete aborted.', 'devxpert-pro' ),
+						__( 'Post %1$d is of type %2$s, which is not a GeoDirectory listing type. Delete aborted.', 'devxpert-mcp' ),
 						$id,
 						(string) $post->post_type
 					),
@@ -142,7 +142,7 @@ final class Delete_Listing extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: listing id, 3: actual listing title */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match listing %2$d\'s current title %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match listing %2$d\'s current title %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$id,
 						$actual_title

@@ -82,7 +82,7 @@ final class Pairing {
 		if ( '' === $submitted || '' === $security_id ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_incomplete',
-				__( 'Enter both the site address and its security ID.', 'devxpert-pro' )
+				__( 'Enter both the site address and its security ID.', 'devxpert-mcp' )
 			);
 		}
 
@@ -107,7 +107,7 @@ final class Pairing {
 		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_url',
-				__( 'Enter the full address of the site, starting with https:// — for example https://example.com', 'devxpert-pro' )
+				__( 'Enter the full address of the site, starting with https:// — for example https://example.com', 'devxpert-mcp' )
 			);
 		}
 
@@ -117,14 +117,14 @@ final class Pairing {
 		if ( '' === $site_url || '' === $host ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_url',
-				__( 'That does not look like a website address.', 'devxpert-pro' )
+				__( 'That does not look like a website address.', 'devxpert-mcp' )
 			);
 		}
 
 		if ( ! function_exists( 'openssl_pkey_new' ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_no_openssl',
-				__( 'This site cannot generate a key because the OpenSSL extension is unavailable. Ask your host to enable it.', 'devxpert-pro' )
+				__( 'This site cannot generate a key because the OpenSSL extension is unavailable. Ask your host to enable it.', 'devxpert-mcp' )
 			);
 		}
 
@@ -155,14 +155,14 @@ final class Pairing {
 		if ( '' === $site['endpoint'] || '' === $site['host_key'] ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_response',
-				__( 'That site accepted the connection but did not say where to reach it. It may be running an older version.', 'devxpert-pro' )
+				__( 'That site accepted the connection but did not say where to reach it. It may be running an older version.', 'devxpert-mcp' )
 			);
 		}
 
 		if ( ! Roster::add( $site ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_store_failed',
-				__( 'The site accepted the connection but this one could not record it. Ask for a new security ID and try again.', 'devxpert-pro' )
+				__( 'The site accepted the connection but this one could not record it. Ask for a new security ID and try again.', 'devxpert-mcp' )
 			);
 		}
 
@@ -189,7 +189,7 @@ final class Pairing {
 		if ( false === $resource ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_keygen_failed',
-				__( 'This site could not generate a key. OpenSSL may be misconfigured — check that it can find its openssl.cnf.', 'devxpert-pro' )
+				__( 'This site could not generate a key. OpenSSL may be misconfigured — check that it can find its openssl.cnf.', 'devxpert-mcp' )
 			);
 		}
 
@@ -197,7 +197,7 @@ final class Pairing {
 		if ( ! openssl_pkey_export( $resource, $private ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_keygen_failed',
-				__( 'This site generated a key but could not read it back. OpenSSL may be misconfigured.', 'devxpert-pro' )
+				__( 'This site generated a key but could not read it back. OpenSSL may be misconfigured.', 'devxpert-mcp' )
 			);
 		}
 
@@ -205,7 +205,7 @@ final class Pairing {
 		if ( ! is_array( $details ) || empty( $details['key'] ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_keygen_failed',
-				__( 'This site generated a key but could not read its public half.', 'devxpert-pro' )
+				__( 'This site generated a key but could not read its public half.', 'devxpert-mcp' )
 			);
 		}
 
@@ -250,7 +250,7 @@ final class Pairing {
 				'devxpert_pro_fleet_unreachable',
 				sprintf(
 					/* translators: 1: hostname, 2: transport error. */
-					__( 'Could not reach %1$s: %2$s', 'devxpert-pro' ),
+					__( 'Could not reach %1$s: %2$s', 'devxpert-mcp' ),
 					$host,
 					$response->get_error_message()
 				)
@@ -273,7 +273,7 @@ final class Pairing {
 					? $detail
 					: sprintf(
 						/* translators: 1: hostname, 2: HTTP status. */
-						__( '%1$s refused the connection (HTTP %2$d). Check the security ID, and that Fleet access is switched on there.', 'devxpert-pro' ),
+						__( '%1$s refused the connection (HTTP %2$d). Check the security ID, and that Fleet access is switched on there.', 'devxpert-mcp' ),
 						$host,
 						$status
 					)

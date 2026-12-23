@@ -374,3 +374,53 @@ rules (checked by comparing compiled CSS) and fixed a violet edge on the open Se
 `docs/security-reviews/2026-12-22-103-app-redesign-branch.md`. Report: `specs/103-app-shell/report.md`.
 Learned: a nested `&:not(...)` lands on the parent selector, not on `body`; put `:not(.devxpert-standalone *)` on the element.
 
+
+## 2026-12-22 — F108 AcrossAI removed
+
+Removed every AcrossAI mention for the WordPress.org submission, at the owner's request (they state the code is
+their own): the Credits sections in `readme.txt`, `README.md` and `pro/README.txt`; the unused accounts-portal notice
+in `pro/includes/Main.php`; the `.acai-notice*` classes in `lib/main-menu/src/NoticesPageRenderer.php`, renamed to
+`.devxpert-mcp-notice*`. Left alone: a comment in `vendor/wpboilerplate/wpb-access-control` (Composer package).
+
+## 2026-12-22 — F108 Pro module made plainly free
+
+For the WordPress.org submission: the bundled `pro/` module no longer carries any licence code. Removed the
+always-yes licence stub (`pro/includes/freemius-init.php`), every `can_use_premium_code()` / `is_licensed()` check,
+the dead Freemius menu, pricing and re-arm code, and comments that called features "paid". Text domain in `pro/` PHP
+moved from `devxpert-pro` to `devxpert-mcp` with the WPCS `I18nTextDomainFixer` (slugs such as `page=devxpert-pro`
+kept). Visible "Pro" labels now read "Extra modules"; the stored option `devxpert_pro_active` and all addresses are
+unchanged. `pro/README.txt` is left out of the release. Plugin Check errors: 1,898 -> 71.
+Not done: `pro/src` JS still uses `devxpert-pro` (no build setup for `pro/` in the repo, so `pro/build` can't be
+rebuilt to match); `lib/main-menu` still uses the `devxpert` text domain (29 errors).
+Learned: PHPStan's paths skip `pro/`, so check Pro changes at runtime (switch it on in the test copy).
+
+## 2026-12-22 — F108 readme name, menu text domain, source link, "Advanced features"
+
+Readme title is now just "Devxpert MCP" (matches the plugin header; no WordPress / Claude / ChatGPT in the name).
+`lib/main-menu` text domain moved from `devxpert` to `devxpert-mcp` (29 Plugin Check errors). New `== Development ==`
+readme section links the public source and gives build steps. The owner named the bundled module "Advanced
+features", free for everyone; the stored option `devxpert_pro_active` and addresses are unchanged.
+Plugin Check: 42 errors left (direct-access guards, translator comments, 2 escaping, 3 false-positive offloading).
+Open: the owner wants a free key to turn the advanced features on; not built, see the conversation note on
+WordPress.org Guideline 5/7 (a key, even free, for local features is usually rejected).
+
+## 2026-12-23 — F108 Plugin Check errors cleared
+
+Plugin Check on the release copy: 0 errors (159 warnings). Fixes: 16 files had the ABSPATH guard below line ~51,
+which Plugin Check does not read; the long file comment now moves into the class comment so the guard sits near the
+top (no comment words lost). n8n tab: translator comments moved onto the translated string, IDs wrapped in absint().
+MailerPress delete messages: numbered placeholders + translator comments. Fleet description joined into one literal.
+Gemini OAuth callback hostnames marked as a Plugin Check false positive (they are matched, not loaded).
+Learned: Plugin Check's direct-access check only scans about the first 51 lines of a file.
+
+## 2026-12-23 — F108 External services, fonts, readme warnings
+
+Readme gains `== External services ==`: the AI clients you connect, the client description document fetched when a
+client connects (CimdResolver; links to Anthropic, OpenAI and Google terms/privacy), Fleet pairing and requests,
+and self-checks against the own site. The FAQ "third party" answer points there. Removed the Google Fonts
+`@import` from `lib/main-menu/src/NoticesPageRenderer.php` (page now uses the bundled IBM Plex Sans). Upgrade
+notices cut to under 300 characters; `DESIGN.md` left out of the release. Plugin Check: 0 errors, 154 warnings.
+Kept on purpose: `load_plugin_textdomain()` (only a warning; removing it would stop any translations bundled in
+`languages/`, which I could not inspect).
+Learned: with Devxpert Abilities Manager active, its own copy of `lib/main-menu` renders the Notices page and still
+loads Google Fonts; that has to be fixed in that plugin.

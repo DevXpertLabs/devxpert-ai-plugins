@@ -32,11 +32,11 @@ final class Get_Question extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-question',
-			'slug_label'     => __( 'LearnDash Get Question', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Question', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-question',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash question', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single question by id: its post fields, its LearnDash settings, the quiz it belongs to, and its answers. Answers are stored against the linked ProQuiz record rather than on the post, so they are fetched separately and returned under answers, along with the answer type and points. If linked is false the ProQuiz record is missing and the question cannot be answered by a learner regardless of how complete the post looks.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash question', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single question by id: its post fields, its LearnDash settings, the quiz it belongs to, and its answers. Answers are stored against the linked ProQuiz record rather than on the post, so they are fetched separately and returned under answers, along with the answer type and points. If linked is false the ProQuiz record is missing and the question cannot be answered by a learner regardless of how complete the post looks.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -27,11 +27,11 @@ final class Get_Campaign_Email_Logs extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-campaign-email-logs',
-			'slug_label'     => __( 'Get MailerPress campaign per-email delivery logs', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress campaign per-email delivery logs', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign-email-logs',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress campaign per-email delivery logs', 'devxpert-pro' ),
-				'description'         => __( 'Paginated per-email log for a campaign, sourced from EmailLogger. Rows include to_email, subject, service (SMTP driver), status, error_message, timestamps. Use `status` to filter to \'success\' / \'error\' / \'pending\'.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress campaign per-email delivery logs', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated per-email log for a campaign, sourced from EmailLogger. Rows include to_email, subject, service (SMTP driver), status, error_message, timestamps. Use `status` to filter to \'success\' / \'error\' / \'pending\'.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -75,7 +75,7 @@ final class Get_Campaign_Email_Logs extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_campaign_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_campaign_id' ); }
 			$params = array(
 				'per_page' => (int) ( $input['per_page'] ?? 50 ),
 				'page'     => (int) ( $input['page'] ?? 1 ),

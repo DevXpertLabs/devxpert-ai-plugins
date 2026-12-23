@@ -38,11 +38,11 @@ final class Manage_Block extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-block',
-			'slug_label'     => __( 'BuddyBoss Manage Block', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Block', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-block',
 			'args'           => array(
-				'label'               => __( 'Block or unblock a member for the current account', 'devxpert-pro' ),
-				'description'         => __( 'Blocks or unblocks a member on behalf of the account running this request. IMPORTANT: BuddyBoss blocking is personal, not administrative. It hides that member from this one account\'s feeds and messages; it does not suspend them, hide their content from anyone else, or stop them posting. If the intent is to stop somebody affecting the whole community, this is not the tool — use manage-group-membership to ban them from groups, act-on-activity to spam their posts, or wp-admin for suspension. Unblocking is safe and loses nothing.', 'devxpert-pro' ),
+				'label'               => __( 'Block or unblock a member for the current account', 'devxpert-mcp' ),
+				'description'         => __( 'Blocks or unblocks a member on behalf of the account running this request. IMPORTANT: BuddyBoss blocking is personal, not administrative. It hides that member from this one account\'s feeds and messages; it does not suspend them, hide their content from anyone else, or stop them posting. If the intent is to stop somebody affecting the whole community, this is not the tool — use manage-group-membership to ban them from groups, act-on-activity to spam their posts, or wp-admin for suspension. Unblocking is safe and loses nothing.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -98,14 +98,14 @@ final class Manage_Block extends Ability_Definition {
 
 				if ( $user_id <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'block needs user_id.', 'devxpert-pro' ),
+						__( 'block needs user_id.', 'devxpert-mcp' ),
 						'devxpert_missing_user_id'
 					);
 				}
 
 				if ( get_current_user_id() === $user_id ) {
 					return BuddyBoss_Guard::failure(
-						__( 'An account cannot block itself.', 'devxpert-pro' ),
+						__( 'An account cannot block itself.', 'devxpert-mcp' ),
 						'devxpert_invalid_target'
 					);
 				}
@@ -134,14 +134,14 @@ final class Manage_Block extends Ability_Definition {
 						'blocked_user_id'     => $user_id,
 						'moderation_id'       => isset( $raw['id'] ) ? (int) $raw['id'] : null,
 						'blocked_for_user_id' => get_current_user_id(),
-						'note'                => __( 'Blocked for this account only. The member can still post and other members still see them.', 'devxpert-pro' ),
+						'note'                => __( 'Blocked for this account only. The member can still post and other members still see them.', 'devxpert-mcp' ),
 					)
 				);
 			}
 
 			if ( 'unblock' !== $action ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be block or unblock.', 'devxpert-pro' ),
+					__( 'action must be block or unblock.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
@@ -150,7 +150,7 @@ final class Manage_Block extends Ability_Definition {
 
 			if ( $moderation_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'unblock needs moderation_id. Use list-blocked-members to find it.', 'devxpert-pro' ),
+					__( 'unblock needs moderation_id. Use list-blocked-members to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_moderation_id'
 				);
 			}
@@ -165,7 +165,7 @@ final class Manage_Block extends Ability_Definition {
 				// is not a personal block to undo.
 				$envelope['message'] = sprintf(
 					/* translators: %s: the underlying message */
-					__( '%s If this record was hidden site-wide, it is an administrative suspension rather than a personal block and cannot be lifted through this route — use wp-admin.', 'devxpert-pro' ),
+					__( '%s If this record was hidden site-wide, it is an administrative suspension rather than a personal block and cannot be lifted through this route — use wp-admin.', 'devxpert-mcp' ),
 					(string) ( $envelope['message'] ?? '' )
 				);
 
@@ -176,7 +176,7 @@ final class Manage_Block extends Ability_Definition {
 				array(
 					'action'        => 'unblock',
 					'moderation_id' => $moderation_id,
-					'note'          => __( 'The block was lifted for this account. Nothing was lost.', 'devxpert-pro' ),
+					'note'          => __( 'The block was lifted for this account. Nothing was lost.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

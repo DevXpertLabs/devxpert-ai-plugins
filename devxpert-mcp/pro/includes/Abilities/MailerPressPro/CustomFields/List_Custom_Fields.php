@@ -27,11 +27,11 @@ final class List_Custom_Fields extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-custom-fields',
-			'slug_label'     => __( 'List MailerPress Pro contact custom-field definitions', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress Pro contact custom-field definitions', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-custom-fields',
 			'args'           => array(
-				'label'               => __( 'List MailerPress Pro contact custom-field definitions', 'devxpert-pro' ),
-				'description'         => __( 'Return every registered contact custom-field definition (key, label, type, options). Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress Pro contact custom-field definitions', 'devxpert-mcp' ),
+				'description'         => __( 'Return every registered contact custom-field definition (key, label, type, options). Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

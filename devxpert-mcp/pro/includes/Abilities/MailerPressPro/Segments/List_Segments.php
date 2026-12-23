@@ -27,11 +27,11 @@ final class List_Segments extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-segments',
-			'slug_label'     => __( 'List MailerPress Pro segments', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress Pro segments', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-segments',
 			'args'           => array(
-				'label'               => __( 'List MailerPress Pro segments', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of MailerPress Pro segments with optional search on name. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress Pro segments', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of MailerPress Pro segments with optional search on name. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

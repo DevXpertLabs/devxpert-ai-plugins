@@ -77,9 +77,13 @@ final class GeminiConnectorProfile extends \Devxpert_MCP\Includes\Connectors\Abs
 		'gemini.google.com',
 		'vertexaisearch.cloud.google.com',
 		'antigravity.google',
+		// These are OAuth callback hostnames matched against a client's
+		// redirect address, not files loaded from Google.
+		// phpcs:disable PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 		'oauth-redirect.googleusercontent.com',
 		'oauth-redirect-sandbox.googleusercontent.com',
 		'oauth-redirect-test.googleusercontent.com',
+		// phpcs:enable PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 	);
 
 	/**

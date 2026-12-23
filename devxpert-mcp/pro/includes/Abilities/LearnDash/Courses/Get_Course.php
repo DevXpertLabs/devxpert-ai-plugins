@@ -32,11 +32,11 @@ final class Get_Course extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-course',
-			'slug_label'     => __( 'LearnDash Get Course', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Course', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-course',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single course by id: its post fields, its full LearnDash settings (access mode, price, prerequisites, certificate, progression) and how many steps it contains. Use get-course-structure for the actual lesson/topic/quiz tree.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single course by id: its post fields, its full LearnDash settings (access mode, price, prerequisites, certificate, progression) and how many steps it contains. Use get-course-structure for the actual lesson/topic/quiz tree.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

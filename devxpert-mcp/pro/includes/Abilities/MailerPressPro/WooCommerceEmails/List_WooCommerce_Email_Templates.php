@@ -27,11 +27,11 @@ final class List_WooCommerce_Email_Templates extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-woocommerce-email-templates',
-			'slug_label'     => __( 'List MailerPress Pro WooCommerce transactional-email templates', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress Pro WooCommerce transactional-email templates', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-woocommerce-email-templates',
 			'args'           => array(
-				'label'               => __( 'List MailerPress Pro WooCommerce transactional-email templates', 'devxpert-pro' ),
-				'description'         => __( 'Return every WooCommerce transactional email type and its MailerPress override state. Read-only. Requires WooCommerce to be active.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress Pro WooCommerce transactional-email templates', 'devxpert-mcp' ),
+				'description'         => __( 'Return every WooCommerce transactional email type and its MailerPress override state. Read-only. Requires WooCommerce to be active.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -73,7 +73,7 @@ final class List_WooCommerce_Email_Templates extends Ability_Definition {
 		if ( ! MailerPress_Pro_Guard::has_woocommerce() ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'WooCommerce is not active on this site. This ability requires both MailerPress Pro AND WooCommerce.', 'devxpert-pro' ),
+				'message'    => __( 'WooCommerce is not active on this site. This ability requires both MailerPress Pro AND WooCommerce.', 'devxpert-mcp' ),
 				'error_code' => 'woocommerce_unavailable',
 			);
 		}

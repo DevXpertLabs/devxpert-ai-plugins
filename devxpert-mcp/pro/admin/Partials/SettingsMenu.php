@@ -60,7 +60,7 @@ class SettingsMenu {
 
 		$tabs[] = array(
 			'slug'     => self::TAB_SLUG,
-			'label'    => __( 'Pro', 'devxpert-pro' ),
+			'label'    => __( 'Advanced features', 'devxpert-mcp' ),
 			'priority' => 30,
 		);
 
@@ -131,7 +131,7 @@ class SettingsMenu {
 			// before concatenation.
 			$section_title = esc_html( $integration->get_section_title() );
 			if ( $integration->is_beta() ) {
-				$section_title .= ' <span class="devxpert-pro-beta-badge" style="display: inline-block; padding: 2px 8px; margin-left: 8px; font-size: 11px; font-weight: 600; line-height: 1.4; color: #fff; background: #2271b1; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle;">' . esc_html__( 'Beta', 'devxpert-pro' ) . '</span>';
+				$section_title .= ' <span class="devxpert-pro-beta-badge" style="display: inline-block; padding: 2px 8px; margin-left: 8px; font-size: 11px; font-weight: 600; line-height: 1.4; color: #fff; background: #2271b1; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle;">' . esc_html__( 'Beta', 'devxpert-mcp' ) . '</span>';
 			}
 
 			add_settings_section(
@@ -167,14 +167,14 @@ class SettingsMenu {
 
 		add_settings_section(
 			'devxpert_pro_uninstall_section',
-			__( 'Uninstall Settings', 'devxpert-pro' ),
+			__( 'Uninstall Settings', 'devxpert-mcp' ),
 			'__return_false',
 			$page_slug
 		);
 
 		add_settings_field(
 			'devxpert_pro_uninstall_delete_data',
-			__( 'Delete all data on uninstall', 'devxpert-pro' ),
+			__( 'Delete all data on uninstall', 'devxpert-mcp' ),
 			array( $this, 'render_uninstall_field' ),
 			$page_slug,
 			'devxpert_pro_uninstall_section'
@@ -205,8 +205,8 @@ class SettingsMenu {
 		printf(
 			'<label><input type="checkbox" id="devxpert_pro_uninstall_delete_data" name="devxpert_pro_uninstall_delete_data" value="1" %s /> %s</label><p class="description"><span style="color: #d63638;">%s</span></p>',
 			checked( $checked, true, false ),
-			esc_html__( 'Delete all data on uninstall', 'devxpert-pro' ),
-			esc_html__( '⚠ Warning: When checked, uninstalling this plugin will permanently delete all custom database tables and plugin options. This cannot be undone.', 'devxpert-pro' )
+			esc_html__( 'Delete all data on uninstall', 'devxpert-mcp' ),
+			esc_html__( '⚠ Warning: When checked, uninstalling this plugin will permanently delete all custom database tables and plugin options. This cannot be undone.', 'devxpert-mcp' )
 		);
 	}
 

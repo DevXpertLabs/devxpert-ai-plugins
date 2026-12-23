@@ -267,7 +267,7 @@ final class BuddyBoss_Guard {
 					'devxpert_denied_route',
 					sprintf(
 						/* translators: %s: the REST route that was refused */
-						__( 'The route %s is on this suite\'s deny-list and is never called. It can activate components, rewrite site settings, or fetch arbitrary URLs server-side.', 'devxpert-pro' ),
+						__( 'The route %s is on this suite\'s deny-list and is never called. It can activate components, rewrite site settings, or fetch arbitrary URLs server-side.', 'devxpert-mcp' ),
 						$route
 					),
 					array( 'status' => 403 )
@@ -379,7 +379,7 @@ final class BuddyBoss_Guard {
 	public static function unavailable_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'BuddyBoss Platform is not active on this site. Install and activate it to use this ability.', 'devxpert-pro' ),
+			'message'    => __( 'BuddyBoss Platform is not active on this site. Install and activate it to use this ability.', 'devxpert-mcp' ),
 			'error_code' => 'buddyboss_unavailable',
 		);
 	}
@@ -394,8 +394,8 @@ final class BuddyBoss_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: 1: installed BuddyBoss version, 2: minimum supported version */
-				__( 'BuddyBoss Platform %1$s is older than the minimum supported version %2$s. Update BuddyBoss to use this ability.', 'devxpert-pro' ),
-				defined( 'BP_PLATFORM_VERSION' ) ? (string) BP_PLATFORM_VERSION : __( '(unknown)', 'devxpert-pro' ),
+				__( 'BuddyBoss Platform %1$s is older than the minimum supported version %2$s. Update BuddyBoss to use this ability.', 'devxpert-mcp' ),
+				defined( 'BP_PLATFORM_VERSION' ) ? (string) BP_PLATFORM_VERSION : __( '(unknown)', 'devxpert-mcp' ),
 				self::MIN_VERSION
 			),
 			'error_code' => 'buddyboss_unsupported_version',
@@ -413,7 +413,7 @@ final class BuddyBoss_Guard {
 	public static function rest_disabled_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( "BuddyBoss's REST API is switched off site-wide, so none of these abilities can reach it. It is controlled by the bp_rest_api_is_available filter.", 'devxpert-pro' ),
+			'message'    => __( "BuddyBoss's REST API is switched off site-wide, so none of these abilities can reach it. It is controlled by the bp_rest_api_is_available filter.", 'devxpert-mcp' ),
 			'error_code' => 'buddyboss_rest_disabled',
 		);
 	}
@@ -434,14 +434,14 @@ final class BuddyBoss_Guard {
 		if ( 'media' === $component ) {
 			// Worth saying, because documents and videos have their own
 			// abilities but no component of their own to switch on.
-			$extra = ' ' . __( 'Documents and videos are part of this component too — BuddyBoss keeps all three switched together.', 'devxpert-pro' );
+			$extra = ' ' . __( 'Documents and videos are part of this component too — BuddyBoss keeps all three switched together.', 'devxpert-mcp' );
 		}
 
 		return array(
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: 1: human component name, 2: component slug */
-				__( 'The %1$s component (%2$s) is switched off on this site, so BuddyBoss does not register its REST routes. Enable it under BuddyBoss settings to use this ability.', 'devxpert-pro' ),
+				__( 'The %1$s component (%2$s) is switched off on this site, so BuddyBoss does not register its REST routes. Enable it under BuddyBoss settings to use this ability.', 'devxpert-mcp' ),
 				$label,
 				$component
 			) . $extra,
@@ -461,7 +461,7 @@ final class BuddyBoss_Guard {
 			'success'    => false,
 			'message'    => sprintf(
 				/* translators: 1: entity type, 2: submitted id */
-				__( 'No %1$s found with ID %2$d on this site.', 'devxpert-pro' ),
+				__( 'No %1$s found with ID %2$d on this site.', 'devxpert-mcp' ),
 				$kind,
 				$id
 			),
@@ -478,7 +478,7 @@ final class BuddyBoss_Guard {
 	public static function exception_envelope(): array {
 		return array(
 			'success'    => false,
-			'message'    => __( 'BuddyBoss ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-pro' ),
+			'message'    => __( 'BuddyBoss ability handler threw an unexpected exception. Check the WordPress debug log.', 'devxpert-mcp' ),
 			'error_code' => 'buddyboss_ability_exception',
 		);
 	}
@@ -543,7 +543,7 @@ final class BuddyBoss_Guard {
 				'success'    => false,
 				'message'    => is_array( $data ) && isset( $data['message'] )
 					? (string) $data['message']
-					: sprintf( /* translators: %d: HTTP status code */ __( 'BuddyBoss returned HTTP %d.', 'devxpert-pro' ), $status ),
+					: sprintf( /* translators: %d: HTTP status code */ __( 'BuddyBoss returned HTTP %d.', 'devxpert-mcp' ), $status ),
 				'error_code' => is_array( $data ) && isset( $data['code'] )
 					? (string) $data['code']
 					: 'buddyboss_error',
@@ -596,7 +596,7 @@ final class BuddyBoss_Guard {
 			return self::failure(
 				sprintf(
 					/* translators: %s: the confirmation field name */
-					__( 'A %s matching the record on this site is required for this destructive ability.', 'devxpert-pro' ),
+					__( 'A %s matching the record on this site is required for this destructive ability.', 'devxpert-mcp' ),
 					$field
 				),
 				'invalid_delete_input'
@@ -607,7 +607,7 @@ final class BuddyBoss_Guard {
 			return self::failure(
 				sprintf(
 					/* translators: 1: confirmation field name, 2: submitted value, 3: the record's actual value */
-					__( '%1$s %2$s does not match the record\'s current value %3$s. Nothing was changed.', 'devxpert-pro' ),
+					__( '%1$s %2$s does not match the record\'s current value %3$s. Nothing was changed.', 'devxpert-mcp' ),
 					$field,
 					'"' . $submitted . '"',
 					'"' . trim( $actual ) . '"'

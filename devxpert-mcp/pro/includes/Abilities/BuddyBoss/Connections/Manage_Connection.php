@@ -37,11 +37,11 @@ final class Manage_Connection extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-connection',
-			'slug_label'     => __( 'BuddyBoss Manage Connection', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Connection', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-connection',
 			'args'           => array(
-				'label'               => __( 'List, request, accept or remove member connections', 'devxpert-pro' ),
-				'description'         => __( 'Handles both kinds of link between members: friendships, which are mutual and need accepting, and following, which is one-way and immediate. action=list shows CONFIRMED friendships by default — note that BuddyBoss\'s own default is the opposite, returning only pending requests, which reads as an answer while being very nearly its inverse; pass state=pending for those. action=request sends a friend request, accept and reject answer one, remove ends an existing friendship, and follow/unfollow work on the separate Follow feature. A site may have either component enabled without the other, and each action reports which it used.', 'devxpert-pro' ),
+				'label'               => __( 'List, request, accept or remove member connections', 'devxpert-mcp' ),
+				'description'         => __( 'Handles both kinds of link between members: friendships, which are mutual and need accepting, and following, which is one-way and immediate. action=list shows CONFIRMED friendships by default — note that BuddyBoss\'s own default is the opposite, returning only pending requests, which reads as an answer while being very nearly its inverse; pass state=pending for those. action=request sends a friend request, accept and reject answer one, remove ends an existing friendship, and follow/unfollow work on the separate Follow feature. A site may have either component enabled without the other, and each action reports which it used.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -131,7 +131,7 @@ final class Manage_Connection extends Ability_Definition {
 			}
 
 			return BuddyBoss_Guard::failure(
-				__( 'action must be list, request, accept, reject, remove, follow or unfollow.', 'devxpert-pro' ),
+				__( 'action must be list, request, accept, reject, remove, follow or unfollow.', 'devxpert-mcp' ),
 				'devxpert_invalid_action'
 			);
 		} catch ( \Throwable $e ) {
@@ -151,7 +151,7 @@ final class Manage_Connection extends Ability_Definition {
 
 		if ( $user_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'list needs user_id — whose connections to read. Without it BuddyBoss would answer for the account running this request.', 'devxpert-pro' ),
+				__( 'list needs user_id — whose connections to read. Without it BuddyBoss would answer for the account running this request.', 'devxpert-mcp' ),
 				'devxpert_missing_user_id'
 			);
 		}
@@ -202,7 +202,7 @@ final class Manage_Connection extends Ability_Definition {
 				'returned'    => count( $rows ),
 				'total'       => BuddyBoss_Guard::total_from( $response ),
 				'note'        => 'pending' === $state
-					? __( 'These are unanswered requests. `direction` says whether this member sent it (outgoing) or received it (incoming) — only incoming ones can be accepted by them.', 'devxpert-pro' )
+					? __( 'These are unanswered requests. `direction` says whether this member sent it (outgoing) or received it (incoming) — only incoming ones can be accepted by them.', 'devxpert-mcp' )
 					: null,
 			)
 		);
@@ -220,14 +220,14 @@ final class Manage_Connection extends Ability_Definition {
 
 		if ( $initiator <= 0 || $target <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'request needs user_id (who is asking) and target_id (who is being asked).', 'devxpert-pro' ),
+				__( 'request needs user_id (who is asking) and target_id (who is being asked).', 'devxpert-mcp' ),
 				'devxpert_missing_parameters'
 			);
 		}
 
 		if ( $initiator === $target ) {
 			return BuddyBoss_Guard::failure(
-				__( 'A member cannot befriend themselves.', 'devxpert-pro' ),
+				__( 'A member cannot befriend themselves.', 'devxpert-mcp' ),
 				'devxpert_invalid_target'
 			);
 		}
@@ -252,7 +252,7 @@ final class Manage_Connection extends Ability_Definition {
 				'action'       => 'request',
 				'initiator_id' => $initiator,
 				'friend_id'    => $target,
-				'note'         => __( 'A request was sent. It is pending until the other member accepts — it is not a connection yet.', 'devxpert-pro' ),
+				'note'         => __( 'A request was sent. It is pending until the other member accepts — it is not a connection yet.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -269,7 +269,7 @@ final class Manage_Connection extends Ability_Definition {
 
 		if ( $friendship_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'friendship_id is required. Use action=list with state=pending to find it.', 'devxpert-pro' ),
+				__( 'friendship_id is required. Use action=list with state=pending to find it.', 'devxpert-mcp' ),
 				'devxpert_missing_friendship_id'
 			);
 		}
@@ -292,8 +292,8 @@ final class Manage_Connection extends Ability_Definition {
 				'action'        => $action,
 				'friendship_id' => $friendship_id,
 				'note'          => 'accept' === $action
-					? __( 'The request was accepted and the two members are now connected.', 'devxpert-pro' )
-					: __( 'The request was rejected and removed. Either member can request again.', 'devxpert-pro' ),
+					? __( 'The request was accepted and the two members are now connected.', 'devxpert-mcp' )
+					: __( 'The request was rejected and removed. Either member can request again.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -309,7 +309,7 @@ final class Manage_Connection extends Ability_Definition {
 
 		if ( $friendship_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'remove needs friendship_id. Use action=list to find it.', 'devxpert-pro' ),
+				__( 'remove needs friendship_id. Use action=list to find it.', 'devxpert-mcp' ),
 				'devxpert_missing_friendship_id'
 			);
 		}
@@ -326,7 +326,7 @@ final class Manage_Connection extends Ability_Definition {
 			array(
 				'action'        => 'remove',
 				'friendship_id' => $friendship_id,
-				'note'          => __( 'The connection was ended. Both members can request again — this is not a block; use manage-block for that.', 'devxpert-pro' ),
+				'note'          => __( 'The connection was ended. Both members can request again — this is not a block; use manage-block for that.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -343,7 +343,7 @@ final class Manage_Connection extends Ability_Definition {
 
 		if ( $target <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'follow and unfollow need target_id.', 'devxpert-pro' ),
+				__( 'follow and unfollow need target_id.', 'devxpert-mcp' ),
 				'devxpert_missing_target_id'
 			);
 		}
@@ -361,7 +361,7 @@ final class Manage_Connection extends Ability_Definition {
 			// its own, which produces a confusing route-level error otherwise.
 			$envelope['message'] = sprintf(
 				/* translators: %s: the underlying message */
-				__( '%s Following is a separate BuddyBoss feature from member connections and may be switched off on this site even when connections are enabled.', 'devxpert-pro' ),
+				__( '%s Following is a separate BuddyBoss feature from member connections and may be switched off on this site even when connections are enabled.', 'devxpert-mcp' ),
 				(string) ( $envelope['message'] ?? '' )
 			);
 
@@ -372,7 +372,7 @@ final class Manage_Connection extends Ability_Definition {
 			array(
 				'action'    => $action,
 				'target_id' => $target,
-				'note'      => __( 'Following is one-way and needs no acceptance, unlike a friend request.', 'devxpert-pro' ),
+				'note'      => __( 'Following is one-way and needs no acceptance, unlike a friend request.', 'devxpert-mcp' ),
 			)
 		);
 	}

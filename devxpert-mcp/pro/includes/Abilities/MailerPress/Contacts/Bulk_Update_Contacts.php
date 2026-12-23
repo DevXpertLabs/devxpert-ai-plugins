@@ -43,11 +43,11 @@ final class Bulk_Update_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'bulk-update-contacts',
-			'slug_label'     => __( 'MailerPress Bulk Update Contacts', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Bulk Update Contacts', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/bulk-update-contacts',
 			'args'           => array(
-				'label'               => __( 'Bulk update MailerPress contacts (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Apply the same status / tag / list mutation to multiple MailerPress contacts in one call. DESTRUCTIVE — always requires an explicit confirm_count matching the ids array length. Capped at 500 contacts per invocation; paginate larger operations from the caller side.', 'devxpert-pro' ),
+				'label'               => __( 'Bulk update MailerPress contacts (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Apply the same status / tag / list mutation to multiple MailerPress contacts in one call. DESTRUCTIVE — always requires an explicit confirm_count matching the ids array length. Capped at 500 contacts per invocation; paginate larger operations from the caller side.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -137,14 +137,14 @@ final class Bulk_Update_Contacts extends Ability_Definition {
 			if ( empty( $ids ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'At least one positive contact id is required.', 'devxpert-pro' ),
+					'message'    => __( 'At least one positive contact id is required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_ids',
 				);
 			}
 			if ( count( $ids ) > self::MAX_IDS ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %d: max ids per invocation */ __( 'Too many ids in one call. Cap is %d — paginate.', 'devxpert-pro' ), self::MAX_IDS ),
+					'message'    => sprintf( /* translators: %d: max ids per invocation */ __( 'Too many ids in one call. Cap is %d — paginate.', 'devxpert-mcp' ), self::MAX_IDS ),
 					'error_code' => 'too_many_ids',
 				);
 			}
@@ -153,7 +153,7 @@ final class Bulk_Update_Contacts extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: confirm_count, 2: actual ids count */
-						__( 'confirm_count (%1$d) must equal count(ids) (%2$d). Bulk mutation aborted to prevent accidental scope drift.', 'devxpert-pro' ),
+						__( 'confirm_count (%1$d) must equal count(ids) (%2$d). Bulk mutation aborted to prevent accidental scope drift.', 'devxpert-mcp' ),
 						$confirm_count,
 						count( $ids )
 					),

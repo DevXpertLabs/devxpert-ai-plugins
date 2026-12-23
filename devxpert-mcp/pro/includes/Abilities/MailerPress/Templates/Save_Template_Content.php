@@ -27,11 +27,11 @@ final class Save_Template_Content extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'save-template-content',
-			'slug_label'     => __( 'Save MailerPress email template content', 'devxpert-pro' ),
+			'slug_label'     => __( 'Save MailerPress email template content', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/save-template-content',
 			'args'           => array(
-				'label'               => __( 'Save MailerPress email template content', 'devxpert-pro' ),
-				'description'         => __( 'Persist the block-editor JSON body and/or compiled HTML for a template. Analogous to save-campaign-content but for templates.', 'devxpert-pro' ),
+				'label'               => __( 'Save MailerPress email template content', 'devxpert-mcp' ),
+				'description'         => __( 'Persist the block-editor JSON body and/or compiled HTML for a template. Analogous to save-campaign-content but for templates.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,7 +74,7 @@ final class Save_Template_Content extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive template id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_template_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive template id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_template_id' ); }
 			$params = array();
 			if ( isset( $input['content'] ) && ( is_array( $input['content'] ) || is_object( $input['content'] ) ) ) { $params['content'] = (array) $input['content']; }
 			if ( isset( $input['html'] ) ) { $params['html'] = (string) $input['html']; }

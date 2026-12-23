@@ -40,11 +40,11 @@ final class Reset_User_Progress extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'reset-user-progress',
-			'slug_label'     => __( 'LearnDash Reset User Progress (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Reset User Progress (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/reset-user-progress',
 			'args'           => array(
-				'label'               => __( 'Erase a learner\'s progress through a LearnDash course (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Erase everything a learner has done in one course: step completions, the course completion record, and every quiz attempt they made on it — scores, answers and timestamps. DESTRUCTIVE AND IRREVERSIBLE; there is no undo and no trash. Requires confirm_user_email to match the learner\'s email address AND confirm_data_loss=true. Their enrolment is not touched, so they keep access and start again from zero. The response reports how many steps and quiz attempts were destroyed. If you meant to remove access rather than erase history, use unenroll-user.', 'devxpert-pro' ),
+				'label'               => __( 'Erase a learner\'s progress through a LearnDash course (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Erase everything a learner has done in one course: step completions, the course completion record, and every quiz attempt they made on it — scores, answers and timestamps. DESTRUCTIVE AND IRREVERSIBLE; there is no undo and no trash. Requires confirm_user_email to match the learner\'s email address AND confirm_data_loss=true. Their enrolment is not touched, so they keep access and start again from zero. The response reports how many steps and quiz attempts were destroyed. If you meant to remove access rather than erase history, use unenroll-user.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -114,7 +114,7 @@ final class Reset_User_Progress extends Ability_Definition {
 
 			if ( empty( $input['confirm_data_loss'] ) ) {
 				return LearnDash_Guard::failure(
-					__( 'confirm_data_loss must be true. This erases step completions and every quiz attempt for this course, permanently and with no undo. Nothing was changed.', 'devxpert-pro' ),
+					__( 'confirm_data_loss must be true. This erases step completions and every quiz attempt for this course, permanently and with no undo. Nothing was changed.', 'devxpert-mcp' ),
 					'learndash_data_loss_unconfirmed'
 				);
 			}

@@ -36,11 +36,11 @@ final class Manage_Group_Courses extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group-courses',
-			'slug_label'     => __( 'LearnDash Manage Group Courses', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Group Courses', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group-courses',
 			'args'           => array(
-				'label'               => __( 'Change which courses a LearnDash group grants', 'devxpert-pro' ),
-				'description'         => __( 'Add or remove the courses a group grants. Pass add and/or remove as arrays of course post ids — this is incremental, so courses you do not mention stay assigned. Note the reach: adding a course grants it to every member of the group at once, and removing one revokes it from every member at once, unless they hold that course directly as well. Learner progress is never deleted. The response reports how many members were affected.', 'devxpert-pro' ),
+				'label'               => __( 'Change which courses a LearnDash group grants', 'devxpert-mcp' ),
+				'description'         => __( 'Add or remove the courses a group grants. Pass add and/or remove as arrays of course post ids — this is incremental, so courses you do not mention stay assigned. Note the reach: adding a course grants it to every member of the group at once, and removing one revokes it from every member at once, unless they hold that course directly as well. Learner progress is never deleted. The response reports how many members were affected.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -102,7 +102,7 @@ final class Manage_Group_Courses extends Ability_Definition {
 
 			if ( empty( $add ) && empty( $remove ) ) {
 				return LearnDash_Guard::failure(
-					__( 'Supply at least one of add or remove. Neither was given, so there was nothing to do.', 'devxpert-pro' ),
+					__( 'Supply at least one of add or remove. Neither was given, so there was nothing to do.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}
@@ -121,7 +121,7 @@ final class Manage_Group_Courses extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: %s: comma-separated list of post ids */
-						__( 'These ids are not courses on this site: %s. Nothing was changed.', 'devxpert-pro' ),
+						__( 'These ids are not courses on this site: %s. Nothing was changed.', 'devxpert-mcp' ),
 						implode( ', ', $rejected )
 					),
 					'learndash_not_a_course'

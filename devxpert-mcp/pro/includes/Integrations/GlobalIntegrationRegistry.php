@@ -89,7 +89,7 @@ final class GlobalIntegrationRegistry {
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					_doing_it_wrong(
 						'devxpert_pro_global_integrations',
-						esc_html__( 'Non-GlobalIntegration entry discarded.', 'devxpert-pro' ),
+						esc_html__( 'Non-GlobalIntegration entry discarded.', 'devxpert-mcp' ),
 						'0.9.14'
 					);
 				}
@@ -103,7 +103,7 @@ final class GlobalIntegrationRegistry {
 						'devxpert_pro_global_integrations',
 						sprintf(
 							/* translators: %s: rejected slug */
-							esc_html__( 'Integration slug %s does not match /[a-z0-9-]{1,64}/ — discarded.', 'devxpert-pro' ),
+							esc_html__( 'Integration slug %s does not match /[a-z0-9-]{1,64}/ — discarded.', 'devxpert-mcp' ),
 							esc_html( $slug )
 						),
 						'0.9.14'
@@ -121,7 +121,7 @@ final class GlobalIntegrationRegistry {
 						'devxpert_pro_global_integrations',
 						sprintf(
 							/* translators: %s: integration slug */
-							esc_html__( 'Integration %s must declare both an option name and a filter name — discarded.', 'devxpert-pro' ),
+							esc_html__( 'Integration %s must declare both an option name and a filter name — discarded.', 'devxpert-mcp' ),
 							esc_html( $slug )
 						),
 						'0.9.14'
@@ -135,7 +135,7 @@ final class GlobalIntegrationRegistry {
 					'devxpert_pro_global_integrations',
 					sprintf(
 						/* translators: %s: duplicate slug */
-						esc_html__( 'Duplicate global integration slug %s — later contribution wins.', 'devxpert-pro' ),
+						esc_html__( 'Duplicate global integration slug %s — later contribution wins.', 'devxpert-mcp' ),
 						esc_html( $slug )
 					),
 					'0.9.14'

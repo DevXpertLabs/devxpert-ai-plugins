@@ -6,9 +6,7 @@
  * via the Loader. Side-effect-free at construction time (Architecture
  * Principle A1 — no add_action/add_filter in the constructor).
  *
- * The custom landing page + its render logic were removed in 0.7.0 —
- * the single visible submenu row is now Freemius's Account page, relabeled
- * to "Pro" in `Includes\Main::group_freemius_under_connectors_header`.
+ * The custom landing page + its render logic were removed in 0.7.0.
  *
  * @package Devxpert_Pro
  * @since   0.3.0
@@ -54,7 +52,7 @@ class Menu {
 	}
 
 	/**
-	 * Prepend a "Settings" link that opens the Connectors (Freemius account)
+	 * Prepend a "Settings" link that opens the Connectors
 	 * page to this plugin's row on wp-admin's Plugins screen.
 	 *
 	 * Bound to the `plugin_action_links` filter by the caller with
@@ -77,7 +75,7 @@ class Menu {
 				'settings' => sprintf(
 					'<a href="%s">%s</a>',
 					esc_url( admin_url( 'admin.php?page=devxpert_mcp' ) ),
-					esc_html__( 'Settings', 'devxpert-pro' )
+					esc_html__( 'Settings', 'devxpert-mcp' )
 				),
 			)
 		);

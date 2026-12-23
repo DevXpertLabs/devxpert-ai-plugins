@@ -28,11 +28,11 @@ final class Get_Workflow_Logs extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-workflow-logs',
-			'slug_label'     => __( 'Get MailerPress workflow execution logs', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress workflow execution logs', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-workflow-logs',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress workflow execution logs', 'devxpert-pro' ),
-				'description'         => __( 'Paginated per-job execution log for a workflow. `status` filter accepts only FAILED or COMPLETED — MailerPress internally normalizes EXITED to FAILED for display. Use for post-run diagnostics.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress workflow execution logs', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated per-job execution log for a workflow. `status` filter accepts only FAILED or COMPLETED — MailerPress internally normalizes EXITED to FAILED for display. Use for post-run diagnostics.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -76,7 +76,7 @@ final class Get_Workflow_Logs extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_workflow_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_workflow_id' ); }
 			$params = array( 'per_page' => (int) ( $input['per_page'] ?? 20 ), 'page' => (int) ( $input['page'] ?? 1 ) );
 			if ( isset( $input['status'] ) ) { $params['status'] = (string) $input['status']; }
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'workflows/' . $id . '/logs', $params ) );

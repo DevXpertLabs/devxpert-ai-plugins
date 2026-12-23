@@ -30,11 +30,11 @@ final class Get_Certificate_Template extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-certificate-template',
-			'slug_label'     => __( 'LearnDash Get Certificate Template', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Certificate Template', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-certificate-template',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash certificate template', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a certificate template: its post fields, whether it is a Certificate Builder or legacy template, its builder settings (page size, orientation, font, container width) and which courses, quizzes or groups use it. Flags when the template has no background image — Certificate Builder hard-fails at render time without one, so such a template is broken rather than merely plain.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash certificate template', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a certificate template: its post fields, whether it is a Certificate Builder or legacy template, its builder settings (page size, orientation, font, container width) and which courses, quizzes or groups use it. Flags when the template has no background image — Certificate Builder hard-fails at render time without one, so such a template is broken rather than merely plain.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -98,7 +98,7 @@ final class Get_Certificate_Template extends Ability_Definition {
 
 			if ( $is_builder && empty( $attrs['id'] ) && empty( $attrs['backgroundImage'] ) ) {
 				$data['warnings'] = array(
-					__( 'This template has no background image. Certificate Builder requires one and will hard-fail when anyone tries to view the certificate.', 'devxpert-pro' ),
+					__( 'This template has no background image. Certificate Builder requires one and will hard-fail when anyone tries to view the certificate.', 'devxpert-mcp' ),
 				);
 			}
 

@@ -27,11 +27,11 @@ final class List_Sent_Campaigns extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-sent-campaigns',
-			'slug_label'     => __( 'List MailerPress campaigns that have been sent', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress campaigns that have been sent', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-sent-campaigns',
 			'args'           => array(
-				'label'               => __( 'List MailerPress campaigns that have been sent', 'devxpert-pro' ),
-				'description'         => __( 'Historical archive of every completed send. Returns campaign_id, name, created_at, updated_at. No pagination on MailerPress side. Bare-array response is wrapped into `{campaigns: [...]}` per B15.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress campaigns that have been sent', 'devxpert-mcp' ),
+				'description'         => __( 'Historical archive of every completed send. Returns campaign_id, name, created_at, updated_at. No pagination on MailerPress side. Bare-array response is wrapped into `{campaigns: [...]}` per B15.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -39,11 +39,11 @@ final class Manage_Group_Settings extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group-settings',
-			'slug_label'     => __( 'BuddyBoss Manage Group Settings', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Group Settings', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group-settings',
 			'args'           => array(
-				'label'               => __( 'Read or change a group\'s settings', 'devxpert-pro' ),
-				'description'         => __( 'Reads and writes what a group can DO — its forum, invite permissions, media rules and privacy controls — as opposed to manage-group, which writes what a group IS. Always call action=get first: the available settings are decided at runtime by which components and add-ons are active, so there is no fixed list and this is the only way to learn the field names for a given site. action=set takes a fields object of those names. BuddyBoss silently ignores names it does not recognise, so the response reports the section state afterwards rather than echoing what you sent — compare it to confirm the change landed. Privacy is protected on partial writes: BuddyBoss resets an omitted group-status to public rather than leaving it alone, so the current value is re-submitted unless you name one.', 'devxpert-pro' ),
+				'label'               => __( 'Read or change a group\'s settings', 'devxpert-mcp' ),
+				'description'         => __( 'Reads and writes what a group can DO — its forum, invite permissions, media rules and privacy controls — as opposed to manage-group, which writes what a group IS. Always call action=get first: the available settings are decided at runtime by which components and add-ons are active, so there is no fixed list and this is the only way to learn the field names for a given site. action=set takes a fields object of those names. BuddyBoss silently ignores names it does not recognise, so the response reports the section state afterwards rather than echoing what you sent — compare it to confirm the change landed. Privacy is protected on partial writes: BuddyBoss resets an omitted group-status to public rather than leaving it alone, so the current value is re-submitted unless you name one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -103,14 +103,14 @@ final class Manage_Group_Settings extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'get', 'set' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be get or set.', 'devxpert-pro' ),
+					__( 'action must be get or set.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
 
 			if ( $group_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'group_id is required.', 'devxpert-pro' ),
+					__( 'group_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_group_id'
 				);
 			}
@@ -134,7 +134,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 						'group_id' => $group_id,
 						'section'  => $section,
 						'fields'   => $this->flatten( $envelope['data'] ),
-						'note'     => __( 'These field names are what action=set accepts. They vary by site — do not carry them between installations.', 'devxpert-pro' ),
+						'note'     => __( 'These field names are what action=set accepts. They vary by site — do not carry them between installations.', 'devxpert-mcp' ),
 					)
 				);
 			}
@@ -143,7 +143,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 
 			if ( empty( $fields ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'set needs a fields object. Call action=get first to see which names this group accepts.', 'devxpert-pro' ),
+					__( 'set needs a fields object. Call action=get first to see which names this group accepts.', 'devxpert-mcp' ),
 					'devxpert_missing_fields'
 				);
 			}
@@ -179,7 +179,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 					// route, so only reading back distinguishes a typo from a
 					// change that took effect.
 					'fields'    => $this->flatten( $envelope['data'] ),
-					'note'      => __( 'Compare `fields` against what you submitted: names BuddyBoss does not recognise are ignored without error.', 'devxpert-pro' ),
+					'note'      => __( 'Compare `fields` against what you submitted: names BuddyBoss does not recognise are ignored without error.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {
@@ -263,7 +263,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 
 		$envelope['message'] = sprintf(
 			/* translators: 1: the section that was rejected, 2: comma-separated valid slugs */
-			__( '"%1$s" is not a settings section on this site. Available sections: %2$s.', 'devxpert-pro' ),
+			__( '"%1$s" is not a settings section on this site. Available sections: %2$s.', 'devxpert-mcp' ),
 			$section,
 			implode( ', ', array_map( 'strval', $available ) )
 		);

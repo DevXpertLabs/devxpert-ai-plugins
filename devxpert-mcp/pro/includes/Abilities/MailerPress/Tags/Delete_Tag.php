@@ -34,11 +34,11 @@ final class Delete_Tag extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-tag',
-			'slug_label'     => __( 'MailerPress Delete Tag (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Delete Tag (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/delete-tag',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress tag (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a MailerPress tag and every contact-tag row that references it. Requires `confirm_name` matching the tag\'s current name on this site as the guardrail against id-only mass deletion.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress tag (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a MailerPress tag and every contact-tag row that references it. Requires `confirm_name` matching the tag\'s current name on this site as the guardrail against id-only mass deletion.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -93,7 +93,7 @@ final class Delete_Tag extends Ability_Definition {
 			if ( $id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'positive tag id and confirm_name (non-empty) are both required.', 'devxpert-pro' ),
+					'message'    => __( 'positive tag id and confirm_name (non-empty) are both required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_delete_input',
 				);
 			}
@@ -116,7 +116,7 @@ final class Delete_Tag extends Ability_Definition {
 			if ( '' === $actual_name ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %d: tag id */ __( 'Guardrail lookup failed — tag id %d not found in the first 200 tags. Delete aborted.', 'devxpert-pro' ), $id ),
+					'message'    => sprintf( /* translators: %d: tag id */ __( 'Guardrail lookup failed — tag id %d not found in the first 200 tags. Delete aborted.', 'devxpert-mcp' ), $id ),
 					'error_code' => 'delete_guardrail_lookup_failed',
 				);
 			}
@@ -125,7 +125,7 @@ final class Delete_Tag extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: tag id, 3: actual tag name */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match tag %2$d\'s current name %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match tag %2$d\'s current name %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$id,
 						$actual_name

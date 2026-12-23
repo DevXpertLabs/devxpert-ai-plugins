@@ -69,11 +69,11 @@ final class Act_On_Topic extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'act-on-topic',
-			'slug_label'     => __( 'BuddyBoss Act On Topic', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Act On Topic', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/act-on-topic',
 			'args'           => array(
-				'label'               => __( 'Close, pin, spam or trash a topic', 'devxpert-pro' ),
-				'description'         => __( 'Sets a topic\'s state: closed, sticky, super_sticky or spam. Pass the state you want as a boolean — closed=true to close, closed=false to reopen — rather than a verb. BuddyBoss\'s own route is a toggle, so sending the same action twice undoes it; this reads the topic first and does nothing when it is already in the requested state, reporting changed=false. Safe to retry. The final state is read back and compared with what you asked for, and anything that did not hold is named in not_applied — bbPress handlers can overwrite each other within one call, so success from the write alone is not proof the state changed. Use trash=true to move a topic to the trash, which is reversible from wp-admin. Merging and splitting topics are NOT here: they rewrite every reply\'s parent irreversibly and live in restructure-topic.', 'devxpert-pro' ),
+				'label'               => __( 'Close, pin, spam or trash a topic', 'devxpert-mcp' ),
+				'description'         => __( 'Sets a topic\'s state: closed, sticky, super_sticky or spam. Pass the state you want as a boolean — closed=true to close, closed=false to reopen — rather than a verb. BuddyBoss\'s own route is a toggle, so sending the same action twice undoes it; this reads the topic first and does nothing when it is already in the requested state, reporting changed=false. Safe to retry. The final state is read back and compared with what you asked for, and anything that did not hold is named in not_applied — bbPress handlers can overwrite each other within one call, so success from the write alone is not proof the state changed. Use trash=true to move a topic to the trash, which is reversible from wp-admin. Merging and splitting topics are NOT here: they rewrite every reply\'s parent irreversibly and live in restructure-topic.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -136,7 +136,7 @@ final class Act_On_Topic extends Ability_Definition {
 			$topic_id = (int) ( $input['topic_id'] ?? 0 );
 			if ( $topic_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'topic_id is required. Use list-topics to find it.', 'devxpert-pro' ),
+					__( 'topic_id is required. Use list-topics to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_topic_id'
 				);
 			}
@@ -157,7 +157,7 @@ final class Act_On_Topic extends Ability_Definition {
 
 			if ( empty( $requested ) && ! $wants_trash ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Pass at least one of closed, sticky, super_sticky, spam or trash.', 'devxpert-pro' ),
+					__( 'Pass at least one of closed, sticky, super_sticky, spam or trash.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_do'
 				);
 			}
@@ -202,10 +202,10 @@ final class Act_On_Topic extends Ability_Definition {
 					return BuddyBoss_Guard::failure(
 						sprintf(
 							/* translators: 1: the state that failed, 2: the underlying message, 3: states already applied */
-							__( 'Setting %1$s failed: %2$s. Already applied before the failure: %3$s.', 'devxpert-pro' ),
+							__( 'Setting %1$s failed: %2$s. Already applied before the failure: %3$s.', 'devxpert-mcp' ),
 							$key,
-							(string) ( $envelope['message'] ?? __( 'unknown error', 'devxpert-pro' ) ),
-							empty( $applied ) ? __( 'none', 'devxpert-pro' ) : implode( ', ', $applied )
+							(string) ( $envelope['message'] ?? __( 'unknown error', 'devxpert-mcp' ) ),
+							empty( $applied ) ? __( 'none', 'devxpert-mcp' ) : implode( ', ', $applied )
 						),
 						'devxpert_partial_action_failure'
 					);
@@ -239,7 +239,7 @@ final class Act_On_Topic extends Ability_Definition {
 				'applied'   => $applied,
 				'unchanged' => $unchanged,
 				'note'      => empty( $applied )
-					? __( 'The topic was already in every state you asked for, so nothing was sent. This ability is safe to retry.', 'devxpert-pro' )
+					? __( 'The topic was already in every state you asked for, so nothing was sent. This ability is safe to retry.', 'devxpert-mcp' )
 					: null,
 			);
 
@@ -268,7 +268,7 @@ final class Act_On_Topic extends Ability_Definition {
 						$data['warnings']    = array(
 							sprintf(
 								/* translators: %s: comma-separated state names */
-								__( 'These states did not hold after the write: %s. bbPress handlers can overwrite one another within a single call — re-run this ability with only the affected state to set it on its own.', 'devxpert-pro' ),
+								__( 'These states did not hold after the write: %s. bbPress handlers can overwrite one another within a single call — re-run this ability with only the affected state to set it on its own.', 'devxpert-mcp' ),
 								implode( ', ', $diverged )
 							),
 						);

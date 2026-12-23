@@ -27,11 +27,11 @@ final class Create_Embed_Key extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-embed-key',
-			'slug_label'     => __( 'Create a MailerPress Pro embed API key', 'devxpert-pro' ),
+			'slug_label'     => __( 'Create a MailerPress Pro embed API key', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/create-embed-key',
 			'args'           => array(
-				'label'               => __( 'Create a MailerPress Pro embed API key', 'devxpert-pro' ),
-				'description'         => __( 'Create a new embed-form API key. The raw `key` value is ONLY returned in this response — store it immediately, MailerPress cannot re-issue it later.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress Pro embed API key', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new embed-form API key. The raw `key` value is ONLY returned in this response — store it immediately, MailerPress cannot re-issue it later.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

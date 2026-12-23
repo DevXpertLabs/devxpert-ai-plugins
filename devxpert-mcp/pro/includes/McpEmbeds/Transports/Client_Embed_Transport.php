@@ -28,7 +28,7 @@ final class Client_Embed_Transport extends Abstract_Embed_Transport {
 	 * {@inheritDoc}
 	 */
 	public function get_checkbox_label(): string {
-		return __( 'MCP Clients', 'devxpert-pro' );
+		return __( 'MCP Clients', 'devxpert-mcp' );
 	}
 
 	/**

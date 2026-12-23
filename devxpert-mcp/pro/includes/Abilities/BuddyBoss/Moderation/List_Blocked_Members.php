@@ -41,11 +41,11 @@ final class List_Blocked_Members extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-blocked-members',
-			'slug_label'     => __( 'BuddyBoss List Blocked Members', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Blocked Members', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-blocked-members',
 			'args'           => array(
-				'label'               => __( 'List members blocked by the current account', 'devxpert-pro' ),
-				'description'         => __( 'Returns the members that THIS account — the one running the request — has personally blocked. It is not a moderation queue and cannot be pointed at another member: BuddyBoss hardcodes the list to the logged-in user. An empty result therefore means the operating administrator has blocked nobody, NOT that the community is free of problems. BuddyBoss provides no REST route for admin moderation at all: reported content, member suspension and site-wide hiding exist only in wp-admin.', 'devxpert-pro' ),
+				'label'               => __( 'List members blocked by the current account', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the members that THIS account — the one running the request — has personally blocked. It is not a moderation queue and cannot be pointed at another member: BuddyBoss hardcodes the list to the logged-in user. An empty result therefore means the operating administrator has blocked nobody, NOT that the community is free of problems. BuddyBoss provides no REST route for admin moderation at all: reported content, member suspension and site-wide hiding exist only in wp-admin.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -130,7 +130,7 @@ final class List_Blocked_Members extends Ability_Definition {
 					// health.
 					'list_owner_user_id' => get_current_user_id(),
 					'scope'              => 'personal_block_list',
-					'note'               => __( 'This is the personal block list of the account running this request, not a site moderation queue. BuddyBoss exposes no admin moderation routes over REST — reported content and member suspension are wp-admin only.', 'devxpert-pro' ),
+					'note'               => __( 'This is the personal block list of the account running this request, not a site moderation queue. BuddyBoss exposes no admin moderation routes over REST — reported content and member suspension are wp-admin only.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

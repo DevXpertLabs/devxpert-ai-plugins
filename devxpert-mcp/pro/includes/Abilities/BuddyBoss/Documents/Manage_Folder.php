@@ -41,11 +41,11 @@ final class Manage_Folder extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-folder',
-			'slug_label'     => __( 'BuddyBoss Manage Document Folder', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Document Folder', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-folder',
 			'args'           => array(
-				'label'               => __( 'Create, rename, move or delete a document folder', 'devxpert-pro' ),
-				'description'         => __( 'Manages the folders that hold documents. Folders NEST and push their privacy and group down to everything inside them, so setting a folder to public can expose every document beneath it in one call — including documents in sub-folders that this request never mentions. action=delete removes the folder and its ENTIRE subtree, and confirm_item_count must match the total number of documents and sub-folders underneath, not just the direct children. Albums for photos and videos are flat and handled by manage-album.', 'devxpert-pro' ),
+				'label'               => __( 'Create, rename, move or delete a document folder', 'devxpert-mcp' ),
+				'description'         => __( 'Manages the folders that hold documents. Folders NEST and push their privacy and group down to everything inside them, so setting a folder to public can expose every document beneath it in one call — including documents in sub-folders that this request never mentions. action=delete removes the folder and its ENTIRE subtree, and confirm_item_count must match the total number of documents and sub-folders underneath, not just the direct children. Albums for photos and videos are flat and handled by manage-album.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -135,7 +135,7 @@ final class Manage_Folder extends Ability_Definition {
 			}
 
 			return BuddyBoss_Guard::failure(
-				__( 'action must be list, create, update or delete.', 'devxpert-pro' ),
+				__( 'action must be list, create, update or delete.', 'devxpert-mcp' ),
 				'devxpert_invalid_action'
 			);
 		} catch ( \Throwable $e ) {
@@ -220,7 +220,7 @@ final class Manage_Folder extends Ability_Definition {
 		if ( 'create' === $action ) {
 			if ( '' === $title ) {
 				return BuddyBoss_Guard::failure(
-					__( 'create needs a title.', 'devxpert-pro' ),
+					__( 'create needs a title.', 'devxpert-mcp' ),
 					'devxpert_missing_title'
 				);
 			}
@@ -233,14 +233,14 @@ final class Manage_Folder extends Ability_Definition {
 
 			if ( $folder_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'update needs folder_id.', 'devxpert-pro' ),
+					__( 'update needs folder_id.', 'devxpert-mcp' ),
 					'devxpert_missing_folder_id'
 				);
 			}
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass title, parent_id or privacy.', 'devxpert-pro' ),
+					__( 'Nothing to update — pass title, parent_id or privacy.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}
@@ -270,7 +270,7 @@ final class Manage_Folder extends Ability_Definition {
 			$data['warnings'] = array(
 				sprintf(
 					/* translators: %s: the privacy value applied */
-					__( 'Privacy "%s" now applies to every document and sub-folder inside this folder, including ones this request did not name.', 'devxpert-pro' ),
+					__( 'Privacy "%s" now applies to every document and sub-folder inside this folder, including ones this request did not name.', 'devxpert-mcp' ),
 					$privacy
 				),
 			);
@@ -290,7 +290,7 @@ final class Manage_Folder extends Ability_Definition {
 
 		if ( $folder_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'delete needs folder_id.', 'devxpert-pro' ),
+				__( 'delete needs folder_id.', 'devxpert-mcp' ),
 				'devxpert_missing_folder_id'
 			);
 		}
@@ -316,16 +316,16 @@ final class Manage_Folder extends Ability_Definition {
 
 		if ( $submitted !== $total ) {
 			$submitted_text = -1 === $submitted
-				? __( 'not provided', 'devxpert-pro' )
+				? __( 'not provided', 'devxpert-mcp' )
 				: (string) $submitted;
 
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: submitted, 2: total, 3: folder title, 4: documents, 5: sub-folders */
-					__( 'confirm_item_count was %1$s but "%3$s" contains %2$d item(s) in total across its whole subtree — %4$d document(s) and %5$d sub-folder(s). All of them would be deleted. Nothing was changed.', 'devxpert-pro' ),
+					__( 'confirm_item_count was %1$s but "%3$s" contains %2$d item(s) in total across its whole subtree — %4$d document(s) and %5$d sub-folder(s). All of them would be deleted. Nothing was changed.', 'devxpert-mcp' ),
 					$submitted_text,
 					$total,
-					'' !== $title ? $title : __( '(untitled)', 'devxpert-pro' ),
+					'' !== $title ? $title : __( '(untitled)', 'devxpert-mcp' ),
 					$census['documents'],
 					$census['folders']
 				),
@@ -348,7 +348,7 @@ final class Manage_Folder extends Ability_Definition {
 				'title'             => $title,
 				'documents_deleted' => $census['documents'],
 				'folders_deleted'   => $census['folders'],
-				'note'              => __( 'The folder and everything beneath it are gone. This cannot be undone.', 'devxpert-pro' ),
+				'note'              => __( 'The folder and everything beneath it are gone. This cannot be undone.', 'devxpert-mcp' ),
 			)
 		);
 	}

@@ -68,8 +68,8 @@ final class FleetPage {
 
 		add_submenu_page(
 			'devxpert',
-			__( 'Fleet', 'devxpert-pro' ),
-			__( 'Fleet', 'devxpert-pro' ),
+			__( 'Fleet', 'devxpert-mcp' ),
+			__( 'Fleet', 'devxpert-mcp' ),
 			'manage_options',
 			Fleet::PAGE_SLUG,
 			array( $this, 'render' ),
@@ -97,7 +97,7 @@ final class FleetPage {
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to do that.', 'devxpert-pro' ) );
+			wp_die( esc_html__( 'You do not have permission to do that.', 'devxpert-mcp' ) );
 		}
 
 		if ( 'connect' === $action ) {
@@ -148,7 +148,7 @@ final class FleetPage {
 		}
 
 		echo '<div class="wrap">';
-		printf( '<h1>%s</h1>', esc_html__( 'Fleet', 'devxpert-pro' ) );
+		printf( '<h1>%s</h1>', esc_html__( 'Fleet', 'devxpert-mcp' ) );
 
 		$this->render_notice();
 		$this->render_key_warning();
@@ -177,10 +177,10 @@ final class FleetPage {
 		$detail = isset( $_GET['fleet_detail'] ) ? sanitize_text_field( wp_unslash( $_GET['fleet_detail'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$map = array(
-			'connected'     => array( 'success', __( 'Site connected. It can now be managed from here.', 'devxpert-pro' ) ),
-			'removed'       => array( 'success', __( 'Site removed from this fleet. Its owner can also remove this hub on their own Fleet screen.', 'devxpert-pro' ) ),
-			'error'         => array( 'error', __( 'Could not connect that site.', 'devxpert-pro' ) ),
-			'job_cancelled' => array( 'success', __( 'Request cancelled. Nothing further will be sent — sites it had already finished keep the change.', 'devxpert-pro' ) ),
+			'connected'     => array( 'success', __( 'Site connected. It can now be managed from here.', 'devxpert-mcp' ) ),
+			'removed'       => array( 'success', __( 'Site removed from this fleet. Its owner can also remove this hub on their own Fleet screen.', 'devxpert-mcp' ) ),
+			'error'         => array( 'error', __( 'Could not connect that site.', 'devxpert-mcp' ) ),
+			'job_cancelled' => array( 'success', __( 'Request cancelled. Nothing further will be sent — sites it had already finished keep the change.', 'devxpert-mcp' ) ),
 		);
 
 		if ( ! isset( $map[ $notice ] ) ) {
@@ -210,8 +210,8 @@ final class FleetPage {
 
 		printf(
 			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s</p><p><code>%3$s</code></p></div>',
-			esc_html__( 'Connection keys are stored unencrypted.', 'devxpert-pro' ),
-			esc_html__( 'Add this line to wp-config.php and reconnect each site. Until you do, anyone who obtains a copy of this database can manage every site below.', 'devxpert-pro' ),
+			esc_html__( 'Connection keys are stored unencrypted.', 'devxpert-mcp' ),
+			esc_html__( 'Add this line to wp-config.php and reconnect each site. Until you do, anyone who obtains a copy of this database can manage every site below.', 'devxpert-mcp' ),
 			esc_html( "define( '" . Secret_Envelope::KEY_CONSTANT . "', '" . base64_encode( random_bytes( 32 ) ) . "' ); // phpcs:ignore" ) // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Generating a key for the operator to copy.
 		);
 	}
@@ -222,10 +222,10 @@ final class FleetPage {
 	 * @since 0.11.0
 	 */
 	private function render_connect_form(): void {
-		printf( '<h2>%s</h2>', esc_html__( 'Connect a site', 'devxpert-pro' ) );
+		printf( '<h2>%s</h2>', esc_html__( 'Connect a site', 'devxpert-mcp' ) );
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'On the site you want to manage, go to MCP → Servers → Fleet, switch Fleet access on, and copy its security ID.', 'devxpert-pro' )
+			esc_html__( 'On the site you want to manage, go to MCP → Servers → Fleet, switch Fleet access on, and copy its security ID.', 'devxpert-mcp' )
 		);
 
 		echo '<form method="post">';
@@ -235,18 +235,18 @@ final class FleetPage {
 
 		printf(
 			'<tr><th scope="row"><label for="fleet-site-url">%1$s</label></th><td><input type="url" id="fleet-site-url" name="site_url" class="regular-text code" placeholder="%2$s" required /></td></tr>',
-			esc_html__( 'Site address', 'devxpert-pro' ),
-			esc_attr__( 'https://client.example.com', 'devxpert-pro' )
+			esc_html__( 'Site address', 'devxpert-mcp' ),
+			esc_attr__( 'https://client.example.com', 'devxpert-mcp' )
 		);
 
 		printf(
 			'<tr><th scope="row"><label for="fleet-security-id">%1$s</label></th><td><input type="text" id="fleet-security-id" name="security_id" class="regular-text code" autocomplete="off" spellcheck="false" required /><p class="description">%2$s</p></td></tr>',
-			esc_html__( 'Security ID', 'devxpert-pro' ),
-			esc_html__( 'Twelve characters, read off that site. It works once and is replaced as soon as this connection succeeds.', 'devxpert-pro' )
+			esc_html__( 'Security ID', 'devxpert-mcp' ),
+			esc_html__( 'Twelve characters, read off that site. It works once and is replaced as soon as this connection succeeds.', 'devxpert-mcp' )
 		);
 
 		echo '</tbody></table>';
-		printf( '<p><button type="submit" class="button button-primary">%s</button></p>', esc_html__( 'Connect', 'devxpert-pro' ) );
+		printf( '<p><button type="submit" class="button button-primary">%s</button></p>', esc_html__( 'Connect', 'devxpert-mcp' ) );
 		echo '</form>';
 	}
 
@@ -263,25 +263,25 @@ final class FleetPage {
 			esc_html(
 				sprintf(
 					/* translators: %d: number of managed sites. */
-					__( 'Managed sites (%d)', 'devxpert-pro' ),
+					__( 'Managed sites (%d)', 'devxpert-mcp' ),
 					count( $sites )
 				)
 			)
 		);
 
 		if ( empty( $sites ) ) {
-			printf( '<p class="description">%s</p>', esc_html__( 'No sites connected yet.', 'devxpert-pro' ) );
+			printf( '<p class="description">%s</p>', esc_html__( 'No sites connected yet.', 'devxpert-mcp' ) );
 			return;
 		}
 
 		echo '<table class="wp-list-table widefat striped"><thead><tr>';
 		printf(
 			'<th>%1$s</th><th>%2$s</th><th>%3$s</th><th>%4$s</th><th>%5$s</th><th></th>',
-			esc_html__( 'Site', 'devxpert-pro' ),
-			esc_html__( 'Key', 'devxpert-pro' ),
-			esc_html__( 'URL', 'devxpert-pro' ),
-			esc_html__( 'Status', 'devxpert-pro' ),
-			esc_html__( 'Last call', 'devxpert-pro' )
+			esc_html__( 'Site', 'devxpert-mcp' ),
+			esc_html__( 'Key', 'devxpert-mcp' ),
+			esc_html__( 'URL', 'devxpert-mcp' ),
+			esc_html__( 'Status', 'devxpert-mcp' ),
+			esc_html__( 'Last call', 'devxpert-mcp' )
 		);
 		echo '</tr></thead><tbody>';
 
@@ -323,11 +323,11 @@ final class FleetPage {
 			esc_html(
 				$last > 0
 					/* translators: %s: human-readable time difference. */
-					? sprintf( __( '%s ago', 'devxpert-pro' ), human_time_diff( $last ) )
-					: __( 'never', 'devxpert-pro' )
+					? sprintf( __( '%s ago', 'devxpert-mcp' ), human_time_diff( $last ) )
+					: __( 'never', 'devxpert-mcp' )
 			),
 			esc_url( $remove ),
-			esc_html__( 'Remove', 'devxpert-pro' )
+			esc_html__( 'Remove', 'devxpert-mcp' )
 		);
 	}
 
@@ -356,19 +356,19 @@ final class FleetPage {
 			return;
 		}
 
-		printf( '<h2>%s</h2>', esc_html__( 'Unfinished requests', 'devxpert-pro' ) );
+		printf( '<h2>%s</h2>', esc_html__( 'Unfinished requests', 'devxpert-mcp' ) );
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'A request across several sites that has not reached the end. Ask your assistant to carry on with the job key, or cancel it to stop anything further being sent.', 'devxpert-pro' )
+			esc_html__( 'A request across several sites that has not reached the end. Ask your assistant to carry on with the job key, or cancel it to stop anything further being sent.', 'devxpert-mcp' )
 		);
 
 		echo '<table class="wp-list-table widefat striped"><thead><tr>';
 		printf(
 			'<th>%1$s</th><th>%2$s</th><th>%3$s</th><th>%4$s</th><th></th>',
-			esc_html__( 'Started', 'devxpert-pro' ),
-			esc_html__( 'Doing', 'devxpert-pro' ),
-			esc_html__( 'Progress', 'devxpert-pro' ),
-			esc_html__( 'Job key', 'devxpert-pro' )
+			esc_html__( 'Started', 'devxpert-mcp' ),
+			esc_html__( 'Doing', 'devxpert-mcp' ),
+			esc_html__( 'Progress', 'devxpert-mcp' ),
+			esc_html__( 'Job key', 'devxpert-mcp' )
 		);
 		echo '</tr></thead><tbody>';
 
@@ -396,7 +396,7 @@ final class FleetPage {
 		$parts = array(
 			sprintf(
 				/* translators: 1: sites finished, 2: sites in total. */
-				__( '%1$d of %2$d done', 'devxpert-pro' ),
+				__( '%1$d of %2$d done', 'devxpert-mcp' ),
 				$progress['done'],
 				$progress['total']
 			),
@@ -404,17 +404,17 @@ final class FleetPage {
 
 		if ( $progress['failed'] > 0 ) {
 			/* translators: %d: number of sites. */
-			$parts[] = sprintf( __( '%d failed', 'devxpert-pro' ), $progress['failed'] );
+			$parts[] = sprintf( __( '%d failed', 'devxpert-mcp' ), $progress['failed'] );
 		}
 
 		if ( $progress['unknown'] > 0 ) {
 			/* translators: %d: number of sites. */
-			$parts[] = sprintf( __( '%d outcome unknown', 'devxpert-pro' ), $progress['unknown'] );
+			$parts[] = sprintf( __( '%d outcome unknown', 'devxpert-mcp' ), $progress['unknown'] );
 		}
 
 		if ( $progress['stalled'] > 0 ) {
 			/* translators: %d: number of sites. */
-			$parts[] = sprintf( __( '%d given up on', 'devxpert-pro' ), $progress['stalled'] );
+			$parts[] = sprintf( __( '%d given up on', 'devxpert-mcp' ), $progress['stalled'] );
 		}
 
 		$cancel = wp_nonce_url(
@@ -434,16 +434,16 @@ final class FleetPage {
 			esc_html(
 				sprintf(
 					/* translators: %s: human-readable age, e.g. "5 minutes". */
-					__( '%s ago', 'devxpert-pro' ),
+					__( '%s ago', 'devxpert-mcp' ),
 					human_time_diff( $job->created_at() )
 				)
 			),
 			esc_html( $job->tool() ),
-			Risk::READ === $job->risk() ? '' : sprintf( ' <em>%s</em>', esc_html__( '(changes sites)', 'devxpert-pro' ) ),
+			Risk::READ === $job->risk() ? '' : sprintf( ' <em>%s</em>', esc_html__( '(changes sites)', 'devxpert-mcp' ) ),
 			esc_html( implode( ', ', $parts ) ),
 			esc_html( $job->key() ),
 			esc_url( $cancel ),
-			esc_html__( 'Cancel', 'devxpert-pro' )
+			esc_html__( 'Cancel', 'devxpert-mcp' )
 		);
 	}
 
@@ -460,14 +460,14 @@ final class FleetPage {
 	 */
 	private function status_pill( string $status ): string {
 		$map = array(
-			'ok'          => array( '#00a32a', __( 'OK', 'devxpert-pro' ) ),
-			'auth_failed' => array( '#d63638', __( 'Not paired — ask for a new security ID', 'devxpert-pro' ) ),
-			'unreachable' => array( '#d63638', __( 'Unreachable', 'devxpert-pro' ) ),
-			'error'       => array( '#d63638', __( 'Error', 'devxpert-pro' ) ),
+			'ok'          => array( '#00a32a', __( 'OK', 'devxpert-mcp' ) ),
+			'auth_failed' => array( '#d63638', __( 'Not paired — ask for a new security ID', 'devxpert-mcp' ) ),
+			'unreachable' => array( '#d63638', __( 'Unreachable', 'devxpert-mcp' ) ),
+			'error'       => array( '#d63638', __( 'Error', 'devxpert-mcp' ) ),
 		);
 
 		if ( ! isset( $map[ $status ] ) ) {
-			return '<span style="color:#646970">' . esc_html__( 'Not called yet', 'devxpert-pro' ) . '</span>';
+			return '<span style="color:#646970">' . esc_html__( 'Not called yet', 'devxpert-mcp' ) . '</span>';
 		}
 
 		return sprintf(

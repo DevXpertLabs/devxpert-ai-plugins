@@ -35,11 +35,11 @@ final class Manage_Activity_Comment extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-activity-comment',
-			'slug_label'     => __( 'BuddyBoss Manage Activity Comment', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Activity Comment', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-activity-comment',
 			'args'           => array(
-				'label'               => __( 'Post, edit or delete an activity comment', 'devxpert-pro' ),
-				'description'         => __( 'Comments on an activity item, edits an existing comment, or deletes one. action=create needs activity_id and content, and can nest under another comment with parent_id. Deleting a comment also deletes any replies nested beneath it, and the response says how many went with it. To remove a whole discussion including the item it hangs on, use delete-activity instead.', 'devxpert-pro' ),
+				'label'               => __( 'Post, edit or delete an activity comment', 'devxpert-mcp' ),
+				'description'         => __( 'Comments on an activity item, edits an existing comment, or deletes one. action=create needs activity_id and content, and can nest under another comment with parent_id. Deleting a comment also deletes any replies nested beneath it, and the response says how many went with it. To remove a whole discussion including the item it hangs on, use delete-activity instead.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -112,7 +112,7 @@ final class Manage_Activity_Comment extends Ability_Definition {
 			}
 
 			return BuddyBoss_Guard::failure(
-				__( 'action must be create, update or delete.', 'devxpert-pro' ),
+				__( 'action must be create, update or delete.', 'devxpert-mcp' ),
 				'devxpert_invalid_action'
 			);
 		} catch ( \Throwable $e ) {
@@ -133,7 +133,7 @@ final class Manage_Activity_Comment extends Ability_Definition {
 
 		if ( $activity_id <= 0 || '' === $content ) {
 			return BuddyBoss_Guard::failure(
-				__( 'create needs activity_id and content.', 'devxpert-pro' ),
+				__( 'create needs activity_id and content.', 'devxpert-mcp' ),
 				'devxpert_missing_parameters'
 			);
 		}
@@ -167,7 +167,7 @@ final class Manage_Activity_Comment extends Ability_Definition {
 
 		if ( $comment_id <= 0 || '' === $content ) {
 			return BuddyBoss_Guard::failure(
-				__( 'update needs comment_id and content.', 'devxpert-pro' ),
+				__( 'update needs comment_id and content.', 'devxpert-mcp' ),
 				'devxpert_missing_parameters'
 			);
 		}
@@ -192,7 +192,7 @@ final class Manage_Activity_Comment extends Ability_Definition {
 
 		if ( $comment_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'delete needs comment_id.', 'devxpert-pro' ),
+				__( 'delete needs comment_id.', 'devxpert-mcp' ),
 				'devxpert_missing_comment_id'
 			);
 		}
@@ -217,7 +217,7 @@ final class Manage_Activity_Comment extends Ability_Definition {
 				'note'           => $nested > 0
 					? sprintf(
 						/* translators: %d: number of nested replies */
-						__( '%d nested repl(ies) were deleted along with this comment.', 'devxpert-pro' ),
+						__( '%d nested repl(ies) were deleted along with this comment.', 'devxpert-mcp' ),
 						$nested
 					)
 					: null,

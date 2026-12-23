@@ -60,11 +60,11 @@ final class Create_Listing extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-listing',
-			'slug_label'     => __( 'GeoDirectory Create Listing', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Create Listing', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/create-listing',
 			'args'           => array(
-				'label'               => __( 'Create a GeoDirectory listing', 'devxpert-pro' ),
-				'description'         => __( 'Create a new directory listing. CALL geodirectory/list-listing-fields FIRST: which fields exist, and which are required, is defined per-site and per-listing-type, so the accepted keys cannot be known in advance. Pass site-defined custom fields in the `fields` object keyed by each field\'s `name` (its htmlvar_name). On a default install title, content, post_category and street are required.', 'devxpert-pro' ),
+				'label'               => __( 'Create a GeoDirectory listing', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new directory listing. CALL geodirectory/list-listing-fields FIRST: which fields exist, and which are required, is defined per-site and per-listing-type, so the accepted keys cannot be known in advance. Pass site-defined custom fields in the `fields` object keyed by each field\'s `name` (its htmlvar_name). On a default install title, content, post_category and street are required.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -204,7 +204,7 @@ final class Create_Listing extends Ability_Definition {
 						'success'    => false,
 						'message'    => sprintf(
 							/* translators: %s: parameter name */
-							__( '%s must be numeric.', 'devxpert-pro' ),
+							__( '%s must be numeric.', 'devxpert-mcp' ),
 							$coord
 						),
 						'error_code' => 'geodirectory_invalid_coordinate',
@@ -225,7 +225,7 @@ final class Create_Listing extends Ability_Definition {
 			if ( empty( $params ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Nothing to create — supply at least a title. Call geodirectory/list-listing-fields to see what this listing type accepts.', 'devxpert-pro' ),
+					'message'    => __( 'Nothing to create — supply at least a title. Call geodirectory/list-listing-fields to see what this listing type accepts.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_empty_payload',
 				);
 			}
@@ -247,7 +247,7 @@ final class Create_Listing extends Ability_Definition {
 				// A rejected write is nearly always a missing required custom
 				// field, and the route's message names the field but not how to
 				// discover the rest. Point at the schema ability.
-				$envelope['hint'] = __( 'Call geodirectory/list-listing-fields for this listing type to see every accepted key and which are required.', 'devxpert-pro' );
+				$envelope['hint'] = __( 'Call geodirectory/list-listing-fields for this listing type to see every accepted key and which are required.', 'devxpert-mcp' );
 			}
 
 			return $envelope;

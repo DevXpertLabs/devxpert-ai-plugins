@@ -41,11 +41,11 @@ final class Manage_Avatar extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-avatar',
-			'slug_label'     => __( 'BuddyBoss Manage Avatar', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Avatar', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-avatar',
 			'args'           => array(
-				'label'               => __( 'Read or remove a member or group avatar or cover image', 'devxpert-pro' ),
-				'description'         => __( 'Reads or removes profile pictures and cover images, for either a member or a group. Uploading a NEW image is not possible here — BuddyBoss requires a multipart file upload that a JSON call cannot make, so images must be set through the site. action=get reports the current image and whether it is the default; action=delete removes it and falls back to the default. Deleting discards the original file: the member or group can upload a new picture, but the old one is not recoverable.', 'devxpert-pro' ),
+				'label'               => __( 'Read or remove a member or group avatar or cover image', 'devxpert-mcp' ),
+				'description'         => __( 'Reads or removes profile pictures and cover images, for either a member or a group. Uploading a NEW image is not possible here — BuddyBoss requires a multipart file upload that a JSON call cannot make, so images must be set through the site. action=get reports the current image and whether it is the default; action=delete removes it and falls back to the default. Deleting discards the original file: the member or group can upload a new picture, but the old one is not recoverable.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -109,21 +109,21 @@ final class Manage_Avatar extends Ability_Definition {
 		try {
 			if ( ! in_array( $action, array( 'get', 'delete' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be get or delete. Uploading an image is not possible through this ability.', 'devxpert-pro' ),
+					__( 'action must be get or delete. Uploading an image is not possible through this ability.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
 
 			if ( ! in_array( $owner_type, array( 'member', 'group' ), true ) || $object_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'owner_type must be member or group, and object_id is required.', 'devxpert-pro' ),
+					__( 'owner_type must be member or group, and object_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_parameters'
 				);
 			}
 
 			if ( ! in_array( $image, array( 'avatar', 'cover' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'image must be avatar or cover.', 'devxpert-pro' ),
+					__( 'image must be avatar or cover.', 'devxpert-mcp' ),
 					'devxpert_invalid_image'
 				);
 			}
@@ -162,7 +162,7 @@ final class Manage_Avatar extends Ability_Definition {
 				// confidently-wrong answer this suite tries not to produce.
 				$data['is_default'] = ! $this->has_custom_image( $owner_type, $object_id, $image );
 			} else {
-				$data['note'] = __( 'Reset to the default image. The original file has been discarded and cannot be restored — a new one must be uploaded through the site.', 'devxpert-pro' );
+				$data['note'] = __( 'Reset to the default image. The original file has been discarded and cannot be restored — a new one must be uploaded through the site.', 'devxpert-mcp' );
 			}
 
 			return BuddyBoss_Guard::success( $data );

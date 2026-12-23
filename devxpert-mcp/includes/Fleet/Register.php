@@ -2,6 +2,26 @@
 /**
  * The endpoint a hub calls once, to become a paired host.
  *
+ * @package    Devxpert_MCP
+ * @subpackage Includes\Fleet
+ * @since      0.4.6
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_MCP\Includes\Fleet;
+
+use Devxpert_MCP\Includes\Database\MCPServer\DefaultServerSeeder;
+use Devxpert_MCP\Includes\Database\MCPServer\Query as MCPServerQuery;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The endpoint a hub calls once, to become a paired host.
+ *
  * ## The contract with devxpert-pro
  *
  *     POST /wp-json/devxpert-mcp/v1/fleet/register
@@ -40,24 +60,7 @@
  * impersonate anyone, and nothing in the database afterwards that is worth
  * stealing. That is the whole reason this shape was chosen over issuing an
  * Application Password.
- *
- * @package    Devxpert_MCP
- * @subpackage Includes\Fleet
- * @since      0.4.6
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_MCP\Includes\Fleet;
-
-use Devxpert_MCP\Includes\Database\MCPServer\DefaultServerSeeder;
-use Devxpert_MCP\Includes\Database\MCPServer\Query as MCPServerQuery;
-use WP_Error;
-use WP_REST_Request;
-use WP_REST_Response;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Register {
 
 	/**

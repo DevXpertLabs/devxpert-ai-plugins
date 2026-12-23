@@ -38,11 +38,11 @@ final class List_Elementor_Widgets extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-elementor-widgets',
-			'slug_label'     => __( 'LearnDash List Elementor Widgets', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Elementor Widgets', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-elementor-widgets',
 			'args'           => array(
-				'label'               => __( 'List the LearnDash widgets available to Elementor', 'devxpert-pro' ),
-				'description'         => __( 'List every LearnDash Elementor widget, with the widgetType value to write into a page\'s _elementor_data and the shortcode each renders through. START HERE when building or editing a LearnDash page in Elementor: take the widgetType from this list, then call get-elementor-widget-schema for that widget to get its settings keys before writing anything. Also reports whether the widgets are currently offered at all — they are only registered when LD30 is the active LearnDash theme, and several depend on which template type is being edited. Note that an Elementor layout lives in the _elementor_data post meta, NOT in post_content, so writing it means updating that meta through the content toolset; editing post_content on an Elementor page reports success and changes nothing a visitor sees.', 'devxpert-pro' ),
+				'label'               => __( 'List the LearnDash widgets available to Elementor', 'devxpert-mcp' ),
+				'description'         => __( 'List every LearnDash Elementor widget, with the widgetType value to write into a page\'s _elementor_data and the shortcode each renders through. START HERE when building or editing a LearnDash page in Elementor: take the widgetType from this list, then call get-elementor-widget-schema for that widget to get its settings keys before writing anything. Also reports whether the widgets are currently offered at all — they are only registered when LD30 is the active LearnDash theme, and several depend on which template type is being edited. Note that an Elementor layout lives in the _elementor_data post meta, NOT in post_content, so writing it means updating that meta through the content toolset; editing post_content on an Elementor page reports success and changes nothing a visitor sees.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -100,8 +100,8 @@ final class List_Elementor_Widgets extends Ability_Definition {
 					'shortcode'     => $spec['shortcode'],
 					'context_gated' => $spec['gated'],
 					'note'          => $spec['gated']
-						? __( 'Only offered while editing a matching template type — a course template, a quiz template, and so on.', 'devxpert-pro' )
-						: __( 'Offered on any Elementor template.', 'devxpert-pro' ),
+						? __( 'Only offered while editing a matching template type — a course template, a quiz template, and so on.', 'devxpert-mcp' )
+						: __( 'Offered on any Elementor template.', 'devxpert-mcp' ),
 				);
 			}
 
@@ -110,10 +110,10 @@ final class List_Elementor_Widgets extends Ability_Definition {
 					'widgets'        => $rows,
 					'total'          => count( $rows ),
 					'conditions'     => LearnDash_Guard::elementor_widget_notes(),
-					'next_step'      => __( 'Call get-elementor-widget-schema with a widget_type from this list to get its settings keys and the element shape to write.', 'devxpert-pro' ),
+					'next_step'      => __( 'Call get-elementor-widget-schema with a widget_type from this list to get its settings keys and the element shape to write.', 'devxpert-mcp' ),
 					'layout_storage' => array(
 						'meta_key' => '_elementor_data',
-						'note'     => __( 'Elementor layouts live in the _elementor_data post meta as JSON, not in post_content. Write them with the content toolset\'s post-meta abilities; editing post_content on an Elementor page changes nothing a visitor sees.', 'devxpert-pro' ),
+						'note'     => __( 'Elementor layouts live in the _elementor_data post meta as JSON, not in post_content. Write them with the content toolset\'s post-meta abilities; editing post_content on an Elementor page changes nothing a visitor sees.', 'devxpert-mcp' ),
 					),
 				)
 			);

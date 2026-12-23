@@ -257,7 +257,7 @@ abstract class Abstract_Embed_Transport {
 						__METHOD__,
 						sprintf(
 							/* translators: %s: fully-qualified class name of the transport with an invalid key */
-							esc_html__( 'Transport %s returned a transport_key not matching /[a-z0-9_-]{1,64}/ — discarded.', 'devxpert-pro' ),
+							esc_html__( 'Transport %s returned a transport_key not matching /[a-z0-9_-]{1,64}/ — discarded.', 'devxpert-mcp' ),
 							esc_html( $fqn )
 						),
 						'0.11.0'
@@ -271,7 +271,7 @@ abstract class Abstract_Embed_Transport {
 					__METHOD__,
 					sprintf(
 						/* translators: %s: duplicate transport key */
-						esc_html__( 'Duplicate embed transport key %s — the later contribution wins.', 'devxpert-pro' ),
+						esc_html__( 'Duplicate embed transport key %s — the later contribution wins.', 'devxpert-mcp' ),
 						esc_html( $key )
 					),
 					'0.11.0'

@@ -49,11 +49,11 @@ final class Manage_Group_Membership extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group-membership',
-			'slug_label'     => __( 'BuddyBoss Manage Group Membership', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Group Membership', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group-membership',
 			'args'           => array(
-				'label'               => __( 'Add, remove, promote, ban or unban a group member', 'devxpert-pro' ),
-				'description'         => __( 'Changes one member\'s standing in a group. add joins them; remove takes them out but lets them rejoin; ban takes them out and stops them returning; unban reverses that; promote makes them an organizer (role=admin) or moderator (role=mod); demote returns them to plain member. Removing and banning are NOT the same outcome — pick deliberately. This checks the member\'s current standing before writing, so an action that cannot apply is refused with a clear reason rather than an opaque 500 from BuddyBoss.', 'devxpert-pro' ),
+				'label'               => __( 'Add, remove, promote, ban or unban a group member', 'devxpert-mcp' ),
+				'description'         => __( 'Changes one member\'s standing in a group. add joins them; remove takes them out but lets them rejoin; ban takes them out and stops them returning; unban reverses that; promote makes them an organizer (role=admin) or moderator (role=mod); demote returns them to plain member. Removing and banning are NOT the same outcome — pick deliberately. This checks the member\'s current standing before writing, so an action that cannot apply is refused with a clear reason rather than an opaque 500 from BuddyBoss.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -113,14 +113,14 @@ final class Manage_Group_Membership extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'add', 'remove', 'promote', 'demote', 'ban', 'unban' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be one of add, remove, promote, demote, ban or unban.', 'devxpert-pro' ),
+					__( 'action must be one of add, remove, promote, demote, ban or unban.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
 
 			if ( $group_id <= 0 || $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'group_id and user_id are both required.', 'devxpert-pro' ),
+					__( 'group_id and user_id are both required.', 'devxpert-mcp' ),
 					'devxpert_missing_parameters'
 				);
 			}
@@ -210,7 +210,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: user id, 2: group id, 3: role slug */
-						__( 'User %1$d is already %3$s in group %2$d, so there is nothing to promote. Nothing was changed.', 'devxpert-pro' ),
+						__( 'User %1$d is already %3$s in group %2$d, so there is nothing to promote. Nothing was changed.', 'devxpert-mcp' ),
 						$user_id,
 						$group_id,
 						$wanted
@@ -225,7 +225,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: user id, 2: group id */
-					__( 'User %1$d is already a plain member of group %2$d, so there is nothing to demote.', 'devxpert-pro' ),
+					__( 'User %1$d is already a plain member of group %2$d, so there is nothing to demote.', 'devxpert-mcp' ),
 					$user_id,
 					$group_id
 				),
@@ -237,7 +237,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: user id, 2: group id */
-					__( 'User %1$d is already banned from group %2$d.', 'devxpert-pro' ),
+					__( 'User %1$d is already banned from group %2$d.', 'devxpert-mcp' ),
 					$user_id,
 					$group_id
 				),
@@ -249,7 +249,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: user id, 2: group id, 3: current role */
-					__( 'User %1$d is already in group %2$d as %3$s. Nothing was changed.', 'devxpert-pro' ),
+					__( 'User %1$d is already in group %2$d as %3$s. Nothing was changed.', 'devxpert-mcp' ),
 					$user_id,
 					$group_id,
 					(string) ( $before['role'] ?? 'member' )
@@ -262,7 +262,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: the action, 2: user id, 3: group id */
-					__( 'Cannot %1$s user %2$d in group %3$d because they are not a member of it. Use list-group-members to check the current roster first.', 'devxpert-pro' ),
+					__( 'Cannot %1$s user %2$d in group %3$d because they are not a member of it. Use list-group-members to check the current roster first.', 'devxpert-mcp' ),
 					$action,
 					$user_id,
 					$group_id
@@ -275,7 +275,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: user id, 2: group id */
-					__( 'User %1$d is not banned from group %2$d, so there is nothing to unban.', 'devxpert-pro' ),
+					__( 'User %1$d is not banned from group %2$d, so there is nothing to unban.', 'devxpert-mcp' ),
 					$user_id,
 					$group_id
 				),
@@ -298,11 +298,11 @@ final class Manage_Group_Membership extends Ability_Definition {
 	private function outcome_note( string $action ): ?string {
 		switch ( $action ) {
 			case 'remove':
-				return __( 'Removed from the group. They can rejoin — use ban instead if they should not be able to.', 'devxpert-pro' );
+				return __( 'Removed from the group. They can rejoin — use ban instead if they should not be able to.', 'devxpert-mcp' );
 			case 'ban':
-				return __( 'Banned. They are out of the group and cannot rejoin until unbanned.', 'devxpert-pro' );
+				return __( 'Banned. They are out of the group and cannot rejoin until unbanned.', 'devxpert-mcp' );
 			case 'unban':
-				return __( 'Unbanned. This does not re-add them to the group; they must join again.', 'devxpert-pro' );
+				return __( 'Unbanned. This does not re-add them to the group; they must join again.', 'devxpert-mcp' );
 			default:
 				return null;
 		}

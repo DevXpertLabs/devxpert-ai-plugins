@@ -27,11 +27,11 @@ final class Count_Campaign_Audience extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'count-campaign-audience',
-			'slug_label'     => __( 'Count the audience for a would-be MailerPress send', 'devxpert-pro' ),
+			'slug_label'     => __( 'Count the audience for a would-be MailerPress send', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/count-campaign-audience',
 			'args'           => array(
-				'label'               => __( 'Count the audience for a would-be MailerPress send', 'devxpert-pro' ),
-				'description'         => __( 'Pre-send validation. Given a targeting spec (classic lists/tags OR a segment), return the count of matching contacts without actually creating a send batch.', 'devxpert-pro' ),
+				'label'               => __( 'Count the audience for a would-be MailerPress send', 'devxpert-mcp' ),
+				'description'         => __( 'Pre-send validation. Given a targeting spec (classic lists/tags OR a segment), return the count of matching contacts without actually creating a send batch.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

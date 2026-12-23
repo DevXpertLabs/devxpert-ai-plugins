@@ -34,11 +34,11 @@ final class Delete_Thread extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-thread',
-			'slug_label'     => __( 'BuddyBoss Delete Message Thread', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Delete Message Thread', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-thread',
 			'args'           => array(
-				'label'               => __( 'Delete a message thread from one member\'s mailbox', 'devxpert-pro' ),
-				'description'         => __( 'DESTRUCTIVE. Removes a message thread from ONE participant\'s mailbox — the other participants keep their copies, so this does not erase the conversation from the site. For the member it does affect there is no trash and no undo. Requires confirm_message_count to match the number of messages in the thread, because a subject line says nothing about how much correspondence it covers. Use manage-thread with archived=true to get a thread out of the way reversibly.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a message thread from one member\'s mailbox', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE. Removes a message thread from ONE participant\'s mailbox — the other participants keep their copies, so this does not erase the conversation from the site. For the member it does affect there is no trash and no undo. Requires confirm_message_count to match the number of messages in the thread, because a subject line says nothing about how much correspondence it covers. Use manage-thread with archived=true to get a thread out of the way reversibly.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -90,7 +90,7 @@ final class Delete_Thread extends Ability_Definition {
 
 			if ( $thread_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'thread_id is required.', 'devxpert-pro' ),
+					__( 'thread_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_thread_id'
 				);
 			}
@@ -124,16 +124,16 @@ final class Delete_Thread extends Ability_Definition {
 
 			if ( $submitted !== $count ) {
 				$submitted_text = -1 === $submitted
-					? __( 'not provided', 'devxpert-pro' )
+					? __( 'not provided', 'devxpert-mcp' )
 					: (string) $submitted;
 
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: what was submitted, 2: real count, 3: thread subject */
-						__( 'confirm_message_count was %1$s but the thread "%3$s" holds %2$d message(s). Nothing was changed.', 'devxpert-pro' ),
+						__( 'confirm_message_count was %1$s but the thread "%3$s" holds %2$d message(s). Nothing was changed.', 'devxpert-mcp' ),
 						$submitted_text,
 						$count,
-						'' !== $subject ? $subject : __( '(no subject)', 'devxpert-pro' )
+						'' !== $subject ? $subject : __( '(no subject)', 'devxpert-mcp' )
 					),
 					'delete_guardrail_mismatch'
 				);
@@ -159,7 +159,7 @@ final class Delete_Thread extends Ability_Definition {
 					'subject'          => $subject,
 					'messages_removed' => $count,
 					'affected_user_id' => $user_id > 0 ? $user_id : get_current_user_id(),
-					'note'             => __( 'Removed from that member\'s mailbox only. Other participants still have the thread.', 'devxpert-pro' ),
+					'note'             => __( 'Removed from that member\'s mailbox only. Other participants still have the thread.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

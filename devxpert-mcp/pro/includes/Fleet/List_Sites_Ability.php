@@ -63,8 +63,8 @@ final class List_Sites_Ability {
 		wp_register_ability(
 			self::SLUG,
 			array(
-				'label'               => __( 'List the sites in this fleet', 'devxpert-pro' ),
-				'description'         => __( 'List the other WordPress sites this one manages, with the site key for each. Start here: every other fleet operation needs a site key, and this is what hands them out. Takes no input. Reads only; changes nothing.', 'devxpert-pro' ),
+				'label'               => __( 'List the sites in this fleet', 'devxpert-mcp' ),
+				'description'         => __( 'List the other WordPress sites this one manages, with the site key for each. Start here: every other fleet operation needs a site key, and this is what hands them out. Takes no input. Reads only; changes nothing.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -134,14 +134,14 @@ final class List_Sites_Ability {
 			return array(
 				'count' => 0,
 				'sites' => array(),
-				'hint'  => __( 'This hub manages no sites yet. Use "fleet/add-site" with a site address and the security ID from that site\'s Fleet screen to add one.', 'devxpert-pro' ),
+				'hint'  => __( 'This hub manages no sites yet. Use "fleet/add-site" with a site address and the security ID from that site\'s Fleet screen to add one.', 'devxpert-mcp' ),
 			);
 		}
 
 		return array(
 			'count' => count( $sites ),
 			'sites' => $sites,
-			'hint'  => __( 'Call "fleet/site-tools" with one of these site keys to see what that site can do — this hub does not know, and the tools differ between sites. Then "fleet/tool-info" for a tool\'s schema, and "fleet/call-site" to run it on one site or "fleet/ask-sites" across several.', 'devxpert-pro' ),
+			'hint'  => __( 'Call "fleet/site-tools" with one of these site keys to see what that site can do — this hub does not know, and the tools differ between sites. Then "fleet/tool-info" for a tool\'s schema, and "fleet/call-site" to run it on one site or "fleet/ask-sites" across several.', 'devxpert-mcp' ),
 		);
 	}
 }

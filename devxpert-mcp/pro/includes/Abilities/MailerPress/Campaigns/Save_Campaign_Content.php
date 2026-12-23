@@ -27,11 +27,11 @@ final class Save_Campaign_Content extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'save-campaign-content',
-			'slug_label'     => __( 'Save MailerPress campaign email content', 'devxpert-pro' ),
+			'slug_label'     => __( 'Save MailerPress campaign email content', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/save-campaign-content',
 			'args'           => array(
-				'label'               => __( 'Save MailerPress campaign email content', 'devxpert-pro' ),
-				'description'         => __( 'Persist the campaign\'s email body — either the block-editor JSON tree (`content`), the compiled HTML (`html`), or both. Locks are validated by MailerPress side.', 'devxpert-pro' ),
+				'label'               => __( 'Save MailerPress campaign email content', 'devxpert-mcp' ),
+				'description'         => __( 'Persist the campaign\'s email body — either the block-editor JSON tree (`content`), the compiled HTML (`html`), or both. Locks are validated by MailerPress side.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -74,7 +74,7 @@ final class Save_Campaign_Content extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_campaign_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive campaign id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_campaign_id' ); }
 			$params = array();
 			if ( isset( $input['content'] ) && ( is_array( $input['content'] ) || is_object( $input['content'] ) ) ) { $params['content'] = (array) $input['content']; }
 			if ( isset( $input['html'] ) ) { $params['html'] = (string) $input['html']; }

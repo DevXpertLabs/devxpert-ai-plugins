@@ -2,6 +2,21 @@
 /**
  * Singleton dispatch + ordered tab list for per-server-edit tabs.
  *
+ * @package    Devxpert_MCP
+ * @subpackage Admin/Partials/ServerTabs
+ * @since      0.0.6
+ */
+
+namespace Devxpert_MCP\Admin\Partials\ServerTabs;
+
+use Devxpert_MCP\Includes\Utilities\RegistryEntryNormalizer;
+
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Registry — dispatches per-server-edit tab renders.
+ *
  * Feature 013 — every concrete tab class under admin/Partials/ServerTabs/
  * is registered here. `Settings::render_edit_page()` calls
  * `Registry::instance()->render( $tab_slug, $server )` to dispatch to the
@@ -41,21 +56,6 @@
  * Singleton member ordering matches F012 SettingsMenu (DEC-VENDOR-SETTINGS-
  * TAB-INTEGRATION): protected static $instance → public static instance() →
  * private __construct().
- *
- * @package    Devxpert_MCP
- * @subpackage Admin/Partials/ServerTabs
- * @since      0.0.6
- */
-
-namespace Devxpert_MCP\Admin\Partials\ServerTabs;
-
-use Devxpert_MCP\Includes\Utilities\RegistryEntryNormalizer;
-
-// Exit if accessed directly.
-defined( 'ABSPATH' ) || exit;
-
-/**
- * Registry — dispatches per-server-edit tab renders.
  *
  * @package    Devxpert_MCP
  * @subpackage Admin/Partials/ServerTabs

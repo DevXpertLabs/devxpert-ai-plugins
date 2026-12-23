@@ -32,11 +32,11 @@ final class Delete_Contact extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-contact',
-			'slug_label'     => __( 'MailerPress Delete Contact', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Delete Contact', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/delete-contact',
 			'args' => array(
-				'label'               => __( 'Delete a MailerPress contact (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete a single MailerPress contact record + associated engagement history. IRREVERSIBLE. Requires confirm_email to exactly match the contact\'s stored email as a guardrail against id-only deletion.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress contact (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a single MailerPress contact record + associated engagement history. IRREVERSIBLE. Requires confirm_email to exactly match the contact\'s stored email as a guardrail against id-only deletion.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -86,7 +86,7 @@ final class Delete_Contact extends Ability_Definition {
 		if ( $id <= 0 || '' === $confirm_email ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'id (positive int) and confirm_email are both required.', 'devxpert-pro' ),
+				'message'    => __( 'id (positive int) and confirm_email are both required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_delete_input',
 			);
 		}
@@ -105,7 +105,7 @@ final class Delete_Contact extends Ability_Definition {
 		if ( empty( $check['success'] ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'Guardrail lookup failed — could not verify contact identity before delete.', 'devxpert-pro' ),
+				'message'    => __( 'Guardrail lookup failed — could not verify contact identity before delete.', 'devxpert-mcp' ),
 				'error_code' => 'delete_guardrail_lookup_failed',
 			);
 		}
@@ -140,7 +140,7 @@ final class Delete_Contact extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: 1: confirm_email 2: supplied id */
-					__( 'Guardrail mismatch: confirm_email "%1$s" does not resolve to contact id %2$d on this site. Delete aborted.', 'devxpert-pro' ),
+					__( 'Guardrail mismatch: confirm_email "%1$s" does not resolve to contact id %2$d on this site. Delete aborted.', 'devxpert-mcp' ),
 					$confirm_email,
 					$id
 				),

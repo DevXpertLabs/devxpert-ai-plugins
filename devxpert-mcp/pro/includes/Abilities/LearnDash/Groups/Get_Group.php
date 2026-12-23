@@ -27,11 +27,11 @@ final class Get_Group extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-group',
-			'slug_label'     => __( 'LearnDash Get Group', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Group', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-group',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash group', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single group by id: its post fields, its LearnDash settings, the courses it grants, and counts of its members and leaders. Use list-group-members and list-group-leaders for the actual people.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash group', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single group by id: its post fields, its LearnDash settings, the courses it grants, and counts of its members and leaders. Use list-group-members and list-group-leaders for the actual people.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -46,11 +46,11 @@ final class Get_Listing_Package extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-listing-package',
-			'slug_label'     => __( 'GeoDirectory Get Listing Package', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Get Listing Package', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/get-listing-package',
 			'args'           => array(
-				'label'               => __( 'Get a GeoDirectory listing\'s package', 'devxpert-pro' ),
-				'description'         => __( 'Reports which pricing package a listing is on, when it expires, and which custom fields that package permits. Requires the Pricing Manager add-on. Call this before updating a listing on a paid directory: writes to fields the package excludes are silently dropped rather than rejected, so this is the only way to know they will not stick.', 'devxpert-pro' ),
+				'label'               => __( 'Get a GeoDirectory listing\'s package', 'devxpert-mcp' ),
+				'description'         => __( 'Reports which pricing package a listing is on, when it expires, and which custom fields that package permits. Requires the Pricing Manager add-on. Call this before updating a listing on a paid directory: writes to fields the package excludes are silently dropped rather than rejected, so this is the only way to know they will not stick.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -103,7 +103,7 @@ final class Get_Listing_Package extends Ability_Definition {
 			if ( $id <= 0 ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive listing id is required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive listing id is required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_listing_id',
 				);
 			}
@@ -114,7 +114,7 @@ final class Get_Listing_Package extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: listing id */
-						__( 'Post %d is not a GeoDirectory listing.', 'devxpert-pro' ),
+						__( 'Post %d is not a GeoDirectory listing.', 'devxpert-mcp' ),
 						$id
 					),
 					'error_code' => 'geodirectory_not_a_listing',
@@ -163,7 +163,7 @@ final class Get_Listing_Package extends Ability_Definition {
 			if ( $package_id > 0 && empty( $package ) ) {
 				$data['warning'] = sprintf(
 					/* translators: %d: package id */
-					__( 'This listing references package %d, which no longer exists. Field gating and renewal behave unpredictably until it is reassigned.', 'devxpert-pro' ),
+					__( 'This listing references package %d, which no longer exists. Field gating and renewal behave unpredictably until it is reassigned.', 'devxpert-mcp' ),
 					$package_id
 				);
 			}
@@ -217,7 +217,7 @@ final class Get_Listing_Package extends Ability_Definition {
 			if ( empty( $fields['success'] ) ) {
 				return array(
 					'resolved' => false,
-					'reason'   => __( 'Could not read the field list for this listing type, so field access was not evaluated.', 'devxpert-pro' ),
+					'reason'   => __( 'Could not read the field list for this listing type, so field access was not evaluated.', 'devxpert-mcp' ),
 				);
 			}
 
@@ -251,8 +251,8 @@ final class Get_Listing_Package extends Ability_Definition {
 			'allowed_fields' => $allowed,
 			'blocked_fields' => $blocked,
 			'note'           => empty( $blocked )
-				? __( 'No fields are excluded by this package.', 'devxpert-pro' )
-				: __( 'Writes to blocked_fields are silently dropped rather than rejected — omit them from create-listing / update-listing.', 'devxpert-pro' ),
+				? __( 'No fields are excluded by this package.', 'devxpert-mcp' )
+				: __( 'Writes to blocked_fields are silently dropped rather than rejected — omit them from create-listing / update-listing.', 'devxpert-mcp' ),
 		);
 	}
 }

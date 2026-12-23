@@ -37,11 +37,11 @@ final class Delete_Course extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-course',
-			'slug_label'     => __( 'LearnDash Delete Course (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Delete Course (destructive)', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-course',
 			'args'           => array(
-				'label'               => __( 'Delete a LearnDash course (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete or trash a course. DESTRUCTIVE. Requires confirm_title to exactly match the course\'s current title. Deleting a course does NOT delete its lessons, topics or quizzes — they are left orphaned and unreachable — so if the course still has steps you must also pass confirm_orphan_steps=true. Enrolment and progress records are also left behind. Prefer force=false, which moves the course to the trash and is reversible.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a LearnDash course (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete or trash a course. DESTRUCTIVE. Requires confirm_title to exactly match the course\'s current title. Deleting a course does NOT delete its lessons, topics or quizzes — they are left orphaned and unreachable — so if the course still has steps you must also pass confirm_orphan_steps=true. Enrolment and progress records are also left behind. Prefer force=false, which moves the course to the trash and is reversible.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -122,7 +122,7 @@ final class Delete_Course extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: %d: number of course steps */
-						__( 'This course still has %d step(s). Deleting it will leave them orphaned rather than deleting them. Pass confirm_orphan_steps=true to proceed. Nothing was deleted.', 'devxpert-pro' ),
+						__( 'This course still has %d step(s). Deleting it will leave them orphaned rather than deleting them. Pass confirm_orphan_steps=true to proceed. Nothing was deleted.', 'devxpert-mcp' ),
 						$step_count
 					),
 					'learndash_orphan_steps_unconfirmed'
@@ -137,7 +137,7 @@ final class Delete_Course extends Ability_Definition {
 
 			if ( ! $deleted ) {
 				return LearnDash_Guard::failure(
-					__( 'WordPress refused to delete the course. It may already be gone, or a plugin blocked the deletion.', 'devxpert-pro' ),
+					__( 'WordPress refused to delete the course. It may already be gone, or a plugin blocked the deletion.', 'devxpert-mcp' ),
 					'learndash_delete_failed'
 				);
 			}

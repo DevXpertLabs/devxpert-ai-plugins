@@ -2,6 +2,28 @@
 /**
  * AuthorizationController — /authorize GET (consent) + POST (approve/deny).
  *
+ * @package Devxpert_MCP
+ * @subpackage Includes\OAuth
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_MCP\Includes\OAuth;
+
+use Devxpert_MCP\Includes\Connectors\ConnectorProfileRegistry;
+use Devxpert_MCP\Includes\Database\OAuthClients\Row as ClientRow;
+use Devxpert_MCP\Includes\OAuth\Repositories\AuthCodeRepository;
+use Devxpert_MCP\Includes\OAuth\Repositories\ClientRepository;
+use Devxpert_MCP\Includes\OAuth\Security\RateLimiter;
+use Devxpert_MCP\Includes\Utilities\CacheHeaders;
+use Devxpert_MCP\Includes\OAuth\CimdRegistry;
+use Devxpert_MCP\Includes\OAuth\CimdResolver;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * AuthorizationController — /authorize GET (consent) + POST (approve/deny).
+ *
  * FR-004..FR-012 + Q1 audience + Q3 always-consent + RFC 9207 iss + PKCE S256.
  *
  * **Consent-surface exception applicability (Constitution §III, Feature-007 exception)**:
@@ -34,26 +56,7 @@
  * `require_admin_approval` is on. This combination provides the equivalent
  * default-OFF safety property in a more granular form than a single global
  * kill switch would.
- *
- * @package Devxpert_MCP
- * @subpackage Includes\OAuth
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_MCP\Includes\OAuth;
-
-use Devxpert_MCP\Includes\Connectors\ConnectorProfileRegistry;
-use Devxpert_MCP\Includes\Database\OAuthClients\Row as ClientRow;
-use Devxpert_MCP\Includes\OAuth\Repositories\AuthCodeRepository;
-use Devxpert_MCP\Includes\OAuth\Repositories\ClientRepository;
-use Devxpert_MCP\Includes\OAuth\Security\RateLimiter;
-use Devxpert_MCP\Includes\Utilities\CacheHeaders;
-use Devxpert_MCP\Includes\OAuth\CimdRegistry;
-use Devxpert_MCP\Includes\OAuth\CimdResolver;
-
-defined( 'ABSPATH' ) || exit;
-
 final class AuthorizationController {
 
 	private const NONCE_ACTION = 'devxpert_mcp_oauth_authorize';

@@ -1,4 +1,4 @@
-=== Devxpert MCP – WordPress MCP Server & Admin for MCP Adapter, Claude & ChatGPT ===
+=== Devxpert MCP ===
 Contributors: devxpert
 Tags: mcp, ai, mcp-adapter, claude, chatgpt
 Requires at least: 6.9
@@ -159,7 +159,7 @@ No. MCP Adapter is included. If you already run the standalone MCP Adapter plugi
 
 = Does my content go to a third party? =
 
-No. There is no relay or proxy. Your AI client talks to a route on your own site.
+No. There is no relay or proxy. Your AI client talks to a route on your own site. What the AI client reads is then handled by that AI provider under its own terms; see External services.
 
 = Do I need an AI subscription? =
 
@@ -205,13 +205,39 @@ Revoke it from the connections dashboard, delete its Application Password, or di
 
 The Model Context Protocol is an open standard, introduced by Anthropic and adopted across the AI industry, that lets AI assistants discover and call tools on a service.
 
+== External services ==
+
+Devxpert MCP does not send your data anywhere on its own and has no tracking. It connects to outside services only in the cases below.
+
+= The AI clients you connect =
+
+When you connect an AI client (for example Claude, ChatGPT, Gemini, Grok or Cursor), that client reads and changes your site through the abilities you allow, using the access you approved. What it reads is then handled by that AI provider under its own terms. You choose which clients connect, and you can revoke any of them from the Clients screen.
+
+= AI client description documents =
+
+Some AI clients identify themselves with a web address instead of a registered ID. When such a client starts connecting, your site downloads the small JSON document at that address to read the client's name and allowed sign-in addresses. Only a plain web request is sent: no content, users or settings from your site. The address belongs to the provider of the client you are connecting, for example:
+
+* Anthropic (Claude): [terms](https://www.anthropic.com/legal/consumer-terms), [privacy policy](https://www.anthropic.com/legal/privacy)
+* OpenAI (ChatGPT): [terms](https://openai.com/policies/terms-of-use), [privacy policy](https://openai.com/policies/privacy-policy)
+* Google (Gemini): [terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy)
+
+= Fleet (advanced features, off by default) =
+
+When you pair another WordPress site with Fleet, this site sends that site its own address, its site name, a public key and the pairing code you entered. After pairing, it sends the requests you or your AI make to the sites you paired, and nothing else. Those sites are run by you or by the people you pair with; no third-party service is involved.
+
+= Checks on your own site =
+
+The Troubleshoot screen and the Site Health check send test requests to your own site's addresses only.
+
+== Development ==
+
+The JavaScript and CSS in `build/` and `pro/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `pro/src/`.
+
+To build `build/` from `src/`, use Node 18 or newer and run `npm install` and then `npm run build` in the `devxpert-mcp` folder. PHP libraries in `vendor/` are installed with `composer install --no-dev`.
+
 == Support ==
 
 Support: [devxpert.com](https://devxpert.com/).
-
-== Credits ==
-
-Devxpert MCP is based on AcrossAI MCP Manager by AcrossAI (https://github.com/acrossaico/acrossai-mcp-manager), released under the GPL-2.0-or-later licence. This modified version is distributed under the same licence.
 
 == Screenshots ==
 
@@ -234,16 +260,16 @@ Devxpert MCP is based on AcrossAI MCP Manager by AcrossAI (https://github.com/ac
 == Upgrade Notice ==
 
 = 0.4.9 =
-Adds an Import / Export tab under Settings that copies a server's configuration to another site as a file. This release does not change the database, and nothing changes on your site until you import a file yourself — servers, connections and abilities are untouched and no reconnecting is needed. Exported files carry settings only and never a credential, so clients re-authorise against an imported server; imported servers also stay switched off unless you ask the file to enable them, and your previous setup is saved as a restorable snapshot before every import.
+Adds an Import / Export tab for copying a server's settings to another site. No database change, and nothing changes until you import a file. Files never contain credentials, imported servers stay off unless the file enables them, and a restorable snapshot is saved first.
 
 = 0.4.8 =
-Adds a Clients screen listing every assistant that has connected to your site, kept after the activity log has been pruned. This release does change the database: a new table is created to hold those records and is seeded from your existing log and connector list, applied automatically on update. Everything else is safe — servers, connections and abilities are untouched and no reconnecting is needed. Also adds fleet pairing by pasting a prompt, rebuilds the Fleet tab, lets an assistant read your activity log, and fixes the Claude 1-click button being disabled on sites where it works.
+Adds a Clients screen listing every assistant that has connected. Adds one database table, filled from your existing log on update. Servers, connections and abilities are untouched; no reconnecting needed. Also fixes the Claude 1-click button being disabled where it works.
 
 = 0.4.7 =
-Adds Fleet, which lets an agency's WordPress site manage yours. It is switched off by default and does nothing until you pair it yourself, and your existing AI access is untouched — no reconnecting is needed. This release does change the database: the activity log gains a column recording which managing site made a request, applied automatically on update.
+Adds Fleet, which lets another WordPress site you pair manage this one. It is off by default and does nothing until you pair it. The activity log gains one column, added automatically on update. No reconnecting needed.
 
 = 0.4.6 =
-Removes the `[devxpert_mcp_servers]` shortcode and the embeds block — both moved to Devxpert Pro. If you use that shortcode on a page, install Devxpert Pro before updating or the page will show nothing in its place. Everything else is safe to update: servers, connections and abilities are untouched, no reconnecting is needed and there is no database change. Adds a Troubleshoot screen, and fixes connection details being cached for an hour and OAuth addresses 404ing until Permalinks were re-saved.
+Removes the `[devxpert_mcp_servers]` shortcode and embeds block; they moved to the advanced features. If a page uses the shortcode, turn on the advanced features after updating. No database change and no reconnecting needed. Adds a Troubleshoot screen.
 
 = 0.4.3 =
 Adds a Firefox-only note explaining why a connection can fail silently there, and stops an uninstall leaving one settings row behind. No settings change and no reconnecting needed.
@@ -283,16 +309,15 @@ The Devxpert server is recommended again and preselected in Quick Connect. Exist
 * **For developers: a plugin can now add toolsets to a server type it does not own.** The new `devxpert_mcp_server_type_tools` filter receives the resolved tool list and hands it back, so contributions compose. Previously the only route was re-declaring the whole type entry, which clobbered its label and description and meant whichever plugin registered last silently erased the other's contribution.
 
 = 0.4.7 =
-* **New: another WordPress site can now look after this one — Fleet, the free half.** An agency running Devxpert Pro can manage your site from their own dashboard, and you stay on the free plugin. A new server called **Fleet** is seeded for you and is **switched off by default** — nothing can reach your site until you turn it on and pair it yourself.
+* **New: another WordPress site can now look after this one — Fleet, the free half.** An agency with the advanced features turned on can manage your site from their own dashboard. A new server called **Fleet** is seeded for you and is **switched off by default** — nothing can reach your site until you turn it on and pair it yourself.
 * **You start the pairing, not them.** You paste a security ID from their dashboard and press Connect; your site introduces itself to theirs. Nobody types your admin password into somebody else's site, and you can remove the host at any time from your own screen — their access stops immediately, without asking them.
 * **Their access is a signature, not a password.** Every request from the hub is signed, and your site stores only the public half. There is no shared credential sitting in your database to leak, and no secret ever travels inside a web address where it would be written into server logs and browser history.
 * **Fleet traffic is kept separate from your own.** It arrives on its own address, so the AI access you already use is untouched and entirely independent. The Logs, Abilities and Access Control tabs on the Fleet server therefore describe hub activity and nothing else.
 * **The activity log now records which hub did what.** A managing site's actions used to be filed as if someone had clicked them in a browser, which hid the one fact you would actually want after the event. Fleet requests are now attributed to the hub that made them, and can be filtered that way.
-* **Changed: the Consultations screen shows both ways to book.** It offered a single "Book a free consultation" button that led to a page requiring an Devxpert Pro licence — so a free user followed a link promising something free and was then told they needed to buy something. It now shows both routes: request a free call and get a reply by email, or, with a Pro licence, pick your own slot in a live calendar.
 * **Fixed: Quick Connect offered servers that cannot be connected to.** Some server types exist to be reached by other software rather than by an assistant. They were listed anyway, so choosing one led to a connection that could never complete.
 
 = 0.4.6 =
-* **Removed: the front-end embed shortcode and block.** `[devxpert_mcp_servers]`, the per-server Embeds tab and the transports behind them have moved to Devxpert Pro, which is where the rest of the publishing surface already lived. If you have that shortcode on a page it will stop rendering when you update, and the page will show nothing in its place — install Devxpert Pro to keep it. Nothing else is affected: servers, connections, abilities and access control are untouched, and no connected assistant notices the difference.
+* **Removed: the front-end embed shortcode and block.** `[devxpert_mcp_servers]`, the per-server Embeds tab and the transports behind them have moved to the advanced features, which is where the rest of the publishing surface already lived. If you have that shortcode on a page it will stop rendering when you update, and the page will show nothing in its place — turn on the advanced features to keep it. Nothing else is affected: servers, connections, abilities and access control are untouched, and no connected assistant notices the difference.
 * **New: a Troubleshoot screen that says why an assistant cannot connect.** Until now the admin showed nothing when a connection failed — the assistant reported its own unhelpful error and every check you could reach said the site was healthy, because it was. The new screen under **Devxpert → Troubleshoot** probes this site the way an assistant does and reports eight checks with a plain-language reason and, where it helps, text you can paste straight into a hosting ticket. It runs only when you press the button, and it changes nothing.
 * **It names the plugin that is blocking you.** If something refuses unauthenticated access to the REST API — which blocks the very first step of every connection, before any credential exists — the screen now names the plugin responsible and quotes the error that plugin returned, instead of telling you "a security plugin" and leaving you to deactivate thirty of them one at a time.
 * **It checks the things that actually break connections.** Whether a cache is serving an assistant a stale copy of your site's connection details; whether a security rule is rejecting non-browser visitors (Claude connects as `python-httpx`, and "block Python" rules ship switched on in some firewall plugins); whether the OAuth web addresses resolve at all; and which caching or security layers sit in front of the site. It is honest about its own blind spot: every check runs from the site to itself, so it cannot see a block based on where the visitor is connecting from, and it says so rather than showing a green tick.
@@ -317,7 +342,7 @@ The Devxpert server is recommended again and preselected in Quick Connect. Exist
 
 = 0.4.3 =
 * **New: a heads-up in Firefox, where tracking protection can block an assistant from connecting.** Firefox's Enhanced Tracking Protection can stop the connection part-way through — the connector is added, sign-in opens, and then nothing completes, with no error shown anywhere to explain it. Opening a connector screen in Firefox now shows a note explaining this and how to get past it: click the shield icon to the left of the address bar and switch Enhanced Tracking Protection off for this site, then connect again. The setting is remembered per site, affects nothing else you browse, and can be switched back on once the connection is working. The note appears only in Firefox and can be dismissed.
-* **Fixed: uninstalling left a settings row behind.** The "delete all data on uninstall" sweep deliberately skipped every option starting `devxpert_mcp_connector_`, because an earlier release had handed that namespace to the paid plugin and deleting another plugin's settings would have been wrong. Version 0.4.0 took that area back, which quietly turned the exception into a leak: the only row it still protected was this plugin's own version marker for one of its four tables — a table the same uninstall drops. The sweep now covers the whole namespace. Only affects uninstalling with the delete option switched on.
+* **Fixed: uninstalling left a settings row behind.** The "delete all data on uninstall" sweep deliberately skipped every option starting `devxpert_mcp_connector_`, because an earlier release had handed that namespace to a separate plugin and deleting another plugin's settings would have been wrong. Version 0.4.0 took that area back, which quietly turned the exception into a leak: the only row it still protected was this plugin's own version marker for one of its four tables — a table the same uninstall drops. The sweep now covers the whole namespace. Only affects uninstalling with the delete option switched on.
 
 = 0.4.2 =
 * Improved: rewrote the plugin listing around what your AI can actually do on the site, instead of leading with how the plugin relates to MCP Adapter.
@@ -339,7 +364,7 @@ The Devxpert server is recommended again and preselected in Quick Connect. Exist
 * Note: load wp-admin once after updating so existing connections migrate. Until then, connected AI clients cannot authenticate.
 * Unchanged: existing connections and issued tokens keep working with no reconnecting.
 * Changed: Quick Connect no longer asks you to buy anything.
-* Database: four tables added. Existing data from the paid plugin is copied across and its tables are left untouched.
+* Database: four tables added. Existing data from the earlier separate plugin is copied across and its tables are left untouched.
 * Security: people outside a server's access rule could read its tool list (names and descriptions only, nothing could be run). They now see an empty server.
 * Fixed: switching off the Default MCP Server now actually stops its endpoint. New installs start with it off.
 * Updated: MCP Adapter 0.7.0, adding MCP 2026-07-28 support while staying compatible with older versions.

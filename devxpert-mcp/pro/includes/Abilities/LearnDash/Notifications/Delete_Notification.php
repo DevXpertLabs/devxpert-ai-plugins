@@ -30,11 +30,11 @@ final class Delete_Notification extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-notification',
-			'slug_label'     => __( 'LearnDash Delete Notification', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Delete Notification', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-notification',
 			'args'           => array(
-				'label'               => __( 'Delete a LearnDash notification email (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete a notification email. DESTRUCTIVE. Requires confirm_title to exactly match the notification\'s current subject. Future sends stop; emails already sent are unaffected and no learner data is touched. Prefer force=false, which trashes it and is reversible — a trashed notification does not send either, so trashing is usually what you want.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a LearnDash notification email (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a notification email. DESTRUCTIVE. Requires confirm_title to exactly match the notification\'s current subject. Future sends stop; emails already sent are unaffected and no learner data is touched. Prefer force=false, which trashes it and is reversible — a trashed notification does not send either, so trashing is usually what you want.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -113,7 +113,7 @@ final class Delete_Notification extends Ability_Definition {
 
 			if ( ! $deleted ) {
 				return LearnDash_Guard::failure(
-					__( 'WordPress refused to delete the notification. It may already be gone, or a plugin blocked the deletion.', 'devxpert-pro' ),
+					__( 'WordPress refused to delete the notification. It may already be gone, or a plugin blocked the deletion.', 'devxpert-mcp' ),
 					'learndash_delete_failed'
 				);
 			}

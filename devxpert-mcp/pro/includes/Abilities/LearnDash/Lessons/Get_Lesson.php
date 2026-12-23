@@ -30,11 +30,11 @@ final class Get_Lesson extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-lesson',
-			'slug_label'     => __( 'LearnDash Get Lesson', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Lesson', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-lesson',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash lesson', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single lesson by id: its post fields and its full LearnDash settings (release schedule, sample/preview flag, assignment upload rules, video progression). Use get-course-structure to see where it sits in a course.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash lesson', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single lesson by id: its post fields and its full LearnDash settings (release schedule, sample/preview flag, assignment upload rules, video progression). Use get-course-structure to see where it sits in a course.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

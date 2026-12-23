@@ -36,11 +36,11 @@ final class Delete_List extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-list',
-			'slug_label'     => __( 'MailerPress Delete List (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Delete List (destructive)', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/delete-list',
 			'args'           => array(
-				'label'               => __( 'Delete a MailerPress subscriber list (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a MailerPress subscriber list and every contact-membership row that references it. Requires `confirm_name` matching the list\'s current name on this site as the guardrail against id-only mass deletion.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress subscriber list (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a MailerPress subscriber list and every contact-membership row that references it. Requires `confirm_name` matching the list\'s current name on this site as the guardrail against id-only mass deletion.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -95,7 +95,7 @@ final class Delete_List extends Ability_Definition {
 			if ( $id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'positive list id and confirm_name (non-empty) are both required.', 'devxpert-pro' ),
+					'message'    => __( 'positive list id and confirm_name (non-empty) are both required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_delete_input',
 				);
 			}
@@ -119,7 +119,7 @@ final class Delete_List extends Ability_Definition {
 			if ( '' === $actual_name ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %d: list id */ __( 'Guardrail lookup failed — list id %d not found in the first 200 lists. Delete aborted.', 'devxpert-pro' ), $id ),
+					'message'    => sprintf( /* translators: %d: list id */ __( 'Guardrail lookup failed — list id %d not found in the first 200 lists. Delete aborted.', 'devxpert-mcp' ), $id ),
 					'error_code' => 'delete_guardrail_lookup_failed',
 				);
 			}
@@ -128,7 +128,7 @@ final class Delete_List extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: list id, 3: actual list name */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match list %2$d\'s current name %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match list %2$d\'s current name %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$id,
 						$actual_name

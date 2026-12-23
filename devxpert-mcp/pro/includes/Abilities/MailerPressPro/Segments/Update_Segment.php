@@ -27,11 +27,11 @@ final class Update_Segment extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-segment',
-			'slug_label'     => __( 'Update a MailerPress Pro segment', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update a MailerPress Pro segment', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/update-segment',
 			'args'           => array(
-				'label'               => __( 'Update a MailerPress Pro segment', 'devxpert-pro' ),
-				'description'         => __( 'Rename a segment and/or replace its conditions. Both `name` and `conditions` are required by MailerPress even for partial updates. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}` — see list-segment-condition-metadata for the valid type/operator vocabulary.', 'devxpert-pro' ),
+				'label'               => __( 'Update a MailerPress Pro segment', 'devxpert-mcp' ),
+				'description'         => __( 'Rename a segment and/or replace its conditions. Both `name` and `conditions` are required by MailerPress even for partial updates. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}` — see list-segment-condition-metadata for the valid type/operator vocabulary.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -73,7 +73,7 @@ final class Update_Segment extends Ability_Definition {
 			return MailerPress_Pro_Guard::unavailable_envelope();
 		}
 		try {
-			$id = (int) ( $input['id'] ?? 0 ); if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive segment id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_segment_id' ); }
+			$id = (int) ( $input['id'] ?? 0 ); if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive segment id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_segment_id' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'PUT', 'segments/' . $id, array( 'name' => trim( (string) ( $input['name'] ?? '' ) ), 'conditions' => (array) ( $input['conditions'] ?? array() ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

@@ -165,7 +165,7 @@ final class Fan_Out {
 					$row['indeterminate'] = true;
 					$row['error']         = sprintf(
 						/* translators: %s: the transport error. */
-						__( 'The reply never arrived (%s), so whether this site applied the change is unknown. Check it before trying again — repeating a change that already happened can do harm.', 'devxpert-pro' ),
+						__( 'The reply never arrived (%s), so whether this site applied the change is unknown. Check it before trying again — repeating a change that already happened can do harm.', 'devxpert-mcp' ),
 						$answer->get_error_message()
 					);
 					$indeterminate[]      = (string) $site['key'];
@@ -246,7 +246,7 @@ final class Fan_Out {
 			$out['indeterminate'] = $indeterminate;
 			$out['warning']       = sprintf(
 				/* translators: %d: how many sites. */
-				__( 'On %d sites the reply never arrived, so it is NOT known whether the change was applied. Observed for real: a ten-plugin update outran the timeout, was reported as failed, and had in fact completed. Re-read those sites rather than repeating the call.', 'devxpert-pro' ),
+				__( 'On %d sites the reply never arrived, so it is NOT known whether the change was applied. Observed for real: a ten-plugin update outran the timeout, was reported as failed, and had in fact completed. Re-read those sites rather than repeating the call.', 'devxpert-mcp' ),
 				count( $indeterminate )
 			);
 		}
@@ -255,7 +255,7 @@ final class Fan_Out {
 			$out['unreadable'] = $unreadable;
 			$out['warning']    = sprintf(
 				/* translators: %d: how many sites. */
-				__( '%d sites answered with something this hub could not read — usually a PHP notice or database error printed into the response. The action may well have succeeded; the answer is not trustworthy. Check those sites\' error logs.', 'devxpert-pro' ),
+				__( '%d sites answered with something this hub could not read — usually a PHP notice or database error printed into the response. The action may well have succeeded; the answer is not trustworthy. Check those sites\' error logs.', 'devxpert-mcp' ),
 				count( $unreadable )
 			);
 		}
@@ -264,7 +264,7 @@ final class Fan_Out {
 			$out['not_reached'] = $skipped;
 			$out['note']        = sprintf(
 				/* translators: 1: how many sites, 2: the budget in seconds. */
-				__( '%1$d sites were not contacted: the %2$d-second budget for one call ran out. Ask again naming just those sites.', 'devxpert-pro' ),
+				__( '%1$d sites were not contacted: the %2$d-second budget for one call ran out. Ask again naming just those sites.', 'devxpert-mcp' ),
 				count( $skipped ),
 				$budget
 			);
@@ -447,7 +447,7 @@ final class Fan_Out {
 			}
 		}
 
-		return __( 'The site refused the call but did not say why.', 'devxpert-pro' );
+		return __( 'The site refused the call but did not say why.', 'devxpert-mcp' );
 	}
 
 	/**

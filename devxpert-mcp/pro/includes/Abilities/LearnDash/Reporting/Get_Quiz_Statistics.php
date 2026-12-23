@@ -40,11 +40,11 @@ final class Get_Quiz_Statistics extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-quiz-statistics',
-			'slug_label'     => __( 'LearnDash Get Quiz Statistics', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Quiz Statistics', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-quiz-statistics',
 			'args'           => array(
-				'label'               => __( 'Get aggregate statistics for a LearnDash quiz', 'devxpert-pro' ),
-				'description'         => __( 'Aggregate performance for one quiz across everyone who has taken it, as recorded in LearnDash\'s statistics tables. Requires the quiz to have statistics enabled in its settings — a quiz with attempts but statistics switched off returns an empty set, and that is reported distinctly from "nobody took it". Goes through LearnDash\'s own REST controller so the figures match its reporting screen, and therefore needs the LearnDash REST API enabled. For one learner\'s attempts use list-quiz-attempts.', 'devxpert-pro' ),
+				'label'               => __( 'Get aggregate statistics for a LearnDash quiz', 'devxpert-mcp' ),
+				'description'         => __( 'Aggregate performance for one quiz across everyone who has taken it, as recorded in LearnDash\'s statistics tables. Requires the quiz to have statistics enabled in its settings — a quiz with attempts but statistics switched off returns an empty set, and that is reported distinctly from "nobody took it". Goes through LearnDash\'s own REST controller so the figures match its reporting screen, and therefore needs the LearnDash REST API enabled. For one learner\'s attempts use list-quiz-attempts.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -147,8 +147,8 @@ final class Get_Quiz_Statistics extends Ability_Definition {
 
 				$data['statistics_enabled'] = ( 'on' === $enabled || '1' === $enabled || 'yes' === $enabled );
 				$data['note']               = $data['statistics_enabled']
-					? __( 'Statistics are enabled for this quiz but none are recorded yet — nobody has completed an attempt.', 'devxpert-pro' )
-					: __( 'This quiz does not have statistics enabled, so LearnDash records none regardless of how many attempts it has. Enable statistics in the quiz settings to start collecting them; past attempts will not be backfilled.', 'devxpert-pro' );
+					? __( 'Statistics are enabled for this quiz but none are recorded yet — nobody has completed an attempt.', 'devxpert-mcp' )
+					: __( 'This quiz does not have statistics enabled, so LearnDash records none regardless of how many attempts it has. Enable statistics in the quiz settings to start collecting them; past attempts will not be backfilled.', 'devxpert-mcp' );
 			}
 
 			return LearnDash_Guard::success( $data );

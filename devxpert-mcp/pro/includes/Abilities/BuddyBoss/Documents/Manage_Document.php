@@ -38,11 +38,11 @@ final class Manage_Document extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-document',
-			'slug_label'     => __( 'BuddyBoss Manage Document', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Document', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-document',
 			'args'           => array(
-				'label'               => __( 'Move, rename or re-privacy a document', 'devxpert-pro' ),
-				'description'         => __( 'Organises documents that already exist: moves them between folders, renames them, changes their privacy. IMPORTANT: folders propagate their privacy and group to what is inside them, so moving a document into a folder can change who can see it even if you do not touch the privacy field — check the destination folder with manage-folder first. Uploading new files is not possible here; it needs a binary upload the site performs itself. Photos and videos are handled by manage-media, which uses flat albums instead of nesting folders.', 'devxpert-pro' ),
+				'label'               => __( 'Move, rename or re-privacy a document', 'devxpert-mcp' ),
+				'description'         => __( 'Organises documents that already exist: moves them between folders, renames them, changes their privacy. IMPORTANT: folders propagate their privacy and group to what is inside them, so moving a document into a folder can change who can see it even if you do not touch the privacy field — check the destination folder with manage-folder first. Uploading new files is not possible here; it needs a binary upload the site performs itself. Photos and videos are handled by manage-media, which uses flat albums instead of nesting folders.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -99,7 +99,7 @@ final class Manage_Document extends Ability_Definition {
 
 			if ( $document_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'document_id is required.', 'devxpert-pro' ),
+					__( 'document_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_document_id'
 				);
 			}
@@ -123,7 +123,7 @@ final class Manage_Document extends Ability_Definition {
 
 			if ( count( $params ) <= 1 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to change — pass title, folder_id or privacy.', 'devxpert-pro' ),
+					__( 'Nothing to change — pass title, folder_id or privacy.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}
@@ -157,7 +157,7 @@ final class Manage_Document extends Ability_Definition {
 				$data['warnings'] = array(
 					sprintf(
 						/* translators: 1: folder id, 2: the resulting privacy */
-						__( 'This document now sits in folder %1$d and takes its privacy and group from it. Its effective privacy is "%2$s" — check that against what you intended.', 'devxpert-pro' ),
+						__( 'This document now sits in folder %1$d and takes its privacy and group from it. Its effective privacy is "%2$s" — check that against what you intended.', 'devxpert-mcp' ),
 						(int) $raw['folder_id'],
 						(string) ( $raw['privacy'] ?? 'unknown' )
 					),

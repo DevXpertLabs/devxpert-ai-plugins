@@ -2,6 +2,22 @@
 /**
  * Calls a managed site, and signs the call on the way out.
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes\Fleet
+ * @since      0.11.0
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Pro\Includes\Fleet;
+
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Calls a managed site, and signs the call on the way out.
+ *
  * ## The signature contract
  *
  * Byte-identical to `Devxpert_MCP\Includes\Fleet\Signature` on the
@@ -39,20 +55,7 @@
  * `toolset-database` is, and must not acquire one: that ignorance is why
  * Fleet works with any ability a managed site has today or gains later,
  * without a change here.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes\Fleet
- * @since      0.11.0
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Pro\Includes\Fleet;
-
-use WP_Error;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Child_Client {
 
 	/**
@@ -292,7 +295,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_rejected',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s refused the request. It may have removed this hub — ask for a new security ID and connect again.', 'devxpert-pro' ),
+					__( '%s refused the request. It may have removed this hub — ask for a new security ID and connect again.', 'devxpert-mcp' ),
 					(string) $site['label']
 				)
 			);
@@ -366,7 +369,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_sign_failed',
 				sprintf(
 					/* translators: %s: site label. */
-					__( 'The stored key for %s is not usable. Remove the site and connect it again.', 'devxpert-pro' ),
+					__( 'The stored key for %s is not usable. Remove the site and connect it again.', 'devxpert-mcp' ),
 					(string) $site['label']
 				)
 			);
@@ -376,7 +379,7 @@ final class Child_Client {
 		if ( ! openssl_sign( $canonical, $signature, $key, OPENSSL_ALGO_SHA256 ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_sign_failed',
-				__( 'This site could not sign the request. Check that the OpenSSL extension is available.', 'devxpert-pro' )
+				__( 'This site could not sign the request. Check that the OpenSSL extension is available.', 'devxpert-mcp' )
 			);
 		}
 
@@ -486,7 +489,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_no_session',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s asked for a session but did not issue one. Its MCP plugin may need updating.', 'devxpert-pro' ),
+					__( '%s asked for a session but did not issue one. Its MCP plugin may need updating.', 'devxpert-mcp' ),
 					(string) $site['label']
 				)
 			);
@@ -669,7 +672,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_http_error',
 				sprintf(
 					/* translators: 1: site label, 2: HTTP status, 3: the child's own message. */
-					__( '%1$s refused the request (HTTP %2$d): %3$s', 'devxpert-pro' ),
+					__( '%1$s refused the request (HTTP %2$d): %3$s', 'devxpert-mcp' ),
 					(string) $site['label'],
 					(int) $attempt['status'],
 					$detail
@@ -681,7 +684,7 @@ final class Child_Client {
 			'devxpert_pro_fleet_http_error',
 			sprintf(
 				/* translators: 1: site label, 2: HTTP status. */
-				__( '%1$s answered with HTTP %2$d.', 'devxpert-pro' ),
+				__( '%1$s answered with HTTP %2$d.', 'devxpert-mcp' ),
 				(string) $site['label'],
 				(int) $attempt['status']
 			)
@@ -739,7 +742,7 @@ final class Child_Client {
 			'devxpert_pro_fleet_unreachable',
 			sprintf(
 				/* translators: 1: site label, 2: transport error. */
-				__( 'Could not reach %1$s: %2$s', 'devxpert-pro' ),
+				__( 'Could not reach %1$s: %2$s', 'devxpert-mcp' ),
 				(string) $site['label'],
 				$error->get_error_message()
 			)
@@ -769,7 +772,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_needs_key',
 				sprintf(
 					/* translators: %s: the wp-config constant name. */
-					__( 'The encryption key is missing. Add %s to wp-config.php, or the stored credentials cannot be read.', 'devxpert-pro' ),
+					__( 'The encryption key is missing. Add %s to wp-config.php, or the stored credentials cannot be read.', 'devxpert-mcp' ),
 					Secret_Envelope::KEY_CONSTANT
 				)
 			);
@@ -780,7 +783,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_key_mismatch',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s was connected using a different encryption key. Restore the previous key, or remove the site and connect it again.', 'devxpert-pro' ),
+					__( '%s was connected using a different encryption key. Restore the previous key, or remove the site and connect it again.', 'devxpert-mcp' ),
 					(string) $site['label']
 				)
 			);
@@ -790,7 +793,7 @@ final class Child_Client {
 			'devxpert_pro_fleet_key_unreadable',
 			sprintf(
 				/* translators: %s: site label. */
-				__( 'The credential stored for %s could not be read. Remove the site and connect it again.', 'devxpert-pro' ),
+				__( 'The credential stored for %s could not be read. Remove the site and connect it again.', 'devxpert-mcp' ),
 				(string) $site['label']
 			)
 		);

@@ -190,10 +190,9 @@ final class Main {
 		// (memory D24). The per-server axis now lives in devxpert-mcp
 		// as `Includes\Connectors\ConnectorSettings`.
 		//
-		// Attached unconditionally and without a premium gate: the descriptor
-		// only tells the settings page what to render and what option to read.
-		// Whether the n8n TAB appears is still decided by the existing Freemius
-		// + capability + option checks at `register_n8n_tab()` / the method
+		// Attached unconditionally: the descriptor only tells the settings
+		// page what to render and what option to read. Whether the n8n TAB
+		// appears is still decided by the capability + option checks at `register_n8n_tab()` / the method
 		// registration, which are unchanged.
 		//
 		// The option and filter names are passed verbatim, never derived from
@@ -221,11 +220,11 @@ final class Main {
 						'default'            => false,
 						'priority'           => 30,
 						'beta'               => true,
-						'section_title'      => __( 'Fleet', 'devxpert-pro' ),
-						'section_intro'      => __( 'Manage other WordPress sites from this one. Each site you add runs the free Devxpert MCP and connects by handing this site a security ID — no passwords are exchanged, and this site proves itself with a signature on every call.', 'devxpert-pro' ),
-						'field_label'        => __( 'Enable Fleet', 'devxpert-pro' ),
-						'toggle_label'       => __( 'Let this site manage other WordPress sites.', 'devxpert-pro' ),
-						'toggle_description' => __( 'Switching this off hides the Fleet menu and stops the fleet tool answering, but does NOT disconnect anything: the sites you manage keep this hub\'s key until you remove them here, or their owner removes this hub there.', 'devxpert-pro' ),
+						'section_title'      => __( 'Fleet', 'devxpert-mcp' ),
+						'section_intro'      => __( 'Manage other WordPress sites from this one. Each site you add runs the free Devxpert MCP and connects by handing this site a security ID — no passwords are exchanged, and this site proves itself with a signature on every call.', 'devxpert-mcp' ),
+						'field_label'        => __( 'Enable Fleet', 'devxpert-mcp' ),
+						'toggle_label'       => __( 'Let this site manage other WordPress sites.', 'devxpert-mcp' ),
+						'toggle_description' => __( 'Switching this off hides the Fleet menu and stops the fleet tool answering, but does NOT disconnect anything: the sites you manage keep this hub\'s key until you remove them here, or their owner removes this hub there.', 'devxpert-mcp' ),
 					)
 				);
 
@@ -236,17 +235,17 @@ final class Main {
 						'filter'        => 'devxpert_pro_n8n_enabled',
 						'default'       => false,
 						'priority'      => 10,
-						'section_title' => __( 'n8n Integration', 'devxpert-pro' ),
+						'section_title' => __( 'n8n Integration', 'devxpert-mcp' ),
 						'beta'          => true,
-						'section_intro' => __( 'The n8n integration is currently in Beta — the OAuth token issuance and audit-log paths are fully tested, but real-world workflow integrations across self-hosted / cloud / team n8n deployments are still being validated. Feature complete, not yet SLA-covered. Report issues at https://devxpert.com//issues.', 'devxpert-pro' ),
-						'field_label'   => __( 'Enable n8n Tab', 'devxpert-pro' ),
-						'toggle_label'  => __( 'Show the n8n tab on every MCP server admin screen.', 'devxpert-pro' ),
+						'section_intro' => __( 'The n8n integration is currently in Beta — the OAuth token issuance and audit-log paths are fully tested, but real-world workflow integrations across self-hosted / cloud / team n8n deployments are still being validated. Feature complete, not yet SLA-covered. Report issues at https://devxpert.com//issues.', 'devxpert-mcp' ),
+						'field_label'   => __( 'Enable n8n Tab', 'devxpert-mcp' ),
+						'toggle_label'  => __( 'Show the n8n tab on every MCP server admin screen.', 'devxpert-mcp' ),
 
 						// C8 / SEC-002. Load-bearing copy: without it a rushed
 						// operator responding to an incident may leave up to 90
 						// days of live tokens in the field believing
 						// "toggle off = feature off = tokens dead."
-						'toggle_description' => __( 'Disabling hides the tab and blocks new token generation but does NOT revoke previously-minted tokens. Existing tokens remain valid until their expiry (max 90 days). To revoke immediately, regenerate the token from each admin\'s account, then disable.', 'devxpert-pro' ),
+						'toggle_description' => __( 'Disabling hides the tab and blocks new token generation but does NOT revoke previously-minted tokens. Existing tokens remain valid until their expiry (max 90 days). To revoke immediately, regenerate the token from each admin\'s account, then disable.', 'devxpert-mcp' ),
 					)
 				);
 
@@ -257,9 +256,8 @@ final class Main {
 		// Access-control providers (absorbed from retired user-access-pro).
 		// Hooks the GLOBAL `wpb_access_control_register_providers` filter so
 		// the 10 providers surface in every consumer's "Who can access"
-		// dropdown. Two guards:
-		//   1. Freemius premium gate (D3) — entirely-premium plugin.
-		//   2. `\WPBoilerplate\AccessControl\AbstractProvider` — guard and
+		// dropdown. Guarded on
+		// `\WPBoilerplate\AccessControl\AbstractProvider` — guard and
 		//      consume: the vendor autoload carrying this class ships in
 		//      devxpert-mcp, so if that plugin is missing or
 		//      deactivated this is a silent no-op rather than a fatal.
@@ -270,10 +268,6 @@ final class Main {
 					$providers = array();
 				}
 				if ( ! HostDependencies::is_usable( HostDependencies::MCP_MANAGER ) ) {
-					return $providers;
-				}
-				$fs = function_exists( 'devxpert_pro' ) ? \devxpert_pro() : null;
-				if ( null === $fs || ! $fs->can_use_premium_code() ) {
 					return $providers;
 				}
 				if ( ! class_exists( '\\WPBoilerplate\\AccessControl\\AbstractProvider' ) ) {
@@ -361,17 +355,17 @@ final class Main {
 						// front end.
 						'default'            => false,
 						'priority'           => 20,
-						'section_title'      => __( 'Frontend Embeds', 'devxpert-pro' ),
-						'section_intro'      => __( 'Publish an MCP server\'s connection methods on the front end, so teammates and members can connect an AI client without being given access to wp-admin. Use the [devxpert_mcp_embed] shortcode or the MCP Connection Guide block, then choose which methods each server exposes on its own Embeds tab.', 'devxpert-pro' ),
-						'field_label'        => __( 'Enable Frontend Embeds', 'devxpert-pro' ),
-						'toggle_label'       => __( 'Allow MCP connection guides to be published on the front end.', 'devxpert-pro' ),
+						'section_title'      => __( 'Frontend Embeds', 'devxpert-mcp' ),
+						'section_intro'      => __( 'Publish an MCP server\'s connection methods on the front end, so teammates and members can connect an AI client without being given access to wp-admin. Use the [devxpert_mcp_embed] shortcode or the MCP Connection Guide block, then choose which methods each server exposes on its own Embeds tab.', 'devxpert-mcp' ),
+						'field_label'        => __( 'Enable Frontend Embeds', 'devxpert-mcp' ),
+						'toggle_label'       => __( 'Allow MCP connection guides to be published on the front end.', 'devxpert-mcp' ),
 
 						// Load-bearing copy: the per-server master toggle is OFF
 						// by default, so switching this on does not by itself
 						// expose anything. Without saying so, an operator who
 						// enables it and sees nothing render will reasonably
 						// conclude the feature is broken.
-						'toggle_description' => __( 'Switching this on does not publish anything by itself. Each server still has its own Embeds tab where you pick the methods to expose, and every embed remains subject to that server\'s Access Control rules.', 'devxpert-pro' ),
+						'toggle_description' => __( 'Switching this on does not publish anything by itself. Each server still has its own Embeds tab where you pick the methods to expose, and every embed remains subject to that server\'s Access Control rules.', 'devxpert-mcp' ),
 					)
 				);
 
@@ -380,42 +374,8 @@ final class Main {
 		);
 
 		/**
-		 * `group_freemius_under_connectors_header` at PHP_INT_MAX — runs
-		 * AFTER Freemius (WP_FS__LOWEST_PRIORITY) AND after main-menu's
-		 * Add-ons registration at priority 1000. Positions our Pro
-		 * (Freemius account) row right after Add-ons and renames its
-		 * label from Freemius's default "Account" to "Pro".
-		 *
-		 * @since 0.1.0
-		 */
-		// Freemius removed: group_freemius_under_connectors_header is no longer wired.
-
-		/**
-		 * Hide the Pricing submenu row via admin CSS while leaving the
-		 * page itself reachable — Freemius's own "Upgrade" / trial CTAs
-		 * link to `?page=devxpert-pro-pricing` and would 404 if
-		 * we unregistered the page. Same pattern as `devxpert-co/main-menu`
-		 * (MenuRegistrar::print_notices_hide_css).
-		 *
-		 * @since 0.7.0
-		 */
-		// Freemius removed: print_pricing_hide_css is no longer wired.
-
-		/**
-		 * Admin notice on the Pro (Freemius account) page pointing users
-		 * to the self-hosted accounts portal at acrossai.co/accounts/ for
-		 * Downloads, Licenses, Subscriptions, Invoices, Profile, FAQ, and
-		 * Support.
-		 *
-		 * @since 0.7.0
-		 */
-		// Freemius removed: render_accounts_portal_notice is no longer wired.
-
-		/**
 		 * Feature 012: blocker notice when the hard dependency
 		 * `devxpert-mcp` is not active on this site or network.
-		 * Gated on Freemius `can_use_premium_code()` so the Freemius
-		 * opt-in screen owns the pre-license window (FR-006).
 		 *
 		 * @since 0.9.3
 		 */
@@ -435,8 +395,8 @@ final class Main {
 
 		/**
 		 * Feature 012: Quick Setup wizard for the missing-mcp-manager
-		 * post-license flow. ActivationRedirect consumes a transient set
-		 * by the Freemius `after_connect` hook; QuickSetupPage renders the
+		 * flow. ActivationRedirect sends the operator there once;
+		 * QuickSetupPage renders the
 		 * full-screen install prompt at `?page=devxpert-pro-setup`.
 		 *
 		 * @since 0.9.3
@@ -488,315 +448,6 @@ final class Main {
 			array( \Devxpert_Pro\Admin\Partials\QuickSetup\QuickSetupPage::instance(), 'suppress_admin_notices' )
 		);
 
-		/**
-		 * Feature 012: re-arm the wizard when a licence is newly activated.
-		 *
-		 * Freemius names its own action tags (`fs_<tag>_<slug>`), so register
-		 * through the SDK instance rather than hand-building the tag. These
-		 * events are only a TRIGGER — `ActivationRedirect::maybe_redirect()`
-		 * on `admin_init` remains the delivery path, guards and all.
-		 *
-		 * `after_account_connection` covers the fresh opt-in;
-		 * `after_license_change` covers licence entry on an already-connected
-		 * install. Both are wired because Freemius fires them inconsistently
-		 * across activation paths.
-		 *
-		 * @since 0.9.3
-		 */
-		if ( function_exists( 'devxpert_pro' ) ) {
-			$quick_setup_redirect = \Devxpert_Pro\Admin\Partials\QuickSetup\ActivationRedirect::instance();
-
-			\devxpert_pro()->add_action(
-				'after_license_change',
-				array( $quick_setup_redirect, 'rearm_on_license_change' )
-			);
-			\devxpert_pro()->add_action(
-				'after_account_connection',
-				array( $quick_setup_redirect, 'rearm_on_license_change' )
-			);
-		}
-
-		/**
-		 * Register `?page=devxpert-pro` under the shared
-		 * `devxpert` parent — Freemius needs to find this entry in
-		 * `$submenu['devxpert']` during activation mode so its
-		 * `override_submenu_action` can swap the render callback for
-		 * `_connect_page_render` (the opt-in / license form).
-		 *
-		 * Priority 20: AFTER main-menu's parent registration (priority
-		 * 10) and BEFORE Freemius (WP_FS__LOWEST_PRIORITY).
-		 *
-		 * The visible menu row this creates is removed from
-		 * `$submenu['devxpert']` by `group_freemius_under_connectors_header`
-		 * at PHP_INT_MAX; the page stays in `$_registered_pages` so the
-		 * URL still resolves. Post-activation the `load-{$hookname}`
-		 * handler redirects to `-account`; during activation mode it
-		 * bails so Freemius's opt-in renders.
-		 *
-		 * @since 0.7.0
-		 */
-		// Freemius removed: register_legacy_landing_redirect is no longer wired.
-
-	}
-
-	/**
-	 * Reposition our Freemius-registered submenu rows so they sit
-	 * immediately after main-menu's Add-ons row, and rename the Account
-	 * row's label to "Pro" (0.7.0 — the custom landing page was removed,
-	 * so the Account page is now the single visible entry point).
-	 *
-	 * Runs at `admin_menu` priority `PHP_INT_MAX` — AFTER main-menu's
-	 * Add-ons registration (priority 1000) AND after Freemius'
-	 * `_prepare_admin_menu` (at `WP_FS__LOWEST_PRIORITY`). Any earlier
-	 * priority risks reordering a submenu array that Freemius/main-menu
-	 * haven't finished populating.
-	 *
-	 * Silent no-op when:
-	 *   - the Devxpert top-level menu isn't registered ($submenu['devxpert']
-	 *     absent — main-menu / mcp-manager not active).
-	 *   - Freemius isn't loaded (no submenus to group).
-	 *   - the Add-ons entry can't be located (we don't reorder blindly).
-	 *
-	 * @return void
-	 * @since  0.1.0
-	 */
-	public function group_freemius_under_connectors_header(): void {
-		global $submenu;
-
-		if ( empty( $submenu['devxpert'] ) || ! is_array( $submenu['devxpert'] ) ) {
-			return;
-		}
-		if ( ! class_exists( 'Freemius' ) ) {
-			return;
-		}
-
-		$entries = array_values( $submenu['devxpert'] );
-
-		$addons_idx = self::find_addons_entry_index( $entries );
-		if ( null === $addons_idx ) {
-			return;
-		}
-
-		// Extract every Freemius-registered submenu entry for this plugin
-		// (slug starts with `devxpert-pro-`). In practice this is
-		// -account and -pricing (pricing is CSS-hidden but Freemius still
-		// registers it — see print_pricing_hide_css).
-		// The pages FREEMIUS registered, named rather than matched by prefix.
-		//
-		// This used to take everything beginning `devxpert-pro-`, which was a
-		// fine proxy while Freemius owned every such page. It stopped being
-		// one the moment this plugin registered a page of its own under the
-		// same prefix: `devxpert-pro-fleet` was swept into the billing block
-		// and pinned next to Account and Pricing, wherever the menu order put
-		// it. Fleet is a feature, not a billing screen.
-		//
-		// An allowlist rather than a denylist, because the failure modes are
-		// not symmetrical: a Freemius page missing from this list simply does
-		// not get grouped, while one of this plugin's own pages matching by
-		// accident gets dragged across the menu — which is the bug being
-		// fixed.
-		$prefix      = 'devxpert-pro';
-		$freemius    = array( $prefix, $prefix . '-account', $prefix . '-pricing' );
-		$our_entries = array();
-		$our_indices = array();
-		foreach ( $entries as $i => $entry ) {
-			if ( ! isset( $entry[2] ) ) {
-				continue;
-			}
-			if ( in_array( (string) $entry[2], $freemius, true ) ) {
-				$our_entries[ $entry[2] ] = $entry;
-				$our_indices[]            = $i;
-			}
-		}
-
-		if ( empty( $our_indices ) ) {
-			return;
-		}
-
-		// Rename the Account row's menu label from Freemius's default
-		// "Account" to "Pro" — the single visible entry point for this
-		// plugin under the Devxpert parent menu.
-		$account_slug = $prefix . '-account';
-		if ( isset( $our_entries[ $account_slug ][0] ) ) {
-			$our_entries[ $account_slug ][0] = __( 'Pro', 'devxpert-pro' );
-		}
-
-		// Remove our entries so we can splice them back after Add-ons.
-		foreach ( array_reverse( $our_indices ) as $i ) {
-			unset( $entries[ $i ] );
-		}
-		$entries = array_values( $entries );
-
-		// Recompute Add-ons index (may have shifted after removals).
-		$addons_idx = self::find_addons_entry_index( $entries );
-		if ( null === $addons_idx ) {
-			return;
-		}
-
-		// Account first (the visible Pro row); anything else
-		// Freemius registered (base slug + pricing) follows.
-		// The base slug MUST stay in `$submenu` — `get_admin_page_parent()`
-		// scans `$submenu` (not `$_registered_pages`) to resolve the parent
-		// slug when constructing the hookname for
-		// `user_can_access_admin_page()`. Remove it from `$submenu` and
-		// the parent resolves to '', hookname becomes
-		// `admin_page_devxpert-pro` (wrong), the check misses
-		// our registered `devxpert_page_devxpert-pro`, and
-		// WordPress dies with "not allowed". Keep the entry; the visible
-		// row is hidden by admin CSS in `print_pricing_hide_css` (which
-		// also targets the base slug's href).
-		$to_insert = array();
-		if ( isset( $our_entries[ $account_slug ] ) ) {
-			$to_insert[] = $our_entries[ $account_slug ];
-		}
-		foreach ( $our_entries as $slug => $entry ) {
-			if ( $slug === $account_slug ) {
-				continue;
-			}
-			$to_insert[] = $entry;
-		}
-		array_splice( $entries, $addons_idx + 1, 0, $to_insert );
-
-		$submenu['devxpert'] = $entries;
-	}
-
-	/**
-	 * Hide the Pricing + base-slug submenu rows via admin CSS. Both pages
-	 * stay REGISTERED (in `$submenu['devxpert']` and `$_registered_pages`):
-	 * - Pricing — Freemius's own "Upgrade" and trial-flow CTAs link to
-	 *   `?page=devxpert-pro-pricing`.
-	 * - Base slug — MUST stay in `$submenu` so `get_admin_page_parent()`
-	 *   can resolve the parent for URL routing; the `load-{$hookname}`
-	 *   handler redirects `?page=devxpert-pro` to `-account`
-	 *   post-activation, and Freemius overrides the render for the opt-in
-	 *   form during activation mode.
-	 *
-	 * Same idiom as `devxpert-co/main-menu`'s
-	 * `MenuRegistrar::print_notices_hide_css` — `:has()` targets the
-	 * whole `<li>` so no orphan bullet remains. Supported in all
-	 * evergreen browsers.
-	 *
-	 * @return void
-	 * @since  0.7.0
-	 */
-	public function print_pricing_hide_css(): void {
-		$pricing_href = 'admin.php?page=devxpert-pro-pricing';
-		$base_href    = 'admin.php?page=devxpert-pro';
-		printf(
-			"<style id=\"devxpert-pro-hide-rows\">#adminmenu .wp-submenu li:has(> a[href=\"%s\"]),#adminmenu .wp-submenu li:has(> a[href=\"%s\"]){display:none;}</style>\n",
-			esc_attr( $pricing_href ),
-			esc_attr( $base_href )
-		);
-	}
-
-	/**
-	 * Register `?page=devxpert-pro` under the shared `devxpert`
-	 * parent. Two callers rely on this entry existing:
-	 *
-	 *   1. Freemius — during activation mode, `override_plugin_menu_with_activation`
-	 *      calls `override_submenu_action('devxpert', 'devxpert-pro', …)`
-	 *      which scans `$submenu['devxpert']` for the raw slug and swaps
-	 *      the render callback for `_connect_page_render` (the opt-in
-	 *      form). No entry → no override → no opt-in UI.
-	 *   2. WordPress — for `user_can_access_admin_page()` to pass on
-	 *      `?page=devxpert-pro`. That check (dies with "Sorry,
-	 *      you are not allowed") fires at `wp-admin/includes/menu.php:375`
-	 *      BEFORE `admin_init` — the page MUST be registered by then.
-	 *
-	 * The render callback is a noop (`__return_null`) — the
-	 * `load-{$hookname}` handler bound below does the actual work.
-	 * `load-{$hookname}` fires at `wp-admin/admin.php:242` — BEFORE
-	 * `admin-header.php` is included at line 251 — so
-	 * `wp_safe_redirect()` from that handler can still set headers.
-	 *
-	 * Freemius's `override_submenu_action` only calls
-	 * `remove_all_actions($hookname)` — that clears the render hook but
-	 * NOT `load-{$hookname}`. So our load-hook redirect needs to check
-	 * activation mode explicitly and bail (see
-	 * `redirect_legacy_landing_page`), otherwise it would strip Freemius's
-	 * opt-in flow.
-	 *
-	 * @return void
-	 * @since  0.7.0
-	 */
-	public function register_legacy_landing_redirect(): void {
-		if ( ! function_exists( 'add_submenu_page' ) ) {
-			return;
-		}
-		$hookname = add_submenu_page(
-			'devxpert',
-			__( 'Connectors/Integrations', 'devxpert-pro' ),
-			__( 'Connectors/Integrations', 'devxpert-pro' ),
-			'manage_options',
-			'devxpert-pro',
-			'__return_null'
-		);
-		if ( $hookname ) {
-			add_action( "load-{$hookname}", array( $this, 'redirect_legacy_landing_page' ) );
-		}
-	}
-
-	/**
-	 * Fired on `load-{$hookname}` for the base landing route. Redirects
-	 * to the Pro (Freemius account) page — UNLESS Freemius is in
-	 * activation mode, in which case Freemius has hijacked the page's
-	 * render callback to show the opt-in / license form and we must let
-	 * that render (skipping the redirect).
-	 *
-	 * Runs before `admin-header.php` is included, so
-	 * `wp_safe_redirect()` can still set headers.
-	 *
-	 * @return void
-	 * @since  0.7.0
-	 */
-	public function redirect_legacy_landing_page(): void {
-		if ( function_exists( 'devxpert_pro' ) ) {
-			$fs = \devxpert_pro();
-			if ( is_object( $fs ) && method_exists( $fs, 'is_activation_mode' ) && $fs->is_activation_mode() ) {
-				return;
-			}
-		}
-		wp_safe_redirect( admin_url( 'admin.php?page=devxpert-pro-account' ) );
-		exit;
-	}
-
-	/**
-	 * Render an admin notice on the Pro (Freemius account) screen
-	 * pointing users to the self-hosted accounts portal at
-	 * https://acrossai.co/accounts/ for Downloads, Licenses, Subscriptions,
-	 * Invoices, Profile, FAQ, and Support.
-	 *
-	 * Gated to the account screen ID
-	 * `devxpert_page_devxpert-pro-account` — hook shape
-	 * `{parent_slug}_page_{menu_slug}`, with `devxpert` as the parent
-	 * (owned by devxpert-mcp) and Freemius appending `-account`
-	 * to `menu.slug`.
-	 *
-	 * @return void
-	 * @since  0.7.0
-	 */
-	public function render_accounts_portal_notice(): void {
-		if ( ! function_exists( 'get_current_screen' ) ) {
-			return;
-		}
-		$screen = get_current_screen();
-		if ( ! $screen || 'devxpert_page_devxpert-pro-account' !== $screen->id ) {
-			return;
-		}
-		?>
-		<div class="notice notice-info">
-			<p>
-				<strong><?php esc_html_e( 'Manage your Devxpert account online.', 'devxpert-pro' ); ?></strong>
-				<?php
-				printf(
-					/* translators: %s: link to the Devxpert accounts portal */
-					esc_html__( 'For Downloads, Licenses, Subscriptions, Invoices, Profile, FAQ, and Support, sign in at %s.', 'devxpert-pro' ),
-					'<a href="https://acrossai.co/accounts/" target="_blank" rel="noopener">acrossai.co/accounts/</a>'
-				);
-				?>
-			</p>
-		</div>
-		<?php
 	}
 
 	/**
@@ -806,19 +457,13 @@ final class Main {
 	 * core activate URL). Each branch is capability-gated; unauthorized
 	 * users see the diagnostic text without a broken button.
 	 *
-	 * Guards short-circuit in this order:
-	 *   1. Freemius license inactive (FR-006).
-	 *   2. mcp-manager network- or site-active (SC-004).
+	 * Guard: mcp-manager network- or site-active (SC-004).
 	 * All strings escaped; all URLs nonced.
 	 *
 	 * @return void
 	 * @since  0.9.3
 	 */
 	public function render_mcp_manager_missing_notice(): void {
-		if ( ! function_exists( 'devxpert_pro' ) || ! \devxpert_pro()->can_use_premium_code() ) {
-			return;
-		}
-
 		// Suppress on the setup wizard itself — the wizard already surfaces
 		// the same CTA in a purpose-built layout. Notice returns after Exit.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -857,18 +502,18 @@ final class Main {
 					( $is_network ? network_admin_url( 'plugins.php?action=activate&plugin=' . $basename ) : self_admin_url( 'plugins.php?action=activate&plugin=' . $basename ) ),
 					'activate-plugin_' . $basename
 				);
-				$cta_text = __( 'Activate Devxpert MCP', 'devxpert-pro' );
+				$cta_text = __( 'Activate Devxpert MCP', 'devxpert-mcp' );
 			} else {
-				$fallback = __( 'Ask your site administrator to activate Devxpert MCP.', 'devxpert-pro' );
+				$fallback = __( 'Ask your site administrator to activate Devxpert MCP.', 'devxpert-mcp' );
 			}
 		} elseif ( current_user_can( 'install_plugins' ) ) {
 			$cta_url  = wp_nonce_url(
 				( $is_network ? network_admin_url( 'update.php?action=install-plugin&plugin=devxpert-mcp' ) : self_admin_url( 'update.php?action=install-plugin&plugin=devxpert-mcp' ) ),
 				'install-plugin_devxpert-mcp'
 			);
-			$cta_text = __( 'Install and activate Devxpert MCP', 'devxpert-pro' );
+			$cta_text = __( 'Install and activate Devxpert MCP', 'devxpert-mcp' );
 		} else {
-			$fallback = __( 'Ask your site administrator to install and activate Devxpert MCP.', 'devxpert-pro' );
+			$fallback = __( 'Ask your site administrator to install and activate Devxpert MCP.', 'devxpert-mcp' );
 		}
 
 		?>
@@ -878,7 +523,7 @@ final class Main {
 					<?php
 					printf(
 						/* translators: %s: minimum required Devxpert MCP version. */
-						esc_html__( 'Devxpert Pro requires Devxpert MCP %s or newer to function.', 'devxpert-pro' ),
+						esc_html__( 'The advanced features need Devxpert MCP %s or newer.', 'devxpert-mcp' ),
 						esc_html( HostDependencies::min_version( HostDependencies::MCP_MANAGER ) )
 					);
 					?>
@@ -904,7 +549,7 @@ final class Main {
 	 * `HostDependencies`. Both are non-dismissible — an incompatible host is a
 	 * blocked state, not an advisory.
 	 *
-	 * Guards mirror the missing notice: Freemius license, the setup wizard, and
+	 * Guards mirror the missing notice: the setup wizard, and
 	 * core's own install/upgrade screen (where the operator already landed via
 	 * this CTA).
 	 *
@@ -914,10 +559,6 @@ final class Main {
 	public function render_outdated_dependency_notice(): void {
 		$outdated = HostDependencies::outdated();
 		if ( empty( $outdated ) ) {
-			return;
-		}
-
-		if ( ! function_exists( 'devxpert_pro' ) || ! \devxpert_pro()->can_use_premium_code() ) {
 			return;
 		}
 
@@ -949,7 +590,7 @@ final class Main {
 			} else {
 				$fallback = sprintf(
 					/* translators: %s: sibling plugin name */
-					__( 'Ask your site administrator to update %s.', 'devxpert-pro' ),
+					__( 'Ask your site administrator to update %s.', 'devxpert-mcp' ),
 					$dependency['label']
 				);
 			}
@@ -961,7 +602,7 @@ final class Main {
 						<?php
 						printf(
 							/* translators: 1: sibling plugin name, 2: required version, 3: installed version */
-							esc_html__( 'Devxpert Pro requires %1$s %2$s or newer. Version %3$s is installed, so the related features are paused.', 'devxpert-pro' ),
+							esc_html__( 'The advanced features need %1$s %2$s or newer. Version %3$s is installed, so the related features are paused.', 'devxpert-mcp' ),
 							esc_html( (string) $dependency['label'] ),
 							esc_html( (string) $dependency['required'] ),
 							esc_html( (string) $dependency['installed'] )
@@ -973,7 +614,7 @@ final class Main {
 							<?php
 							printf(
 								/* translators: %s: sibling plugin name */
-								esc_html__( 'Update %s', 'devxpert-pro' ),
+								esc_html__( 'Update %s', 'devxpert-mcp' ),
 								esc_html( (string) $dependency['label'] )
 							);
 							?>
@@ -1019,30 +660,6 @@ final class Main {
 		// full `dir/file.php` basename.
 		return $plugin === $slug || $plugin === \Devxpert_Pro\Admin\Partials\QuickSetup\QuickSetupPage::MCPM_BASENAME;
 	}
-
-	/**
-	 * Locate main-menu's Add-ons entry in a normalized submenu list.
-	 * Matches on slug substring `add-on` / `addon` (covers all common
-	 * spellings) so translated menu titles or slug variants
-	 * (`devxpert-add-ons`, `devxpert-addons`, etc.) all resolve.
-	 *
-	 * @param array<int, array<int, mixed>> $entries
-	 * @return int|null
-	 * @since  0.1.0
-	 */
-	private static function find_addons_entry_index( array $entries ): ?int {
-		foreach ( $entries as $i => $entry ) {
-			if ( ! isset( $entry[2] ) ) {
-				continue;
-			}
-			$slug_lower = strtolower( (string) $entry[2] );
-			if ( false !== strpos( $slug_lower, 'add-on' ) || false !== strpos( $slug_lower, 'addon' ) ) {
-				return $i;
-			}
-		}
-		return null;
-	}
-
 
 	/**
 	 * Register all of the hooks related to the admin-area functionality
@@ -1118,9 +735,8 @@ final class Main {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'maybe_enqueue_n8n_admin_app' );
 
 		/**
-		 * Plugins-screen "Settings" action link — targets the Pro
-		 * (Freemius account) page. The custom landing page was removed
-		 * in 0.7.0; the Menu class now only owns this action link.
+		 * Plugins-screen "Settings" action link. The custom landing page
+		 * was removed in 0.7.0; the Menu class now only owns this link.
 		 */
 		$main_menu = new \Devxpert_Pro\Admin\Partials\Menu( $this->plugin_name, DEVXPERT_PRO_VERSION );
 		$this->loader->add_filter( 'plugin_action_links', $main_menu, 'plugin_action_links', 1000, 2 );
@@ -1147,11 +763,10 @@ final class Main {
 	 * is renamed. Priority 20 makes these copies win deliberately instead.
 	 * Both of the host's registrations sit at the default 10.
 	 *
-	 * Hooked unconditionally; the licence, host-dependency and toggle gates
+	 * Hooked unconditionally; the host-dependency and toggle gates
 	 * live inside the callbacks (`Mcp_Embeds::is_enabled()`), matching how the
 	 * n8n tab and the access-control providers are gated. A failed gate
-	 * returns an empty string rather than printing an upsell into someone's
-	 * published page.
+	 * returns an empty string in someone's published page.
 	 *
 	 * `[devxpert_mcp_servers]` is the user-scoped index: every MCP server the
 	 * signed-in visitor can reach, with the connection methods published on
@@ -1180,7 +795,7 @@ final class Main {
 		 *
 		 * Every ability registers unconditionally and gates inside its own
 		 * callbacks, so a curated tool row an operator ticked keeps meaning
-		 * the same thing across a licence lapse or a toggle. The admin page
+		 * the same thing across a toggle. The admin page
 		 * checks the gate before adding its menu, because a menu for a
 		 * feature that cannot run is worse than no menu.
 		 *
@@ -1255,7 +870,7 @@ final class Main {
 	 * triggers the autoloader, which would then try to resolve a parent class
 	 * that is not there.
 	 *
-	 * The licence check is deliberately the cheap one here (no option read):
+	 * The host check is deliberately the cheap one here (no option read):
 	 * `GlobalIntegrationRegistry` memoizes on first read, and reading the
 	 * toggle this early would snapshot it before every descriptor has been
 	 * contributed. The full `Mcp_Embeds::is_enabled()` check is re-applied
@@ -1268,10 +883,6 @@ final class Main {
 	private function register_embeds_tab() {
 
 		if ( ! \Devxpert_Pro\Includes\McpEmbeds\Mcp_Embeds::host_is_present() ) {
-			return;
-		}
-
-		if ( ! \Devxpert_Pro\Includes\McpEmbeds\Mcp_Embeds::is_licensed() ) {
 			return;
 		}
 
@@ -1335,8 +946,7 @@ final class Main {
 	 * AIConnectorsTab at 35).
 	 *
 	 * Double-gates visibility (belt-and-braces per FR-003): both this callback
-	 * AND N8nTab::visible_for() call N8nTab::is_enabled(). Premium license
-	 * gate matches AIConnectorsTab / connector-profile-registration convention.
+	 * AND N8nTab::visible_for() call N8nTab::is_enabled().
 	 *
 	 * @param array<int, mixed>    $tabs   Tab-seed array.
 	 * @param array<string, mixed> $server MCP server row.
@@ -1356,18 +966,13 @@ final class Main {
 			return $tabs;
 		}
 
-		$fs = function_exists( 'devxpert_pro' ) ? \devxpert_pro() : null;
-		if ( null === $fs || ! $fs->can_use_premium_code() ) {
-			return $tabs;
-		}
-
 		if ( ! \Devxpert_Pro\Admin\ServerTabs\N8nTab::is_enabled() ) {
 			return $tabs;
 		}
 
 		$tabs[] = array(
 			'slug'            => 'n8n',
-			'label'           => __( 'n8n', 'devxpert-pro' ),
+			'label'           => __( 'n8n', 'devxpert-mcp' ),
 			'priority'        => 36,
 			'_builtin'        => false,
 			'visible_callback' => array( \Devxpert_Pro\Admin\ServerTabs\N8nTab::class, 'is_enabled' ),
@@ -1430,8 +1035,8 @@ final class Main {
 	 * Entry priority 40 is the slot the host reserves for this plugin — its own
 	 * built-ins occupy 10/20/30/50 and deliberately leave 40 empty.
 	 *
-	 * Keeps the same double gate as the level-1 callback (FR-003): premium
-	 * licence AND `N8nTab::is_enabled()`, checked both here and again in
+	 * Keeps the same gate as the level-1 callback (FR-003):
+	 * `N8nTab::is_enabled()`, checked both here and again in
 	 * `visible_callback`.
 	 *
 	 * @param array<int, mixed>    $methods The method-seed array.
@@ -1450,18 +1055,13 @@ final class Main {
 			return $methods;
 		}
 
-		$fs = function_exists( 'devxpert_pro' ) ? \devxpert_pro() : null;
-		if ( null === $fs || ! $fs->can_use_premium_code() ) {
-			return $methods;
-		}
-
 		if ( ! \Devxpert_Pro\Admin\ServerTabs\N8nTab::is_enabled() ) {
 			return $methods;
 		}
 
 		$methods[] = array(
 			'slug'             => 'n8n',
-			'label'            => __( 'n8n', 'devxpert-pro' ),
+			'label'            => __( 'n8n', 'devxpert-mcp' ),
 			'priority'         => 40,
 			'_builtin'         => false,
 			'visible_callback' => array( \Devxpert_Pro\Admin\ServerTabs\N8nTab::class, 'is_enabled' ),
@@ -1521,7 +1121,6 @@ final class Main {
 		// Now attach it to `init`, not `plugins_loaded`
 		$this->loader->add_action( 'init', $i18n, 'do_load_textdomain' );
 	}
-
 
 	/**
 	 * Run the loader to execute all of the hooks with WordPress.

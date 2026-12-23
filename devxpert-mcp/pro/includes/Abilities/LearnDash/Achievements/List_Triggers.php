@@ -29,11 +29,11 @@ final class List_Triggers extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-achievement-triggers',
-			'slug_label'     => __( 'LearnDash List Triggers', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Triggers', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-achievement-triggers',
 			'args'           => array(
-				'label'               => __( 'List the achievement trigger keys available on this site', 'devxpert-pro' ),
-				'description'         => __( 'List every trigger an achievement can use — the thing a learner does to earn it, such as completing a course, passing a quiz or logging in on consecutive days. Read live from the add-on because the list is extensible, so a third-party plugin\'s custom trigger appears here too. Use one of these keys as the trigger when creating an achievement with manage-achievement.', 'devxpert-pro' ),
+				'label'               => __( 'List the achievement trigger keys available on this site', 'devxpert-mcp' ),
+				'description'         => __( 'List every trigger an achievement can use — the thing a learner does to earn it, such as completing a course, passing a quiz or logging in on consecutive days. Read live from the add-on because the list is extensible, so a third-party plugin\'s custom trigger appears here too. Use one of these keys as the trigger when creating an achievement with manage-achievement.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

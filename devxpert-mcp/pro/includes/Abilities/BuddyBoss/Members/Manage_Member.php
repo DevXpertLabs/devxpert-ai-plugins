@@ -37,11 +37,11 @@ final class Manage_Member extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-member',
-			'slug_label'     => __( 'BuddyBoss Manage Member', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Member', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-member',
 			'args'           => array(
-				'label'               => __( 'Update a member\'s community record', 'devxpert-pro' ),
-				'description'         => __( 'Updates an existing member: their profile types and the name BuddyBoss displays for them. This cannot CREATE members — account creation belongs to the signup flow, which sends activation mail and applies registration rules, and is not exposed here; create users in wp-admin. To change profile field answers use manage-profile-data, which addresses fields by id. To remove a member entirely use delete-member, which is gated.', 'devxpert-pro' ),
+				'label'               => __( 'Update a member\'s community record', 'devxpert-mcp' ),
+				'description'         => __( 'Updates an existing member: their profile types and the name BuddyBoss displays for them. This cannot CREATE members — account creation belongs to the signup flow, which sends activation mail and applies registration rules, and is not exposed here; create users in wp-admin. To change profile field answers use manage-profile-data, which addresses fields by id. To remove a member entirely use delete-member, which is gated.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -94,7 +94,7 @@ final class Manage_Member extends Ability_Definition {
 
 			if ( $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'user_id is required. Use list-members to find it.', 'devxpert-pro' ),
+					__( 'user_id is required. Use list-members to find it.', 'devxpert-mcp' ),
 					'devxpert_missing_user_id'
 				);
 			}
@@ -114,7 +114,7 @@ final class Manage_Member extends Ability_Definition {
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass name or member_types.', 'devxpert-pro' ),
+					__( 'Nothing to update — pass name or member_types.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}

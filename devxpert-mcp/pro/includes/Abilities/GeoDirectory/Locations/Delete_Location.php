@@ -44,11 +44,11 @@ final class Delete_Location extends Ability_Definition {
 			'category'       => GeoDirectory_Guard::CATEGORY,
 			'category_label' => GeoDirectory_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-location',
-			'slug_label'     => __( 'GeoDirectory Delete Location (destructive)', 'devxpert-pro' ),
+			'slug_label'     => __( 'GeoDirectory Delete Location (destructive)', 'devxpert-mcp' ),
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-location',
 			'args'           => array(
-				'label'               => __( 'Delete a GeoDirectory location (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Permanently delete a location (city) row, its SEO settings, and its neighbourhoods. Requires the Location Manager add-on and confirm_name matching the location\'s city name. Listings in that location are NOT deleted, but they are orphaned — they keep their city text while the location archive disappears, so they stop showing in location-filtered searches. Deleting the default location additionally requires confirm_default_removal.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a GeoDirectory location (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a location (city) row, its SEO settings, and its neighbourhoods. Requires the Location Manager add-on and confirm_name matching the location\'s city name. Listings in that location are NOT deleted, but they are orphaned — they keep their city text while the location archive disappears, so they stop showing in location-filtered searches. Deleting the default location additionally requires confirm_default_removal.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -109,7 +109,7 @@ final class Delete_Location extends Ability_Definition {
 			if ( $location_id <= 0 || '' === $confirm_name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'A positive location_id and a non-empty confirm_name are both required.', 'devxpert-pro' ),
+					'message'    => __( 'A positive location_id and a non-empty confirm_name are both required.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_invalid_delete_input',
 				);
 			}
@@ -128,7 +128,7 @@ final class Delete_Location extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: location id */
-						__( 'Guardrail lookup failed — no location with id %d exists. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail lookup failed — no location with id %d exists. Delete aborted.', 'devxpert-mcp' ),
 						$location_id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',
@@ -140,7 +140,7 @@ final class Delete_Location extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: location id, 3: actual city name */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match location %2$d\'s current city %3$s. Delete aborted.', 'devxpert-pro' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match location %2$d\'s current city %3$s. Delete aborted.', 'devxpert-mcp' ),
 						$confirm_name,
 						$location_id,
 						$actual_city
@@ -155,7 +155,7 @@ final class Delete_Location extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %s: city name */
-						__( '%s is the site default location. Deleting it leaves the directory with no default, changing what new listings inherit and what the location switcher shows. Set another location as the default first, or pass confirm_default_removal: true.', 'devxpert-pro' ),
+						__( '%s is the site default location. Deleting it leaves the directory with no default, changing what new listings inherit and what the location switcher shows. Set another location as the default first, or pass confirm_default_removal: true.', 'devxpert-mcp' ),
 						$actual_city
 					),
 					'error_code' => 'geodirectory_default_location_removal_unconfirmed',
@@ -188,7 +188,7 @@ final class Delete_Location extends Ability_Definition {
 				if ( $orphaned > 0 ) {
 					$data['warning'] = sprintf(
 						/* translators: 1: number of listings, 2: city name */
-						__( '%1$d listing(s) still record %2$s as their city. They were not deleted, but their location archive no longer exists — reassign them with geodirectory/update-listing.', 'devxpert-pro' ),
+						__( '%1$d listing(s) still record %2$s as their city. They were not deleted, but their location archive no longer exists — reassign them with geodirectory/update-listing.', 'devxpert-mcp' ),
 						$orphaned,
 						$actual_city
 					);

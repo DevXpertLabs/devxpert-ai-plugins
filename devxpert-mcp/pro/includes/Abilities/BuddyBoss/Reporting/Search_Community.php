@@ -70,11 +70,11 @@ final class Search_Community extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'search-community',
-			'slug_label'     => __( 'BuddyBoss Search Community', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Search Community', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/search-community',
 			'args'           => array(
-				'label'               => __( 'Search members, groups, forums and activity at once', 'devxpert-pro' ),
-				'description'         => __( 'Searches several parts of the community for one term and returns the matches grouped by kind. BuddyBoss\'s Network Search feature has no REST endpoint, so this fans the term out across each component\'s own list route rather than querying a unified index — which means results are ranked within each kind and not against each other. The response always reports which kinds were actually searched and which were skipped because their component is switched off, so a thin result set is never mistaken for a thorough one.', 'devxpert-pro' ),
+				'label'               => __( 'Search members, groups, forums and activity at once', 'devxpert-mcp' ),
+				'description'         => __( 'Searches several parts of the community for one term and returns the matches grouped by kind. BuddyBoss\'s Network Search feature has no REST endpoint, so this fans the term out across each component\'s own list route rather than querying a unified index — which means results are ranked within each kind and not against each other. The response always reports which kinds were actually searched and which were skipped because their component is switched off, so a thin result set is never mistaken for a thorough one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -133,7 +133,7 @@ final class Search_Community extends Ability_Definition {
 
 			if ( '' === $search ) {
 				return BuddyBoss_Guard::failure(
-					__( 'search is required.', 'devxpert-pro' ),
+					__( 'search is required.', 'devxpert-mcp' ),
 					'devxpert_missing_search'
 				);
 			}
@@ -164,7 +164,7 @@ final class Search_Community extends Ability_Definition {
 						'type'   => $type,
 						'reason' => sprintf(
 							/* translators: %s: component slug */
-							__( 'the %s component is not active', 'devxpert-pro' ),
+							__( 'the %s component is not active', 'devxpert-mcp' ),
 							$target['component']
 						),
 					);
@@ -194,7 +194,7 @@ final class Search_Community extends Ability_Definition {
 				if ( empty( $envelope['success'] ) ) {
 					$skipped[] = array(
 						'type'   => $type,
-						'reason' => $envelope['message'] ?? __( 'the request failed', 'devxpert-pro' ),
+						'reason' => $envelope['message'] ?? __( 'the request failed', 'devxpert-mcp' ),
 					);
 					continue;
 				}
@@ -224,7 +224,7 @@ final class Search_Community extends Ability_Definition {
 					'total_matches' => $total,
 					'searched'      => $searched,
 					'skipped'       => $skipped,
-					'note'          => __( 'Results are ranked within each kind, not across kinds — BuddyBoss exposes no unified search index over REST, so this queries each component separately.', 'devxpert-pro' ),
+					'note'          => __( 'Results are ranked within each kind, not across kinds — BuddyBoss exposes no unified search index over REST, so this queries each component separately.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

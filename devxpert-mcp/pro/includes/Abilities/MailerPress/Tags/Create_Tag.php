@@ -27,11 +27,11 @@ final class Create_Tag extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'create-tag',
-			'slug_label'     => __( 'MailerPress Create Tag', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Create Tag', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-tag',
 			'args' => array(
-				'label'               => __( 'Create a MailerPress tag', 'devxpert-pro' ),
-				'description'         => __( 'Create a new MailerPress tag for contact segmentation and workflow-automation triggers.', 'devxpert-pro' ),
+				'label'               => __( 'Create a MailerPress tag', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new MailerPress tag for contact segmentation and workflow-automation triggers.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -80,7 +80,7 @@ final class Create_Tag extends Ability_Definition {
 		if ( '' === $name ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'A non-empty tag name is required.', 'devxpert-pro' ),
+				'message'    => __( 'A non-empty tag name is required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_tag_name',
 			);
 		}

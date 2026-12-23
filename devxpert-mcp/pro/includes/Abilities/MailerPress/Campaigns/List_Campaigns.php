@@ -25,11 +25,11 @@ final class List_Campaigns extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-campaigns',
-			'slug_label'     => __( 'MailerPress List Campaigns', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress List Campaigns', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-campaigns',
 			'args' => array(
-				'label'               => __( 'List MailerPress campaigns', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of MailerPress campaigns filterable by status (draft / scheduled / in_progress / sent). Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress campaigns', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of MailerPress campaigns filterable by status (draft / scheduled / in_progress / sent). Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

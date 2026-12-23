@@ -58,7 +58,7 @@ final class Category_Registrar {
 			BuddyBoss_Guard::CATEGORY,
 			array(
 				'label'       => BuddyBoss_Guard::CATEGORY_LABEL,
-				'description' => __( 'Abilities for running a BuddyBoss community: members and their profile fields, activity feeds and reactions, social groups and their membership, private messages, connections, media and documents, forum discussions, notifications, invites and member blocking, plus community reporting. Gated on the BuddyBoss Platform plugin being active, and on each individual component being switched on.', 'devxpert-pro' ),
+				'description' => __( 'Abilities for running a BuddyBoss community: members and their profile fields, activity feeds and reactions, social groups and their membership, private messages, connections, media and documents, forum discussions, notifications, invites and member blocking, plus community reporting. Gated on the BuddyBoss Platform plugin being active, and on each individual component being switched on.', 'devxpert-mcp' ),
 			)
 		);
 	}

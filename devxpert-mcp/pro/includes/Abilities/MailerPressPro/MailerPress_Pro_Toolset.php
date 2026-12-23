@@ -51,7 +51,7 @@ final class MailerPress_Pro_Toolset implements Devxpert_Toolset_Integration {
 	 * @return string
 	 */
 	public function toolset_label(): string {
-		return __( 'MailerPress Pro', 'devxpert-pro' );
+		return __( 'MailerPress Pro', 'devxpert-mcp' );
 	}
 
 	/**
@@ -61,7 +61,7 @@ final class MailerPress_Pro_Toolset implements Devxpert_Toolset_Integration {
 	public function toolset_description(): string {
 		return __(
 			'MailerPress Pro add-on features, separate from the MailerPress toolset and available only where the Pro plugin is active: dynamic contact segments and the condition metadata behind them, custom contact fields, embeddable signup-form keys, outgoing webhooks and their event catalogue, and override templates for WordPress system emails and WooCommerce order emails, each of which can be sent as a test. Sending a test email and deleting a segment, field, key, webhook or template are real side effects, so every ability requires administrator rights and the destructive ones must be confirmed. Narrow action=discover with sub_group: segments, custom-fields, embed-keys, webhooks, wp-emails and wc-emails. action=execute runs one ability.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 

@@ -27,11 +27,11 @@ final class Get_Campaign_Batches extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-campaign-batches',
-			'slug_label'     => __( 'Get MailerPress campaign batches', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress campaign batches', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign-batches',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress campaign batches', 'devxpert-pro' ),
-				'description'         => __( 'List all send batches for a given campaign with per-batch statistics (opens, clicks, unsubscribes). Used to see split-send history.', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress campaign batches', 'devxpert-mcp' ),
+				'description'         => __( 'List all send batches for a given campaign with per-batch statistics (opens, clicks, unsubscribes). Used to see split-send history.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

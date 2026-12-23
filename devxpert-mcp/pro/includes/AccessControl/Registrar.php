@@ -6,8 +6,8 @@
  * Consumed by the filter registered in `Main::load_hooks()`, which
  * hooks the GLOBAL `wpb_access_control_register_providers` filter (see
  * wpb-access-control v3.0.0+). Providers appear in every consumer's
- * "Who can access" dropdown automatically. The Freemius premium gate
- * and mcp-manager `AbstractProvider` guard live at the call site, not
+ * "Who can access" dropdown automatically. The mcp-manager
+ * `AbstractProvider` guard lives at the call site, not
  * here — keep this class a pure value producer.
  *
  * @package Devxpert_Pro\Includes\AccessControl

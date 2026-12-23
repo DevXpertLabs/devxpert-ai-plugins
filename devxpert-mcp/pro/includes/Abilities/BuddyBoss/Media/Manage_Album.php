@@ -34,11 +34,11 @@ final class Manage_Album extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-album',
-			'slug_label'     => __( 'BuddyBoss Manage Album', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Album', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-album',
 			'args'           => array(
-				'label'               => __( 'Create, rename, list or delete photo albums', 'devxpert-pro' ),
-				'description'         => __( 'Manages the albums that hold photos and videos. Albums are flat — they contain media but not other albums — which is why documents use folders and manage-folder instead. action=list shows the albums, create and update manage one, and delete removes an album ALONG WITH the media inside it, so the delete path requires confirm_item_count to match how many items that is. Pass group_id to work with a group\'s albums rather than a member\'s.', 'devxpert-pro' ),
+				'label'               => __( 'Create, rename, list or delete photo albums', 'devxpert-mcp' ),
+				'description'         => __( 'Manages the albums that hold photos and videos. Albums are flat — they contain media but not other albums — which is why documents use folders and manage-folder instead. action=list shows the albums, create and update manage one, and delete removes an album ALONG WITH the media inside it, so the delete path requires confirm_item_count to match how many items that is. Pass group_id to work with a group\'s albums rather than a member\'s.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -124,7 +124,7 @@ final class Manage_Album extends Ability_Definition {
 			}
 
 			return BuddyBoss_Guard::failure(
-				__( 'action must be list, create, update or delete.', 'devxpert-pro' ),
+				__( 'action must be list, create, update or delete.', 'devxpert-mcp' ),
 				'devxpert_invalid_action'
 			);
 		} catch ( \Throwable $e ) {
@@ -210,7 +210,7 @@ final class Manage_Album extends Ability_Definition {
 		if ( 'create' === $action ) {
 			if ( '' === $title ) {
 				return BuddyBoss_Guard::failure(
-					__( 'create needs a title.', 'devxpert-pro' ),
+					__( 'create needs a title.', 'devxpert-mcp' ),
 					'devxpert_missing_title'
 				);
 			}
@@ -223,14 +223,14 @@ final class Manage_Album extends Ability_Definition {
 
 			if ( $album_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'update needs album_id.', 'devxpert-pro' ),
+					__( 'update needs album_id.', 'devxpert-mcp' ),
 					'devxpert_missing_album_id'
 				);
 			}
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass title or privacy.', 'devxpert-pro' ),
+					__( 'Nothing to update — pass title or privacy.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}
@@ -272,7 +272,7 @@ final class Manage_Album extends Ability_Definition {
 
 		if ( $album_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'delete needs album_id.', 'devxpert-pro' ),
+				__( 'delete needs album_id.', 'devxpert-mcp' ),
 				'devxpert_missing_album_id'
 			);
 		}
@@ -299,16 +299,16 @@ final class Manage_Album extends Ability_Definition {
 
 		if ( $submitted !== $count ) {
 			$submitted_text = -1 === $submitted
-				? __( 'not provided', 'devxpert-pro' )
+				? __( 'not provided', 'devxpert-mcp' )
 				: (string) $submitted;
 
 			return BuddyBoss_Guard::failure(
 				sprintf(
 					/* translators: 1: what was submitted, 2: real count, 3: album title */
-					__( 'confirm_item_count was %1$s but the album "%3$s" holds %2$d item(s), all of which would be deleted with it. Nothing was changed.', 'devxpert-pro' ),
+					__( 'confirm_item_count was %1$s but the album "%3$s" holds %2$d item(s), all of which would be deleted with it. Nothing was changed.', 'devxpert-mcp' ),
 					$submitted_text,
 					$count,
-					'' !== $title ? $title : __( '(untitled)', 'devxpert-pro' )
+					'' !== $title ? $title : __( '(untitled)', 'devxpert-mcp' )
 				),
 				'delete_guardrail_mismatch'
 			);
@@ -328,7 +328,7 @@ final class Manage_Album extends Ability_Definition {
 				'album_id'      => $album_id,
 				'title'         => $title,
 				'items_deleted' => $count,
-				'note'          => __( 'The album and the media inside it are gone. This cannot be undone.', 'devxpert-pro' ),
+				'note'          => __( 'The album and the media inside it are gone. This cannot be undone.', 'devxpert-mcp' ),
 			)
 		);
 	}

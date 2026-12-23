@@ -93,14 +93,13 @@ final class AdminTokenController {
 	 *   1. nonce (401 rest_cookie_invalid_nonce)
 	 *   2. manage_options (403 rest_forbidden)
 	 *   3. N8nTab::is_enabled() (403 rest_n8n_disabled)
-	 *   4. Freemius premium (403 rest_n8n_premium_required)
 	 */
 	public function permission_callback( \WP_REST_Request $request ) {
 		$nonce = $request->get_header( 'x_wp_nonce' );
 		if ( ! $nonce || false === wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 			return new \WP_Error(
 				'rest_cookie_invalid_nonce',
-				__( 'Cookie check failed.', 'devxpert-pro' ),
+				__( 'Cookie check failed.', 'devxpert-mcp' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -108,7 +107,7 @@ final class AdminTokenController {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new \WP_Error(
 				'rest_forbidden',
-				__( 'Sorry, you are not allowed to do that.', 'devxpert-pro' ),
+				__( 'Sorry, you are not allowed to do that.', 'devxpert-mcp' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -116,16 +115,7 @@ final class AdminTokenController {
 		if ( ! N8nTab::is_enabled() ) {
 			return new \WP_Error(
 				'rest_n8n_disabled',
-				__( 'n8n integration is disabled.', 'devxpert-pro' ),
-				array( 'status' => 403 )
-			);
-		}
-
-		$fs = function_exists( 'devxpert_pro' ) ? \devxpert_pro() : null;
-		if ( null === $fs || ! $fs->can_use_premium_code() ) {
-			return new \WP_Error(
-				'rest_n8n_premium_required',
-				__( 'Premium license required.', 'devxpert-pro' ),
+				__( 'n8n integration is disabled.', 'devxpert-mcp' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -143,7 +133,7 @@ final class AdminTokenController {
 		if ( ! $server_item ) {
 			return new \WP_Error(
 				'rest_server_not_found',
-				__( 'Server not found.', 'devxpert-pro' ),
+				__( 'Server not found.', 'devxpert-mcp' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -176,7 +166,7 @@ final class AdminTokenController {
 				if ( ! is_int( $create_result ) || $create_result <= 0 ) {
 					return new \WP_Error(
 						'rest_n8n_client_create_failed',
-						__( 'Could not create the n8n admin client.', 'devxpert-pro' ),
+						__( 'Could not create the n8n admin client.', 'devxpert-mcp' ),
 						array( 'status' => 500 )
 					);
 				}
@@ -185,7 +175,7 @@ final class AdminTokenController {
 				if ( null === $client ) {
 					return new \WP_Error(
 						'rest_n8n_client_lookup_failed',
-						__( 'Could not resolve the n8n admin client after creation.', 'devxpert-pro' ),
+						__( 'Could not resolve the n8n admin client after creation.', 'devxpert-mcp' ),
 						array( 'status' => 500 )
 					);
 				}
@@ -258,7 +248,7 @@ final class AdminTokenController {
 			// (mirror of SEC-021-T06 in ClientRegistrationController).
 			return new \WP_Error(
 				'rest_n8n_token_mint_failed',
-				__( 'Could not mint the n8n admin token.', 'devxpert-pro' ),
+				__( 'Could not mint the n8n admin token.', 'devxpert-mcp' ),
 				array( 'status' => 500 )
 			);
 		}

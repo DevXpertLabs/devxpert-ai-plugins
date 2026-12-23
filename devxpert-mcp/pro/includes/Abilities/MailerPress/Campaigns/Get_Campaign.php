@@ -25,11 +25,11 @@ final class Get_Campaign extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-campaign',
-			'slug_label'     => __( 'MailerPress Get Campaign', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Get Campaign', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign',
 			'args' => array(
-				'label'               => __( 'Get a MailerPress campaign by id', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single MailerPress campaign by numeric id. Includes name, subject, status, HTML content, sender info, and scheduling metadata. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'Get a MailerPress campaign by id', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single MailerPress campaign by numeric id. Includes name, subject, status, HTML content, sender info, and scheduling metadata. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -77,7 +77,7 @@ final class Get_Campaign extends Ability_Definition {
 		if ( $id <= 0 ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'A positive campaign id is required.', 'devxpert-pro' ),
+				'message'    => __( 'A positive campaign id is required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_campaign_id',
 			);
 		}

@@ -27,11 +27,11 @@ final class Rename_Campaign extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'rename-campaign',
-			'slug_label'     => __( 'MailerPress Rename Campaign', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Rename Campaign', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/rename-campaign',
 			'args' => array(
-				'label'               => __( 'Rename a MailerPress campaign', 'devxpert-pro' ),
-				'description'         => __( 'Rename a MailerPress campaign\'s internal name (visible to admins in the campaign list). Does NOT change the email subject line or the sent campaign\'s recipient-facing content.', 'devxpert-pro' ),
+				'label'               => __( 'Rename a MailerPress campaign', 'devxpert-mcp' ),
+				'description'         => __( 'Rename a MailerPress campaign\'s internal name (visible to admins in the campaign list). Does NOT change the email subject line or the sent campaign\'s recipient-facing content.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -82,7 +82,7 @@ final class Rename_Campaign extends Ability_Definition {
 		if ( $id <= 0 || '' === $name ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'id (positive int) and name (non-empty) are both required.', 'devxpert-pro' ),
+				'message'    => __( 'id (positive int) and name (non-empty) are both required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_rename_input',
 			);
 		}

@@ -35,11 +35,11 @@ final class Manage_Reply extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-reply',
-			'slug_label'     => __( 'BuddyBoss Manage Reply', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Reply', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-reply',
 			'args'           => array(
-				'label'               => __( 'Create, edit or moderate a forum reply', 'devxpert-pro' ),
-				'description'         => __( 'Posts a reply to a topic, edits an existing reply, or moderates one. action=create needs topic_id and content; action=update needs reply_id; action=moderate takes spam and trash as desired states rather than verbs, so spam=true is safe to retry and spam=false unmarks. Replies can be nested by passing reply_to with another reply\'s id. Trashing is reversible from wp-admin; there is no permanent delete here.', 'devxpert-pro' ),
+				'label'               => __( 'Create, edit or moderate a forum reply', 'devxpert-mcp' ),
+				'description'         => __( 'Posts a reply to a topic, edits an existing reply, or moderates one. action=create needs topic_id and content; action=update needs reply_id; action=moderate takes spam and trash as desired states rather than verbs, so spam=true is safe to retry and spam=false unmarks. Replies can be nested by passing reply_to with another reply\'s id. Trashing is reversible from wp-admin; there is no permanent delete here.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -119,7 +119,7 @@ final class Manage_Reply extends Ability_Definition {
 			}
 
 			return BuddyBoss_Guard::failure(
-				__( 'action must be create, update or moderate.', 'devxpert-pro' ),
+				__( 'action must be create, update or moderate.', 'devxpert-mcp' ),
 				'devxpert_invalid_action'
 			);
 		} catch ( \Throwable $e ) {
@@ -140,7 +140,7 @@ final class Manage_Reply extends Ability_Definition {
 
 		if ( $topic_id <= 0 || '' === $content ) {
 			return BuddyBoss_Guard::failure(
-				__( 'create needs topic_id and content.', 'devxpert-pro' ),
+				__( 'create needs topic_id and content.', 'devxpert-mcp' ),
 				'devxpert_missing_parameters'
 			);
 		}
@@ -176,14 +176,14 @@ final class Manage_Reply extends Ability_Definition {
 
 		if ( $reply_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'update needs reply_id. Use get-topic to find it.', 'devxpert-pro' ),
+				__( 'update needs reply_id. Use get-topic to find it.', 'devxpert-mcp' ),
 				'devxpert_missing_reply_id'
 			);
 		}
 
 		if ( '' === $content ) {
 			return BuddyBoss_Guard::failure(
-				__( 'update needs content — there is nothing else on a reply to change.', 'devxpert-pro' ),
+				__( 'update needs content — there is nothing else on a reply to change.', 'devxpert-mcp' ),
 				'devxpert_nothing_to_update'
 			);
 		}
@@ -206,7 +206,7 @@ final class Manage_Reply extends Ability_Definition {
 
 		if ( $reply_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'moderate needs reply_id.', 'devxpert-pro' ),
+				__( 'moderate needs reply_id.', 'devxpert-mcp' ),
 				'devxpert_missing_reply_id'
 			);
 		}
@@ -216,7 +216,7 @@ final class Manage_Reply extends Ability_Definition {
 
 		if ( null === $wants_spam && ! $wants_trash ) {
 			return BuddyBoss_Guard::failure(
-				__( 'moderate needs spam or trash.', 'devxpert-pro' ),
+				__( 'moderate needs spam or trash.', 'devxpert-mcp' ),
 				'devxpert_nothing_to_do'
 			);
 		}

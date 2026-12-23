@@ -31,11 +31,11 @@ final class Manage_Group extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-group',
-			'slug_label'     => __( 'LearnDash Manage Group', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Group', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group',
 			'args'           => array(
-				'label'               => __( 'Create or update a LearnDash group', 'devxpert-pro' ),
-				'description'         => __( 'Create a new group or update an existing one. Set action=create with a title, or action=update with a group_id. A new group starts empty: it grants nothing until you assign courses with manage-group-courses, and has nobody in it until you add members with manage-group-membership. Common setting keys: group_price_type (open, free, paynow, subscribe, closed), group_price, group_courses_auto_enroll, certificate.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a LearnDash group', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new group or update an existing one. Set action=create with a title, or action=update with a group_id. A new group starts empty: it grants nothing until you assign courses with manage-group-courses, and has nobody in it until you add members with manage-group-membership. Common setting keys: group_price_type (open, free, paynow, subscribe, closed), group_price, group_courses_auto_enroll, certificate.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

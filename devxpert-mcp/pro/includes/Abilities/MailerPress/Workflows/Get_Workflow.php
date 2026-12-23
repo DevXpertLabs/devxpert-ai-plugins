@@ -28,11 +28,11 @@ final class Get_Workflow extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-workflow',
-			'slug_label'     => __( 'Get a MailerPress workflow', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get a MailerPress workflow', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-workflow',
 			'args'           => array(
-				'label'               => __( 'Get a MailerPress workflow', 'devxpert-pro' ),
-				'description'         => __( 'Fetch one workflow by id including its automation metadata + full node tree. Node `type` is server-normalized to uppercase (TRIGGER / ACTION / CONDITION / etc.). Node position metadata (`_position`) is extracted from `settings` and surfaced at the top level.', 'devxpert-pro' ),
+				'label'               => __( 'Get a MailerPress workflow', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch one workflow by id including its automation metadata + full node tree. Node `type` is server-normalized to uppercase (TRIGGER / ACTION / CONDITION / etc.). Node position metadata (`_position`) is extracted from `settings` and surfaced at the top level.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -73,7 +73,7 @@ final class Get_Workflow extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_workflow_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_workflow_id' ); }
 			$params = array();
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'workflows/' . $id, $params ) );
 		} catch ( \Throwable $e ) {

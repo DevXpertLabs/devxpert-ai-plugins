@@ -31,11 +31,11 @@ final class Delete_Campaign extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'delete-campaign',
-			'slug_label'     => __( 'MailerPress Delete Campaign', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Delete Campaign', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/delete-campaign',
 			'args' => array(
-				'label'               => __( 'Delete a MailerPress campaign (destructive)', 'devxpert-pro' ),
-				'description'         => __( 'Delete a single MailerPress campaign record, its send batches, and its stored HTML content. IRREVERSIBLE. Requires confirm_name to exactly match the campaign\'s stored name as a guardrail against id-only deletion.', 'devxpert-pro' ),
+				'label'               => __( 'Delete a MailerPress campaign (destructive)', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a single MailerPress campaign record, its send batches, and its stored HTML content. IRREVERSIBLE. Requires confirm_name to exactly match the campaign\'s stored name as a guardrail against id-only deletion.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -85,7 +85,7 @@ final class Delete_Campaign extends Ability_Definition {
 		if ( $id <= 0 || '' === $confirm_name ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'id (positive int) and confirm_name (non-empty) are both required.', 'devxpert-pro' ),
+				'message'    => __( 'id (positive int) and confirm_name (non-empty) are both required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_delete_input',
 			);
 		}
@@ -97,7 +97,7 @@ final class Delete_Campaign extends Ability_Definition {
 		if ( empty( $lookup['success'] ) ) {
 			return array(
 				'success'    => false,
-				'message'    => sprintf( /* translators: %d: campaign id */ __( 'Guardrail lookup failed — campaign id %d not found. Delete aborted.', 'devxpert-pro' ), $id ),
+				'message'    => sprintf( /* translators: %d: campaign id */ __( 'Guardrail lookup failed — campaign id %d not found. Delete aborted.', 'devxpert-mcp' ), $id ),
 				'error_code' => 'delete_guardrail_lookup_failed',
 			);
 		}
@@ -108,7 +108,7 @@ final class Delete_Campaign extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: 1: supplied confirm_name 2: actual campaign name 3: id */
-					__( 'Guardrail mismatch: confirm_name "%1$s" does not match stored campaign name "%2$s" for id %3$d. Delete aborted.', 'devxpert-pro' ),
+					__( 'Guardrail mismatch: confirm_name "%1$s" does not match stored campaign name "%2$s" for id %3$d. Delete aborted.', 'devxpert-mcp' ),
 					$confirm_name,
 					$name,
 					$id

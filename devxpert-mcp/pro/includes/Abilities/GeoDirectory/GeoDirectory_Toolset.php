@@ -50,7 +50,7 @@ final class GeoDirectory_Toolset implements Devxpert_Toolset_Integration {
 	 * @return string
 	 */
 	public function toolset_label(): string {
-		return __( 'GeoDirectory', 'devxpert-pro' );
+		return __( 'GeoDirectory', 'devxpert-mcp' );
 	}
 
 	/**
@@ -60,7 +60,7 @@ final class GeoDirectory_Toolset implements Devxpert_Toolset_Integration {
 	public function toolset_description(): string {
 		return __(
 			'GeoDirectory business directories: read, create, update and delete listings; shape what a listing holds through its custom fields and detail tabs; manage the locations listings are filed under and the sort options visitors order them by; manage pricing packages; and read the directory overview, its pages and the display blocks available for building them. Some abilities depend on GeoDirectory add-ons — Location Manager for locations, Pricing Manager for packages — and report plainly when the add-on is absent rather than failing obscurely. Deleting a listing, field, tab, location, package or sort option is permanent, so those require administrator rights and must be confirmed. Narrow action=discover with sub_group: listings, fields, tabs, locations, sorting, pricing, pages, page-building and directory. action=execute runs one ability.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 

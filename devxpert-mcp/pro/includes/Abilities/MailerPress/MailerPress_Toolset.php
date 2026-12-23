@@ -53,7 +53,7 @@ final class MailerPress_Toolset implements Devxpert_Toolset_Integration {
 	 * @return string
 	 */
 	public function toolset_label(): string {
-		return __( 'MailerPress', 'devxpert-pro' );
+		return __( 'MailerPress', 'devxpert-mcp' );
 	}
 
 	/**
@@ -63,7 +63,7 @@ final class MailerPress_Toolset implements Devxpert_Toolset_Integration {
 	public function toolset_description(): string {
 		return __(
 			'MailerPress email marketing: manage contacts and the lists, tags and custom fields that organise them; build, schedule, send and monitor campaigns, including batch sending, test and confirmation emails, and per-contact previews; author reusable email templates; build automation workflows and inspect their triggers, conditions, steps, A/B results and failed jobs; read dashboard and campaign analytics such as opens, clicks and unsubscribes; and import or export contacts. Several abilities send real email or delete records permanently, so they require administrator rights and the destructive ones must be confirmed. Narrow action=discover with sub_group: contacts, lists, tags, campaigns, templates, workflows, media, dashboard and settings. action=execute runs one ability.',
-			'devxpert-pro'
+			'devxpert-mcp'
 		);
 	}
 

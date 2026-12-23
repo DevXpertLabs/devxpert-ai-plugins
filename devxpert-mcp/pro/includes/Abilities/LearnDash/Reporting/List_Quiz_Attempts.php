@@ -34,11 +34,11 @@ final class List_Quiz_Attempts extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-quiz-attempts',
-			'slug_label'     => __( 'LearnDash List Quiz Attempts', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Quiz Attempts', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-quiz-attempts',
 			'args'           => array(
-				'label'               => __( 'List a learner\'s LearnDash quiz attempts', 'devxpert-pro' ),
-				'description'         => __( 'List every quiz attempt a learner has made, with score, percentage, points, pass/fail and when it happened. Narrow to a single quiz with quiz_id or a single course with course_id. Attempt history is stored per learner, so this is keyed on a user; for statistics across everyone who took one quiz, use get-quiz-statistics. Note that reset-user-progress permanently destroys these records.', 'devxpert-pro' ),
+				'label'               => __( 'List a learner\'s LearnDash quiz attempts', 'devxpert-mcp' ),
+				'description'         => __( 'List every quiz attempt a learner has made, with score, percentage, points, pass/fail and when it happened. Narrow to a single quiz with quiz_id or a single course with course_id. Attempt history is stored per learner, so this is keyed on a user; for statistics across everyone who took one quiz, use get-quiz-statistics. Note that reset-user-progress permanently destroys these records.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

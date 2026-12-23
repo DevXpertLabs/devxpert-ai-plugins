@@ -40,11 +40,11 @@ final class List_Activity extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-activity',
-			'slug_label'     => __( 'BuddyBoss List Activity', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Activity', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-activity',
 			'args'           => array(
-				'label'               => __( 'List items from the activity feed', 'devxpert-pro' ),
-				'description'         => __( 'Search and page the activity feed, returning each item\'s id, author, component, type, date, comment count and content — the id is what get-activity, the comment abilities and delete-activity need. Activity is where every other component records what happened, so an unfiltered feed mixes group joins, forum replies, profile changes and uploads together; narrow with component, type, user_id or group_id. IMPORTANT for moderation: status defaults to ham_only, which excludes everything marked as spam. Pass status=spam_only to review spam or status=all to see both — a feed fetched with the default will look clean even when spam exists. The status used is always reported back.', 'devxpert-pro' ),
+				'label'               => __( 'List items from the activity feed', 'devxpert-mcp' ),
+				'description'         => __( 'Search and page the activity feed, returning each item\'s id, author, component, type, date, comment count and content — the id is what get-activity, the comment abilities and delete-activity need. Activity is where every other component records what happened, so an unfiltered feed mixes group joins, forum replies, profile changes and uploads together; narrow with component, type, user_id or group_id. IMPORTANT for moderation: status defaults to ham_only, which excludes everything marked as spam. Pass status=spam_only to review spam or status=all to see both — a feed fetched with the default will look clean even when spam exists. The status used is always reported back.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -189,7 +189,7 @@ final class List_Activity extends Ability_Definition {
 					// feed filtered clear of spam is invisible otherwise.
 					'status'   => $status,
 					'note'     => 'ham_only' === $status
-						? __( 'Spam is excluded from this list. Re-run with status=spam_only or status=all to see it.', 'devxpert-pro' )
+						? __( 'Spam is excluded from this list. Re-run with status=spam_only or status=all to see it.', 'devxpert-mcp' )
 						: null,
 				)
 			);

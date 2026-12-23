@@ -35,11 +35,11 @@ final class Detach_Step extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'detach-step',
-			'slug_label'     => __( 'LearnDash Detach Step', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Detach Step', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/detach-step',
 			'args'           => array(
-				'label'               => __( 'Detach a step from a LearnDash course', 'devxpert-pro' ),
-				'description'         => __( 'Remove a lesson, topic or quiz from a course outline. The post itself is NOT deleted — it remains in the library and can be attached to another course, or deleted separately with delete-lesson, delete-topic or delete-quiz. Detaching a lesson also removes the topics and quizzes nested under it from this course\'s outline; the response reports how many were affected.', 'devxpert-pro' ),
+				'label'               => __( 'Detach a step from a LearnDash course', 'devxpert-mcp' ),
+				'description'         => __( 'Remove a lesson, topic or quiz from a course outline. The post itself is NOT deleted — it remains in the library and can be attached to another course, or deleted separately with delete-lesson, delete-topic or delete-quiz. Detaching a lesson also removes the topics and quizzes nested under it from this course\'s outline; the response reports how many were affected.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -115,7 +115,7 @@ final class Detach_Step extends Ability_Definition {
 				return LearnDash_Guard::failure(
 					sprintf(
 						/* translators: 1: step post id, 2: course post id */
-						__( 'Step %1$d is not part of course %2$d, so there was nothing to detach.', 'devxpert-pro' ),
+						__( 'Step %1$d is not part of course %2$d, so there was nothing to detach.', 'devxpert-mcp' ),
 						$step_id,
 						$course_id
 					),

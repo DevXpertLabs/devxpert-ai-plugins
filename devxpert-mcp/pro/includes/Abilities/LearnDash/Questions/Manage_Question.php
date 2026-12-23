@@ -50,11 +50,11 @@ final class Manage_Question extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-question',
-			'slug_label'     => __( 'LearnDash Manage Question', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Manage Question', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-question',
 			'args'           => array(
-				'label'               => __( 'Create or update a LearnDash quiz question', 'devxpert-pro' ),
-				'description'         => __( 'Create a new question in a quiz, or update an existing one. Set action=create with quiz_id, title and answers, or action=update with question_id. Answers are required on create — LearnDash rejects a question without them, and rightly so, since a question with no answers cannot be scored. Give each answer as {answer, correct, points}; at least one should be correct for the single and multiple types. Unlike the other write abilities this one goes through LearnDash\'s own REST controller, because a question is stored both as a post and as a ProQuiz record holding the answers, and only that controller keeps the two halves in sync. It therefore requires LearnDash\'s REST API to be enabled and will say so plainly if it is not.', 'devxpert-pro' ),
+				'label'               => __( 'Create or update a LearnDash quiz question', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new question in a quiz, or update an existing one. Set action=create with quiz_id, title and answers, or action=update with question_id. Answers are required on create — LearnDash rejects a question without them, and rightly so, since a question with no answers cannot be scored. Give each answer as {answer, correct, points}; at least one should be correct for the single and multiple types. Unlike the other write abilities this one goes through LearnDash\'s own REST controller, because a question is stored both as a post and as a ProQuiz record holding the answers, and only that controller keeps the two halves in sync. It therefore requires LearnDash\'s REST API to be enabled and will say so plainly if it is not.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -169,7 +169,7 @@ final class Manage_Question extends Ability_Definition {
 			$action = trim( (string) ( $input['action'] ?? '' ) );
 			if ( ! in_array( $action, array( 'create', 'update' ), true ) ) {
 				return LearnDash_Guard::failure(
-					__( 'action must be either "create" or "update".', 'devxpert-pro' ),
+					__( 'action must be either "create" or "update".', 'devxpert-mcp' ),
 					'learndash_invalid_action'
 				);
 			}
@@ -221,7 +221,7 @@ final class Manage_Question extends Ability_Definition {
 
 				if ( empty( $answers ) ) {
 					return LearnDash_Guard::failure(
-						__( 'answers was supplied but contained no usable entries. Each entry must be an object with at least an "answer" string.', 'devxpert-pro' ),
+						__( 'answers was supplied but contained no usable entries. Each entry must be an object with at least an "answer" string.', 'devxpert-mcp' ),
 						'learndash_invalid_answers'
 					);
 				}
@@ -239,7 +239,7 @@ final class Manage_Question extends Ability_Definition {
 
 				if ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
 					return LearnDash_Guard::failure(
-						__( 'A non-empty title is required to create a question.', 'devxpert-pro' ),
+						__( 'A non-empty title is required to create a question.', 'devxpert-mcp' ),
 						'learndash_missing_title'
 					);
 				}
@@ -249,7 +249,7 @@ final class Manage_Question extends Ability_Definition {
 				// letting a bare rest_missing_callback_param surface.
 				if ( empty( $params['answers'] ) ) {
 					return LearnDash_Guard::failure(
-						__( 'answers is required when creating a question — a question with no answers cannot be scored. Supply at least one entry as {answer, correct, points}.', 'devxpert-pro' ),
+						__( 'answers is required when creating a question — a question with no answers cannot be scored. Supply at least one entry as {answer, correct, points}.', 'devxpert-mcp' ),
 						'learndash_missing_answers'
 					);
 				}
@@ -269,7 +269,7 @@ final class Manage_Question extends Ability_Definition {
 
 				if ( empty( $params ) ) {
 					return LearnDash_Guard::failure(
-						__( 'Nothing to update — supply at least one of title, content, status or points.', 'devxpert-pro' ),
+						__( 'Nothing to update — supply at least one of title, content, status or points.', 'devxpert-mcp' ),
 						'learndash_empty_update'
 					);
 				}
@@ -297,7 +297,7 @@ final class Manage_Question extends Ability_Definition {
 
 			if ( $pro_id <= 0 ) {
 				$envelope['warnings'] = array(
-					__( 'The question post was written but no ProQuiz record is linked to it, so a learner cannot answer it. Open the question in wp-admin once to let LearnDash create the missing half.', 'devxpert-pro' ),
+					__( 'The question post was written but no ProQuiz record is linked to it, so a learner cannot answer it. Open the question in wp-admin once to let LearnDash create the missing half.', 'devxpert-mcp' ),
 				);
 			}
 

@@ -2,32 +2,6 @@
 /**
  * Applies an export file to this site (Feature 105).
  *
- * ## Two rules decide everything
- *
- *  - A record's `blocks` list is the only thing touched. A block the record
- *    does not carry is left exactly as it is — NOT emptied. Without that
- *    distinction a server exported without its Tools block would be
- *    indistinguishable from one exported with no tools, and importing it
- *    would wipe the destination's curation.
- *  - A record's `origin` decides whether the server may be CREATED, never
- *    whether its settings may be applied. A plugin-registered server's
- *    settings travel like any other's; what cannot happen is writing a
- *    `database` row under its slug, which would shadow the real one the moment
- *    its plugin was installed.
- *
- * ## The ordering that is not a preference
- *
- * `PolicyTransition::apply()` clears every override row as a side effect of
- * changing the policy, and SKIPS that clear when the policy is unchanged.
- * Both halves are traps:
- *
- *  - Write overrides first, then the policy → the overrides are deleted.
- *  - Import a server whose policy already matches → the destination's stale
- *    overrides survive, which contradicts replace semantics.
- *
- * So the abilities block is always: set the policy, then clear overrides
- * unconditionally, then write the imported ones. Not "clear if changed".
- *
  * @package    Devxpert_MCP
  * @subpackage Includes\Export
  * @since      0.4.9
@@ -55,6 +29,32 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Writes a validated payload onto this site.
+ *
+ * ## Two rules decide everything
+ *
+ *  - A record's `blocks` list is the only thing touched. A block the record
+ *    does not carry is left exactly as it is — NOT emptied. Without that
+ *    distinction a server exported without its Tools block would be
+ *    indistinguishable from one exported with no tools, and importing it
+ *    would wipe the destination's curation.
+ *  - A record's `origin` decides whether the server may be CREATED, never
+ *    whether its settings may be applied. A plugin-registered server's
+ *    settings travel like any other's; what cannot happen is writing a
+ *    `database` row under its slug, which would shadow the real one the moment
+ *    its plugin was installed.
+ *
+ * ## The ordering that is not a preference
+ *
+ * `PolicyTransition::apply()` clears every override row as a side effect of
+ * changing the policy, and SKIPS that clear when the policy is unchanged.
+ * Both halves are traps:
+ *
+ *  - Write overrides first, then the policy → the overrides are deleted.
+ *  - Import a server whose policy already matches → the destination's stale
+ *    overrides survive, which contradicts replace semantics.
+ *
+ * So the abilities block is always: set the policy, then clear overrides
+ * unconditionally, then write the imported ones. Not "clear if changed".
  *
  * @since 0.4.9
  */

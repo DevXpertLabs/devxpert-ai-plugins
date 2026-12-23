@@ -27,11 +27,11 @@ final class List_Campaign_Clicked_Contacts extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-campaign-clicked-contacts',
-			'slug_label'     => __( 'List contacts who clicked in a MailerPress campaign batch', 'devxpert-pro' ),
+			'slug_label'     => __( 'List contacts who clicked in a MailerPress campaign batch', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-campaign-clicked-contacts',
 			'args'           => array(
-				'label'               => __( 'List contacts who clicked in a MailerPress campaign batch', 'devxpert-pro' ),
-				'description'         => __( 'Paginated list of contacts who clicked at least one tracked link in the given batch (rows include first_clicked_at, last_clicked_at, click count). Optional wildcard search on email / name.', 'devxpert-pro' ),
+				'label'               => __( 'List contacts who clicked in a MailerPress campaign batch', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated list of contacts who clicked at least one tracked link in the given batch (rows include first_clicked_at, last_clicked_at, click count). Optional wildcard search on email / name.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

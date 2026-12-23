@@ -27,11 +27,11 @@ final class Send_Test_WordPress_Email extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'send-test-wordpress-email',
-			'slug_label'     => __( 'Send a test MailerPress Pro WordPress transactional email', 'devxpert-pro' ),
+			'slug_label'     => __( 'Send a test MailerPress Pro WordPress transactional email', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/send-test-wordpress-email',
 			'args'           => array(
-				'label'               => __( 'Send a test MailerPress Pro WordPress transactional email', 'devxpert-pro' ),
-				'description'         => __( 'Send a test rendering of the currently-configured template for a WP email type to `to`. Has an external side effect (an email is actually sent) — always warns the operator before invoking.', 'devxpert-pro' ),
+				'label'               => __( 'Send a test MailerPress Pro WordPress transactional email', 'devxpert-mcp' ),
+				'description'         => __( 'Send a test rendering of the currently-configured template for a WP email type to `to`. Has an external side effect (an email is actually sent) — always warns the operator before invoking.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -72,7 +72,7 @@ final class Send_Test_WordPress_Email extends Ability_Definition {
 			return MailerPress_Pro_Guard::unavailable_envelope();
 		}
 		try {
-			$type = trim( (string) ( $input['type'] ?? '' ) ); if ( '' === $type ) { return array( 'success' => false, 'message' => __( 'A non-empty type slug is required.', 'devxpert-pro' ), 'error_code' => 'invalid_email_type' ); }
+			$type = trim( (string) ( $input['type'] ?? '' ) ); if ( '' === $type ) { return array( 'success' => false, 'message' => __( 'A non-empty type slug is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_email_type' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'POST', 'wordpress-emails/' . $type . '/test', array( 'to' => (string) ( $input['to'] ?? '' ) ) ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

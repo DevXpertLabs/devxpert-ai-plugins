@@ -28,11 +28,11 @@ final class Get_Dashboard_Contact_Growth extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-dashboard-contact-growth',
-			'slug_label'     => __( 'Get MailerPress dashboard contact-growth trend', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get MailerPress dashboard contact-growth trend', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-dashboard-contact-growth',
 			'args'           => array(
-				'label'               => __( 'Get MailerPress dashboard contact-growth trend', 'devxpert-pro' ),
-				'description'         => __( 'Net contact-growth trend (subscribed + confirmed − unsubscribed − hard-bounced) over `interval` days (default 30).', 'devxpert-pro' ),
+				'label'               => __( 'Get MailerPress dashboard contact-growth trend', 'devxpert-mcp' ),
+				'description'         => __( 'Net contact-growth trend (subscribed + confirmed − unsubscribed − hard-bounced) over `interval` days (default 30).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

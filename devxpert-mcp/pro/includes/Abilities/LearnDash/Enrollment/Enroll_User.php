@@ -37,11 +37,11 @@ final class Enroll_User extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'enroll-user',
-			'slug_label'     => __( 'LearnDash Enroll User', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Enroll User', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/enroll-user',
 			'args'           => array(
-				'label'               => __( 'Enroll a user in a LearnDash course or group', 'devxpert-pro' ),
-				'description'         => __( 'Give a learner access to a course, or add them to a group. Pass the learner as a user id, login or email. product_id may be either a course or a group: enrolling into a group also grants every course that group carries, which is a much wider grant than a single course, so the response reports which kind it was and how many courses came with it. Already-enrolled users are reported as unchanged rather than treated as an error. Use get-access-info first if you need to know the current state.', 'devxpert-pro' ),
+				'label'               => __( 'Enroll a user in a LearnDash course or group', 'devxpert-mcp' ),
+				'description'         => __( 'Give a learner access to a course, or add them to a group. Pass the learner as a user id, login or email. product_id may be either a course or a group: enrolling into a group also grants every course that group carries, which is a much wider grant than a single course, so the response reports which kind it was and how many courses came with it. Already-enrolled users are reported as unchanged rather than treated as an error. Use get-access-info first if you need to know the current state.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

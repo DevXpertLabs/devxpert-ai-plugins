@@ -29,11 +29,11 @@ final class List_Certificate_Fonts extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-certificate-fonts',
-			'slug_label'     => __( 'LearnDash List Certificate Fonts', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Certificate Fonts', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-certificate-fonts',
 			'args'           => array(
-				'label'               => __( 'List the fonts available to LearnDash certificates', 'devxpert-pro' ),
-				'description'         => __( 'List the font keys a certificate template can use — mPDF\'s built-ins plus any custom fonts uploaded to this site. Use one of these as the font when creating or updating a template; an unrecognised font key silently falls back to the default and the certificate renders in the wrong typeface.', 'devxpert-pro' ),
+				'label'               => __( 'List the fonts available to LearnDash certificates', 'devxpert-mcp' ),
+				'description'         => __( 'List the font keys a certificate template can use — mPDF\'s built-ins plus any custom fonts uploaded to this site. Use one of these as the font when creating or updating a template; an unrecognised font key silently falls back to the default and the certificate renders in the wrong typeface.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

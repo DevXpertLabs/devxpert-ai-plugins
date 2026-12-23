@@ -66,14 +66,14 @@ class SummaryNoticeEmitter {
 	private function print_notice( int $count, string $fingerprint ): void {
 		$nonce       = wp_create_nonce( NoticesAjaxHandlers::NONCE_ACTION );
 		$count_html  = '<strong>' . esc_html( number_format_i18n( $count ) ) . '</strong>';
-		$brand_html  = '<strong>' . esc_html__( 'Devxpert', 'devxpert' ) . '</strong>';
+		$brand_html  = '<strong>' . esc_html__( 'Devxpert', 'devxpert-mcp' ) . '</strong>';
 		$sentence    = sprintf(
 			/* translators: 1: brand name (already wrapped in <strong>), 2: notification count (already wrapped in <strong>) */
 			_n(
 				'%1$s has %2$s notification for your attention.',
 				'%1$s has %2$s notifications for your attention.',
 				$count,
-				'devxpert'
+				'devxpert-mcp'
 			),
 			$brand_html,
 			$count_html
@@ -86,7 +86,7 @@ class SummaryNoticeEmitter {
 		<?php echo wp_kses( $sentence, [ 'strong' => [] ] ); ?>
 		&nbsp;
 		<a href="<?php echo esc_url( $this->notices_url ); ?>">
-			<?php esc_html_e( 'View notices', 'devxpert' ); ?> &rarr;
+			<?php esc_html_e( 'View notices', 'devxpert-mcp' ); ?> &rarr;
 		</a>
 	</p>
 </div>

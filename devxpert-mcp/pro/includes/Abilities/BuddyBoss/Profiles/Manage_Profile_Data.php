@@ -37,11 +37,11 @@ final class Manage_Profile_Data extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-profile-data',
-			'slug_label'     => __( 'BuddyBoss Manage Profile Data', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Profile Data', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-profile-data',
 			'args'           => array(
-				'label'               => __( 'Set or clear a member\'s profile field answers', 'devxpert-pro' ),
-				'description'         => __( 'Writes one member\'s answers to profile fields, or clears them. Call list-profile-fields first for the field ids and, just as importantly, their types and permitted options: a value that does not match the field type is accepted without complaint and then displays as nothing. Pass several fields at once with the values array. action=clear empties an answer for this member only — the field itself and everyone else\'s answers are untouched; deleting a field for the whole community is delete-profile-field.', 'devxpert-pro' ),
+				'label'               => __( 'Set or clear a member\'s profile field answers', 'devxpert-mcp' ),
+				'description'         => __( 'Writes one member\'s answers to profile fields, or clears them. Call list-profile-fields first for the field ids and, just as importantly, their types and permitted options: a value that does not match the field type is accepted without complaint and then displays as nothing. Pass several fields at once with the values array. action=clear empties an answer for this member only — the field itself and everyone else\'s answers are untouched; deleting a field for the whole community is delete-profile-field.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -107,14 +107,14 @@ final class Manage_Profile_Data extends Ability_Definition {
 
 			if ( ! in_array( $action, array( 'set', 'clear' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'action must be set or clear.', 'devxpert-pro' ),
+					__( 'action must be set or clear.', 'devxpert-mcp' ),
 					'devxpert_invalid_action'
 				);
 			}
 
 			if ( $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'user_id is required.', 'devxpert-pro' ),
+					__( 'user_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_user_id'
 				);
 			}
@@ -127,7 +127,7 @@ final class Manage_Profile_Data extends Ability_Definition {
 
 				if ( empty( $values ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'set needs a values array of {field_id, value} pairs.', 'devxpert-pro' ),
+						__( 'set needs a values array of {field_id, value} pairs.', 'devxpert-mcp' ),
 						'devxpert_missing_values'
 					);
 				}
@@ -139,7 +139,7 @@ final class Manage_Profile_Data extends Ability_Definition {
 					if ( $field_id <= 0 ) {
 						$failed[] = array(
 							'field_id' => $field_id,
-							'reason'   => __( 'field_id missing or not a positive integer.', 'devxpert-pro' ),
+							'reason'   => __( 'field_id missing or not a positive integer.', 'devxpert-mcp' ),
 						);
 						continue;
 					}
@@ -167,7 +167,7 @@ final class Manage_Profile_Data extends Ability_Definition {
 
 				if ( empty( $field_ids ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'clear needs field_ids.', 'devxpert-pro' ),
+						__( 'clear needs field_ids.', 'devxpert-mcp' ),
 						'devxpert_missing_field_ids'
 					);
 				}
@@ -200,7 +200,7 @@ final class Manage_Profile_Data extends Ability_Definition {
 					'failed'    => $failed,
 					'note'      => empty( $failed )
 						? null
-						: __( 'Some fields were not written. A value whose shape does not match the field type is the usual cause — check the type and options with list-profile-fields.', 'devxpert-pro' ),
+						: __( 'Some fields were not written. A value whose shape does not match the field type is the usual cause — check the type and options with list-profile-fields.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

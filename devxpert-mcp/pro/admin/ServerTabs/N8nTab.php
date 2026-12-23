@@ -43,7 +43,7 @@ final class N8nTab extends AbstractServerTab {
 	}
 
 	public function label(): string {
-		return __( 'n8n', 'devxpert-pro' );
+		return __( 'n8n', 'devxpert-mcp' );
 	}
 
 	public function priority(): int {
@@ -104,9 +104,9 @@ final class N8nTab extends AbstractServerTab {
 
 	private function render_top_tabs( array $server, string $selected_panel ): void {
 		$labels = array(
-			'bearer-auth' => __( 'Bearer Auth', 'devxpert-pro' ),
-			'header-auth' => __( 'Header Auth', 'devxpert-pro' ),
-			'connections' => __( 'Connections', 'devxpert-pro' ),
+			'bearer-auth' => __( 'Bearer Auth', 'devxpert-mcp' ),
+			'header-auth' => __( 'Header Auth', 'devxpert-mcp' ),
+			'connections' => __( 'Connections', 'devxpert-mcp' ),
 		);
 
 		echo '<nav class="nav-tab-wrapper devxpert-mcp-n8n__tabs">';
@@ -181,7 +181,7 @@ final class N8nTab extends AbstractServerTab {
 				esc_url( $icon_url )
 			);
 		}
-		echo '<h3 class="devxpert-mcp-connector__title">' . esc_html__( 'n8n', 'devxpert-pro' ) . '</h3>';
+		echo '<h3 class="devxpert-mcp-connector__title">' . esc_html__( 'n8n', 'devxpert-mcp' ) . '</h3>';
 		echo '</header>';
 
 		// Card body.
@@ -189,30 +189,30 @@ final class N8nTab extends AbstractServerTab {
 
 		// Amber callout — "Why not n8n's built-in OAuth?"
 		echo '<div class="devxpert-mcp-n8n__callout devxpert-mcp-n8n__callout--warn" role="note">';
-		echo '<strong>' . esc_html__( 'Why not n8n\'s built-in OAuth?', 'devxpert-pro' ) . '</strong>';
-		echo '<p>' . esc_html__( 'n8n\'s MCP OAuth2 credential violates OAuth 2.1 today — it omits code_challenge in Dynamic Client Registration and mismatches the DCR-registered redirect_uri at authorize time. devxpert-pro enforces both requirements. This page will grow an OAuth panel once the upstream fix ships.', 'devxpert-pro' ) . '</p>';
+		echo '<strong>' . esc_html__( 'Why not n8n\'s built-in OAuth?', 'devxpert-mcp' ) . '</strong>';
+		echo '<p>' . esc_html__( 'n8n\'s MCP OAuth2 credential violates OAuth 2.1 today — it omits code_challenge in Dynamic Client Registration and mismatches the DCR-registered redirect_uri at authorize time. devxpert-pro enforces both requirements. This page will grow an OAuth panel once the upstream fix ships.', 'devxpert-mcp' ) . '</p>';
 		echo '<ul>';
 		printf(
 			'<li><a href="%1$s" target="_blank" rel="noopener">%2$s</a></li>',
 			esc_url( 'https://github.com/n8n-io/n8n/issues/22103' ),
-			esc_html__( 'n8n#22103 — missing code_challenge at DCR', 'devxpert-pro' )
+			esc_html__( 'n8n#22103 — missing code_challenge at DCR', 'devxpert-mcp' )
 		);
 		printf(
 			'<li><a href="%1$s" target="_blank" rel="noopener">%2$s</a></li>',
 			esc_url( 'https://github.com/n8n-io/n8n/issues/23712' ),
-			esc_html__( 'n8n#23712 — redirect_uri mismatch at authorize', 'devxpert-pro' )
+			esc_html__( 'n8n#23712 — redirect_uri mismatch at authorize', 'devxpert-mcp' )
 		);
 		printf(
 			'<li><a href="%1$s" target="_blank" rel="noopener">%2$s</a></li>',
 			esc_url( 'https://github.com/n8n-io/n8n/pull/22405' ),
-			esc_html__( 'n8n#22405 — upstream fix (not yet released)', 'devxpert-pro' )
+			esc_html__( 'n8n#22405 — upstream fix (not yet released)', 'devxpert-mcp' )
 		);
 		echo '</ul>';
 		echo '</div>';
 
 		// MCP URL row — matches Claude's "MCP URL to paste into Claude:" shape.
 		echo '<div class="devxpert-mcp-n8n__field">';
-		echo '<p class="devxpert-mcp-connector__label">' . esc_html__( 'MCP URL to paste into n8n:', 'devxpert-pro' ) . '</p>';
+		echo '<p class="devxpert-mcp-connector__label">' . esc_html__( 'MCP URL to paste into n8n:', 'devxpert-mcp' ) . '</p>';
 		echo '<div class="devxpert-mcp-connector__copy-row">';
 		printf(
 			'<input type="text" readonly class="devxpert-mcp-connector__input regular-text code" value="%s" data-devxpert-n8n-mcp-url />',
@@ -221,7 +221,7 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<button type="button" class="button devxpert-mcp-connector__copy-btn devxpert-mcp-n8n__copy-btn" data-devxpert-n8n-copy-target="%s">%s</button>',
 			esc_attr( $mcp_url ),
-			esc_html__( 'Copy', 'devxpert-pro' )
+			esc_html__( 'Copy', 'devxpert-mcp' )
 		);
 		echo '</div>';
 		echo '</div>';
@@ -231,7 +231,7 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<label for="devxpert-mcp-n8n__ttl-%1$s" class="devxpert-mcp-connector__label">%2$s</label>',
 			esc_attr( (string) $server_id ),
-			esc_html__( 'Token expiry', 'devxpert-pro' )
+			esc_html__( 'Token expiry', 'devxpert-mcp' )
 		);
 		echo '<div class="devxpert-mcp-n8n__generate-row">';
 		printf(
@@ -239,10 +239,10 @@ final class N8nTab extends AbstractServerTab {
 			esc_attr( (string) $server_id )
 		);
 		$ttl_options = array(
-			86400   => __( '1 day', 'devxpert-pro' ),
-			604800  => __( '7 days', 'devxpert-pro' ),
-			2592000 => __( '30 days (default)', 'devxpert-pro' ),
-			7776000 => __( '90 days', 'devxpert-pro' ),
+			86400   => __( '1 day', 'devxpert-mcp' ),
+			604800  => __( '7 days', 'devxpert-mcp' ),
+			2592000 => __( '30 days (default)', 'devxpert-mcp' ),
+			7776000 => __( '90 days', 'devxpert-mcp' ),
 		);
 		foreach ( $ttl_options as $seconds => $label ) {
 			printf(
@@ -269,11 +269,11 @@ final class N8nTab extends AbstractServerTab {
 				esc_attr( (string) $server_id ),
 				esc_url( $token_endpoint ),
 				esc_attr( $rest_nonce ),
-				esc_html__( 'Generate Token', 'devxpert-pro' )
+				esc_html__( 'Generate Token', 'devxpert-mcp' )
 			);
-			echo '<span class="devxpert-mcp-connector__description">' . esc_html__( 'Mints an admin-issued OAuth access token bound to this server.', 'devxpert-pro' ) . '</span>';
+			echo '<span class="devxpert-mcp-connector__description">' . esc_html__( 'Mints an admin-issued OAuth access token bound to this server.', 'devxpert-mcp' ) . '</span>';
 		} else {
-			echo '<span class="devxpert-mcp-connector__description">' . esc_html__( 'Token generation requires the manage_options capability. Ask a site administrator to generate a token, or use the Header Auth path instead.', 'devxpert-pro' ) . '</span>';
+			echo '<span class="devxpert-mcp-connector__description">' . esc_html__( 'Token generation requires the manage_options capability. Ask a site administrator to generate a token, or use the Header Auth path instead.', 'devxpert-mcp' ) . '</span>';
 		}
 		echo '</div>';
 		echo '</div>';
@@ -284,39 +284,39 @@ final class N8nTab extends AbstractServerTab {
 		// "How to connect n8n" — nested setup card; the CSS for these
 		// `__setup*` classes is printed by print_connector_setup_styles().
 		echo '<div class="devxpert-mcp-connector-panel__setup">';
-		echo '<h4 class="devxpert-mcp-connector-panel__setup-title">' . esc_html__( 'How to connect n8n', 'devxpert-pro' ) . '</h4>';
-		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Configure the MCP Client Tool node in n8n with the credentials generated above.', 'devxpert-pro' ) . '</p>';
+		echo '<h4 class="devxpert-mcp-connector-panel__setup-title">' . esc_html__( 'How to connect n8n', 'devxpert-mcp' ) . '</h4>';
+		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Configure the MCP Client Tool node in n8n with the credentials generated above.', 'devxpert-mcp' ) . '</p>';
 
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'MCP CLIENT TOOL NODE — BEARER AUTH', 'devxpert-pro' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'MCP CLIENT TOOL NODE — BEARER AUTH', 'devxpert-mcp' ) . '</h5>';
 		echo '<ol class="devxpert-mcp-connector-panel__setup-steps">';
 		printf(
-			/* translators: %s: <code> element wrapping the field label */
 			'<li>%s</li>',
 			sprintf(
-				esc_html__( 'Endpoint URL: paste the %s from above.', 'devxpert-pro' ),
-				'<code>' . esc_html__( 'MCP URL to paste into n8n', 'devxpert-pro' ) . '</code>'
+				/* translators: %s: <code> element wrapping the field label */
+				esc_html__( 'Endpoint URL: paste the %s from above.', 'devxpert-mcp' ),
+				'<code>' . esc_html__( 'MCP URL to paste into n8n', 'devxpert-mcp' ) . '</code>'
 			)
 		);
 		printf(
-			/* translators: %s: <code> element wrapping the transport name */
 			'<li>%s</li>',
 			sprintf(
-				esc_html__( 'Transport: %s.', 'devxpert-pro' ),
+				/* translators: %s: <code> element wrapping the transport name */
+				esc_html__( 'Transport: %s.', 'devxpert-mcp' ),
 				'<code>HTTP Streamable</code>'
 			)
 		);
 		printf(
-			/* translators: 1: <code> Header Auth 2: <code> Authorization 3: <code> Bearer <token> */
 			'<li>%s</li>',
 			sprintf(
-				esc_html__( 'Auth: %1$s. Create a new credential with Name = %2$s and Value = %3$s.', 'devxpert-pro' ),
+				/* translators: 1: <code> Header Auth 2: <code> Authorization 3: <code> Bearer <token> */
+				esc_html__( 'Auth: %1$s. Create a new credential with Name = %2$s and Value = %3$s.', 'devxpert-mcp' ),
 				'<code>Header Auth</code>',
 				'<code>Authorization</code>',
 				'<code>Bearer &lt;paste-the-token-here&gt;</code>'
 			)
 		);
-		echo '<li>' . esc_html__( 'Save the workflow and run it — the node lists your MCP server\'s tools.', 'devxpert-pro' ) . '</li>';
+		echo '<li>' . esc_html__( 'Save the workflow and run it — the node lists your MCP server\'s tools.', 'devxpert-mcp' ) . '</li>';
 		echo '</ol>';
 		echo '</div>';
 
@@ -353,7 +353,7 @@ final class N8nTab extends AbstractServerTab {
 				esc_url( $icon_url )
 			);
 		}
-		echo '<h3 class="devxpert-mcp-connector__title">' . esc_html__( 'n8n', 'devxpert-pro' ) . '</h3>';
+		echo '<h3 class="devxpert-mcp-connector__title">' . esc_html__( 'n8n', 'devxpert-mcp' ) . '</h3>';
 		echo '</header>';
 
 		// Card body.
@@ -361,7 +361,7 @@ final class N8nTab extends AbstractServerTab {
 
 		// MCP URL row — matches Claude's "MCP URL to paste into Claude:" shape.
 		echo '<div class="devxpert-mcp-n8n__field">';
-		echo '<p class="devxpert-mcp-connector__label">' . esc_html__( 'MCP URL to paste into n8n:', 'devxpert-pro' ) . '</p>';
+		echo '<p class="devxpert-mcp-connector__label">' . esc_html__( 'MCP URL to paste into n8n:', 'devxpert-mcp' ) . '</p>';
 		echo '<div class="devxpert-mcp-connector__copy-row">';
 		printf(
 			'<input type="text" readonly class="devxpert-mcp-connector__input regular-text code" value="%s" />',
@@ -370,15 +370,15 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<button type="button" class="button devxpert-mcp-connector__copy-btn devxpert-mcp-n8n__copy-btn" data-devxpert-n8n-copy-target="%s">%s</button>',
 			esc_attr( $mcp_url ),
-			esc_html__( 'Copy', 'devxpert-pro' )
+			esc_html__( 'Copy', 'devxpert-mcp' )
 		);
 		echo '</div>';
 		echo '</div>';
 
 		// "How to connect n8n via Header Auth" — nested setup card.
 		echo '<div class="devxpert-mcp-connector-panel__setup">';
-		echo '<h4 class="devxpert-mcp-connector-panel__setup-title">' . esc_html__( 'How to connect n8n via Header Auth', 'devxpert-pro' ) . '</h4>';
-		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Use a WordPress Application Password so you can revoke n8n\'s access without touching any other login. Every signed-in WordPress user can create their own — no admin capability required.', 'devxpert-pro' ) . '</p>';
+		echo '<h4 class="devxpert-mcp-connector-panel__setup-title">' . esc_html__( 'How to connect n8n via Header Auth', 'devxpert-mcp' ) . '</h4>';
+		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Use a WordPress Application Password so you can revoke n8n\'s access without touching any other login. Every signed-in WordPress user can create their own — no admin capability required.', 'devxpert-mcp' ) . '</p>';
 
 		// Step 1 — Application Password.
 		//
@@ -393,7 +393,7 @@ final class N8nTab extends AbstractServerTab {
 		$server_id_int = (int) ( $server['id'] ?? 0 );
 
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'STEP 1 — CREATE AN APPLICATION PASSWORD', 'devxpert-pro' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'STEP 1 — CREATE AN APPLICATION PASSWORD', 'devxpert-mcp' ) . '</h5>';
 		echo '<div class="devxpert-mcp-n8n__generate-app-password-row">';
 		printf(
 			'<button type="button" class="button button-primary devxpert-mcp-n8n__generate-app-password-btn" data-server-id="%1$s" data-name="%2$s" data-endpoint="%3$s" data-nonce="%4$s">%5$s</button>'
@@ -402,12 +402,12 @@ final class N8nTab extends AbstractServerTab {
 			esc_attr( 'n8n' ),
 			esc_url( rest_url( 'devxpert-mcp/v1/generate-app-password' ) ),
 			esc_attr( wp_create_nonce( 'wp_rest' ) ),
-			esc_html__( 'Generate New Application Password', 'devxpert-pro' )
+			esc_html__( 'Generate New Application Password', 'devxpert-mcp' )
 		);
 		echo '</div>';
 		printf(
 			'<p class="description devxpert-mcp-n8n__generate-app-password-hint">%s</p>',
-			esc_html__( 'Creates a one-time password via WordPress Application Passwords labelled "n8n". Shown only once — store it safely.', 'devxpert-pro' )
+			esc_html__( 'Creates a one-time password via WordPress Application Passwords labelled "n8n". Shown only once — store it safely.', 'devxpert-mcp' )
 		);
 		// Rendered by JS after success — masked input + Reveal + Copy widget.
 		echo '<div class="devxpert-mcp-n8n__app-password-result" data-devxpert-n8n-app-password-result aria-live="polite"></div>';
@@ -418,26 +418,29 @@ final class N8nTab extends AbstractServerTab {
 
 		// Step 2 — n8n node config.
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'STEP 2 — CONFIGURE THE n8n MCP CLIENT TOOL NODE', 'devxpert-pro' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'STEP 2 — CONFIGURE THE n8n MCP CLIENT TOOL NODE', 'devxpert-mcp' ) . '</h5>';
 		echo '<ol class="devxpert-mcp-connector-panel__setup-steps">';
 		printf(
 			'<li>%s</li>',
 			sprintf(
-				esc_html__( 'Endpoint URL: paste the %s from above.', 'devxpert-pro' ),
-				'<code>' . esc_html__( 'MCP endpoint URL', 'devxpert-pro' ) . '</code>'
+				/* translators: %s: <code> element wrapping the field label */
+				esc_html__( 'Endpoint URL: paste the %s from above.', 'devxpert-mcp' ),
+				'<code>' . esc_html__( 'MCP endpoint URL', 'devxpert-mcp' ) . '</code>'
 			)
 		);
 		printf(
 			'<li>%s</li>',
 			sprintf(
-				esc_html__( 'Transport: %s.', 'devxpert-pro' ),
+				/* translators: %s: <code> element wrapping the transport name */
+				esc_html__( 'Transport: %s.', 'devxpert-mcp' ),
 				'<code>HTTP Streamable</code>'
 			)
 		);
 		printf(
 			'<li>%s</li>',
 			sprintf(
-				esc_html__( 'Auth: %s.', 'devxpert-pro' ),
+				/* translators: %s: <code> element wrapping the auth type */
+				esc_html__( 'Auth: %s.', 'devxpert-mcp' ),
 				'<code>Header Auth</code>'
 			)
 		);
@@ -446,16 +449,17 @@ final class N8nTab extends AbstractServerTab {
 
 		// Step 3 — Base64 encoding.
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'STEP 3 — ENCODE USERNAME + APPLICATION PASSWORD', 'devxpert-pro' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'STEP 3 — ENCODE USERNAME + APPLICATION PASSWORD', 'devxpert-mcp' ) . '</h5>';
 		printf(
 			'<p>%s</p>',
 			sprintf(
-				esc_html__( 'In n8n\'s Header Auth credential, set Name = %1$s and Value = %2$s. The credential is base64(username:app_password).', 'devxpert-pro' ),
+				/* translators: 1: <code> Authorization 2: <code> Basic <credential> */
+				esc_html__( 'In n8n\'s Header Auth credential, set Name = %1$s and Value = %2$s. The credential is base64(username:app_password).', 'devxpert-mcp' ),
 				'<code>Authorization</code>',
 				'<code>Basic &lt;base64-encoded credential&gt;</code>'
 			)
 		);
-		echo '<p>' . esc_html__( 'Example — keeps the password out of your shell history:', 'devxpert-pro' ) . '</p>';
+		echo '<p>' . esc_html__( 'Example — keeps the password out of your shell history:', 'devxpert-mcp' ) . '</p>';
 		echo '<pre class="devxpert-mcp-connector-panel__setup-cmd"><code>IFS= read -rs -p "Paste Application Password: " APP_PW &amp;&amp; \\' . "\n";
 		echo '  printf \'%s:%s\' "$USER" "$APP_PW" | base64 &amp;&amp; \\' . "\n";
 		echo '  unset APP_PW</code></pre>';
@@ -504,7 +508,7 @@ final class N8nTab extends AbstractServerTab {
 			esc_html(
 				sprintf(
 					/* translators: %d: number of admins with active n8n tokens on this server */
-					_n( '%d active n8n connection', '%d active n8n connections', count( $groups ), 'devxpert-pro' ),
+					_n( '%d active n8n connection', '%d active n8n connections', count( $groups ), 'devxpert-mcp' ),
 					count( $groups )
 				)
 			)
@@ -513,31 +517,31 @@ final class N8nTab extends AbstractServerTab {
 		if ( empty( $groups ) ) {
 			printf(
 				'<p class="devxpert-mcp-connector-panel__empty description">%s</p>',
-				esc_html__( 'No admins have generated an n8n bearer token for this server yet.', 'devxpert-pro' )
+				esc_html__( 'No admins have generated an n8n bearer token for this server yet.', 'devxpert-mcp' )
 			);
 			echo '</div>';
 			return;
 		}
 
-		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each action button does', 'devxpert-pro' ) . ':</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
+		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each action button does', 'devxpert-mcp' ) . ':</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
 		printf(
 			'<li><strong>%s</strong> — %s</li>',
-			esc_html__( 'Revoke', 'devxpert-pro' ),
-			esc_html__( 'Marks every non-revoked n8n token issued to this admin on THIS server as revoked. Other admins are unaffected. The shared n8n OAuth client row stays intact; the admin can regenerate a fresh token from the Bearer Auth tab.', 'devxpert-pro' )
+			esc_html__( 'Revoke', 'devxpert-mcp' ),
+			esc_html__( 'Marks every non-revoked n8n token issued to this admin on THIS server as revoked. Other admins are unaffected. The shared n8n OAuth client row stays intact; the admin can regenerate a fresh token from the Bearer Auth tab.', 'devxpert-mcp' )
 		);
 		printf(
 			'<li><strong>%s</strong> — %s</li>',
-			esc_html__( 'Delete client', 'devxpert-pro' ),
-			esc_html__( 'Revokes this admin\'s tokens AND deletes the underlying n8n OAuth client row(s) if no other admin still has active tokens on them. If the client is shared with other admins, only this admin\'s tokens are revoked and the client survives.', 'devxpert-pro' )
+			esc_html__( 'Delete client', 'devxpert-mcp' ),
+			esc_html__( 'Revokes this admin\'s tokens AND deletes the underlying n8n OAuth client row(s) if no other admin still has active tokens on them. If the client is shared with other admins, only this admin\'s tokens are revoked and the client survives.', 'devxpert-mcp' )
 		);
 		echo '</ul></div>';
 
 		echo '<table class="widefat striped devxpert-mcp-connector-panel__table">';
 		echo '<thead><tr>';
-		printf( '<th>%s</th>', esc_html__( 'Admin', 'devxpert-pro' ) );
-		printf( '<th>%s</th>', esc_html__( 'Active tokens', 'devxpert-pro' ) );
-		printf( '<th>%s</th>', esc_html__( 'Latest issued', 'devxpert-pro' ) );
-		printf( '<th>%s</th>', esc_html__( 'Actions', 'devxpert-pro' ) );
+		printf( '<th>%s</th>', esc_html__( 'Admin', 'devxpert-mcp' ) );
+		printf( '<th>%s</th>', esc_html__( 'Active tokens', 'devxpert-mcp' ) );
+		printf( '<th>%s</th>', esc_html__( 'Latest issued', 'devxpert-mcp' ) );
+		printf( '<th>%s</th>', esc_html__( 'Actions', 'devxpert-mcp' ) );
 		echo '</tr></thead><tbody>';
 
 		$now = current_time( 'timestamp', true );
@@ -549,7 +553,7 @@ final class N8nTab extends AbstractServerTab {
 			} else {
 				$user_label = sprintf(
 					/* translators: %d: WordPress user id whose row has been deleted */
-					__( '(deleted user #%d)', 'devxpert-pro' ),
+					__( '(deleted user #%d)', 'devxpert-mcp' ),
 					$uid
 				);
 			}
@@ -559,7 +563,7 @@ final class N8nTab extends AbstractServerTab {
 			if ( $latest_ts > 0 ) {
 				$time_ago = sprintf(
 					/* translators: %s: human-readable time difference like "5 minutes" */
-					__( '%s ago', 'devxpert-pro' ),
+					__( '%s ago', 'devxpert-mcp' ),
 					human_time_diff( $latest_ts, $now )
 				);
 			} else {
@@ -574,7 +578,7 @@ final class N8nTab extends AbstractServerTab {
 				esc_html(
 					sprintf(
 						/* translators: 1: access token count, 2: refresh token count */
-						__( '%1$d access · %2$d refresh', 'devxpert-pro' ),
+						__( '%1$d access · %2$d refresh', 'devxpert-mcp' ),
 						(int) $group['access_count'],
 						(int) $group['refresh_count']
 					)
@@ -600,12 +604,12 @@ final class N8nTab extends AbstractServerTab {
 						'data-devxpert-server-id="%3$d" ' .
 						'data-devxpert-client-ids="%4$s">%6$s</button>' .
 				'</td>',
-				$uid,
+				absint( $uid ),
 				esc_attr( self::CONNECTOR_SLUG ),
-				$server_id,
+				absint( $server_id ),
 				esc_attr( (string) $client_ids_json ),
-				esc_html__( 'Revoke', 'devxpert-pro' ),
-				esc_html__( 'Delete client', 'devxpert-pro' )
+				esc_html__( 'Revoke', 'devxpert-mcp' ),
+				esc_html__( 'Delete client', 'devxpert-mcp' )
 			);
 			echo '</tr>';
 		}

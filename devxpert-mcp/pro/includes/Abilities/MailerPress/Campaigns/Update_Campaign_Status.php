@@ -27,11 +27,11 @@ final class Update_Campaign_Status extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-campaign-status',
-			'slug_label'     => __( 'Update MailerPress campaign status', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update MailerPress campaign status', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-campaign-status',
 			'args'           => array(
-				'label'               => __( 'Update MailerPress campaign status', 'devxpert-pro' ),
-				'description'         => __( 'Transition one or many campaigns to a new status (draft / scheduled / sending / sent / paused / cancelled / trash). `id` can be a single int, an array of ints, a comma-separated string, or the literal \'all\' (in which case optional `filter_status` + `search` narrow the scope). Handles automation restoration / cleanup on draft/trash.', 'devxpert-pro' ),
+				'label'               => __( 'Update MailerPress campaign status', 'devxpert-mcp' ),
+				'description'         => __( 'Transition one or many campaigns to a new status (draft / scheduled / sending / sent / paused / cancelled / trash). `id` can be a single int, an array of ints, a comma-separated string, or the literal \'all\' (in which case optional `filter_status` + `search` narrow the scope). Handles automation restoration / cleanup on draft/trash.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

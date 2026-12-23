@@ -28,11 +28,11 @@ final class Rename_Tag extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'rename-tag',
-			'slug_label'     => __( 'MailerPress Rename Tag', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Rename Tag', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/rename-tag',
 			'args'           => array(
-				'label'               => __( 'Rename a MailerPress tag', 'devxpert-pro' ),
-				'description'         => __( 'Rename an existing MailerPress tag. Accepts a `name` param for consistency with rename-list and rename-campaign; MailerPress\'s underlying endpoint reads it as `title` (translated internally at the dispatch boundary).', 'devxpert-pro' ),
+				'label'               => __( 'Rename a MailerPress tag', 'devxpert-mcp' ),
+				'description'         => __( 'Rename an existing MailerPress tag. Accepts a `name` param for consistency with rename-list and rename-campaign; MailerPress\'s underlying endpoint reads it as `title` (translated internally at the dispatch boundary).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -87,7 +87,7 @@ final class Rename_Tag extends Ability_Definition {
 			if ( $id <= 0 || '' === $name ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'positive tag id and name (non-empty) are both required.', 'devxpert-pro' ),
+					'message'    => __( 'positive tag id and name (non-empty) are both required.', 'devxpert-mcp' ),
 					'error_code' => 'invalid_rename_input',
 				);
 			}

@@ -28,11 +28,11 @@ final class List_Group_Leaders extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-group-leaders',
-			'slug_label'     => __( 'LearnDash List Group Leaders', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash List Group Leaders', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-group-leaders',
 			'args'           => array(
-				'label'               => __( 'List the leaders of a LearnDash group', 'devxpert-pro' ),
-				'description'         => __( 'List the users who lead a group. Leaders manage the group and can see their members\' reporting; what they are actually allowed to do is settings-driven in LearnDash rather than fixed by the role. Use list-group-members for the learners.', 'devxpert-pro' ),
+				'label'               => __( 'List the leaders of a LearnDash group', 'devxpert-mcp' ),
+				'description'         => __( 'List the users who lead a group. Leaders manage the group and can see their members\' reporting; what they are actually allowed to do is settings-driven in LearnDash rather than fixed by the role. Use list-group-members for the learners.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

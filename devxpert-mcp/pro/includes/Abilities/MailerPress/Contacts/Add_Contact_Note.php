@@ -27,11 +27,11 @@ final class Add_Contact_Note extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'add-contact-note',
-			'slug_label'     => __( 'MailerPress Add Contact Note', 'devxpert-pro' ),
+			'slug_label'     => __( 'MailerPress Add Contact Note', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/add-contact-note',
 			'args' => array(
-				'label'               => __( 'Add a MailerPress contact note', 'devxpert-pro' ),
-				'description'         => __( 'Attach an internal, staff-only note to a MailerPress contact record. Notes are never visible to the contact.', 'devxpert-pro' ),
+				'label'               => __( 'Add a MailerPress contact note', 'devxpert-mcp' ),
+				'description'         => __( 'Attach an internal, staff-only note to a MailerPress contact record. Notes are never visible to the contact.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -82,7 +82,7 @@ final class Add_Contact_Note extends Ability_Definition {
 		if ( $contact_id <= 0 || '' === $content ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'contact_id (positive int) and content (non-empty) are both required.', 'devxpert-pro' ),
+				'message'    => __( 'contact_id (positive int) and content (non-empty) are both required.', 'devxpert-mcp' ),
 				'error_code' => 'invalid_note_input',
 			);
 		}

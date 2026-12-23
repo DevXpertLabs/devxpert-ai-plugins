@@ -2,31 +2,6 @@
 /**
  * Feature 069 — Quick Connect via Devxpert wizard REST controller.
  *
- * Registers three routes under the plugin's REST namespace:
- *
- *   GET  /devxpert-mcp/v1/quick-connect/state    — snapshot for the React app
- *   POST /devxpert-mcp/v1/quick-connect/step     — persist per-step scratchpad
- *   POST /devxpert-mcp/v1/quick-connect/complete — clear scratchpad
- *
- * All routes gate on `manage_options` (S2). POSTs additionally require a
- * valid `X-WP-Nonce` header for action `wp_rest` (S1).
- *
- * Error-hygiene invariant (TASK-SEC-003 / T055): every WP_Error returned by
- * any handler in this file MUST use a hand-authored, user-facing message.
- * Raw `$e->getMessage()`, `$wpdb->last_error`, transient key strings, or
- * file paths MUST NEVER appear in the response `message` field. Internal
- * diagnostics MAY be logged via `error_log()` — never surfaced to the client.
- *
- * F017/F082 abilities integration (TASK-SEC-002 / T022): Step 5 "Enable all
- * abilities" DOES NOT round-trip through the abilities REST routes. It calls
- * the shared `MCPServer\PolicyTransition::apply()` service — since F082 that
- * means flipping the server-level `abilities_default_policy` to `'expose'`
- * and clearing the override rows (see `apply_step_5()`), not one upsert per
- * ability. Single auth check (this controller's outer permission_callback),
- * no internal REST-to-REST nonce lifecycle question, no cross-controller
- * REST-wire coupling. Matches `DEC-ABILITY-OVERRIDE-RESOLUTION` service-call
- * intent.
- *
  * @package    Devxpert_MCP
  * @subpackage Includes/REST
  * @since      0.2.11
@@ -54,6 +29,31 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Quick Connect via Devxpert wizard REST controller.
+ *
+ * Registers three routes under the plugin's REST namespace:
+ *
+ *   GET  /devxpert-mcp/v1/quick-connect/state    — snapshot for the React app
+ *   POST /devxpert-mcp/v1/quick-connect/step     — persist per-step scratchpad
+ *   POST /devxpert-mcp/v1/quick-connect/complete — clear scratchpad
+ *
+ * All routes gate on `manage_options` (S2). POSTs additionally require a
+ * valid `X-WP-Nonce` header for action `wp_rest` (S1).
+ *
+ * Error-hygiene invariant (TASK-SEC-003 / T055): every WP_Error returned by
+ * any handler in this file MUST use a hand-authored, user-facing message.
+ * Raw `$e->getMessage()`, `$wpdb->last_error`, transient key strings, or
+ * file paths MUST NEVER appear in the response `message` field. Internal
+ * diagnostics MAY be logged via `error_log()` — never surfaced to the client.
+ *
+ * F017/F082 abilities integration (TASK-SEC-002 / T022): Step 5 "Enable all
+ * abilities" DOES NOT round-trip through the abilities REST routes. It calls
+ * the shared `MCPServer\PolicyTransition::apply()` service — since F082 that
+ * means flipping the server-level `abilities_default_policy` to `'expose'`
+ * and clearing the override rows (see `apply_step_5()`), not one upsert per
+ * ability. Single auth check (this controller's outer permission_callback),
+ * no internal REST-to-REST nonce lifecycle question, no cross-controller
+ * REST-wire coupling. Matches `DEC-ABILITY-OVERRIDE-RESOLUTION` service-call
+ * intent.
  *
  * @since 0.2.11
  */

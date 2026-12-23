@@ -27,11 +27,11 @@ final class List_Webhook_Events extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-webhook-events',
-			'slug_label'     => __( 'List MailerPress Pro webhook event catalogue', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress Pro webhook event catalogue', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-webhook-events',
 			'args'           => array(
-				'label'               => __( 'List MailerPress Pro webhook event catalogue', 'devxpert-pro' ),
-				'description'         => __( 'Enumerate every outgoing webhook event type (name, description, sample payload shape). Use this before authoring a save-webhook call so you know which events to subscribe to. Read-only.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress Pro webhook event catalogue', 'devxpert-mcp' ),
+				'description'         => __( 'Enumerate every outgoing webhook event type (name, description, sample payload shape). Use this before authoring a save-webhook call so you know which events to subscribe to. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

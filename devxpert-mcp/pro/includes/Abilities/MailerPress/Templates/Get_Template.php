@@ -27,11 +27,11 @@ final class Get_Template extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-template',
-			'slug_label'     => __( 'Get a MailerPress email template', 'devxpert-pro' ),
+			'slug_label'     => __( 'Get a MailerPress email template', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-template',
 			'args'           => array(
-				'label'               => __( 'Get a MailerPress email template', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single template by id including its stored HTML/JSON body. Use before create-campaign to inspect what a template contains.', 'devxpert-pro' ),
+				'label'               => __( 'Get a MailerPress email template', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single template by id including its stored HTML/JSON body. Use before create-campaign to inspect what a template contains.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -72,7 +72,7 @@ final class Get_Template extends Ability_Definition {
 		}
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
-			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive template id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_template_id' ); }
+			if ( $id <= 0 ) { return array( 'success' => false, 'message' => __( 'A positive template id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_template_id' ); }
 			$params = array();
 			return MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'template/' . $id, $params ) );
 		} catch ( \Throwable $e ) {

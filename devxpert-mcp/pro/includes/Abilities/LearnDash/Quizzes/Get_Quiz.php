@@ -30,11 +30,11 @@ final class Get_Quiz extends Ability_Definition {
 			'category'       => LearnDash_Guard::CATEGORY,
 			'category_label' => LearnDash_Guard::CATEGORY_LABEL,
 			'slug'           => 'get-quiz',
-			'slug_label'     => __( 'LearnDash Get Quiz', 'devxpert-pro' ),
+			'slug_label'     => __( 'LearnDash Get Quiz', 'devxpert-mcp' ),
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-quiz',
 			'args'           => array(
-				'label'               => __( 'Get one LearnDash quiz', 'devxpert-pro' ),
-				'description'         => __( 'Fetch a single quiz by id: its post fields, its full LearnDash settings (passing percentage, retry limits, certificate, question display), and its linked ProQuiz id. The ProQuiz id matters because a quiz\'s questions and statistics are stored against it rather than against the post.', 'devxpert-pro' ),
+				'label'               => __( 'Get one LearnDash quiz', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a single quiz by id: its post fields, its full LearnDash settings (passing percentage, retry limits, certificate, question display), and its linked ProQuiz id. The ProQuiz id matters because a quiz\'s questions and statistics are stored against it rather than against the post.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

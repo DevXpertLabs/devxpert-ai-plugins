@@ -37,11 +37,11 @@ final class Report_Content extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'report-content',
-			'slug_label'     => __( 'BuddyBoss Report Content', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Report Content', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/report-content',
 			'args'           => array(
-				'label'               => __( 'Report a piece of content for moderation', 'devxpert-pro' ),
-				'description'         => __( 'Files a report against an activity post, comment, forum topic, reply, document or media item. Reporting records the complaint for human moderators — it does NOT hide the content or take action by itself, unless this site has auto-hide thresholds configured, in which case enough reports can hide something with no further review. To actually remove something now, use act-on-activity with spam=true or the relevant delete ability. Reports cannot be listed back: BuddyBoss scopes that route to the reporter\'s own reports and offers no community-wide queue.', 'devxpert-pro' ),
+				'label'               => __( 'Report a piece of content for moderation', 'devxpert-mcp' ),
+				'description'         => __( 'Files a report against an activity post, comment, forum topic, reply, document or media item. Reporting records the complaint for human moderators — it does NOT hide the content or take action by itself, unless this site has auto-hide thresholds configured, in which case enough reports can hide something with no further review. To actually remove something now, use act-on-activity with spam=true or the relevant delete ability. Reports cannot be listed back: BuddyBoss scopes that route to the reporter\'s own reports and offers no community-wide queue.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -99,7 +99,7 @@ final class Report_Content extends Ability_Definition {
 
 			if ( $item_id <= 0 || '' === $item_type ) {
 				return BuddyBoss_Guard::failure(
-					__( 'item_id and item_type are both required.', 'devxpert-pro' ),
+					__( 'item_id and item_type are both required.', 'devxpert-mcp' ),
 					'devxpert_missing_parameters'
 				);
 			}
@@ -139,8 +139,8 @@ final class Report_Content extends Ability_Definition {
 					// Stated because the two outcomes are indistinguishable from
 					// the call site and mean very different things.
 					'note'          => ! empty( $raw['hide_sitewide'] )
-						? __( 'This report crossed the site\'s auto-hide threshold and the content is now hidden site-wide.', 'devxpert-pro' )
-						: __( 'The report was filed. The content is still visible — reporting records a complaint, it does not remove anything.', 'devxpert-pro' ),
+						? __( 'This report crossed the site\'s auto-hide threshold and the content is now hidden site-wide.', 'devxpert-mcp' )
+						: __( 'The report was filed. The content is still visible — reporting records a complaint, it does not remove anything.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

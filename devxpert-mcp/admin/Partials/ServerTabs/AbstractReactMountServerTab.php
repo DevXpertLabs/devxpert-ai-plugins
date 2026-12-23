@@ -2,6 +2,26 @@
 /**
  * Reusable base class for React-mount per-server admin tabs.
  *
+ * @package    Devxpert_MCP
+ * @subpackage Admin/Partials/ServerTabs
+ * @since      0.1.11
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_MCP\Admin\Partials\ServerTabs;
+
+use Devxpert_MCP\Includes\Utilities\AdminPageSlugs;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+use WP_REST_Server;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Reusable base class for React-mount per-server admin tabs.
+ *
  * Extends AbstractServerTab with the four subsystems every React-mount tab
  * needs: asset enqueue, REST controller, storage-state contract, and
  * self-registration. A concrete subclass declares identity + config + two
@@ -120,24 +140,7 @@
  *
  * The F037 transport gate used to be listed here as a thing companion plugins
  * extend alongside this class. It lives in devxpert-pro now.
- *
- * @package    Devxpert_MCP
- * @subpackage Admin/Partials/ServerTabs
- * @since      0.1.11
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_MCP\Admin\Partials\ServerTabs;
-
-use Devxpert_MCP\Includes\Utilities\AdminPageSlugs;
-use WP_Error;
-use WP_REST_Request;
-use WP_REST_Response;
-use WP_REST_Server;
-
-defined( 'ABSPATH' ) || exit;
-
 abstract class AbstractReactMountServerTab extends AbstractServerTab {
 
 	/**

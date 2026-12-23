@@ -8,12 +8,10 @@
  *
  *   1. devxpert-mcp present — Fleet abilities are served through its
  *      MCP stack, so without it there is nothing to attach them to.
- *   2. Freemius licence — this is the paid half of the feature. The free
- *      plugin lets a site BE managed; this lets one manage others.
- *   3. the site-wide operator toggle.
+ *   2. the site-wide operator toggle.
  *
- * Every failure is a silent no-op. An unlicensed site shows no Fleet menu and
- * registers no ability rather than advertising a feature it cannot run.
+ * Every failure is a silent no-op. A site with Fleet switched off shows no
+ * Fleet menu and registers no ability.
  *
  * @package    Devxpert_Pro
  * @subpackage Includes\Fleet
@@ -74,7 +72,6 @@ final class Fleet {
 	 */
 	public static function is_enabled(): bool {
 		return self::host_is_present()
-			&& self::is_licensed()
 			&& self::is_toggled_on();
 	}
 
@@ -86,20 +83,6 @@ final class Fleet {
 	public static function host_is_present(): bool {
 		return HostDependencies::is_present( HostDependencies::MCP_MANAGER )
 			&& HostDependencies::is_usable( HostDependencies::MCP_MANAGER );
-	}
-
-	/**
-	 * Does this install carry a usable Pro licence?
-	 *
-	 * Null-safe: `devxpert_pro()` returns null when the vendored Freemius SDK
-	 * is missing, which must not fatal.
-	 *
-	 * @since 0.11.0
-	 */
-	public static function is_licensed(): bool {
-		$fs = function_exists( 'devxpert_pro' ) ? \devxpert_pro() : null;
-
-		return null !== $fs && $fs->can_use_premium_code();
 	}
 
 	/**

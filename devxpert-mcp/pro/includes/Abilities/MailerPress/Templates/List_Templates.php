@@ -27,11 +27,11 @@ final class List_Templates extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-templates',
-			'slug_label'     => __( 'List MailerPress email templates', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress email templates', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-templates',
 			'args'           => array(
-				'label'               => __( 'List MailerPress email templates', 'devxpert-pro' ),
-				'description'         => __( 'List MailerPress email templates. Templates are reusable content that campaigns can be based on. MailerPress paginates this endpoint and defaults to 20 per page, so check `count` / `pages` in the response and raise `per_page` or walk `page` to see them all. Optional filters: `search`, `category`, `usage_type` (newsletter|automation), `internal`.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress email templates', 'devxpert-mcp' ),
+				'description'         => __( 'List MailerPress email templates. Templates are reusable content that campaigns can be based on. MailerPress paginates this endpoint and defaults to 20 per page, so check `count` / `pages` in the response and raise `per_page` or walk `page` to see them all. Optional filters: `search`, `category`, `usage_type` (newsletter|automation), `internal`.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

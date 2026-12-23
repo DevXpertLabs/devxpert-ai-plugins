@@ -38,11 +38,11 @@ final class List_Members extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-members',
-			'slug_label'     => __( 'BuddyBoss List Members', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss List Members', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-members',
 			'args'           => array(
-				'label'               => __( 'List members of this BuddyBoss community', 'devxpert-pro' ),
-				'description'         => __( 'Search and page the member directory. Returns each member\'s id, name, login, avatar and last activity — the id is what every other ability in this group needs. Filter with search (matches name and login), or narrow with type. Two scopes always return every member — alphabetical (the default) and newest, by registration date. The other three filter on recorded engagement: active orders by last activity, online lists members seen in the last few minutes, and popular ranks by connection count, so any of them can legitimately return nothing on a quiet community. If that happens the response says so and reports the real member count rather than leaving you to read zero as empty. Pass member_type to restrict to one profile type; see list-community-taxonomies.', 'devxpert-pro' ),
+				'label'               => __( 'List members of this BuddyBoss community', 'devxpert-mcp' ),
+				'description'         => __( 'Search and page the member directory. Returns each member\'s id, name, login, avatar and last activity — the id is what every other ability in this group needs. Filter with search (matches name and login), or narrow with type. Two scopes always return every member — alphabetical (the default) and newest, by registration date. The other three filter on recorded engagement: active orders by last activity, online lists members seen in the last few minutes, and popular ranks by connection count, so any of them can legitimately return nothing on a quiet community. If that happens the response says so and reports the real member count rather than leaving you to read zero as empty. Pass member_type to restrict to one profile type; see list-community-taxonomies.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -176,7 +176,7 @@ final class List_Members extends Ability_Definition {
 					$data['warnings']          = array(
 						sprintf(
 							/* translators: 1: the directory scope used, 2: total members on the site */
-							__( 'The %1$s scope returned nothing, but this site has %2$d member(s). That scope filters on recorded activity or connections, which this community has none of yet. Re-run with type=alphabetical or type=newest to see every member.', 'devxpert-pro' ),
+							__( 'The %1$s scope returned nothing, but this site has %2$d member(s). That scope filters on recorded activity or connections, which this community has none of yet. Re-run with type=alphabetical or type=newest to see every member.', 'devxpert-mcp' ),
 							$params['type'],
 							$site_total
 						),

@@ -27,11 +27,11 @@ final class List_Segment_Products extends Ability_Definition {
 			'category'       => MailerPress_Pro_Guard::CATEGORY,
 			'category_label' => MailerPress_Pro_Guard::CATEGORY_LABEL,
 			'slug'           => 'list-segment-products',
-			'slug_label'     => __( 'List MailerPress Pro segment product-filter values', 'devxpert-pro' ),
+			'slug_label'     => __( 'List MailerPress Pro segment product-filter values', 'devxpert-mcp' ),
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-segment-products',
 			'args'           => array(
-				'label'               => __( 'List MailerPress Pro segment product-filter values', 'devxpert-pro' ),
-				'description'         => __( 'Discover the WooCommerce / e-commerce products available as filter values inside a segment condition. Read-only helper.', 'devxpert-pro' ),
+				'label'               => __( 'List MailerPress Pro segment product-filter values', 'devxpert-mcp' ),
+				'description'         => __( 'Discover the WooCommerce / e-commerce products available as filter values inside a segment condition. Read-only helper.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

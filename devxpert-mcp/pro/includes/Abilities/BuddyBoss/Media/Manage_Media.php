@@ -39,11 +39,11 @@ final class Manage_Media extends Ability_Definition {
 			'category'       => BuddyBoss_Guard::CATEGORY,
 			'category_label' => BuddyBoss_Guard::CATEGORY_LABEL,
 			'slug'           => 'manage-media',
-			'slug_label'     => __( 'BuddyBoss Manage Media', 'devxpert-pro' ),
+			'slug_label'     => __( 'BuddyBoss Manage Media', 'devxpert-mcp' ),
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-media',
 			'args'           => array(
-				'label'               => __( 'Move, rename or re-privacy a photo or video', 'devxpert-pro' ),
-				'description'         => __( 'Organises photos and videos that already exist: moves them between albums, changes their privacy, or renames them. This CANNOT upload — BuddyBoss requires attachment ids from a binary multipart upload that a JSON call cannot perform, so new files must be added through the site itself. Documents are handled by manage-document instead, because they nest in folders that inherit privacy rather than sitting in flat albums. Changing privacy to public makes an item visible beyond the community unless it belongs to a group, in which case the group still governs.', 'devxpert-pro' ),
+				'label'               => __( 'Move, rename or re-privacy a photo or video', 'devxpert-mcp' ),
+				'description'         => __( 'Organises photos and videos that already exist: moves them between albums, changes their privacy, or renames them. This CANNOT upload — BuddyBoss requires attachment ids from a binary multipart upload that a JSON call cannot perform, so new files must be added through the site itself. Documents are handled by manage-document instead, because they nest in folders that inherit privacy rather than sitting in flat albums. Changing privacy to public makes an item visible beyond the community unless it belongs to a group, in which case the group still governs.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -107,14 +107,14 @@ final class Manage_Media extends Ability_Definition {
 
 			if ( $media_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'media_id is required.', 'devxpert-pro' ),
+					__( 'media_id is required.', 'devxpert-mcp' ),
 					'devxpert_missing_media_id'
 				);
 			}
 
 			if ( ! in_array( $type, array( 'photo', 'video' ), true ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'type must be photo or video. Documents are handled by manage-document, which understands folders.', 'devxpert-pro' ),
+					__( 'type must be photo or video. Documents are handled by manage-document, which understands folders.', 'devxpert-mcp' ),
 					'devxpert_invalid_type'
 				);
 			}
@@ -140,7 +140,7 @@ final class Manage_Media extends Ability_Definition {
 
 			if ( count( $params ) <= 1 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to change — pass title, album_id or privacy. Uploading new files is not possible here.', 'devxpert-pro' ),
+					__( 'Nothing to change — pass title, album_id or privacy. Uploading new files is not possible here.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}
@@ -161,7 +161,7 @@ final class Manage_Media extends Ability_Definition {
 
 			if ( 'public' === $privacy && empty( $item['group_id'] ) ) {
 				$data['warnings'] = array(
-					__( 'This item is now public: it is visible to anyone who can reach its URL, including people who are not members of the community.', 'devxpert-pro' ),
+					__( 'This item is now public: it is visible to anyone who can reach its URL, including people who are not members of the community.', 'devxpert-mcp' ),
 				);
 			}
 

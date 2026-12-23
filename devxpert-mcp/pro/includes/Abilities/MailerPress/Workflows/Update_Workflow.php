@@ -33,11 +33,11 @@ final class Update_Workflow extends Ability_Definition {
 			'category'       => MailerPress_Guard::CATEGORY,
 			'category_label' => MailerPress_Guard::CATEGORY_LABEL,
 			'slug'           => 'update-workflow',
-			'slug_label'     => __( 'Update a MailerPress workflow', 'devxpert-pro' ),
+			'slug_label'     => __( 'Update a MailerPress workflow', 'devxpert-mcp' ),
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-workflow',
 			'args'           => array(
-				'label'               => __( 'Update a MailerPress workflow', 'devxpert-pro' ),
-				'description'         => __( 'Full-replace update of a workflow. The `nodes` array wholly replaces the workflow\'s current step tree — fetch first via `get-workflow`, mutate, send back. Same shape as `create-workflow`. Same Pro gate applies if new non-TRIGGER steps are added.', 'devxpert-pro' ),
+				'label'               => __( 'Update a MailerPress workflow', 'devxpert-mcp' ),
+				'description'         => __( 'Full-replace update of a workflow. The `nodes` array wholly replaces the workflow\'s current step tree — fetch first via `get-workflow`, mutate, send back. Same shape as `create-workflow`. Same Pro gate applies if new non-TRIGGER steps are added.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -109,7 +109,7 @@ final class Update_Workflow extends Ability_Definition {
 		try {
 			$id = (int) ( $input['id'] ?? 0 );
 			if ( $id <= 0 ) {
-				return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-pro' ), 'error_code' => 'invalid_workflow_id' );
+				return array( 'success' => false, 'message' => __( 'A positive workflow id is required.', 'devxpert-mcp' ), 'error_code' => 'invalid_workflow_id' );
 			}
 			// Same tag / list id requirement as create-workflow: a name here is
 			// stored without complaint and fails every job at run time.
