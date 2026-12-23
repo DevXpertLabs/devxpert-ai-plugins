@@ -124,3 +124,21 @@ if ( is_array( $devxpert_mcp_options ) ) {
 		delete_option( $devxpert_mcp_option_name );
 	}
 }
+
+// Delete every `devxpert_mcp_*` transient. The sweep above does not match
+// them because WordPress stores a transient as `_transient_<name>`. Most
+// expire within minutes, but the activation-redirect flag stays until the
+// next wp-admin page load, which never comes if the plugin was activated
+// and uninstalled from WP-CLI.
+$devxpert_mcp_transients = $wpdb->get_col(
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->prepare(
+		"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+		$wpdb->esc_like( '_transient_devxpert_mcp_' ) . '%'
+	)
+);
+if ( is_array( $devxpert_mcp_transients ) ) {
+	foreach ( $devxpert_mcp_transients as $devxpert_mcp_transient ) {
+		delete_transient( substr( $devxpert_mcp_transient, strlen( '_transient_' ) ) );
+	}
+}

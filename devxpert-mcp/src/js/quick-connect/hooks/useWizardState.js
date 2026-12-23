@@ -23,6 +23,7 @@
 
 import { createContext, useContext, useReducer, useCallback, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
 import { __ } from '@wordpress/i18n';
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -222,8 +223,11 @@ export const WizardStateProvider = ( { children } ) => {
 			// scratchpad when both are present.
 			const urlParams = new URLSearchParams( window.location.search );
 			const serverParam = urlParams.get( 'server' );
+			// addQueryArgs, not a literal `?`: with plain permalinks restRoot
+			// is `index.php?rest_route=/…`, so a second `?` would end up
+			// inside rest_route and the request would 404.
 			const url = serverParam
-				? `${ restRoot.current }/state?server_id=${ encodeURIComponent( serverParam ) }`
+				? addQueryArgs( `${ restRoot.current }/state`, { server_id: serverParam } )
 				: `${ restRoot.current }/state`;
 			const payload = await apiFetch( { url, method: 'GET' } );
 			dispatch( { type: ACTION.HYDRATE_SUCCESS, payload } );

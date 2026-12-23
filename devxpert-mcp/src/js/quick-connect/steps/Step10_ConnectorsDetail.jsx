@@ -57,9 +57,12 @@ const Step10_ConnectorsDetail = () => {
 	);
 
 	const activeConnector = connectors.find( ( c ) => c.slug === activeSlug );
-	const mcpUrl = server
-		? `${ bootstrap.siteUrl || '' }/wp-json/${ server.route_full }`
-		: '';
+	// Built from rest_url() (restApiRoot), as the PHP side does, so the link
+	// also works with plain permalinks, where the REST API lives at
+	// `index.php?rest_route=` and `/wp-json/` serves the home page.
+	const restApiRoot =
+		bootstrap.restApiRoot || `${ bootstrap.siteUrl || '' }/wp-json`;
+	const mcpUrl = server ? `${ restApiRoot }/${ server.route_full }` : '';
 
 	// F082 — walkthrough HTML flows through its own discovery lane
 	// (`state.methods.ai_connector_instructions`), a `{slug => html}` map
