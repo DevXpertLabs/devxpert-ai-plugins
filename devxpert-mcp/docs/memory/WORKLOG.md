@@ -424,3 +424,17 @@ Kept on purpose: `load_plugin_textdomain()` (only a warning; removing it would s
 `languages/`, which I could not inspect).
 Learned: with Devxpert Abilities Manager active, its own copy of `lib/main-menu` renders the Notices page and still
 loads Google Fonts; that has to be fixed in that plugin.
+
+## 2026-12-23 — F108 warnings, fresh-install test, 0.5.0
+
+Pro build setup (`pro/webpack.config.js`, `npm run build:pro`); Embeds master switch now a ToggleControl because the
+installed `@wordpress/dataviews` DataForm crashed the tab. Input reads unslashed + sanitized; uninstall/template
+loop variables prefixed. Version 0.5.0 (header, constant, Stable tag, changelog, upgrade notice).
+Installed the release zip on an empty site: found and fixed three bugs that also exist on `main`: the wizard's
+state request and its "Paste a link" URL both broke on plain permalinks, and "Delete all data" left transients.
+Plugin Check on the installed zip (static + runtime): 0 errors, 106 warnings, each reviewed in
+`specs/108-wporg-readiness/report.md`.
+Learned: never glue `?a=b` onto `rest_url()` in JS (plain permalinks give `?rest_route=`); use `addQueryArgs` or
+apiFetch `path`. Never hard-code `/wp-json/`. Plugin Check reports a multi-line `$wpdb` call on its first line,
+so a `phpcs:ignore` inside the call does not count. `git archive` drops `export-ignore` files the build needs;
+build the release from a copy of the working tree.
