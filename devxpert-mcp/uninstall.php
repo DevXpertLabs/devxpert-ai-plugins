@@ -112,8 +112,8 @@ delete_option( 'wpb_ac_mcp_db_version' );
 // key for a table THIS plugin creates (see the DROP list above). Leaving it
 // behind is the B44 failure mode — a table's companion option surviving an
 // uninstall that dropped the table.
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup at uninstall; nothing to cache.
 $devxpert_mcp_options = $wpdb->get_col(
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$wpdb->prepare(
 		"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
 		'devxpert_mcp_%'
@@ -130,8 +130,8 @@ if ( is_array( $devxpert_mcp_options ) ) {
 // expire within minutes, but the activation-redirect flag stays until the
 // next wp-admin page load, which never comes if the plugin was activated
 // and uninstalled from WP-CLI.
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup at uninstall; nothing to cache.
 $devxpert_mcp_transients = $wpdb->get_col(
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$wpdb->prepare(
 		"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
 		$wpdb->esc_like( '_transient_devxpert_mcp_' ) . '%'
