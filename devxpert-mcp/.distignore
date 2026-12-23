@@ -87,3 +87,4 @@ phpstan-bootstrap.php
 
 # Design notes for contributors
 /DESIGN.md
+/pro/webpack.config.js

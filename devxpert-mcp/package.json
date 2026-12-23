@@ -14,7 +14,8 @@
 		"url": "https://github.com/wpboilerplate/devxpert-mcp/issues"
 	},
 	"scripts": {
-		"build": "wp-scripts build",
+		"build": "wp-scripts build && npm run build:pro",
+		"build:pro": "wp-scripts build --config pro/webpack.config.js",
 		"format": "wp-scripts format",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js src tests/jest webpack.config.js",

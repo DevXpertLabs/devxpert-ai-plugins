@@ -3,7 +3,7 @@
  *
  * Mounts at `#devxpert-pro-embeds-root` on an MCP server's Embeds tab and lets
  * an administrator choose which connection methods that server publishes on the
- * front end. Uses DataForm for the master toggle and DataViews for the per-method
+ * front end. Uses a ToggleControl for the master switch and DataViews for the per-method
  * grid, with a category filter and bulk enable/disable.
  *
  * Every toggle auto-saves — there is no Save button; each change POSTs the full
@@ -26,7 +26,7 @@
 import { createRoot, createElement, useCallback, useMemo, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
-import { DataViews, DataForm, filterSortAndPaginate } from '@wordpress/dataviews';
+import { DataViews, filterSortAndPaginate } from '@wordpress/dataviews';
 import { ToggleControl, Notice, Spinner } from '@wordpress/components';
 
 import '../scss/embeds.scss';
@@ -43,7 +43,7 @@ const el = createElement;
 	if ( ! bootstrap.serverId ) {
 		mount.innerHTML =
 			'<p><em>' +
-			__( 'Missing server context — cannot mount Embeds tab.', 'devxpert-pro' ) +
+			__( 'Missing server context — cannot mount Embeds tab.', 'devxpert-mcp' ) +
 			'</em></p>';
 		return;
 	}
@@ -144,7 +144,7 @@ const el = createElement;
 						const message =
 							err && err.message
 								? err.message
-								: __( 'Save failed — see browser console.', 'devxpert-pro' );
+								: __( 'Save failed — see browser console.', 'devxpert-mcp' );
 						setNotice( {
 							status: 'error',
 							message,
@@ -206,7 +206,7 @@ const el = createElement;
 			() => [
 				{
 					id: 'name_display',
-					label: __( 'Name', 'devxpert-pro' ),
+					label: __( 'Name', 'devxpert-mcp' ),
 					enableGlobalSearch: true,
 					getValue: ( { item } ) => item.name,
 					render: ( { item } ) => {
@@ -246,7 +246,7 @@ const el = createElement;
 				},
 				{
 					id: 'category',
-					label: __( 'Category', 'devxpert-pro' ),
+					label: __( 'Category', 'devxpert-mcp' ),
 					getValue: ( { item } ) => item.category,
 					render: ( { item } ) =>
 						el(
@@ -264,7 +264,7 @@ const el = createElement;
 				},
 				{
 					id: 'enabled',
-					label: __( 'Enabled', 'devxpert-pro' ),
+					label: __( 'Enabled', 'devxpert-mcp' ),
 					enableSorting: false,
 					enableHiding: false,
 					render: ( { item } ) =>
@@ -275,7 +275,7 @@ const el = createElement;
 							onChange: ( next ) => toggleRow( item.id, next ),
 							'aria-label': sprintf(
 								/* translators: 1: DTO name, 2: category */
-								__( 'Toggle %1$s (%2$s)', 'devxpert-pro' ),
+								__( 'Toggle %1$s (%2$s)', 'devxpert-mcp' ),
 								item.name,
 								item.category,
 							),
@@ -290,7 +290,7 @@ const el = createElement;
 			() => [
 				{
 					id: 'bulk-enable',
-					label: __( 'Enable selected', 'devxpert-pro' ),
+					label: __( 'Enable selected', 'devxpert-mcp' ),
 					supportsBulk: true,
 					isEligible: () => master,
 					callback: ( items ) => {
@@ -299,7 +299,7 @@ const el = createElement;
 				},
 				{
 					id: 'bulk-disable',
-					label: __( 'Disable selected', 'devxpert-pro' ),
+					label: __( 'Disable selected', 'devxpert-mcp' ),
 					supportsBulk: true,
 					isEligible: () => master,
 					callback: ( items ) => {
@@ -314,27 +314,6 @@ const el = createElement;
 		const { data: viewData, paginationInfo } = useMemo(
 			() => filterSortAndPaginate( rows, view, fields ),
 			[ rows, view, fields ],
-		);
-
-		// DataForm for the master toggle — single-field boolean form.
-		const masterFormFields = useMemo(
-			() => [
-				{
-					id: 'master',
-					label: __( 'Enable frontend embeds for this server', 'devxpert-pro' ),
-					type: 'boolean',
-					Edit: 'toggle',
-				},
-			],
-			[],
-		);
-
-		const masterFormLayout = useMemo(
-			() => ( {
-				type: 'regular',
-				fields: [ 'master' ],
-			} ),
-			[],
 		);
 
 		return el(
@@ -355,27 +334,23 @@ const el = createElement;
 					'div',
 					{ className: 'devxpert-pro-embeds-app__saving-badge' },
 					el( Spinner ),
-					__( 'Saving…', 'devxpert-pro' ),
+					__( 'Saving…', 'devxpert-mcp' ),
 				),
 			el(
 				'div',
 				{ className: 'devxpert-pro-embeds-app__master' },
-				el( DataForm, {
-					data: { master },
-					fields: masterFormFields,
-					form: masterFormLayout,
-					onChange: ( edits ) => {
-						if ( 'master' in edits ) {
-							onMasterChange( edits.master );
-						}
-					},
+				el( ToggleControl, {
+					__nextHasNoMarginBottom: true,
+					label: __( 'Enable frontend embeds for this server', 'devxpert-mcp' ),
+					checked: !! master,
+					onChange: onMasterChange,
 				} ),
 				el(
 					'p',
 					{ className: 'description' },
 					__(
 						'When OFF, no shortcode or block output is rendered for this server regardless of per-item toggles below.',
-						'devxpert-pro',
+						'devxpert-mcp',
 					),
 				),
 			),

@@ -14,9 +14,9 @@ import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl, SelectControl, Notice } from '@wordpress/components';
 
 const CATEGORIES = [
-	{ label: __( 'MCP Clients', 'devxpert-pro' ), value: 'client' },
-	{ label: __( 'NPM Methods', 'devxpert-pro' ), value: 'npm' },
-	{ label: __( 'AI Connectors', 'devxpert-pro' ), value: 'ai_connector' },
+	{ label: __( 'MCP Clients', 'devxpert-mcp' ), value: 'client' },
+	{ label: __( 'NPM Methods', 'devxpert-mcp' ), value: 'npm' },
+	{ label: __( 'AI Connectors', 'devxpert-mcp' ), value: 'ai_connector' },
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -29,29 +29,29 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Connection guide', 'devxpert-pro' ) }>
+				<PanelBody title={ __( 'Connection guide', 'devxpert-mcp' ) }>
 					<TextControl
-						label={ __( 'Server slug', 'devxpert-pro' ) }
+						label={ __( 'Server slug', 'devxpert-mcp' ) }
 						help={ __(
 							'The slug of the MCP server to publish. Required.',
-							'devxpert-pro'
+							'devxpert-mcp',
 						) }
 						value={ server }
 						onChange={ ( value ) => setAttributes( { server: value } ) }
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
-						label={ __( 'Category', 'devxpert-pro' ) }
+						label={ __( 'Category', 'devxpert-mcp' ) }
 						value={ category }
 						options={ CATEGORIES }
 						onChange={ ( value ) => setAttributes( { category: value } ) }
 						__nextHasNoMarginBottom
 					/>
 					<TextControl
-						label={ __( 'Single method slug (optional)', 'devxpert-pro' ) }
+						label={ __( 'Single method slug (optional)', 'devxpert-mcp' ) }
 						help={ __(
 							'Leave empty to show every enabled method in the category.',
-							'devxpert-pro'
+							'devxpert-mcp',
 						) }
 						value={ slug }
 						onChange={ ( value ) => setAttributes( { slug: value } ) }
@@ -65,12 +65,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'Set a server slug in the block settings — nothing renders until then.',
-							'devxpert-pro'
+							'devxpert-mcp',
 						) }
 					</Notice>
 				) : (
 					<Notice status="info" isDismissible={ false }>
-						{ __( 'MCP Connection Guide', 'devxpert-pro' ) }
+						{ __( 'MCP Connection Guide', 'devxpert-mcp' ) }
 						{ ': ' }
 						<strong>{ server }</strong>
 						{ ' — ' }
@@ -79,7 +79,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<br />
 						{ __(
 							'Rendered on the front end for visitors allowed to reach this server, showing only the methods enabled on its Embeds tab.',
-							'devxpert-pro'
+							'devxpert-mcp',
 						) }
 					</Notice>
 				) }
