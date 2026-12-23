@@ -40,6 +40,9 @@ body.devxpert-standalone {
 
 	// One violet button per view: the rest are ink on white.
 	.components-button.is-secondary:not(.is-destructive, :disabled, [aria-disabled="true"]) {
+		// Newer @wordpress/components also draw a 1px accent border here;
+		// clear it so the inset line is the only outline.
+		border-color: transparent;
 		box-shadow: inset 0 0 0 1px devxpert-token('control');
 		color: devxpert-token('ink');
 
@@ -302,14 +305,38 @@ body.devxpert-standalone {
 // Home. Not cards: a sentence, one action, then ruled sections.
 .devxpert-home {
 
+	// The page's one statement: large, ink, led by a status dot.
 	&__status {
-		margin: 6px 0 0;
-		color: devxpert-token('ink-soft');
-		font-size: 16px;
+		display: flex;
+		gap: 12px;
+		align-items: baseline;
+		max-width: 40ch;
+		margin: 10px 0 0;
+		color: devxpert-token('ink');
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 1.35;
+
+		&::before {
+			content: "";
+			flex: none;
+			width: 10px;
+			height: 10px;
+			border-radius: 50%;
+			background: devxpert-token('muted');
+			transform: translateY(-2px);
+		}
+
+		&.is-on::before {
+			background: devxpert-token('success-text');
+		}
 	}
 
+	// The next step hangs off a violet rule on the left, not a box.
 	&__next {
 		margin: 28px 0 0;
+		padding: 2px 0 2px 18px;
+		border-left: 3px solid devxpert-token('brand');
 
 		h2 {
 			margin: 0;
@@ -375,10 +402,35 @@ body.devxpert-standalone {
 		gap: 4px 24px;
 		align-items: center;
 
+		// Status as a dot and a word.
+		.devxpert-status-badge::before {
+			content: "";
+			display: inline-block;
+			width: 7px;
+			height: 7px;
+			margin: 0 6px 1px 4px;
+			border-radius: 50%;
+			background: currentcolor;
+		}
+
+		// The address reads as an address: small monospace, muted.
 		.devxpert-overview__url input {
 			padding-left: 0;
 			border-color: transparent;
 			background: transparent;
+			color: devxpert-token('ink-soft');
+			font-family: Menlo, Consolas, Monaco, monospace;
+			font-size: 12.5px;
+		}
+
+		// A small text button, not a large boxed one.
+		.copy-to-clipboard {
+			align-self: center;
+			min-height: 28px;
+			padding: 0 10px;
+			border-color: devxpert-token('border');
+			font-size: 12.5px;
+			line-height: 26px;
 		}
 	}
 

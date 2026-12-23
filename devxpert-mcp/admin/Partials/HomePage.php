@@ -164,7 +164,12 @@ final class HomePage {
 				number_format_i18n( $clients )
 			);
 		}
-		echo '<p class="devxpert-home__status">' . esc_html( $text ) . '</p>';
+		// The modifier colours the status dot: green when a server answers.
+		printf(
+			'<p class="devxpert-home__status %1$s">%2$s</p>',
+			esc_attr( 0 === $enabled ? 'is-off' : 'is-on' ),
+			esc_html( $text )
+		);
 	}
 
 	/**

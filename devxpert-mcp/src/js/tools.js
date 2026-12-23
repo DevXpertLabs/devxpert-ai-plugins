@@ -213,7 +213,10 @@ function AbilityRow( { ability, side, onAction, actionLabel, busy } ) {
 			ability.description
 				? createElement(
 					'div',
-					{ className: 'devxpert-mcp-tools-row__desc' },
+					{
+						className: 'devxpert-mcp-tools-row__desc',
+						title: ability.description,
+					},
 					ability.description,
 				)
 				: null,
@@ -815,7 +818,7 @@ function ToolsApp( { serverId } ) {
 					'p',
 					{ className: 'devxpert-mcp-tools-type__help' },
 					__(
-						'Sets which tools this server offers, and what “Reset to Type Defaults” restores.',
+						'Sets which tools this server offers, and what “Reset to type defaults” restores.',
 						'devxpert-mcp',
 					),
 				),
@@ -878,7 +881,7 @@ function ToolsApp( { serverId } ) {
 						disabled: saving || added.size === poolAbilities.length,
 						onClick: () => setPendingBulk( 'all' ),
 					},
-					__( 'Enable All', 'devxpert-mcp' ),
+					__( 'Enable all', 'devxpert-mcp' ),
 				),
 				createElement(
 					Button,
@@ -889,7 +892,7 @@ function ToolsApp( { serverId } ) {
 						disabled: saving || added.size === 0,
 						onClick: () => setPendingBulk( 'none' ),
 					},
-					__( 'Disable All', 'devxpert-mcp' ),
+					__( 'Disable all', 'devxpert-mcp' ),
 				),
 				createElement(
 					Button,
@@ -903,7 +906,7 @@ function ToolsApp( { serverId } ) {
 						disabled: saving,
 						onClick: openResetDialog,
 					},
-					__( 'Reset to Type Defaults', 'devxpert-mcp' ),
+					__( 'Reset to type defaults', 'devxpert-mcp' ),
 				),
 			),
 		),
@@ -1016,7 +1019,7 @@ function ToolsApp( { serverId } ) {
 								ability: a,
 								side: 'available',
 								onAction: addAbility,
-								actionLabel: __( '+ Add', 'devxpert-mcp' ),
+								actionLabel: __( 'Add', 'devxpert-mcp' ),
 								busy: saving,
 							} ),
 						),
