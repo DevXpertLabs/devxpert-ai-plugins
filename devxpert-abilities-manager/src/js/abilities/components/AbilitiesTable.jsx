@@ -1,15 +1,11 @@
 /**
- * Abilities table — classic WP-admin markup.
+ * Abilities table.
  *
- * Extracted verbatim from AbilitiesList.jsx in Feature 102 (task T013). The JSX below is
- * byte-identical to what lived inline; only its surroundings changed. That is deliberate — the
- * extraction is required to be a pixel no-op, and re-indenting or re-shaping the markup would
- * forfeit the strongest evidence available for that.
+ * One "Ability" column carries the name, slug and provider; status, source and visibility are words,
+ * not pills. The column is sorted by slug, through a real button so the keyboard can reach it.
  *
  * `dispatch` is passed through whole rather than decomposed into onEdit/onDelete/onClearOverrides
- * callbacks, for the same reason: the row actions call dispatch.* inline, and keeping them inline
- * keeps the markup identical. Decomposing it is a reasonable follow-up once the visual gate in T016
- * can actually be trusted (see issue #183).
+ * callbacks: the row actions call dispatch.* inline.
  *
  * @since 0.2.0
  */
@@ -17,8 +13,7 @@ import { __ } from '@wordpress/i18n';
 import {
 	SourceBadge,
 	ToolsetCell,
-	SlugCell,
-	LabelCell,
+	AbilityCell,
 	CategoryCell,
 	StatusCell,
 	TypeCell,
@@ -63,8 +58,7 @@ export default function AbilitiesTable({
 		<table className="wptable">
 			<colgroup>
 				<col style={{ width: '32px' }} />
-				<col className="col-slug" />
-				{!!visibleColumns.label && <col className="col-lbl" />}
+				<col className="col-ability" />
 				{!!visibleColumns.category && <col className="col-cat" />}
 				{!!visibleColumns.toolset && <col className="col-tls" />}
 				{!!visibleColumns.source && <col className="col-src" />}
@@ -90,15 +84,19 @@ export default function AbilitiesTable({
 					</th>
 					<th
 						className="sorted"
-						style={{ cursor: 'pointer' }}
-						onClick={toggleSort}
+						aria-sort={'asc' === sortDir ? 'ascending' : 'descending'}
 					>
-						{__('Slug', 'devxpert-abilities-manager')}{' '}
-						{'asc' === sortDir ? '↑' : '↓'}
+						<button
+							type="button"
+							className="sort-button"
+							onClick={toggleSort}
+						>
+							{__('Ability', 'devxpert-abilities-manager')}
+							<span aria-hidden="true">
+								{'asc' === sortDir ? ' ↑' : ' ↓'}
+							</span>
+						</button>
 					</th>
-					{!!visibleColumns.label && (
-						<th>{__('Label', 'devxpert-abilities-manager')}</th>
-					)}
 					{!!visibleColumns.category && (
 						<th>{__('Category', 'devxpert-abilities-manager')}</th>
 					)}
@@ -182,13 +180,11 @@ export default function AbilitiesTable({
 								/>
 							</td>
 							<td>
-								<SlugCell item={item} />
+								<AbilityCell
+									item={item}
+									showLabel={!!visibleColumns.label}
+								/>
 							</td>
-							{!!visibleColumns.label && (
-								<td>
-									<LabelCell item={item} />
-								</td>
-							)}
 							{!!visibleColumns.category && (
 								<td>
 									<CategoryCell item={item} />

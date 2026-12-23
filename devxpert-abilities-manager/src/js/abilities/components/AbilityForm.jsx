@@ -620,7 +620,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 	// ---------------------------------------------------------------------------
 	const breadcrumbSlug =
 		savedAbility?.ability_slug ||
-		__('Add New', 'devxpert-abilities-manager');
+		__('Add new', 'devxpert-abilities-manager');
 	const isCreate = 'create' === mode;
 	const isEdit = 'edit' === mode;
 	// isNonDb: ability is from plugin/theme/core (non-db source).
@@ -662,7 +662,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 					className="button-link"
 					onClick={() => dispatch.setView('list')}
 				>
-					{__('All Abilities', 'devxpert-abilities-manager')}
+					{__('All abilities', 'devxpert-abilities-manager')}
 				</button>
 				<span className="bc-sep">›</span>
 				<span className="bc-slug">{breadcrumbSlug}</span>
@@ -675,7 +675,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 						{isCreate &&
 							__('Add New Ability', 'devxpert-abilities-manager')}
 						{(isEdit || isNonDb) &&
-							__('Edit Ability', 'devxpert-abilities-manager')}
+							__('Edit ability', 'devxpert-abilities-manager')}
 						{(isEdit || isNonDb) && savedAbility && (
 							<span className="h1-meta">
 								<SourceBadge
@@ -1118,7 +1118,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 									<div className="sect-title">
 										<span className="sect-num">2</span>
 										{__(
-											'Site Permission',
+											'Site permission',
 											'devxpert-abilities-manager'
 										)}
 									</div>
@@ -1132,7 +1132,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 								<div className="fr">
 									<label className="fl">
 										{__(
-											'Site Access',
+											'Site access',
 											'devxpert-abilities-manager'
 										)}
 									</label>
@@ -1337,7 +1337,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 									<span className="sect-num">4</span>
 									{isNonDb
 										? __(
-												'Annotation Overrides',
+												'Annotation overrides',
 												'devxpert-abilities-manager'
 											)
 										: __(
@@ -1525,7 +1525,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 								<div className="sect-title">
 									<span className="sect-num">5</span>
 									{__(
-										'User Access',
+										'User access',
 										'devxpert-abilities-manager'
 									)}
 								</div>
@@ -1722,7 +1722,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 											<div className="fr">
 												<label className="fl">
 													{__(
-														'Input Schema',
+														'Input schema',
 														'devxpert-abilities-manager'
 													)}
 												</label>
@@ -1748,7 +1748,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 											<div className="fr">
 												<label className="fl">
 													{__(
-														'Output Schema',
+														'Output schema',
 														'devxpert-abilities-manager'
 													)}
 												</label>
@@ -1780,7 +1780,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 													className="fl"
 												>
 													{__(
-														'Input Schema',
+														'Input schema',
 														'devxpert-abilities-manager'
 													)}
 												</label>
@@ -1813,7 +1813,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 													className="fl"
 												>
 													{__(
-														'Output Schema',
+														'Output schema',
 														'devxpert-abilities-manager'
 													)}
 												</label>
@@ -2202,7 +2202,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 							<div className="sbhdr">
 								<span className="sbhdr-ic">⊙</span>
 								{__(
-									'Active Overrides',
+									'Active overrides',
 									'devxpert-abilities-manager'
 								)}
 							</div>
@@ -2264,7 +2264,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 					<div className="sbox">
 						<div className="sbhdr">
 							<span className="sbhdr-ic">✓</span>
-							{__('On Save', 'devxpert-abilities-manager')}
+							{__('On save', 'devxpert-abilities-manager')}
 						</div>
 						<div className="sbbody">
 							<ul className="hlist">

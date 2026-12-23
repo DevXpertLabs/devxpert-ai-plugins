@@ -25,3 +25,11 @@ $soft:    #8c8f94;
 $green:   #00a32a;
 $red:     #d63638;
 $warn:    #dba617;
+
+// Devxpert ink and status words. The accent follows the Devxpert brand where the
+// Devxpert MCP screens define it, and the WordPress admin colour scheme elsewhere.
+$ink:          #0b0c0f;
+$on-text:      #00661a;
+$blocked-text: #b32d2e;
+$accent:       var(--devxpert-mcp-brand, var(--wp-admin-theme-color));
+

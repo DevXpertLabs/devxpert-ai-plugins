@@ -1,9 +1,9 @@
 /**
  * Abilities table cell renderers.
  *
- * Extracted verbatim from AbilitiesList.jsx in Feature 102 (task T015) so the table can be
- * split out of a 1128-line component without the renderers travelling with it. No rendering
- * behaviour changed in the move — this file must remain a pixel no-op against the original.
+ * Status, source and visibility are shown as words (green, grey or red text), and identifiers as
+ * plain code text, never as filled pills. The ability's name and slug share one cell: the name is
+ * what people scan for, the slug is what they copy.
  *
  * SourceBadge is re-exported here so consumers have a single import site for cells.
  *
@@ -14,6 +14,30 @@ import { __ } from '@wordpress/i18n';
 export { default as SourceBadge } from './SourceBadge';
 
 const SLUG_PREFIX = 'devxpert/';
+
+/**
+ * The ability's name, with its slug and provider underneath.
+ *
+ * @param {Object}  props           Component props.
+ * @param {Object}  props.item      Ability row.
+ * @param {boolean} props.showLabel Whether the "Label" column preference is on.
+ * @return {JSX.Element} Cell content.
+ */
+export function AbilityCell({ item, showLabel = true }) {
+	return (
+		<div className="ability-cell">
+			{showLabel && (
+				<span className="ability-cell__name">{item.label || '—'}</span>
+			)}
+			<SlugCell item={item} />
+			{showLabel && item.provider && (
+				<span className="ability-cell__by">
+					{__('by', 'devxpert-abilities-manager')} {item.provider}
+				</span>
+			)}
+		</div>
+	);
+}
 
 export function SlugCell({ item }) {
 	const slug = item.ability_slug || '';
@@ -28,70 +52,53 @@ export function SlugCell({ item }) {
 	);
 }
 
-export function LabelCell({ item }) {
-	return (
-		<>
-			<div style={{ fontSize: '13px', fontWeight: 600 }}>
-				{item.label || '—'}
-			</div>
-			{item.provider && (
-				<div className="lbl-by">
-					{__('by', 'devxpert-abilities-manager')} {item.provider}
-				</div>
-			)}
-		</>
-	);
-}
-
 export function CategoryCell({ item }) {
 	if (!item.category) {
 		return <span>—</span>;
 	}
-	return <span className="cpill">{item.category}</span>;
+	return <code className="cell-code">{item.category}</code>;
 }
 
 export function StatusCell({ item }) {
 	const isCustom = 'db' === (item.source || 'db');
 	if (isCustom) {
 		return 'publish' === item.status ? (
-			<div className="sta sta-on">
-				<div className="sta-dot" />
+			<span className="state state--on">
 				{__('Enabled', 'devxpert-abilities-manager')}
-			</div>
+			</span>
 		) : (
-			<div className="sta sta-off">
-				<div className="sta-dot" />
+			<span className="state state--off">
 				{__('Disabled', 'devxpert-abilities-manager')}
-			</div>
+			</span>
 		);
 	}
 	const sa = item.site_allowed;
 	if (true === sa || 1 === sa) {
 		return (
-			<span className="ibadge ib-a">
+			<span className="state state--on">
 				{__('Allowed', 'devxpert-abilities-manager')}
 			</span>
 		);
 	}
 	if (false === sa || 0 === sa) {
 		return (
-			<span className="ibadge ib-b">
+			<span className="state state--blocked">
 				{__('Blocked', 'devxpert-abilities-manager')}
 			</span>
 		);
 	}
 	return (
-		<span className="ibadge ib-d">
+		<span className="state state--default">
 			{__('Default', 'devxpert-abilities-manager')}
 		</span>
 	);
 }
 
 const TYPE_MAP = {
-	noop: { cls: 'tb-n', label: 'noop' },
-	filter_hook: { cls: 'tb-f', label: 'filter_hook' },
-	wp_remote_post: { cls: 'tb-r', label: 'wp_remote_post' },
-	php_code: { cls: 'tb-p', label: 'php_code' },
+	noop: { label: 'noop' },
+	filter_hook: { label: 'filter_hook' },
+	wp_remote_post: { label: 'wp_remote_post' },
+	php_code: { label: 'php_code' },
 };
 
 export function TypeCell({ item }) {
@@ -99,8 +106,8 @@ export function TypeCell({ item }) {
 	if (!type) {
 		return <span>—</span>;
 	}
-	const { cls, label } = TYPE_MAP[type] || TYPE_MAP.noop;
-	return <span className={`tbadge ${cls}`}>{label}</span>;
+	const { label } = TYPE_MAP[type] || TYPE_MAP.noop;
+	return <code className="cell-code">{label}</code>;
 }
 
 export function ToolsetCell({ item }) {
@@ -110,17 +117,17 @@ export function ToolsetCell({ item }) {
 		return <span>—</span>;
 	}
 
-	return <span className="tspill">toolset/{group}</span>;
+	return <code className="cell-code">toolset/{group}</code>;
 }
 
 export function McpCell({ item }) {
 	return item.show_in_mcp ? (
-		<span className="mcp-y">
-			{__('✓ Yes', 'devxpert-abilities-manager')}
+		<span className="state state--on">
+			{__('Yes', 'devxpert-abilities-manager')}
 		</span>
 	) : (
-		<span className="mcp-n">
-			{__('○ No', 'devxpert-abilities-manager')}
+		<span className="state state--off">
+			{__('No', 'devxpert-abilities-manager')}
 		</span>
 	);
 }
@@ -130,19 +137,23 @@ export function DescriptionCell({ item }) {
 	if (!desc) {
 		return <span>—</span>;
 	}
-	const short = desc.length > 80 ? desc.slice(0, 80) + '…' : desc;
-	return <span title={desc}>{short}</span>;
+	// Two lines at most, clipped by CSS (`.ability-desc`); the full text stays in the tooltip.
+	return (
+		<span className="ability-desc" title={desc}>
+			{desc}
+		</span>
+	);
 }
 
 export function ShowInRestCell({ item }) {
 	const val = item.show_in_rest ?? item._registry?.show_in_rest ?? false;
 	return val ? (
-		<span className="mcp-y">
-			{__('✓ Yes', 'devxpert-abilities-manager')}
+		<span className="state state--on">
+			{__('Yes', 'devxpert-abilities-manager')}
 		</span>
 	) : (
-		<span className="mcp-n">
-			{__('○ No', 'devxpert-abilities-manager')}
+		<span className="state state--off">
+			{__('No', 'devxpert-abilities-manager')}
 		</span>
 	);
 }

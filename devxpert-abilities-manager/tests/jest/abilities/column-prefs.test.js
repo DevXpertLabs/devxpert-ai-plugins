@@ -23,10 +23,17 @@ beforeEach(() => {
 // No saved preferences
 // ---------------------------------------------------------------------------
 
-test('returns all columns visible when localStorage is empty', () => {
+test('returns the defaults when localStorage is empty', () => {
 	const prefs = loadColumnPrefs();
 	expect(prefs).toEqual(COLUMN_DEFAULTS);
-	Object.values(prefs).forEach((v) => expect(v).toBe(true));
+	// Category, toolset and type start hidden: the toolset list beside the
+	// table already groups the rows. Everything else starts visible.
+	expect(prefs.category).toBe(false);
+	expect(prefs.toolset).toBe(false);
+	expect(prefs.type).toBe(false);
+	['label', 'source', 'status', 'description', 'show_in_rest', 'mcp'].forEach(
+		(key) => expect(prefs[key]).toBe(true)
+	);
 });
 
 // ---------------------------------------------------------------------------
@@ -38,7 +45,7 @@ test('merges saved hidden columns over defaults', () => {
 	const prefs = loadColumnPrefs();
 	expect(prefs.label).toBe(false);
 	expect(prefs.mcp).toBe(false);
-	expect(prefs.category).toBe(true);
+	expect(prefs.category).toBe(false); // default, not saved
 	expect(prefs.source).toBe(true);
 });
 
