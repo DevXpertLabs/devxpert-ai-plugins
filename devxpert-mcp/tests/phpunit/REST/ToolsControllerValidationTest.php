@@ -30,6 +30,8 @@ use Devxpert_MCP\Includes\Database\MCPServer\DefaultServerSeeder;
 use Devxpert_MCP\Includes\Database\MCPServer\ServerTypes;
 use Devxpert_MCP\Includes\Database\MCPServer\Table as MCPServerTable;
 use Devxpert_MCP\Includes\Database\MCPServer\ToolPolicy;
+use Devxpert_MCP\Includes\Database\MCPServerTool\Query as MCPServerToolQuery;
+use Devxpert_MCP\Includes\Database\MCPServerTool\Table as MCPServerToolTable;
 use Devxpert_MCP\Includes\REST\ToolsController;
 use WP_REST_Request;
 use WP_UnitTestCase;
@@ -49,6 +51,7 @@ class ToolsControllerValidationTest extends WP_UnitTestCase {
 		parent::set_up();
 
 		MCPServerTable::instance()->maybe_upgrade();
+		MCPServerToolTable::instance()->maybe_upgrade();
 		DefaultServerSeeder::seed();
 
 		$this->admin_id  = self::factory()->user->create( array( 'role' => 'administrator' ) );
@@ -159,6 +162,38 @@ class ToolsControllerValidationTest extends WP_UnitTestCase {
 		$res = rest_do_request( $req );
 
 		$this->assertSame( 401, $res->get_status() );
+	}
+
+	// --------------------------------------------- saved tool slugs ----
+
+	public function test_a_saved_but_unregistered_tool_can_be_kept(): void {
+		// The bug: one saved tool whose plugin is inactive made every Add and
+		// Remove on the Tools tab answer 400, because the tab sends the whole
+		// list and the saved slug is not registered.
+		wp_set_current_user( $this->admin_id );
+		$saved = 'toolset/not-active-here';
+		MCPServerToolQuery::instance()->replace_set( $this->server_id, array( $saved ) );
+
+		$req = new WP_REST_Request( 'POST', self::ROUTE . $this->server_id . '/tools' );
+		$req->set_param( 'tools', array_merge( ToolPolicy::PROTOCOL_TOOLS, array( $saved ) ) );
+		$res = rest_do_request( $req );
+
+		$this->assertSame( 200, $res->get_status(), 'Keeping a tool the server already has must not be refused.' );
+		$this->assertContains( $saved, MCPServerToolQuery::instance()->get_added_slugs( $this->server_id ) );
+	}
+
+	public function test_a_new_unregistered_tool_is_still_rejected(): void {
+		// The exemption covers saved slugs only, not any slug.
+		wp_set_current_user( $this->admin_id );
+		MCPServerToolQuery::instance()->replace_set( $this->server_id, array( 'toolset/not-active-here' ) );
+
+		$req = new WP_REST_Request( 'POST', self::ROUTE . $this->server_id . '/tools' );
+		$req->set_param( 'tools', array_merge( ToolPolicy::PROTOCOL_TOOLS, array( 'toolset/never-saved' ) ) );
+		$res = rest_do_request( $req );
+
+		$this->assertSame( 400, $res->get_status() );
+		$this->assertSame( 'devxpert_mcp_invalid_tool_slug', $this->code( $res ) );
+		$this->assertNotContains( 'toolset/never-saved', MCPServerToolQuery::instance()->get_added_slugs( $this->server_id ) );
 	}
 
 	// ---------------------------------------------------------- helpers ----

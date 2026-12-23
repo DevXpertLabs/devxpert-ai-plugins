@@ -450,3 +450,17 @@ joined rows, switches, scoped by the new `devxpert-app--<section>` class from Ap
 (12, from the new screens; 13–16 removed) with matching captions.
 Learned: `.devxpert-app__content` has overflow-x: auto, so position: sticky inside it never sticks vertically.
 Follow-up: the per-server Abilities tab still shows separate slug/label columns and pills.
+
+## 2026-12-23 — F110 Home and a server's Capabilities tab get the new look
+
+Home: the status sentence is the page's statement (22px, ink, green or grey dot), the next step hangs off a violet
+left rule, server rows show status as a dot and a word, addresses in small mono, and a compact Copy URL button.
+Capabilities > Abilities: one "Ability" column (name, slug under it); label, type and category start hidden (filters
+still work); plain headers, no outer frame, two-line descriptions. Capabilities > Tools: panes are ruled lists, not
+boxes; "tool" is a plain word; slugs are plain mono; descriptions three lines with a tooltip. Labels sentence case.
+App-wide: WordPress 7.2 components draw secondary buttons with an accent *border*; the app's ink-outline rule only
+set box-shadow, so they showed violet. The rule now clears the border.
+Bug fixed: Tools POST refused any list holding a saved tool whose plugin is inactive, so one such tool blocked every
+Add and Remove (400 `devxpert_mcp_invalid_tool_slug`). Saved slugs are now accepted; new unknown slugs still fail.
+Learned: run a single WP test file with `--bootstrap tests/bootstrap-wp.php --testsuite remaining --filter X` and a
+`T_DB`; without the bootstrap PHPUnit says "WP_UnitTestCase not found".

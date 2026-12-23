@@ -73,7 +73,7 @@ final class ToolsTab extends AbstractServerTab {
 		$enabled = ! empty( $server['is_enabled'] );
 
 		echo '<div class="mcp-tab-panel">';
-		printf( '<h2>%s</h2>', esc_html__( 'MCP Tools', 'devxpert-mcp' ) );
+		printf( '<h2>%s</h2>', esc_html__( 'MCP tools', 'devxpert-mcp' ) );
 
 		if ( ! $enabled ) {
 			printf(

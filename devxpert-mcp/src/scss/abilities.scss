@@ -127,20 +127,26 @@
 	// Toggle track — flip to the WordPress accent when checked.
 	// ------------------------------------------------------------------------
 
-	// Kind and category are labels, not states, so both stay neutral.
-	.devxpert-mcp-abilities-tag {
-		display: inline-block;
-		max-width: 100%;
-		padding: 1px 8px;
-		overflow: hidden;
-		border: 1px solid devxpert-token('border');
-		border-radius: 2px;
-		background: devxpert-token('surface');
+	// Name on top, slug under it: one cell instead of two columns.
+	.devxpert-mcp-ability-cell {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.devxpert-mcp-ability-cell__name {
+		color: devxpert-token('ink');
+		font-weight: 600;
+	}
+
+	// Kind and category are plain words, not tags: no box, no fill.
+	code.devxpert-mcp-ability-cell__slug,
+	.devxpert-mcp-abilities-word {
+		padding: 0;
+		border: 0;
+		background: none;
 		color: devxpert-token('muted');
 		font-size: 12px;
-		line-height: 1.6;
-		text-overflow: ellipsis;
-		vertical-align: middle;
 	}
 
 	.components-form-toggle.is-checked .components-form-toggle__track {
@@ -219,15 +225,28 @@
 	// column borders.
 	// ------------------------------------------------------------------------
 
+	// No outer frame: an ink rule under the headers, hairlines between rows.
 	table {
 		border-collapse: collapse;
-		border: 1px solid $acmcp-border;
 		width: 100%;
 
 		thead th {
-			border-bottom: 1px solid $acmcp-border;
+			border-bottom: 1px solid devxpert-token('ink');
 			background: transparent;
+			color: devxpert-token('muted');
+			font-size: 12px;
+			font-weight: 400;
+			text-align: left;
+
+			// Sortable headers are buttons: plain text, not violet links.
+			.components-button {
+				justify-content: flex-start;
+				color: inherit;
+				font-size: inherit;
+				font-weight: inherit;
+			}
 		}
+
 
 		// Nudge the thead first-row and every tbody row with a small
 		// padding-left so content doesn't sit flush against the left
@@ -238,7 +257,10 @@
 		}
 
 		tbody td {
+			padding-top: 12px;
+			padding-bottom: 12px;
 			border-bottom: 1px solid devxpert-token('hairline');
+			vertical-align: top;
 		}
 
 		tbody tr:last-child td {
@@ -255,22 +277,18 @@
 			display: none;
 		}
 
-		// Description column width backstop. nth-child counts columns from
-		// the left in their built-in order (checkbox, slug, label, type,
-		// category, description, is_exposed, [hidden actions]).
-		th:nth-child(6),
-		td:nth-child(6) {
-			width: 36%;
-			max-width: 36%;
-			overflow-wrap: anywhere;
-		}
-
+		// Two lines at most; the whole text is in the tooltip. Capped by
+		// its own width, not by column position, because columns can be
+		// shown and hidden.
 		.devxpert-mcp-abilities-desc {
 			display: -webkit-box;
+			max-width: 72ch;
 			overflow: hidden;
+			color: devxpert-token('muted');
+			overflow-wrap: anywhere;
 			-webkit-box-orient: vertical;
-			-webkit-line-clamp: 3;
-			line-clamp: 3;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
 		}
 	}
 

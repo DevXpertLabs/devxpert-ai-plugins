@@ -64,25 +64,23 @@
 .devxpert-mcp-tools-panes {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-	gap: 20px;
+	gap: 20px 40px;
 	align-items: start;
-	margin-top: 22px;
+	margin-top: 28px;
 }
 
 .devxpert-mcp-tools-pane {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
-	border: 1px solid $acmcp-border;
-	border-radius: 4px;
-	background: $acmcp-inner-bg;
+	// Not a box: each pane sits under the heavy ink rule, like every section.
+	border-top: 2px solid devxpert-token('ink');
 
 	&__head {
 		display: flex;
 		align-items: baseline;
 		gap: 8px;
-		padding: 13px 16px;
-		border-bottom: 1px solid $acmcp-border;
+		padding: 12px 0 10px;
 	}
 
 	&__title {
@@ -99,7 +97,7 @@
 	}
 
 	&__search {
-		padding: 12px 14px;
+		padding: 0 0 12px;
 		border-bottom: 1px solid devxpert-token('border');
 	}
 
@@ -135,7 +133,7 @@
 	display: flex;
 	align-items: flex-start;
 	gap: 12px;
-	padding: 13px 16px;
+	padding: 14px 0;
 	border-bottom: 1px solid devxpert-token('hairline');
 
 	&:last-child {
@@ -168,38 +166,44 @@
 		font-weight: 600;
 	}
 
+	// Plain mono text, no grey chip.
 	&__slug {
 		display: inline-block;
-		margin-top: 5px;
+		margin-top: 2px;
+		padding: 0;
+		background: none;
 		color: $acmcp-text-tertiary;
-		font-size: 13px;
+		font-size: 12px;
 		word-break: break-all;
 	}
 
+	// Three lines at most, so a long description does not make the list a
+	// wall of text.
 	&__desc {
-		margin-top: 7px;
+		display: -webkit-box;
+		margin-top: 6px;
+		overflow: hidden;
 		color: $acmcp-text-tertiary;
 		font-size: 13px;
 		line-height: 1.55;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
 	}
 }
 
 // Tool, Prompt, Resource and Built-in are kinds, not states. The word tells
 // them apart; four hues only added colours that had to be learned.
 .devxpert-mcp-tools-type-badge {
-	display: inline-block;
-	padding: 1px 8px;
-	border: 1px solid devxpert-token('border');
-	border-radius: 2px;
-	background: devxpert-token('surface');
+	// A plain word after the name, no box.
+	display: inline;
 	color: devxpert-token('muted');
 	font-size: 12px;
-	font-weight: 500;
+	font-weight: 400;
 
 	&--builtin {
-		border-color: devxpert-token('control');
-		background: none;
 		color: devxpert-token('ink');
+		font-weight: 600;
 	}
 }
 

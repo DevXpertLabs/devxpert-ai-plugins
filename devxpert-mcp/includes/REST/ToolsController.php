@@ -372,9 +372,17 @@ final class ToolsController {
 			// vocabulary a registered server type declares for itself, which is
 			// the same list the seeder writes at INSERT; an arbitrary slug is
 			// still rejected.
+			//
+			// Tools this server already holds are kept for the same reason.
+			// The Tools tab sends the whole list on every change, so one saved
+			// tool whose plugin is inactive (the tab says it "starts working as
+			// soon as the plugin is active") made every Add and Remove fail.
+			// Keeping a saved slug adds nothing new; a new unknown slug is
+			// still rejected.
 			$canonical = array_merge(
 				ToolPolicy::PROTOCOL_TOOLS,
-				ServerTypes::declared_tools( $effective_type )
+				ServerTypes::declared_tools( $effective_type ),
+				ToolPolicy::compose_for_row( $server_row )
 			);
 
 			$invalid_slugs = array();

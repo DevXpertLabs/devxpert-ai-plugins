@@ -298,14 +298,10 @@ const DEFAULT_TOOL_SLUGS = [
 			// `view.fields` lists the ids of columns visible in the table.
 			// DataViews v6+ requires this — without it, only actions render.
 			// Built-in ids match the useMemo `builtinFields` below.
-			fields: [
-				'slug',
-				'label',
-				'type',
-				'category',
-				'description',
-				'is_exposed',
-			],
+			// Label shows under the name in the Ability column, and the type and
+			// category filters above the table work without their columns, so
+			// those three start hidden (the gear menu brings them back).
+			fields: [ 'slug', 'description', 'is_exposed' ],
 			sort: { field: 'slug', direction: 'asc' },
 			perPage: 50,
 			page: 1,
@@ -502,10 +498,26 @@ const DEFAULT_TOOL_SLUGS = [
 			() => [
 				{
 					id: 'slug',
-					label: __( 'Ability Name', 'devxpert-mcp' ),
+					label: __( 'Ability', 'devxpert-mcp' ),
 					enableGlobalSearch: true,
+					// Name first, slug under it in small mono text.
 					render: ( { item } ) =>
-						createElement( 'code', null, item.slug ),
+						createElement(
+							'span',
+							{ className: 'devxpert-mcp-ability-cell' },
+							item.label
+								? createElement(
+									'span',
+									{ className: 'devxpert-mcp-ability-cell__name' },
+									item.label,
+								)
+								: null,
+							createElement(
+								'code',
+								{ className: 'devxpert-mcp-ability-cell__slug' },
+								item.slug,
+							),
+						),
 				},
 				{
 					id: 'label',
@@ -539,7 +551,7 @@ const DEFAULT_TOOL_SLUGS = [
 							value.charAt( 0 ).toUpperCase() + value.slice( 1 );
 						return createElement(
 							'span',
-							{ className: 'devxpert-mcp-abilities-tag' },
+							{ className: 'devxpert-mcp-abilities-word' },
 							label,
 						);
 					},
@@ -552,8 +564,8 @@ const DEFAULT_TOOL_SLUGS = [
 					render: ( { item } ) =>
 						item.category
 							? createElement(
-								'span',
-								{ className: 'devxpert-mcp-abilities-tag' },
+								'code',
+								{ className: 'devxpert-mcp-abilities-word' },
 								item.category,
 							)
 							: null,
@@ -922,7 +934,7 @@ const DEFAULT_TOOL_SLUGS = [
 							onClick: () =>
 								setConfirmModal( { policy: 'expose' } ),
 						},
-						__( 'Enable All', 'devxpert-mcp' ),
+						__( 'Enable all', 'devxpert-mcp' ),
 					),
 					createElement(
 						Button,
@@ -933,7 +945,7 @@ const DEFAULT_TOOL_SLUGS = [
 							onClick: () =>
 								setConfirmModal( { policy: 'hide' } ),
 						},
-						__( 'Disable All', 'devxpert-mcp' ),
+						__( 'Disable all', 'devxpert-mcp' ),
 					),
 					createElement(
 						Button,
@@ -944,7 +956,7 @@ const DEFAULT_TOOL_SLUGS = [
 							onClick: () =>
 								setConfirmModal( { policy: 'per-ability' } ),
 						},
-						__( 'Reset to Ability Defaults', 'devxpert-mcp' ),
+						__( 'Reset to defaults', 'devxpert-mcp' ),
 					),
 				),
 			),

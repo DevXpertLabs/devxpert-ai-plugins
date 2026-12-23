@@ -78,7 +78,7 @@ final class AbilitiesTab extends AbstractServerTab {
 		$enabled = ! empty( $server['is_enabled'] );
 
 		echo '<div class="mcp-tab-panel">';
-		printf( '<h2>%s</h2>', esc_html__( 'WordPress Abilities', 'devxpert-mcp' ) );
+		printf( '<h2>%s</h2>', esc_html__( 'WordPress abilities', 'devxpert-mcp' ) );
 
 		if ( ! $enabled ) {
 			printf(
