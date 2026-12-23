@@ -438,3 +438,15 @@ Learned: never glue `?a=b` onto `rest_url()` in JS (plain permalinks give `?rest
 apiFetch `path`. Never hard-code `/wp-json/`. Plugin Check reports a multi-line `$wpdb` call on its first line,
 so a `phpcs:ignore` inside the call does not count. `git archive` drops `export-ignore` files the build needs;
 build the release from a copy of the working tree.
+
+## 2026-12-23 — F109 Abilities and Settings get their own look
+
+The owner was told the screens look like AcrossAI's. The Abilities table and Settings forms were still the original
+layout (the old store screenshots even showed `acrossai-abilities-manager/…` slugs). Abilities Manager: toolsets in
+a list beside the table, one "Ability" column (name, slug, provider), statuses as words not pills, category, toolset
+and type hidden by default (column prefs key now `_v2`), search on its own row, sort header is a button, row actions
+without pipes; edit view without boxes or spaced capitals. Settings (this plugin): sections under the ink rule,
+joined rows, switches, scoped by the new `devxpert-app--<section>` class from AppShell. Store screenshots retaken
+(12, from the new screens; 13–16 removed) with matching captions.
+Learned: `.devxpert-app__content` has overflow-x: auto, so position: sticky inside it never sticks vertically.
+Follow-up: the per-server Abilities tab still shows separate slug/label columns and pills.
