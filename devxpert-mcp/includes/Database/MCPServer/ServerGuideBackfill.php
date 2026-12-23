@@ -2,6 +2,22 @@
 /**
  * One-shot backfill of `mcp-adapter/server-guide` onto MCP Adapter servers.
  *
+ * @package    Devxpert_MCP
+ * @subpackage Includes\Database\MCPServer
+ * @since      0.3.6
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_MCP\Includes\Database\MCPServer;
+
+use Devxpert_MCP\Includes\Abilities\ServerGuide;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * One-shot writer of the server-guide curated row.
+ *
  * The guide is part of the MCP Adapter type's tool set, but it has no `tool_*`
  * column — it can only exist as a curated row. Three kinds of server therefore
  * ended up without it:
@@ -59,22 +75,6 @@
  * removed it on purpose.
  *
  * A11 pure-service exception (stateless, static-only — no singleton, no ctor).
- *
- * @package    Devxpert_MCP
- * @subpackage Includes\Database\MCPServer
- * @since      0.3.6
- */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_MCP\Includes\Database\MCPServer;
-
-use Devxpert_MCP\Includes\Abilities\ServerGuide;
-
-defined( 'ABSPATH' ) || exit;
-
-/**
- * One-shot writer of the server-guide curated row.
  *
  * @since 0.3.6
  */

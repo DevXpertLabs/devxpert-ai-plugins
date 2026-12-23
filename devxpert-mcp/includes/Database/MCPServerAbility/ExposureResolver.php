@@ -2,6 +2,24 @@
 /**
  * Feature 017 (+ F082 extension) — ability exposure resolver.
  *
+ * @package    Devxpert_MCP
+ * @subpackage Includes\Database\MCPServerAbility
+ * @since      0.1.0 (F017)
+ * @since      0.1.0 (F082 — added `resolve_effective()`; renamed the row-only
+ *                    method from `resolve()` to `resolve_row_only()` per SEC-001)
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_MCP\Includes\Database\MCPServerAbility;
+
+use Devxpert_MCP\Includes\Database\MCPServer\Query as MCPServerQuery;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Stateless resolver for ability exposure — row-only and three-tier variants.
+ *
  * Two public entry points, each with a name that broadcasts its semantics:
  *
  *   - `resolve_row_only( $server_id, $ability_slug, $meta ): bool`
@@ -35,24 +53,6 @@
  * `reset_request_cache()` (test alias: `_reset_cache_for_tests()`).
  *
  * A11 pure-service exception (no singleton, no ctor).
- *
- * @package    Devxpert_MCP
- * @subpackage Includes\Database\MCPServerAbility
- * @since      0.1.0 (F017)
- * @since      0.1.0 (F082 — added `resolve_effective()`; renamed the row-only
- *                    method from `resolve()` to `resolve_row_only()` per SEC-001)
- */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_MCP\Includes\Database\MCPServerAbility;
-
-use Devxpert_MCP\Includes\Database\MCPServer\Query as MCPServerQuery;
-
-defined( 'ABSPATH' ) || exit;
-
-/**
- * Stateless resolver for ability exposure — row-only and three-tier variants.
  *
  * @since 0.1.0
  */

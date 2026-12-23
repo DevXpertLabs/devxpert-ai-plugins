@@ -2,6 +2,25 @@
 /**
  * F091 — add declared columns that no migration will ever deliver.
  *
+ * @package    Devxpert_MCP
+ * @subpackage Includes\Database
+ * @since      0.3.7 (F091)
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_MCP\Includes\Database;
+
+use BerlinDB\Database\Kern\Column;
+use BerlinDB\Database\Kern\Schema;
+use BerlinDB\Database\Kern\Table;
+use ReflectionClass;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Declared-versus-live column reconciler. Adds what is missing; reports the rest.
+ *
  * BerlinDB decides whether to migrate by comparing one option against the
  * declared `$version`. Two behaviours in the vendored library combine to strand
  * a table permanently:
@@ -48,25 +67,6 @@
  *
  * A11 pure-service exception (stateless, static-only — no singleton, no ctor).
  * See docs/memory/ARCHITECTURE.md §A11.
- *
- * @package    Devxpert_MCP
- * @subpackage Includes\Database
- * @since      0.3.7 (F091)
- */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_MCP\Includes\Database;
-
-use BerlinDB\Database\Kern\Column;
-use BerlinDB\Database\Kern\Schema;
-use BerlinDB\Database\Kern\Table;
-use ReflectionClass;
-
-defined( 'ABSPATH' ) || exit;
-
-/**
- * Declared-versus-live column reconciler. Adds what is missing; reports the rest.
  *
  * @since 0.3.7 (F091)
  */

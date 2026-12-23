@@ -2,6 +2,22 @@
 /**
  * Calls a managed site, and signs the call on the way out.
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes\Fleet
+ * @since      0.11.0
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Pro\Includes\Fleet;
+
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Calls a managed site, and signs the call on the way out.
+ *
  * ## The signature contract
  *
  * Byte-identical to `Devxpert_MCP\Includes\Fleet\Signature` on the
@@ -39,20 +55,7 @@
  * `toolset-database` is, and must not acquire one: that ignorance is why
  * Fleet works with any ability a managed site has today or gains later,
  * without a change here.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes\Fleet
- * @since      0.11.0
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Pro\Includes\Fleet;
-
-use WP_Error;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Child_Client {
 
 	/**

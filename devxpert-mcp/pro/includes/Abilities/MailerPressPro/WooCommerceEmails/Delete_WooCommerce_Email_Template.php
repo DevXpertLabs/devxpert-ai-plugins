@@ -82,7 +82,7 @@ final class Delete_WooCommerce_Email_Template extends Ability_Definition {
 			$type = trim( (string) ( $input['type'] ?? '' ) );
 			$confirm_type = trim( (string) ( $input['confirm_type'] ?? '' ) );
 			if ( '' === $type || '' === $confirm_type ) { return array( 'success' => false, 'message' => __( 'type and confirm_type are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
-			if ( $type !== $confirm_type ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_type %s does not equal type %s. Delete aborted.', 'devxpert-mcp' ), $confirm_type, $type ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( $type !== $confirm_type ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_type value, 2: type value */ __( 'Guardrail mismatch: confirm_type %1$s does not equal type %2$s. Delete aborted.', 'devxpert-mcp' ), $confirm_type, $type ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'woocommerce-emails/' . $type, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

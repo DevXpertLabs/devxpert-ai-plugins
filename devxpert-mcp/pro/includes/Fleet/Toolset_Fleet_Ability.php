@@ -2,6 +2,22 @@
 /**
  * `toolset/fleet` — the one tool a client sees, over the seven Fleet abilities.
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes\Fleet
+ * @since      0.12.0
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Pro\Includes\Fleet;
+
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * `toolset/fleet` — the one tool a client sees, over the seven Fleet abilities.
+ *
  * ## Why a Toolset and not seven tools
  *
  * The seven abilities are right: each carries its own annotations, its own
@@ -38,20 +54,7 @@
  * `execute` calls the member ability's own `execute()`, so the confirmation
  * gate on {@see Call_Site_Ability}, the capability check and the enablement
  * gate all still run where they are defined. This routes; it does not decide.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes\Fleet
- * @since      0.12.0
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Pro\Includes\Fleet;
-
-use WP_Error;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Toolset_Fleet_Ability {
 
 	/**
@@ -121,10 +124,7 @@ final class Toolset_Fleet_Ability {
 	 */
 	private static function description(): string {
 		return __(
-			'Manage OTHER WordPress sites from this one. This site is the hub; the sites it manages are paired separately and keep their own plugins, themes and users. Three actions, the same as every other toolset: action=discover lists what Fleet can do, action=info returns one ability\'s input schema, action=execute runs it.'
-				. ' Work in this order: "fleet/list-sites" for the site keys, then "fleet/site-tools" to see what a given site offers, then "fleet/tool-info" for that tool\'s arguments, then "fleet/call-site" to run it on one site or "fleet/ask-sites" to run it across several and get one answer.'
-				. ' This hub does not know what any managed site can do and the tools differ between sites, so do not guess a tool name — ask the site.'
-				. ' Anything that changes a managed site is refused on the first call and answered with what would run and where; show that to the person and repeat with confirmed=true only once they agree.',
+			'Manage OTHER WordPress sites from this one. This site is the hub; the sites it manages are paired separately and keep their own plugins, themes and users. Three actions, the same as every other toolset: action=discover lists what Fleet can do, action=info returns one ability\'s input schema, action=execute runs it. Work in this order: "fleet/list-sites" for the site keys, then "fleet/site-tools" to see what a given site offers, then "fleet/tool-info" for that tool\'s arguments, then "fleet/call-site" to run it on one site or "fleet/ask-sites" to run it across several and get one answer. This hub does not know what any managed site can do and the tools differ between sites, so do not guess a tool name — ask the site. Anything that changes a managed site is refused on the first call and answered with what would run and where; show that to the person and repeat with confirmed=true only once they agree.',
 			'devxpert-mcp'
 		);
 	}

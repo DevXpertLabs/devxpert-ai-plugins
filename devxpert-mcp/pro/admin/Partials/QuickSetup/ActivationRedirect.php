@@ -3,6 +3,19 @@
  * ActivationRedirect — one-shot redirect to the missing-dependency Quick
  * Setup wizard after activation.
  *
+ * @package    Devxpert_Pro
+ * @subpackage Admin/Partials/QuickSetup
+ * @since      0.9.3
+ */
+
+namespace Devxpert_Pro\Admin\Partials\QuickSetup;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * ActivationRedirect — one-shot redirect to the missing-dependency Quick
+ * Setup wizard after activation.
+ *
  * Feature 012: state-based trigger. On every `admin_init`, checks whether
  * the wizard should render "right now" and redirects if so. State is
  * persistent (option-backed) rather than transient-based, so a missed
@@ -46,16 +59,7 @@
  *
  * The dismiss option is set by QuickSetupPage's dismiss handler when the user
  * clicks Exit setup.
- *
- * @package    Devxpert_Pro
- * @subpackage Admin/Partials/QuickSetup
- * @since      0.9.3
  */
-
-namespace Devxpert_Pro\Admin\Partials\QuickSetup;
-
-defined( 'ABSPATH' ) || exit;
-
 final class ActivationRedirect {
 
 	public const SHOWN_OPTION = 'devxpert_pro_setup_wizard_shown';

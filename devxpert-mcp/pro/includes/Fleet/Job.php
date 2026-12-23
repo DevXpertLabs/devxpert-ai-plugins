@@ -2,6 +2,26 @@
 /**
  * A fan-out that survives the request it started in.
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes\Fleet
+ * @since      0.11.0
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Pro\Includes\Fleet;
+
+use Devxpert_Pro\Includes\Database\FleetJobs\Query as Jobs;
+use Devxpert_Pro\Includes\Database\FleetJobs\Row as Job_Row;
+use Devxpert_Pro\Includes\Database\FleetJobSites\Query as Job_Sites;
+use Devxpert_Pro\Includes\Database\FleetJobSites\Row as Site_Row;
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * A fan-out that survives the request it started in.
+ *
  * ## The problem this solves
  *
  * One request cannot finish a large write. `Child_Client` allows a site 30
@@ -47,24 +67,7 @@
  * Same shape, opposite safety, and nothing in the argument tells them apart
  * without knowing what the tool does. This hub deliberately does not know what
  * it forwards, so it asks instead of guessing.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes\Fleet
- * @since      0.11.0
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Pro\Includes\Fleet;
-
-use Devxpert_Pro\Includes\Database\FleetJobs\Query as Jobs;
-use Devxpert_Pro\Includes\Database\FleetJobs\Row as Job_Row;
-use Devxpert_Pro\Includes\Database\FleetJobSites\Query as Job_Sites;
-use Devxpert_Pro\Includes\Database\FleetJobSites\Row as Site_Row;
-use WP_Error;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Job {
 
 	/**

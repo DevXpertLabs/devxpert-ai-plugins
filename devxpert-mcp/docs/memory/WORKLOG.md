@@ -403,3 +403,12 @@ features", free for everyone; the stored option `devxpert_pro_active` and addres
 Plugin Check: 42 errors left (direct-access guards, translator comments, 2 escaping, 3 false-positive offloading).
 Open: the owner wants a free key to turn the advanced features on; not built, see the conversation note on
 WordPress.org Guideline 5/7 (a key, even free, for local features is usually rejected).
+
+## 2026-12-23 — F108 Plugin Check errors cleared
+
+Plugin Check on the release copy: 0 errors (159 warnings). Fixes: 16 files had the ABSPATH guard below line ~51,
+which Plugin Check does not read; the long file comment now moves into the class comment so the guard sits near the
+top (no comment words lost). n8n tab: translator comments moved onto the translated string, IDs wrapped in absint().
+MailerPress delete messages: numbered placeholders + translator comments. Fleet description joined into one literal.
+Gemini OAuth callback hostnames marked as a Plugin Check false positive (they are matched, not loaded).
+Learned: Plugin Check's direct-access check only scans about the first 51 lines of a file.

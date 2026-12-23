@@ -75,7 +75,7 @@ final class Delete_Embed_Key extends Ability_Definition {
 			$id = (int) ( $input['id'] ?? 0 );
 			$confirm_id = (int) ( $input['confirm_id'] ?? 0 );
 			if ( $id <= 0 || $confirm_id <= 0 ) { return array( 'success' => false, 'message' => __( 'positive id and confirm_id are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
-			if ( $id !== $confirm_id ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_id %d does not equal id %d. Delete aborted.', 'devxpert-mcp' ), $confirm_id, $id ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( $id !== $confirm_id ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_id value, 2: id value */ __( 'Guardrail mismatch: confirm_id %1$d does not equal id %2$d. Delete aborted.', 'devxpert-mcp' ), $confirm_id, $id ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'embed/keys/' . $id, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

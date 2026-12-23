@@ -75,7 +75,7 @@ final class Delete_Webhook extends Ability_Definition {
 			$webhook_id = trim( (string) ( $input['webhook_id'] ?? '' ) );
 			$confirm_webhook_id = trim( (string) ( $input['confirm_webhook_id'] ?? '' ) );
 			if ( '' === $webhook_id || '' === $confirm_webhook_id ) { return array( 'success' => false, 'message' => __( 'webhook_id and confirm_webhook_id are both required.', 'devxpert-mcp' ), 'error_code' => 'invalid_delete_input' ); }
-			if ( $webhook_id !== $confirm_webhook_id ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_webhook_id %s does not equal webhook_id %s. Delete aborted.', 'devxpert-mcp' ), $confirm_webhook_id, $webhook_id ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( $webhook_id !== $confirm_webhook_id ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_webhook_id value, 2: webhook_id value */ __( 'Guardrail mismatch: confirm_webhook_id %1$s does not equal webhook_id %2$s. Delete aborted.', 'devxpert-mcp' ), $confirm_webhook_id, $webhook_id ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'webhooks/' . $webhook_id, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

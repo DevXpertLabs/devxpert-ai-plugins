@@ -291,25 +291,25 @@ final class N8nTab extends AbstractServerTab {
 		echo '<h5>' . esc_html__( 'MCP CLIENT TOOL NODE — BEARER AUTH', 'devxpert-mcp' ) . '</h5>';
 		echo '<ol class="devxpert-mcp-connector-panel__setup-steps">';
 		printf(
-			/* translators: %s: <code> element wrapping the field label */
 			'<li>%s</li>',
 			sprintf(
+				/* translators: %s: <code> element wrapping the field label */
 				esc_html__( 'Endpoint URL: paste the %s from above.', 'devxpert-mcp' ),
 				'<code>' . esc_html__( 'MCP URL to paste into n8n', 'devxpert-mcp' ) . '</code>'
 			)
 		);
 		printf(
-			/* translators: %s: <code> element wrapping the transport name */
 			'<li>%s</li>',
 			sprintf(
+				/* translators: %s: <code> element wrapping the transport name */
 				esc_html__( 'Transport: %s.', 'devxpert-mcp' ),
 				'<code>HTTP Streamable</code>'
 			)
 		);
 		printf(
-			/* translators: 1: <code> Header Auth 2: <code> Authorization 3: <code> Bearer <token> */
 			'<li>%s</li>',
 			sprintf(
+				/* translators: 1: <code> Header Auth 2: <code> Authorization 3: <code> Bearer <token> */
 				esc_html__( 'Auth: %1$s. Create a new credential with Name = %2$s and Value = %3$s.', 'devxpert-mcp' ),
 				'<code>Header Auth</code>',
 				'<code>Authorization</code>',
@@ -423,6 +423,7 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<li>%s</li>',
 			sprintf(
+				/* translators: %s: <code> element wrapping the field label */
 				esc_html__( 'Endpoint URL: paste the %s from above.', 'devxpert-mcp' ),
 				'<code>' . esc_html__( 'MCP endpoint URL', 'devxpert-mcp' ) . '</code>'
 			)
@@ -430,6 +431,7 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<li>%s</li>',
 			sprintf(
+				/* translators: %s: <code> element wrapping the transport name */
 				esc_html__( 'Transport: %s.', 'devxpert-mcp' ),
 				'<code>HTTP Streamable</code>'
 			)
@@ -437,6 +439,7 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<li>%s</li>',
 			sprintf(
+				/* translators: %s: <code> element wrapping the auth type */
 				esc_html__( 'Auth: %s.', 'devxpert-mcp' ),
 				'<code>Header Auth</code>'
 			)
@@ -450,6 +453,7 @@ final class N8nTab extends AbstractServerTab {
 		printf(
 			'<p>%s</p>',
 			sprintf(
+				/* translators: 1: <code> Authorization 2: <code> Basic <credential> */
 				esc_html__( 'In n8n\'s Header Auth credential, set Name = %1$s and Value = %2$s. The credential is base64(username:app_password).', 'devxpert-mcp' ),
 				'<code>Authorization</code>',
 				'<code>Basic &lt;base64-encoded credential&gt;</code>'
@@ -600,9 +604,9 @@ final class N8nTab extends AbstractServerTab {
 						'data-devxpert-server-id="%3$d" ' .
 						'data-devxpert-client-ids="%4$s">%6$s</button>' .
 				'</td>',
-				$uid,
+				absint( $uid ),
 				esc_attr( self::CONNECTOR_SLUG ),
-				$server_id,
+				absint( $server_id ),
 				esc_attr( (string) $client_ids_json ),
 				esc_html__( 'Revoke', 'devxpert-mcp' ),
 				esc_html__( 'Delete client', 'devxpert-mcp' )

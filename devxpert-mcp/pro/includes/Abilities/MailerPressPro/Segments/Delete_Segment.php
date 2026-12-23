@@ -99,8 +99,8 @@ final class Delete_Segment extends Ability_Definition {
 					break;
 				}
 			}
-			if ( '' === $actual_name ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail lookup failed — segment id %d not found in the first 200 segments. Delete aborted.', 'devxpert-mcp' ), $id ), 'error_code' => 'delete_guardrail_lookup_failed' ); }
-			if ( 0 !== strcasecmp( $actual_name, $confirm_name ) ) { return array( 'success' => false, 'message' => sprintf( __( 'Guardrail mismatch: confirm_name %s does not match the segment %d\'s current name %s. Delete aborted.', 'devxpert-mcp' ), $confirm_name, $id, $actual_name ), 'error_code' => 'delete_guardrail_mismatch' ); }
+			if ( '' === $actual_name ) { return array( 'success' => false, 'message' => sprintf( /* translators: %d: segment id */ __( 'Guardrail lookup failed — segment id %d not found in the first 200 segments. Delete aborted.', 'devxpert-mcp' ), $id ), 'error_code' => 'delete_guardrail_lookup_failed' ); }
+			if ( 0 !== strcasecmp( $actual_name, $confirm_name ) ) { return array( 'success' => false, 'message' => sprintf( /* translators: 1: confirm_name value, 2: segment id, 3: segment's current name */ __( 'Guardrail mismatch: confirm_name %1$s does not match the segment %2$d\'s current name %3$s. Delete aborted.', 'devxpert-mcp' ), $confirm_name, $id, $actual_name ), 'error_code' => 'delete_guardrail_mismatch' ); }
 			return MailerPress_Pro_Guard::to_envelope( MailerPress_Pro_Guard::dispatch_rest( 'DELETE', 'segments/' . $id, array() ) );
 		} catch ( \Throwable $e ) {
 			return MailerPress_Pro_Guard::exception_envelope( $e );

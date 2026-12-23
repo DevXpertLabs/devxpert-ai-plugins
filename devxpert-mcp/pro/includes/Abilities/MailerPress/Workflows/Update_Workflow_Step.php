@@ -2,6 +2,24 @@
 /**
  * Ability: mailerpress/update-workflow-step
  *
+ * @package    Devxpert_Pro
+ * @subpackage Includes/Abilities/MailerPress/Workflows
+ * @since      0.9.12
+ */
+
+declare( strict_types=1 );
+
+namespace Devxpert_Pro\Includes\Abilities\MailerPress\Workflows;
+
+use Devxpert_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use Devxpert_Pro\Includes\Abilities\MailerPress\MailerPress_Guard;
+use Devxpert_Pro\Includes\Abilities\Support\Workflow_Audience_Refs;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Ability: mailerpress/update-workflow-step
+ *
  * Edits ONE node of a live automation in place — its `settings`,
  * `next_step_id`, `alternative_step_id`, or canvas `position` — touching
  * nothing else.
@@ -36,22 +54,7 @@
  * Scope is deliberately narrow: it cannot add or remove nodes, and cannot
  * change a node's `type` or `key`. Those reshape the graph, and reshaping the
  * graph is exactly when you want the explicitness of `update-workflow`.
- *
- * @package    Devxpert_Pro
- * @subpackage Includes/Abilities/MailerPress/Workflows
- * @since      0.9.12
  */
-
-declare( strict_types=1 );
-
-namespace Devxpert_Pro\Includes\Abilities\MailerPress\Workflows;
-
-use Devxpert_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
-use Devxpert_Pro\Includes\Abilities\MailerPress\MailerPress_Guard;
-use Devxpert_Pro\Includes\Abilities\Support\Workflow_Audience_Refs;
-
-defined( 'ABSPATH' ) || exit;
-
 final class Update_Workflow_Step extends Ability_Definition {
 
 	/**
